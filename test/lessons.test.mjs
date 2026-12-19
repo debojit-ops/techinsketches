@@ -64,6 +64,8 @@ test('search forgives typos but does not match inside words', () => {
   assert.deepEqual(find('batery', items), { hits: [items[0]], close: true });
   assert.deepEqual(find('ai', items).hits, [items[1]]);
   assert.equal(find('rai', [items[0]]).hits.length, 0);
+  const plural = [{ words: words('Why phone batteries get tired') }];
+  for (const q of ['battery', 'batery', 'phones']) assert.equal(find(q, plural).hits.length, 1, q);
 });
 test('a lesson is due every two hours, with one extra after a long gap', () => {
   const now = Date.parse('2026-12-19T12:00:00Z'), ago = min => new Date(now - min * 60_000).toISOString();
@@ -83,4 +85,10 @@ test('a rewrite leaves out the example lesson, so it fits small free limits', as
   await writeLesson({ title: 'T' }, d);
   const [first, second] = d.asked.filter(x => x.who === 'writer').map(x => x.prompt);
   assert.match(first, /A finished lesson/); assert.doesNotMatch(second, /A finished lesson/);
+});
+test('the checker sees the right answer in words, and small doubts end after the third draft', async () => {
+  const d = deps(five(), Array(5).fill([issue('unclear')])), r = await writeLesson({ title: 'T' }, d);
+  assert.equal(r.drafts, 3);
+  const seen = d.asked.find(x => x.who === 'checker').prompt, l = good();
+  assert.ok(seen.includes(JSON.stringify(l.check.options[l.check.answer]).slice(1, -1)) && seen.includes('right_answer') && !seen.includes('"answer"'));
 });
