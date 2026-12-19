@@ -92,3 +92,10 @@ test('the checker sees the right answer in words, and small doubts end after the
   const seen = d.asked.find(x => x.who === 'checker').prompt, l = good();
   assert.ok(seen.includes(JSON.stringify(l.check.options[l.check.answer]).slice(1, -1)) && seen.includes('right_answer') && !seen.includes('"answer"'));
 });
+test("old addresses lead to the same page on the new site", async () => {
+  const { redirectPage } = await import("../scripts/publish.mjs"), js = redirectPage("https://new.example").match(/<script>(.*?)<\/script>/s)[1];
+  const go = (pathname, hash = "") => { let to; new Function("location", js)({ pathname, search: "", hash, replace: u => { to = u; } }); return to; };
+  assert.equal(go("/techinsketches/s/vpn/", "#short"), "https://new.example/s/vpn/#short");
+  assert.equal(go("/techinsketches/"), "https://new.example/");
+  assert.equal(go("/techinsketches"), "https://new.example/");
+});

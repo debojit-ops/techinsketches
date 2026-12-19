@@ -5,3 +5,5 @@ public/og/
 *.log
 .env
 __pycache__/
+redirects/
+.wrangler/
