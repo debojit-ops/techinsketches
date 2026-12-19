@@ -1,0 +1,276 @@
+{
+  "topic": "What happens when you type a website address and press Enter",
+  "series": "how",
+  "posted": "2026-12-19T18:35:09.783Z",
+  "title": "What happens when you press Enter",
+  "hook": {
+    "title": "You type a name, press Enter, and a page appears in a blink.",
+    "text": "A lot happens in that blink. Let’s follow it from your phone to the page.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "you press Enter"
+      },
+      {
+        "icon": "page",
+        "label": "page appears"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Visiting a shop you have never been to",
+      "connected": true,
+      "text": [
+        "Imagine you want to visit a shop. You know its name, but not its street address. A name alone can’t get a postman to the door.",
+        "So first you look the shop up in a phone book. The book gives you the address. Then you go there and ask for what you want."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "page",
+          "label": "phone book"
+        },
+        {
+          "icon": "house",
+          "label": "the shop"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your browser is you, asking",
+      "connected": true,
+      "text": [
+        "A **browser** is the app you use to open websites, like Chrome or Safari. What you type in its top bar is a **web address**, such as wikipedia.org.",
+        "The address is a name made for people. The browser must turn it into something a computer can find. That is the phone book step."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "browser"
+        },
+        {
+          "icon": "page",
+          "label": "web address"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The phone book for the internet",
+      "connected": true,
+      "text": [
+        "The internet has its own phone book. It is called **DNS**, short for Domain Name System. You give it a name, and it gives back a number.",
+        "That number is an **IP address**. It says where the website’s computer is. Your phone’s system or browser often saves recent answers for a short time, called **caching**, so it can reuse a number without a new lookup."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "name?"
+        },
+        {
+          "icon": "database",
+          "label": "DNS book"
+        },
+        {
+          "icon": "pin",
+          "label": "number"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one Enter press",
+      "steps": [
+        {
+          "title": "You press Enter",
+          "text": "Your browser takes the name you typed and gets ready to find the website.",
+          "icon": "phone"
+        },
+        {
+          "title": "The name is looked up",
+          "text": "DNS, the phone book, answers with the website’s number.",
+          "icon": "database"
+        },
+        {
+          "title": "Your browser sends a request",
+          "text": "Your request leaves through your internet company’s network. Many networks pass it on until it reaches that number.",
+          "icon": "tower"
+        },
+        {
+          "title": "The website’s computer replies",
+          "text": "This computer is a **server**. It sends back the files that make the page.",
+          "icon": "server"
+        },
+        {
+          "title": "Your browser draws the page",
+          "text": "It turns the files into the text and pictures you see.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the address often starts with https",
+      "connected": true,
+      "text": [
+        "Many addresses begin with https. It means the message is **encrypted**, which means scrambled, while it travels. Only your browser and the website can read it.",
+        "This is like sealing the letter. Those carrying it can still see where it is going, but usually can’t read what is inside. That helps keep passwords private."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "your request"
+        },
+        {
+          "icon": "lock",
+          "label": "scrambled"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Name or number: who needs which?",
+      "a": "Web address",
+      "b": "IP address",
+      "rows": [
+        {
+          "name": "Made for",
+          "a": "People",
+          "b": "Computers"
+        },
+        {
+          "name": "Looks like",
+          "a": "Words you can remember",
+          "b": "A string of numbers"
+        },
+        {
+          "name": "Used when",
+          "a": "You type it",
+          "b": "Your message is sent"
+        },
+        {
+          "name": "What DNS does with it",
+          "a": "Takes the name you give it",
+          "b": "Gives the number back to you"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "A quick check before you press Enter",
+      "good_title": "Good habit",
+      "good": [
+        "Check the spelling of the name",
+        "Look for https on sites where you log in"
+      ],
+      "bad_title": "Be careful",
+      "bad": [
+        "Typing a password on a name that looks odd",
+        "Thinking https means the site is honest"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Browser",
+          "means": "The app you use to open websites, like Chrome or Safari."
+        },
+        {
+          "word": "DNS",
+          "means": "The internet’s phone book. It turns a website’s name into a number."
+        },
+        {
+          "word": "IP address",
+          "means": "A number that says where a computer is on the internet."
+        },
+        {
+          "word": "Caching",
+          "means": "Keeping a recent answer nearby so you can reuse it instead of asking again."
+        },
+        {
+          "word": "Server",
+          "means": "A computer whose job is to answer other computers."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is the internet the same as a website?",
+          "a": "No. The internet is the road that carries messages. A website is one place you can visit using it."
+        },
+        {
+          "q": "Why do some sites open faster the second time?",
+          "a": "Often your phone or browser has saved some things from the first visit, like the number from the phone book and some pictures. It doesn’t need to fetch them again."
+        },
+        {
+          "q": "Does https mean a website is safe?",
+          "a": "No. It only means the message is scrambled on the way. A fake website can also use https, so still check the name carefully."
+        },
+        {
+          "q": "Is a browser the same as a search engine?",
+          "a": "No. A browser opens websites. A search engine, such as Google, is itself a website that helps you find other websites."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your browser and look at the top bar, where the address is.",
+        "Open any website and read the start of its address.",
+        "Look for a lock symbol near the address. If you don’t see one, tap or click the address bar to see details."
+      ],
+      "result": "You will see the address of the page. Many sites use https, and your browser usually shows a lock symbol or a note about the connection. It looks different in each browser."
+    },
+    {
+      "layout": "check",
+      "q": "A friend says, “I typed the right name, so the computer already knew where the site was.” What is missing?",
+      "options": [
+        "Nothing, names are enough",
+        "A second website name",
+        "A lookup that turns the name into a number"
+      ],
+      "answer": 2,
+      "why": "A name only helps people. Your phone must first ask DNS for the number before it can send any request."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Typing an address starts a lookup, then a request, then a reply. DNS gives the number, the server sends the files, and your browser draws the page."
+    }
+  ],
+  "guess": {
+    "q": "Computers find each other using numbers. So what does your phone do with a website’s name?",
+    "options": [
+      "Sends it to every computer",
+      "Looks up its number first",
+      "Guesses the number"
+    ],
+    "answer": 1,
+    "why": "Names are for people. Computers need a number to know where to send your message, so the name is looked up first."
+  },
+  "also": "browser url dns enter website address chrome safari ip internet server https google webaddress",
+  "art": [
+    "laptop",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Domain Name System",
+    "Web browser"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T18:35:09.783Z"
+}
