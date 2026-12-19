@@ -1,5 +1,5 @@
 // Puts dist/ on Cloudflare Pages and writes redirects/ for the old GitHub address. GitHub runs this after the build.
-// Needs CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) and SITE_URL.
+// Needs CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit), CLOUDFLARE_ACCOUNT_ID and SITE_URL.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -29,15 +29,15 @@ async function main() {
   for (key of keyParts(process.env.CLOUDFLARE_API_TOKEN ?? '')) if (valid = (await api('/user/tokens/verify')).result?.status === 'active') break;
   if (!valid) stop('Cloudflare does not accept the saved key. Save CLOUDFLARE_API_TOKEN again.');
   console.log(`::add-mask::${key}`); // keeps it out of the log
-  const site = process.env.SITE_URL, accounts = await api('/accounts');
-  if (accounts.result?.length !== 1) stop(`Expected one Cloudflare account, found ${accounts.result?.length ?? 0}. ${accounts.why}`);
-  const base = `/accounts/${accounts.result[0].id}/pages/projects`;
+  const site = process.env.SITE_URL, account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  if (!account) stop('CLOUDFLARE_ACCOUNT_ID is missing.');
+  const base = `/accounts/${account}/pages/projects`;
   let project = await api(`${base}/${PROJECT}`);
   if (project.status === 404) project = await api(base, { name: PROJECT, production_branch: 'main' });
   if (!project.result) stop(`Cloudflare did not give a project: ${project.why}`);
   if (`https://${project.result.subdomain}` !== site) stop(`Cloudflare gave the address ${project.result.subdomain}, not ${site}. Nothing was published.`);
   const r = spawnSync('npx', ['--yes', 'wrangler@4.176.0', 'pages', 'deploy', 'dist', '--project-name', PROJECT, '--branch', 'main', '--commit-dirty=true'],
-    { stdio: 'inherit', env: { ...process.env, CLOUDFLARE_API_TOKEN: key, CLOUDFLARE_ACCOUNT_ID: accounts.result[0].id } });
+    { stdio: 'inherit', env: { ...process.env, CLOUDFLARE_API_TOKEN: key, CLOUDFLARE_ACCOUNT_ID: account } });
   if (r.status !== 0) stop('Publishing to Cloudflare failed.');
   mkdirSync('redirects', { recursive: true });
   for (const f of ['index.html', '404.html']) writeFileSync(`redirects/${f}`, redirectPage(site)); // GitHub shows 404.html for every other old page
