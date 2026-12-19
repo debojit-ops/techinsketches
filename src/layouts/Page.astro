@@ -1,0 +1,58 @@
+---
+import '../styles/site.css';
+import { ClientRouter } from 'astro:transitions';
+import Bulb from '../components/Bulb.astro';
+import Tear from '../components/Tear.astro';
+import { topics } from '../lib/topics.mjs';
+interface Props { title: string; description: string; theme?: string; preview?: string }
+const { title, description, theme = 'yellow', preview = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Chat apps only show a preview picture when its address is complete, so SITE_URL must be set when the site goes online.
+const full = (p: string) => new URL(base + p, Astro.site ?? 'http://localhost:4321').href;
+const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.theme }));
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tech in Sketches" />
+    <meta property="og:image" content={full(`/og/${preview}.jpg`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffd445" />
+    <link rel="icon" type="image/png" href={`${base}/icon.png`} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <a class="brand" href={`${base}/`}><Bulb class="brand-bulb" /><span>Tech in Sketches</span></a>
+      <nav aria-label="Main">
+        <a href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Explore</a>
+        <button type="button" class="surprise" data-surprise>Surprise me</button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot sheet" data-sheet="ink">
+      <Tear seed={9} />
+      <div class="foot-in">
+        <Bulb class="foot-bulb" />
+        <p class="foot-line">New sketches also go up on Instagram.</p>
+        <a class="btn" href="https://www.instagram.com/techinsketches/" rel="noopener">Follow @techinsketches</a>
+        <p class="foot-links"><a href={`${base}/`}>Home</a> <a href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Explore</a> <button type="button" data-surprise>Surprise me</button></p>
+      </div>
+    </footer>
+    <div id="cover" transition:persist aria-hidden="true"><Tear seed={4} /><div class="cover-in"><p id="cover-title"></p></div></div>
+    <script type="application/json" id="pool" set:html={JSON.stringify(pool).replace(/</g, '\\u003c')} />
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

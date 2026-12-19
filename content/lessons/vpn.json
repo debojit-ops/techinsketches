@@ -1,0 +1,256 @@
+{
+  "topic": "How a VPN hides your traffic",
+  "series": "how",
+  "posted": "2026-12-19T09:18:10.705Z",
+  "title": "How a VPN hides your traffic",
+  "hook": {
+    "title": "Turn on a VPN and some people stop seeing what you do online.",
+    "text": "Some, but not everyone. Let’s see who.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "you"
+      },
+      {
+        "icon": "eye",
+        "label": "who’s looking?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Opening a website is like sending a letter",
+      "text": [
+        "When you open a website, your phone sends it a small message: “Please send me this page.” The website sends the page back.",
+        "Your phone can’t reach the website directly. An **internet company** carries the message, the way a postman carries a letter. In India that could be Jio or Airtel."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "you"
+        },
+        {
+          "icon": "tower",
+          "label": "internet company"
+        },
+        {
+          "icon": "page",
+          "label": "website"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "The postman can read the address",
+      "text": [
+        "To deliver a letter, the postman has to read the address on it. Your internet company is the same: it can usually tell ==which website== you are visiting.",
+        "On most websites it can’t read what’s inside, like your password or your messages. But the address alone says a lot about you."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "the address shows"
+        },
+        {
+          "icon": "eye",
+          "label": "so it can be seen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A VPN puts your letter in a second envelope",
+      "text": [
+        "VPN stands for **virtual private network**. It’s an app that takes your letter, locks it inside another envelope, and writes the VPN company’s address on the outside.",
+        "Now the postman only sees “deliver to the VPN company”. The real address is ==hidden inside.=="
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "your letter"
+        },
+        {
+          "icon": "lock",
+          "label": "locked inside"
+        },
+        {
+          "icon": "server",
+          "label": "VPN company"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one click, step by step",
+      "steps": [
+        {
+          "title": "You open a website",
+          "text": "Your VPN app is switched on, so it catches the message first.",
+          "icon": "phone"
+        },
+        {
+          "title": "The app locks it",
+          "text": "It scrambles the message so nobody on the way can read it.",
+          "icon": "lock"
+        },
+        {
+          "title": "Your internet company carries it",
+          "text": "It sees that you’re using a VPN, but usually not which website you want.",
+          "icon": "tower"
+        },
+        {
+          "title": "The VPN company unlocks it",
+          "text": "It opens the outer envelope and sends your letter on to the website.",
+          "icon": "server"
+        },
+        {
+          "title": "The website answers",
+          "text": "It thinks the letter came from the VPN company. The answer comes back to you the same way.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "So who can see what?",
+      "a": "No VPN",
+      "b": "With VPN",
+      "rows": [
+        {
+          "name": "Your internet company",
+          "a": "Which websites you visit",
+          "b": "Only that you use a VPN"
+        },
+        {
+          "name": "The website",
+          "a": "Your internet address, which hints at where you are",
+          "b": "The VPN company’s address"
+        },
+        {
+          "name": "The VPN company",
+          "a": "Nothing",
+          "b": "Which websites you visit"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "You’re choosing who to trust",
+      "text": [
+        "Look at the last row again. The VPN company now sits where your internet company was, so ==it== can see where you go.",
+        "A VPN doesn’t make you invisible. It moves your trust from one company to another. That’s why it matters which VPN you pick."
+      ],
+      "icons": [
+        {
+          "icon": "tower",
+          "label": "before"
+        },
+        {
+          "icon": "server",
+          "label": "after"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Internet company",
+          "means": "The company you pay for internet. Its technical name is ISP, for internet service provider."
+        },
+        {
+          "word": "Encrypt",
+          "means": "To scramble a message so only someone with the right key can read it."
+        },
+        {
+          "word": "IP address",
+          "means": "A number that says where on the internet to send the answer, like a return address on a letter."
+        },
+        {
+          "word": "Server",
+          "means": "A computer whose job is to answer other computers."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "When is a VPN useful?",
+      "good_title": "It helps when",
+      "good": [
+        "You use Wi‑Fi you don’t trust",
+        "You want your internet company to see less",
+        "You need to reach your office network from home"
+      ],
+      "bad_title": "It won’t help when",
+      "bad": [
+        "You log in, because the site knows it’s you",
+        "You type your password into a fake website",
+        "You download a harmful file"
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is incognito mode the same as a VPN?",
+          "a": "No. Incognito only stops your own browser from saving your history. Your internet company can still see which websites you visit."
+        },
+        {
+          "q": "Does a VPN make the internet slower?",
+          "a": "Often a little. Your message takes a longer route and has to be locked and unlocked on the way."
+        },
+        {
+          "q": "Are free VPNs safe?",
+          "a": "Some are, but running a VPN costs money. If you don’t pay, find out how the company earns. Some collect and sell information about their users."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Search the web for “what is my IP address” and note the number.",
+        "If you have a VPN app you trust, switch it on.",
+        "Search again and compare the numbers."
+      ],
+      "result": "The number changes, because websites now see the VPN company’s address and not yours."
+    },
+    {
+      "layout": "check",
+      "q": "You switch on a VPN and log in to your email. Does the email company know it’s you?",
+      "options": [
+        "No, the VPN hides me",
+        "Yes, I logged in",
+        "Only if the VPN tells it"
+      ],
+      "answer": 1,
+      "why": "Logging in is telling the website who you are. No envelope can hide that."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A VPN is a ==second envelope.== It hides where you’re going from your internet company, but the VPN company can see it."
+    }
+  ],
+  "guess": {
+    "q": "Your VPN is on. Who can still see which sites you visit?",
+    "options": [
+      "Nobody at all",
+      "Your internet company",
+      "The VPN company"
+    ],
+    "answer": 2,
+    "why": "A VPN moves your trust. Your internet company stops seeing the sites, and the VPN company starts."
+  },
+  "also": "privacy private ip address proxy incognito security hide isp jio airtel",
+  "art": [
+    "eye",
+    "ghost"
+  ]
+}

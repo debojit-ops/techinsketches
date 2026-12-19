@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import Journey from '../components/Journey.astro';
+import Tear from '../components/Tear.astro';
+import Ink from '../components/Ink.astro';
+import { topics } from '../lib/topics.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Page title="You tap send. Then what? | Tech in Sketches" description="Scroll to follow one message around the world, from your phone to a friend’s." theme="yellow">
+  <Journey count={topics.length} />
+  <a class="sheet next" data-sheet="next" data-theme="orange" data-theme-to="orange" data-title="Explore" href={`${base}/explore/`}>
+    <Tear seed={8} />
+    <span class="wrap next-in"><span class="next-copy"><span class="next-title">Now play with it</span><span class="next-label">Lock a message yourself, and try two more small machines.</span></span><span class="next-art" data-plx="-1"><Ink name="gear" data-draw /></span></span>
+  </a>
+</Page>

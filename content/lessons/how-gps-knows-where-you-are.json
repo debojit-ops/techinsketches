@@ -1,0 +1,232 @@
+{
+  "topic": "How GPS knows where you are",
+  "series": "how",
+  "posted": "2026-12-19T12:35:21.178Z",
+  "title": "How GPS knows where you are",
+  "hook": {
+    "title": "Your phone finds you from space without sending a signal to orbit.",
+    "text": "It listens to satellites overhead like distant bells. Here is how that listening trick works.",
+    "icons": [
+      {
+        "icon": "satellite",
+        "label": "satellite"
+      },
+      {
+        "icon": "phone",
+        "label": "your phone"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Hearing a bell across town",
+      "connected": true,
+      "text": [
+        "Imagine standing in an open field. In the distance, a tall bell tower chimes at noon.",
+        "Sound takes time to travel through the air. If the chime reaches you three seconds late, you can figure out ==how far away== that tower stands. You know you are somewhere on a circle around it."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "clock tower"
+        },
+        {
+          "icon": "person",
+          "label": "you listening"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Bells ringing from space",
+      "connected": true,
+      "text": [
+        "A **satellite** is a machine in space that circles Earth and beams radio signals. Dozens of them act like chiming bell towers in the sky.",
+        "Each satellite carries a precise clock. It rings out a digital chime with a **time tag**, which is a label showing when the signal left orbit. This signal travels at the ==speed of light==."
+      ],
+      "icons": [
+        {
+          "icon": "satellite",
+          "label": "satellite beaming"
+        },
+        {
+          "icon": "phone",
+          "label": "phone listening"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How your phone finds you",
+      "steps": [
+        {
+          "title": "Satellites ring from orbit",
+          "text": "Radio signals with time tags travel down from orbit at the speed of light.",
+          "icon": "satellite"
+        },
+        {
+          "title": "Your phone catches the signal",
+          "text": "A **receiver**, which is a tiny listening chip inside your phone, catches those faint signals.",
+          "icon": "chip"
+        },
+        {
+          "title": "Measuring arrival delay",
+          "text": "The signal arrives a tiny fraction of a second late. That delay reveals your distance from each satellite.",
+          "icon": "clock"
+        },
+        {
+          "title": "Pinning down your spot",
+          "text": "Just like hearing bells from several towers, combining those distances pinpoints your exact location on Earth.",
+          "icon": "pin"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why you need four bells",
+      "connected": true,
+      "text": [
+        "If you hear three bells, you can narrow your spot down to ==two points==. One point sits on the ground. The other floats high in outer space.",
+        "Your phone clock drifts easily. A fourth satellite chime fixes this **clock bias**, which is the tiny time gap between your phone clock and the satellite atomic clocks."
+      ],
+      "icons": [
+        {
+          "icon": "satellite",
+          "label": "fourth satellite"
+        },
+        {
+          "icon": "clock",
+          "label": "fixes phone clock"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "GPS vs mobile calls",
+      "a": "GPS",
+      "b": "Mobile calls",
+      "rows": [
+        {
+          "name": "Signal direction",
+          "a": "Your phone only listens to signals",
+          "b": "Your phone talks back and forth"
+        },
+        {
+          "name": "Needs mobile data?",
+          "a": "No, works without any mobile data",
+          "b": "Yes, requires an active network"
+        },
+        {
+          "name": "Power used",
+          "a": "No power is sent toward space",
+          "b": "Uses battery to reach towers"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Getting an accurate fix",
+      "good_title": "Helps your accuracy",
+      "good": [
+        "Standing under an open sky",
+        "Waiting a few moments for a lock",
+        "Staying away from tall metal walls"
+      ],
+      "bad_title": "Weakens your signal",
+      "bad": [
+        "Standing in deep underground basements",
+        "Surrounded by thick concrete walls",
+        "Traveling inside long tunnels"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Satellite",
+          "means": "A machine sent into space that circles Earth and broadcasts radio signals."
+        },
+        {
+          "word": "Time tag",
+          "means": "A note inside a signal showing the exact time the satellite sent it."
+        },
+        {
+          "word": "Receiver",
+          "means": "A listening chip in your phone that catches radio waves without sending any signal back."
+        },
+        {
+          "word": "Clock bias",
+          "means": "The tiny time gap between your phone's ordinary clock and the satellite's atomic clock."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does GPS use up my monthly mobile data?",
+          "a": "No. GPS signals beam freely from space, and your phone only listens to them. While loading map pictures uses mobile internet data, calculating your position on Earth does not."
+        },
+        {
+          "q": "Why does GPS place me across the street sometimes?",
+          "a": "GPS is usually accurate to within a few meters. Tall glass buildings or metal roofs can bounce radio signals before they reach your phone. That detour adds delay, fooling your phone about the true distance."
+        },
+        {
+          "q": "Can satellites track where I am walking?",
+          "a": "No. Satellites only broadcast outward, like a radio station playing songs. They cannot tell who is listening, and your phone never sends signals back up to space."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Turn on Airplane Mode. If your phone disables Location, turn Location back on manually in settings.",
+        "Step outside under an open sky and open your map app.",
+        "Wait twenty seconds without turning on Wi-Fi or mobile data."
+      ],
+      "result": "A blue dot still finds your spot on the map, proving your phone listens to satellites without needing internet or cell service."
+    },
+    {
+      "layout": "check",
+      "q": "Why does your phone need signals from four satellites?",
+      "options": [
+        "Satellites run out of power if used in groups of three",
+        "To fix phone clock errors and choose the right spot",
+        "Your phone needs one satellite for each direction"
+      ],
+      "answer": 1,
+      "why": "Three satellites narrow your position to two spots in space. A fourth satellite resolves that ambiguity and corrects your phone's internal clock error."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "GPS satellites never track you. They chime like bells from orbit, and your phone finds your spot by measuring arrival delays."
+    }
+  ],
+  "guess": {
+    "q": "Does your phone send signals back up to GPS satellites?",
+    "options": [
+      "No, it only listens to signals from space",
+      "Yes, it talks back and forth with them",
+      "Only when you search for directions"
+    ],
+    "answer": 0,
+    "why": "Your phone never transmits to satellites in space. It only listens to their broadcasts, just like a pocket radio listens to music stations."
+  },
+  "also": "maps location navigation googlemaps satellites geonav compass coordinates",
+  "art": [
+    "satellite",
+    "pin"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "Global Positioning System"
+  ],
+  "writer": "gemini:gemini-3.8-flash",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T12:35:21.178Z"
+}

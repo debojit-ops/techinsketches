@@ -1,0 +1,119 @@
+---
+// The playground: small machines, guess cards, paths, questions and the word book. The last three are collected
+// from the lessons, so they grow by themselves with every new topic.
+import Page from '../layouts/Page.astro';
+import Tear from '../components/Tear.astro';
+import GuessDeck from '../components/GuessDeck.tsx';
+import Ink from '../components/Ink.astro';
+import { topics } from '../lib/topics.mjs';
+import { icon } from '../lib/pen.mjs';
+import routes from '../../content/paths.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const art = (n: string) => { const d = icon(n); return `<svg class="ink" viewBox="${-d.w / 2} ${-d.h / 2} ${d.w} ${d.h}" aria-hidden="true">${d.svg}</svg>`; };
+const guesses = topics.filter(t => t.guess).slice(0, 8).map(t => ({ slug: t.slug, url: `${base}/s/${t.slug}/`, title: t.title, theme: t.theme, ...t.guess, art: art(t.icons.at(-1)) }));
+const by = (slug: string) => topics.find(t => t.slug === slug);
+const paths = routes.map(r => ({ ...r, stops: [...new Set([...r.stops.map(by), ...topics.filter(t => t.path === r.name)])].filter(Boolean).slice(0, 9) as any[] })).filter(r => r.stops.length > 1);
+const from = (layout: string) => topics.flatMap(t => t.slides.filter((s: any) => s.layout === layout).flatMap((s: any) => s.items.map((k: any) => ({ ...k, slug: t.slug, title: t.title, theme: t.theme }))));
+const asked = from('faq').slice(0, 40);
+const book = [...new Map(from('words').slice(0, 150).reverse().map((w: any) => [w.word.toLowerCase(), w])).values()].sort((a: any, b: any) => a.word.localeCompare(b.word)) as any[];
+const places = [['play', 'Play'], ['guess', 'Guess'], ['paths', 'Follow a path'], ['ask', 'Odd questions'], ['words', 'Word book'], ['send', 'The story']];
+const CHANNELS = 79;
+---
+<Page title="Explore | Tech in Sketches" description="Small machines to play with, guess cards, learning paths and a word book. Tech for complete beginners." theme="orange" preview="home">
+  <section class="lib-head" data-theme="orange">
+    <div class="doodles" aria-hidden="true"><Ink name="gear" data-plx="1.6" /><Ink name="key" data-plx="0.6" /><Ink name="robot" data-plx="1.1" /><Ink name="clock" data-plx="2" /></div>
+    <div class="wrap">
+      <h1 data-write>Go on, touch everything.</h1>
+      <p class="lib-sub">Small machines to play with, questions to guess and words to look up. Nothing here can break.</p>
+      <nav class="chips" aria-label="On this page">{places.map(([id, name]) => <a class="chip" href={`#${id}`}>{name}</a>)}</nav>
+    </div>
+  </section>
+
+  <section class="sheet play" id="play" data-sheet="paper" data-theme="blue">
+    <Tear seed={3} />
+    <div class="wrap">
+      <div class="toy" data-toy="lock">
+        <div class="toy-copy"><h2>Lock a message</h2><p>Type anything. This is real locking, done by your own browser. See what a stranger on the way would get.</p>
+          {by('http-vs-https') && <a class="link" href={`${base}/s/http-vs-https/`}>How websites use this</a>}</div>
+        <div class="page toy-box">
+          <label for="secret">Your message</label>
+          <input id="secret" type="text" maxlength="40" value="Meet me at 5" autocomplete="off" />
+          <dl><div><dt>A stranger sees</dt><dd class="scramble" data-stranger></dd></div><div><dt>Your friend sees</dt><dd data-friend aria-live="polite"></dd></div></dl>
+          <button type="button" class="btn" data-meddle aria-pressed="false">Change it on the way</button>
+        </div>
+      </div>
+
+      <div class="toy flip" data-toy="count" data-theme="green">
+        <div class="toy-copy"><h2>Lose a number</h2><p>Two workers each add 1 to the same board. First they read it, then they write the new number. You decide who moves. Can you make 1 + 1 come out wrong?</p>
+          {by('process-vs-thread') && <a class="link" href={`${base}/s/process-vs-thread/`}>Why apps get this wrong</a>}</div>
+        <div class="page toy-box">
+          <p class="board"><span>The board says</span><b data-board>0</b></p>
+          <div class="crew">{[1, 2].map(n => <div><Ink name="person" class="crew-pic" /><p data-says aria-live="polite">Waiting</p><button type="button" class="opt" data-move={n - 1}>Worker {n}: read</button></div>)}</div>
+          <p class="toy-say" data-verdict aria-live="polite">Move a worker to begin.</p>
+          <div class="toy-go"><button type="button" class="btn" data-again>Start again</button><label class="tick"><input type="checkbox" data-locked /> Use a lock</label></div>
+        </div>
+      </div>
+
+      <div class="toy" data-toy="hop" data-theme="purple">
+        <div class="toy-copy"><h2>Dodge the noise</h2><p>Earbuds and phone keep jumping between {CHANNELS} radio channels. Switch on the Wi‑Fi next door and watch them learn which channels to avoid. Real ones jump up to 1,600 times a second. This is slowed down.</p>
+          {by('bluetooth') && <a class="link" href={`${base}/s/bluetooth/`}>How Bluetooth works</a>}</div>
+        <div class="page toy-box">
+          <div class="air" aria-hidden="true">{Array.from({ length: CHANNELS }, () => <i />)}</div>
+          <p class="toy-say"><b data-through>0</b> pieces arrived, <b data-lost>0</b> lost</p>
+          <div class="toy-go"><button type="button" class="btn" data-noise aria-pressed="false">Switch on Wi‑Fi</button><button type="button" class="link" data-pause>Start</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet deck-sheet" id="guess" data-sheet="deck" data-theme="purple">
+    <Tear seed={2} />
+    <div class="wrap deck-wrap">
+      <div class="deck-copy">
+        <h2 data-write>Guess first. Being wrong helps.</h2>
+        <p>Pick an answer before you look. You’ll remember the real one for longer.</p>
+        <Ink name="chat" class="deck-doodle" data-plx="0.5" />
+      </div>
+      <GuessDeck client:visible cards={guesses} />
+    </div>
+  </section>
+
+  <section class="sheet" id="paths" data-sheet="paper">
+    <Tear seed={6} />
+    <div class="wrap">
+      <h2>Follow a path</h2>
+      {paths.map(r => (
+        <div class="path"><div><h3>{r.name}</h3><p>{r.text}</p><p class="path-done" hidden></p></div>
+          <ol>{r.stops.map(t => <li data-stop={t.slug} data-theme={t.theme}><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}><span class="path-art"><Ink name={t.icons[0]} class="fit" data-draw /></span><span class="path-name">{t.title}</span></a></li>)}</ol></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sheet ask" id="ask" data-sheet="theme" data-theme="green">
+    <Tear seed={4} />
+    <div class="wrap">
+      <h2 class="ask-head">People really ask this</h2>
+      <div class="ask-box" aria-live="polite">{asked.map((k, i) => <div data-ask hidden={i > 0}><p class="ask-q">{k.q}</p><details><summary class="btn">Tell me</summary><p class="ask-a">{k.a}</p><a class="link" href={`${base}/s/${k.slug}/`} data-title={k.title} data-theme-to={k.theme}>Read: {k.title}</a></details></div>)}</div>
+      <button type="button" class="link" data-another>Ask another one</button>
+    </div>
+  </section>
+
+  <section class="sheet" id="words" data-sheet="paper" data-theme="blue">
+    <Tear seed={7} />
+    <div class="wrap book">
+      <div class="page book-page" aria-live="polite"><h2>{book.length} words you can now use</h2><p data-means>Tap a word to see what it means.</p><a class="link" data-from hidden>Read the lesson</a></div>
+      <div class="book-words">{book.map(w => <button type="button" data-theme={w.theme} data-word={w.means} data-url={`${base}/s/${w.slug}/`} data-lesson={w.title}>{w.word}</button>)}</div>
+    </div>
+  </section>
+
+  <a class="sheet next" id="send" data-sheet="next" data-theme="yellow" data-theme-to="yellow" data-title="You tap send. Then what?" href={`${base}/story/`}>
+    <Tear seed={8} />
+    <span class="wrap next-in"><span class="next-copy"><span class="next-title">You tap send. Then what?</span><span class="next-label">Follow one message around the world.</span></span><span class="next-art" data-plx="-1"><Ink name="envelope" data-draw /></span></span>
+  </a>
+</Page>
+<script>
+  import { play } from '../scripts/play.js';
+  let stop: undefined | (() => void);
+  document.addEventListener('astro:page-load', () => { stop?.(); stop = document.querySelector('[data-toy]') ? play() : undefined; });
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = undefined; });
+</script>

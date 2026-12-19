@@ -1,0 +1,268 @@
+{
+  "topic": "Process vs thread",
+  "series": "vs",
+  "posted": "2026-12-19T10:43:33.643Z",
+  "link": "https://www.instagram.com/p/DhIJAuBJaVp/",
+  "title": "Process vs thread",
+  "hook": {
+    "title": "Your phone plays music while you scroll, and nothing freezes.",
+    "text": "Processes and threads make that possible. A restaurant explains both.",
+    "icons": [
+      {
+        "icon": "house",
+        "label": "process"
+      },
+      {
+        "icon": "person",
+        "label": "thread"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Start with a program",
+      "text": [
+        "A **program** is a set of instructions saved on your device. WhatsApp is a program. So is a calculator.",
+        "While it’s only saved, it does nothing. It’s like a ==recipe book on a shelf.== Nobody is cooking yet."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "saved, not running"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Open it, and you get a process",
+      "text": [
+        "When you open the app, your device gives it some memory and starts following the instructions. A running program is called a **process**.",
+        "Think of a process as ==an open restaurant.== It has its own building, its own kitchen and its own ingredients."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "the recipe book"
+        },
+        {
+          "icon": "house",
+          "label": "open restaurant"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "Restaurants don’t share kitchens",
+      "text": [
+        "Each process has its own private part of **memory**, the place where a computer keeps what it’s working on right now. One process can’t normally reach into another’s.",
+        "So if one restaurant has a fire, ==the one next door keeps serving.== That’s why one app can crash while your other apps carry on."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "this one crashed"
+        },
+        {
+          "icon": "house",
+          "label": "this one is fine"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A thread is a worker inside",
+      "text": [
+        "Someone has to do the cooking. A **thread** is one worker following instructions inside a process. Every process has at least one.",
+        "With only one chef, customers wait. With three, one can chop, one can fry and one can serve ==at the same time.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "chops"
+        },
+        {
+          "icon": "person",
+          "label": "fries"
+        },
+        {
+          "icon": "person",
+          "label": "serves"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A real example: your photo app",
+      "steps": [
+        {
+          "title": "You open the app",
+          "text": "One process starts. That’s the restaurant.",
+          "icon": "phone"
+        },
+        {
+          "title": "Thread 1 watches your finger",
+          "text": "Its only job is to react when you tap or scroll.",
+          "icon": "person"
+        },
+        {
+          "title": "Thread 2 loads photos",
+          "text": "It fetches pictures from the internet, which is slow.",
+          "icon": "cloud"
+        },
+        {
+          "title": "You keep scrolling",
+          "text": "The slow job is on another thread, so the screen doesn’t freeze.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Sharing is fast, but it can go wrong",
+      "text": [
+        "Threads in one process share the same memory, just as chefs share one fridge. Nobody has to send anything to anybody. That’s quick.",
+        "But imagine one egg is left. Two chefs look, both see it, and both promise an omelette. In code this is called a **race condition**: ==two threads touch the same thing at once== and the result is wrong."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "“one egg left”"
+        },
+        {
+          "icon": "warning",
+          "label": "both grab it"
+        },
+        {
+          "icon": "person",
+          "label": "“one egg left”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The fix is a lock",
+      "text": [
+        "Chefs can agree on a rule: whoever holds the fridge key uses the fridge, and everyone else waits.",
+        "Programmers do the same with something called a **lock**. Only ==one thread at a time== may touch the shared thing. It’s safer, but too much waiting makes things slow again."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "who has the key?"
+        },
+        {
+          "icon": "lock",
+          "label": "one at a time"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "Process",
+      "b": "Thread",
+      "rows": [
+        {
+          "name": "It’s like",
+          "a": "A whole restaurant",
+          "b": "A chef inside it"
+        },
+        {
+          "name": "Memory",
+          "a": "Its own",
+          "b": "Shared with the other threads"
+        },
+        {
+          "name": "Starting one",
+          "a": "Slower, like opening a new restaurant",
+          "b": "Faster, like hiring one more chef"
+        },
+        {
+          "name": "If it crashes",
+          "a": "Other processes usually carry on",
+          "b": "It can take down the whole process"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Process",
+          "means": "A program that is running, with its own memory."
+        },
+        {
+          "word": "Thread",
+          "means": "One worker inside a process, doing one thing after another."
+        },
+        {
+          "word": "Memory",
+          "means": "Where a computer keeps the things it is using right now. Also called RAM."
+        },
+        {
+          "word": "CPU core",
+          "means": "The part of the chip that does the work. With several cores, several threads can truly run at the same moment."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does my browser show so many processes?",
+          "a": "Browsers such as Chrome put websites in separate processes on purpose. If one page crashes, the others usually survive."
+        },
+        {
+          "q": "Are more threads always faster?",
+          "a": "No. Too many cooks get in each other’s way. If threads keep waiting for the same thing, adding more doesn’t help."
+        },
+        {
+          "q": "Can one core run many threads?",
+          "a": "Yes. It switches between them so quickly that they seem to run together, like one chef looking after three pans."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On Windows, press Ctrl, Shift and Esc together. On a Mac, open Activity Monitor.",
+        "You’re looking at the processes running right now.",
+        "Open a few browser tabs and watch the list grow."
+      ],
+      "result": "Each line is a running process: one open restaurant. Most have many threads working inside."
+    },
+    {
+      "layout": "check",
+      "q": "Two threads add 1 to the same counter at the same moment, with no lock. What can happen?",
+      "options": [
+        "It always goes up by 2",
+        "It may only go up by 1",
+        "The computer switches off"
+      ],
+      "answer": 1,
+      "why": "Both may read the same old number before either writes the new one, so one addition is lost. That’s a race condition."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "“A process is a running program with ==its own memory.== Threads live inside a process and ==share its memory,== so they are lighter, but they need care when they touch the same data.”"
+    }
+  ],
+  "guess": {
+    "q": "One thread in an app crashes badly. What can happen?",
+    "options": [
+      "Only that thread stops, always",
+      "The whole app can go down",
+      "The computer restarts"
+    ],
+    "answer": 1,
+    "why": "Threads live in the same process and share its memory, so one can take the others with it."
+  },
+  "also": "operating system os ram cpu multithreading multitasking interview computer"
+}

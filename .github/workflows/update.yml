@@ -1,0 +1,81 @@
+name: Update the website
+on:
+  schedule: # looks every hour; a lesson is written when two hours have passed since the last one
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      now: { description: 'Write a lesson straight away', type: boolean, default: false }
+  push:
+    branches: [main]
+
+permissions: { contents: read }
+concurrency: { group: website, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: write }
+    outputs: { publish: '${{ steps.save.outputs.publish }}', stuck: '${{ steps.lesson.outputs.stuck }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Write the next lesson
+        id: lesson
+        if: github.event_name != 'push'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PYTHON: python3
+          NOW: ${{ inputs.now && '--now' || '' }}
+        run: node scripts/update.mjs $NOW
+      - name: Check every lesson
+        env: { PYTHON: python3 }
+        run: node --test
+      - name: Save it
+        id: save
+        env: { EVENT: '${{ github.event_name }}', MADE: '${{ steps.lesson.outputs.made }}' }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content
+          if ! git diff --cached --quiet; then git commit -qm "Add today's next lesson"; git pull -q --rebase; git push -q; fi
+          if [ "$EVENT" != schedule ] || [ "${MADE:-0}" != 0 ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Keep link pictures that are already drawn
+        if: steps.save.outputs.publish == 'true'
+        uses: actions/cache@v4
+        with:
+          path: public/og
+          key: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-${{ github.run_id }}
+          restore-keys: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-
+      - name: Build
+        if: steps.save.outputs.publish == 'true'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: |
+          npm ci --prefer-offline --no-audit --no-fund
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.publish == 'true'
+        with: { path: dist }
+
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v4
+
+  # Fails on purpose, so GitHub sends an email
+  stuck:
+    needs: build
+    if: needs.build.outputs.stuck == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No new lesson for over 12 hours. The build job says why."; exit 1

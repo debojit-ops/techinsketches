@@ -1,0 +1,11 @@
+---
+import Ink from './Ink.astro';
+const { t, i = 0, shared = false, tag: H = 'h3' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class="tcard" href={`${base}/s/${t.slug}/`} data-theme={t.theme} data-theme-to={t.theme} data-title={t.title} data-series={t.series} data-slug={t.slug} data-words={t.words.join(' ')} style={`--tilt:${[-1.4, 0.9, 1.6, -0.7, 1.1, -1.8][i % 6]}deg`}>
+  <span class="tcard-art">{t.icons.slice(0, 2).map((n: string) => <Ink name={n} shared={shared} />)}</span>
+  <span class="tcard-read" hidden><svg viewBox="0 0 40 40" class="ink" aria-hidden="true"><path class="s" d="M5 21 Q11 27 15 33 Q22 15 36 6" /></svg>Read</span>
+  <H>{t.title}</H>
+  <span class="tcard-series">{t.seriesName}</span>
+</a>

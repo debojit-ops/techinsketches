@@ -1,0 +1,455 @@
+[
+  {
+    "series": "vs",
+    "title": "SQL vs NoSQL databases",
+    "wiki": [
+      "NoSQL",
+      "Relational database"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "TCP vs UDP",
+    "wiki": [
+      "Transmission Control Protocol",
+      "User Datagram Protocol"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Stack vs heap memory",
+    "wiki": [
+      "Stack-based memory allocation",
+      "Memory management"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Array vs linked list",
+    "wiki": [
+      "Linked list",
+      "Array (data structure)"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "HTTP vs HTTPS",
+    "wiki": [
+      "HTTPS",
+      "HTTP"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Compiler vs interpreter",
+    "wiki": [
+      "Interpreter (computing)",
+      "Compiler"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Authentication vs authorization",
+    "wiki": [
+      "Authentication",
+      "Authorization"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "BFS vs DFS",
+    "wiki": [
+      "Breadth-first search",
+      "Depth-first search"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Encryption vs hashing",
+    "wiki": [
+      "Cryptographic hash function",
+      "Encryption"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Monolith vs microservices",
+    "wiki": [
+      "Microservices",
+      "Monolithic application"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Cookies vs sessions",
+    "wiki": [
+      "HTTP cookie",
+      "Session (computer science)"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Containers vs virtual machines",
+    "wiki": [
+      "Containerization (computing)",
+      "Virtual machine"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Mutex vs semaphore",
+    "wiki": [
+      "Semaphore (programming)",
+      "Lock (computer science)"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Concurrency vs parallelism",
+    "wiki": [
+      "Concurrency (computer science)",
+      "Parallel computing"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Primary key vs foreign key",
+    "wiki": [
+      "Foreign key",
+      "Primary key"
+    ]
+  },
+  {
+    "series": "vs",
+    "title": "Git merge vs rebase",
+    "wiki": [
+      "Git",
+      "Merge (version control)"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How UPI moves your money in seconds",
+    "wiki": [
+      "Unified Payments Interface"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How GPS knows where you are",
+    "wiki": [
+      "Global Positioning System"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "What happens when you type a website address and press Enter",
+    "wiki": [
+      "Domain Name System",
+      "Web browser"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How video streaming changes quality when your internet slows",
+    "wiki": [
+      "Adaptive bitrate streaming"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How tap to pay works",
+    "wiki": [
+      "Contactless payment",
+      "Near-field communication"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How a search engine finds pages so fast",
+    "wiki": [
+      "Search engine",
+      "Inverted index"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How fingerprint unlock recognises you",
+    "wiki": [
+      "Fingerprint scanner"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How Shazam recognises a song",
+    "wiki": [
+      "Shazam (music app)",
+      "Acoustic fingerprint"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How noise cancelling headphones make silence",
+    "wiki": [
+      "Active noise control",
+      "Noise-cancelling headphones"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How a VPN hides your traffic",
+    "wiki": [
+      "Virtual private network"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How a ZIP file shrinks without losing anything",
+    "wiki": [
+      "Lossless compression",
+      "Huffman coding"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How autocorrect guesses your word",
+    "wiki": [
+      "Autocorrection",
+      "Levenshtein distance"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How one-time password apps work without internet",
+    "wiki": [
+      "Time-based one-time password"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How a website survives millions of visitors",
+    "wiki": [
+      "Load balancing (computing)",
+      "Content delivery network"
+    ]
+  },
+  {
+    "series": "how",
+    "title": "How Bluetooth connects your earbuds",
+    "wiki": [
+      "Bluetooth"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why a QR code still scans when part of it is damaged",
+    "wiki": [
+      "QR code",
+      "Reed–Solomon error correction"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Where deleted files really go",
+    "wiki": [
+      "File deletion",
+      "Data recovery"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why restarting fixes so many problems",
+    "wiki": [
+      "Reboot",
+      "Memory leak"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why CAPTCHAs ask if you are human",
+    "wiki": [
+      "CAPTCHA",
+      "ReCAPTCHA"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why computers count in 0s and 1s",
+    "wiki": [
+      "Binary number",
+      "Transistor"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why 0.1 + 0.2 is not exactly 0.3",
+    "wiki": [
+      "Floating-point arithmetic"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why keyboards are not in ABC order",
+    "wiki": [
+      "QWERTY"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "How the internet crosses oceans",
+    "wiki": [
+      "Submarine communications cable"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why phone batteries get worse with age",
+    "wiki": [
+      "Lithium-ion battery"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why websites ask about cookies",
+    "wiki": [
+      "HTTP cookie"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why dark mode can save battery on some screens",
+    "wiki": [
+      "Light-on-dark color scheme",
+      "OLED"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why computers cannot pick a truly random number easily",
+    "wiki": [
+      "Pseudorandom number generator",
+      "Hardware random number generator"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why your phone gets hot",
+    "wiki": [
+      "Thermal design power",
+      "Dynamic frequency scaling"
+    ]
+  },
+  {
+    "series": "wonder",
+    "title": "Why a software bug is called a bug",
+    "wiki": [
+      "Software bug"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Python puzzle: copying a nested list",
+    "wiki": [
+      "Object copying"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Check if brackets are balanced",
+    "wiki": [
+      "Stack (abstract data type)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Find two numbers that add up to a target",
+    "wiki": [
+      "Hash table"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Python puzzle: is versus ==",
+    "wiki": [
+      "Python (programming language)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Binary search and its classic off-by-one mistake",
+    "wiki": [
+      "Binary search"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Python puzzle: functions made inside a loop",
+    "wiki": [
+      "Closure (computer programming)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Reverse a linked list",
+    "wiki": [
+      "Linked list"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What Big O really measures",
+    "wiki": [
+      "Big O notation"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Python puzzle: changing a list while looping over it",
+    "wiki": [
+      "Iterator"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Find a loop in a linked list",
+    "wiki": [
+      "Cycle detection"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Why a recursive Fibonacci is slow and how memory fixes it",
+    "wiki": [
+      "Memoization",
+      "Fibonacci sequence"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What is a deadlock",
+    "wiki": [
+      "Deadlock (computer science)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Python puzzle: tuples that can change",
+    "wiki": [
+      "Immutable object"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "How a hash table finds things instantly",
+    "wiki": [
+      "Hash table"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What is a database index",
+    "wiki": [
+      "Database index"
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+---
+// One pen drawing. Visible by default; the page script redraws it stroke by stroke.
+import { icon, sketch } from '../lib/pen.mjs';
+interface Props { name?: string; shared?: boolean; draw?: [string, number, number, (S: any) => void]; scenery?: boolean; label?: string; class?: string; style?: string }
+const { name, shared, draw, scenery, label, class: cls = '', style = '', ...rest } = Astro.props;
+const d = name ? icon(name) : { w: draw![1], h: draw![2], svg: sketch(draw![0], draw![3], scenery) };
+---
+<svg class:list={['ink', cls]} viewBox={`${-d.w / 2} ${-d.h / 2} ${d.w} ${d.h}`} style={`--w:${d.w};--h:${d.h};${style}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} {...rest} data-shared={shared} set:html={shared ? `<use href="#ink-${name}" x="${-d.w / 2}" y="${-d.h / 2}" width="${d.w}" height="${d.h}"/>` : d.svg} />

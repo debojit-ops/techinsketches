@@ -1,0 +1,287 @@
+{
+  "topic": "TCP vs UDP Protocols",
+  "series": "vs",
+  "posted": "2026-12-19T12:02:32.081Z",
+  "title": "TCP vs UDP: careful or quick",
+  "hook": {
+    "title": "On a bad call, words go missing. Yet your downloaded files arrive whole.",
+    "text": "Your phone has different ways of sending things. Let’s see why it needs both of these.",
+    "icons": [
+      {
+        "icon": "headphones",
+        "label": "a choppy call"
+      },
+      {
+        "icon": "page",
+        "label": "a whole file"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Big things travel in small pieces",
+      "connected": true,
+      "text": [
+        "Think of posting a long letter to a friend, one page per envelope. A postman carries the envelopes over.",
+        "The internet does this with your photos, messages and calls. It cuts them into small pieces called **packets**. Each packet is like one envelope."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your photo"
+        },
+        {
+          "icon": "envelope",
+          "label": "small packets"
+        },
+        {
+          "icon": "phone",
+          "label": "friend’s phone"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Some envelopes don’t make it",
+      "text": [
+        "The internet is like a very busy postman. An envelope can get lost on the way. Page 3 can also arrive before page 2.",
+        "So what should you do about it? You need ==agreed rules== for sending and receiving. In computing, such a set of rules is called a **protocol**."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "page 1 arrives"
+        },
+        {
+          "icon": "warning",
+          "label": "page 2 is lost"
+        },
+        {
+          "icon": "envelope",
+          "label": "page 3 arrives"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "TCP: the careful way",
+      "connected": true,
+      "text": [
+        "**TCP**, short for Transmission Control Protocol, is one set of rules. You number every page, and your friend writes back to say what arrived.",
+        "If a page is missing, you send it again. Your friend puts the pages ==in the right order== before reading."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "numbered pages"
+        },
+        {
+          "icon": "chat",
+          "label": "“got it”"
+        },
+        {
+          "icon": "folder",
+          "label": "put in order"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How TCP sends your photo",
+      "steps": [
+        {
+          "title": "Say hello first",
+          "text": "Both sides first swap short hellos to check they are ready. This is called a **handshake**. Only then does the photo go.",
+          "icon": "chat"
+        },
+        {
+          "title": "Send numbered pieces",
+          "text": "The photo goes out as packets. Each carries numbers that show where its part belongs.",
+          "icon": "envelope"
+        },
+        {
+          "title": "Listen for replies",
+          "text": "The other side reports what has arrived.",
+          "icon": "search"
+        },
+        {
+          "title": "Send missing pieces again",
+          "text": "No “got it” for a piece? It is sent again. The delay is often a fraction of a second, sometimes a few seconds.",
+          "icon": "clock"
+        },
+        {
+          "title": "Put it back together",
+          "text": "The pieces are joined in order. You get the whole photo, without holes.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "UDP: the quick way",
+      "connected": true,
+      "text": [
+        "All that checking takes time. **UDP**, short for User Datagram Protocol, skips it. You post the envelopes straight away, with no handshake first.",
+        "UDP resends nothing, so a lost page ==stays lost==. It doesn’t sort pages either. Many apps add their own page numbers, so they can sort them."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "just send"
+        },
+        {
+          "icon": "phone",
+          "label": "app can sort"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "TCP",
+      "b": "UDP",
+      "rows": [
+        {
+          "name": "Before sending",
+          "a": "Does a handshake first",
+          "b": "Starts straight away"
+        },
+        {
+          "name": "A piece gets lost",
+          "a": "Sends it again",
+          "b": "Does not send it again"
+        },
+        {
+          "name": "Order of pieces",
+          "a": "Puts them back in sending order",
+          "b": "No order promised, but apps can add rules to sort them"
+        },
+        {
+          "name": "Waiting",
+          "a": "Can pause for a missing piece",
+          "b": "Does not wait for missing pieces"
+        },
+        {
+          "name": "Often used for",
+          "a": "Email and file downloads",
+          "b": "Many live calls and online games, but not all"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "How does an app choose?",
+      "items": [
+        {
+          "title": "Every piece matters",
+          "text": "A bank statement with missing parts is useless. Waiting a little is fine, so TCP fits well."
+        },
+        {
+          "title": "Being on time matters",
+          "text": "On a call, you want what your friend is saying now. Old sound arriving late does not help, so UDP usually fits."
+        },
+        {
+          "title": "Some mix both ideas",
+          "text": "Newer rules can use UDP to carry pieces, then add their own resending and ordering. One such set of rules is named **QUIC**, said like “quick”."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Packet",
+          "means": "A small piece of something sent over the internet, like one page in its own envelope."
+        },
+        {
+          "word": "Protocol",
+          "means": "A set of rules that both sides follow, so they understand each other."
+        },
+        {
+          "word": "Handshake",
+          "means": "A short exchange of hello messages, to check both sides are ready before sending."
+        },
+        {
+          "word": "TCP and UDP",
+          "means": "Two sets of sending rules. TCP is careful and resends lost pieces. UDP is quick and does not."
+        },
+        {
+          "word": "QUIC",
+          "means": "A newer set of sending rules. It travels using UDP, and adds its own resending of lost pieces and its own ordering."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is UDP bad because it loses things?",
+          "a": "No. Packets usually get lost because of trouble on the network, such as crowding or a weak signal. UDP does not try to get them back, which avoids waiting."
+        },
+        {
+          "q": "Can TCP always deliver my message?",
+          "a": "No. If your internet is gone for too long, TCP gives up and the app gets an error. It cannot send through a broken path."
+        },
+        {
+          "q": "Do I have to choose TCP or UDP myself?",
+          "a": "Usually not. The people who build the app decide, and your phone follows along."
+        },
+        {
+          "q": "Where does IP fit in?",
+          "a": "IP, short for Internet Protocol, is the set of rules for addressing packets and getting them across. TCP and UDP both ride on top of it."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Next time your signal is weak, notice how a live call sounds.",
+        "In the same spot, download a small file you trust, then open it."
+      ],
+      "result": "The call often skips or blurs but moves on. The file takes longer, but once it finishes it is usually complete."
+    },
+    {
+      "layout": "check",
+      "q": "You are building an app that sends exam answer sheets. What fits best?",
+      "options": [
+        "Plain UDP, because it starts sooner",
+        "Plain UDP, because it keeps the order",
+        "TCP, because missing parts get sent again"
+      ],
+      "answer": 2,
+      "why": "TCP fits best, because it sends missing parts again and keeps them in order. For an answer sheet, a short wait is far better than a missing answer."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "TCP checks, resends and keeps things in order. UDP ==sends without checking==. Use the careful one when every piece matters, and usually the quick one when being on time matters."
+    }
+  ],
+  "guess": {
+    "q": "On a live call, a tiny bit of sound gets lost. What usually happens?",
+    "options": [
+      "The call waits until it is sent again",
+      "The call cuts off at once",
+      "The call carries on without it"
+    ],
+    "answer": 2,
+    "why": "Usually, the call carries on without the lost sound. Late sound is not much use, and a tiny gap is better than making everyone wait."
+  },
+  "also": "tcp udp internet packet protocol network call video gaming lag download handshake interview ip quic",
+  "art": [
+    "envelope",
+    "clock"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Transmission Control Protocol",
+    "User Datagram Protocol"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T12:02:32.081Z"
+}

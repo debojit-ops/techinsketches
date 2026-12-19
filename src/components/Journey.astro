@@ -1,0 +1,74 @@
+---
+// The landing scene. Scrolling carries one message from your phone to a friend's, past five parallax layers.
+import Ink from './Ink.astro';
+import * as W from '../lib/world.mjs';
+const { count } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const [LOCK, TOWER, SEA, DC, FRIEND] = W.STOPS;
+// [drawing id, w, h, fn, stop it belongs to, offset from the stop, bottom edge, scale]
+const layers: Record<string, any[]> = {
+  far: [
+    ['sun', 290, 290, W.sun, LOCK, 420, 330, 1],
+    ...([[0, -330, 210], [LOCK, -420, 190], [LOCK, 720, 520], [TOWER, 330, 170], [SEA, -560, 330], [SEA, 560, 250], [DC, -700, 430], [DC, 480, 210], [FRIEND, -420, 420], [FRIEND, 520, 250]].map(([s, o, y], i) => ['cloud' + (i % 3), 380, 180, W.cloud, s, o, y, [0.9, 0.6, 1.1][i % 3]])),
+  ],
+  hills: [[0, -500], [0, 420], [LOCK, 640], [TOWER, -200], [DC, 240], [DC, 900], [FRIEND, 620]].map(([s, o], i) => ['hill' + (i % 2), 880, 360, W.hill, s, o, 880, 1.15]),
+  town: [
+    ['house1', 260, 250, W.house, 0, 480, 850, 1], ['tree1', 220, 240, W.tree, 0, 680, 850, 1],
+    ...[[LOCK, 330], [LOCK, 520], [LOCK, 690], [TOWER, -300], [TOWER, 200], [TOWER, 360]].map(([s, o], i) => ['block' + i, 180, [330, 250, 410][i % 3], W.block(i), s, o, 850, 1]),
+    ['ship', 380, 200, W.ship, SEA, 330, 470, 0.85],
+    ['tree2', 220, 240, W.tree, DC, 480, 850, 1.1], ['house2', 260, 250, W.house, FRIEND, -330, 850, 1.1], ['tree3', 220, 240, W.tree, FRIEND, 330, 850, 1.2], ['house3', 260, 250, W.house, FRIEND, 560, 850, 1],
+  ],
+  near: [
+    ['grass1', 320, 160, W.grass, 0, -260, 1010, 1.3], ['grass2', 320, 160, W.grass, LOCK, -380, 1015, 1.5], ['grass1', 320, 160, W.grass, LOCK, 420, 1015, 1.2], ['grass2', 320, 160, W.grass, TOWER, 260, 1015, 1.5],
+    ['fish0', 190, 120, W.fish(0), SEA, -330, 720, 1.3], ['fish1', 190, 120, W.fish(1), SEA, 120, 640, 0.9], ['fish2', 190, 120, W.fish(2), SEA, 620, 760, 1.5],
+    ['bubbles', 110, 230, W.bubbles, SEA, -120, 760, 1], ['bubbles', 110, 230, W.bubbles, SEA, 440, 690, 0.8],
+    ['weed', 220, 340, W.weed, SEA, -520, 1000, 1], ['weed', 220, 340, W.weed, SEA, 330, 1000, 1.2],
+    ['grass1', 320, 160, W.grass, DC, -300, 1015, 1.4], ['grass2', 320, 160, W.grass, FRIEND, -360, 1015, 1.4], ['grass1', 320, 160, W.grass, FRIEND, 380, 1015, 1.3],
+  ],
+};
+const SPEED: Record<string, number> = { far: 0.18, hills: 0.4, town: 0.7, near: 1.45 };
+const main = [
+  ['you', 330, 360, W.phoneYou, 0, 0, 856, 1], ['lockphone', 220, 370, W.lockPhone, LOCK, 0, 850, 1],
+  ['tower', 300, 440, W.tower, TOWER, 0, 850, 1], ['dc', 580, 420, W.datacentre, DC, 0, 862, 1], ['friend', 400, 360, W.friend, FRIEND, 40, 856, 1],
+];
+const shore = [['tree1', 220, 240, W.tree, 2745, 458, 0.75], ['tree3', 220, 240, W.tree, 4668, 452, 0.5]];
+const captions = [
+  [LOCK, 'It gets locked.', 'In apps like WhatsApp, your phone scrambles the message first. Only your friend’s phone can unlock it.'],
+  [TOWER, 'It becomes radio waves.', 'Wi‑Fi or a phone tower catches it out of the air and passes it into a cable.'],
+  [SEA, 'It dives under the sea.', 'Almost everything sent between continents travels through cables on the sea floor.'],
+  [DC, 'It stops at a data centre.', 'A building full of computers looks up your friend’s phone. It still can’t read the message.'],
+  [FRIEND, 'Ding.', 'Your friend’s phone unlocks it. You just learnt how a message gets around the world.'],
+];
+const left = (speed: number, stop: number, off: number, w: number, s: number) => `--x:${(stop * speed + off - (w * s) / 2).toFixed(0)};--s:${s};`;
+---
+<section class="journey" data-path-end={W.END} aria-label="What happens when you tap send">
+  <div class="stage">
+    {['far', 'hills', 'town'].map(name => (
+      <div class={`layer layer-${name}`} data-speed={SPEED[name]}>
+        {layers[name].map(([id, w, h, fn, stop, off, bottom, s]) => <Ink scenery draw={[id, w, h, fn]} class="prop" style={`${left(SPEED[name], stop, off, w, s)}--y:${bottom - h * s};`} />)}
+      </div>
+    ))}
+    <div class="layer layer-main" data-speed="1">
+      <svg class="ground" viewBox="-1700 0 10400 1000" aria-hidden="true">
+        <path class="sea" d="M2720 470 q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t40 0 V960 H2720 Z" />
+        <path class="earth" d="M-1700 846 C-900 838 -300 856 300 846 S1900 852 2600 842 C2650 800 2640 470 2716 446 C2790 432 2850 470 2856 560 C2860 700 2850 860 2990 906 C3500 918 4100 900 4420 908 C4580 880 4560 640 4580 540 C4600 440 4690 430 4730 470 C4800 560 4770 800 4860 846 C5600 836 6600 858 8700 846 V1010 H-1700 Z" />
+        <path class="trail-ghost" d={W.PATH} />
+        <path class="trail" d={W.PATH} />
+      </svg>
+      {shore.map(([id, w, h, fn, x, bottom, s]: any) => <Ink scenery draw={[id, w, h, fn]} class="prop" style={`${left(1, x, 0, w, s)}--y:${bottom - h * s};`} />)}
+      {main.map(([id, w, h, fn, stop, off, bottom, s]: any) => <Ink draw={[id, w, h, fn]} class="prop actor" data-at={stop} style={`${left(1, stop, off, w, s)}--y:${bottom - h * s};`} />)}
+      <div class="letter"><Ink name="envelope" /></div>
+    </div>
+    <div class="layer layer-near" data-speed={SPEED.near}>
+      {layers.near.map(([id, w, h, fn, stop, off, bottom, s]) => <Ink scenery draw={[id, w, h, fn]} class="prop" style={`${left(SPEED.near, stop, off, w, s)}--y:${bottom - h * s};`} />)}
+    </div>
+    {captions.map(([x, h, p]: any, i) => <div class="caption" data-at={x}><h2>{h}</h2><p>{p}</p>{i === 4 && <a class="btn" href={`${base}/`}>See more like this</a>}</div>)}
+    <a class="skip-story" href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Skip the story</a>
+    <div class="hero">
+      <h1>You tap send.<br />Then what?</h1>
+      <p>Tech explained from zero, with drawings. No experience needed.</p>
+      <div class="hero-go"><button type="button" class="btn" data-follow>Follow the message</button><a class="link" href={`${base}/`}>See all {count} sketches</a></div>
+    </div>
+  </div>
+  <ol class="told">{captions.map(([, h, p]: any) => <li><h2>{h}</h2><p>{p}</p></li>)}</ol>
+</section>

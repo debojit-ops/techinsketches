@@ -1,0 +1,221 @@
+{
+  "topic": "Python puzzle: is versus ==",
+  "series": "interview",
+  "posted": "2026-12-19T09:18:59.350Z",
+  "title": "Python puzzle: is vs ==",
+  "hook": {
+    "layout": "quiz",
+    "title": "What does this print?",
+    "text": "Two lists look the same. But are they the same list? No Python experience needed.",
+    "code": "a = [1, 2]\nb = [1, 2]\n\nprint(a == b)\nprint(a is b)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "First, what is this code?",
+      "text": [
+        "**Python** is a language for telling computers what to do. The square brackets make a **list**, which is a row of values kept together. Here the list holds the numbers 1 and 2.",
+        "The word ==print== tells Python to show something on the screen."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "runs your code"
+        },
+        {
+          "icon": "page",
+          "label": "a list: 1, 2"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Think of two notebooks",
+      "text": [
+        "You write “1, 2” in a notebook. Your friend writes “1, 2” in another one.",
+        "Do both say the same thing? Yes. Are they the same notebook? No, there are two on the table. Those are ==two different questions,== and Python has a different way to ask each one."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your notebook"
+        },
+        {
+          "icon": "page",
+          "label": "friend’s notebook"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two questions you can ask",
+      "a": "==",
+      "b": "is",
+      "rows": [
+        {
+          "name": "It asks",
+          "a": "Do they say the same thing?",
+          "b": "Are they the very same thing?"
+        },
+        {
+          "name": "Notebooks",
+          "a": "Compares what’s written inside",
+          "b": "Checks if it’s one notebook"
+        },
+        {
+          "name": "a and b",
+          "a": "True",
+          "b": "False"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A variable is a name tag",
+      "text": [
+        "In a = [1, 2], the letter a is a **variable**. Think of it as a ==name tag stuck on a notebook,== not as the notebook itself.",
+        "So what does c = a do? It doesn’t copy the notebook. It sticks a second tag on the same one. Now a and c are two names for one thing."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "tag a"
+        },
+        {
+          "icon": "page",
+          "label": "one notebook"
+        },
+        {
+          "icon": "pin",
+          "label": "tag c"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Let’s prove it",
+      "text": "We add a 3 using the name c. Then we look at a and b. Press the button before you read on. What do you expect?",
+      "code": "a = [1, 2]\nb = [1, 2]\nc = a\n\nc.append(3)\nprint(a)\nprint(b)",
+      "output": "[1, 2, 3]\n[1, 2]"
+    },
+    {
+      "layout": "flow",
+      "title": "What just happened?",
+      "steps": [
+        {
+          "title": "a = [1, 2]",
+          "text": "Python makes a notebook and puts tag a on it.",
+          "icon": "page"
+        },
+        {
+          "title": "b = [1, 2]",
+          "text": "It makes a second notebook with the same notes, and puts tag b on it.",
+          "icon": "page"
+        },
+        {
+          "title": "c = a",
+          "text": "No new notebook. Tag c goes on the first one.",
+          "icon": "pin"
+        },
+        {
+          "title": "c.append(3)",
+          "text": "Append means “add to the end”. Python writes 3 in the notebook tagged c, which is also a.",
+          "icon": "gear"
+        },
+        {
+          "title": "print",
+          "text": "So a shows the 3 and b doesn’t.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Want a real copy?",
+      "text": "Use copy() to get a new notebook with the same notes. Now changing one leaves the other alone.",
+      "code": "a = [1, 2]\nc = a.copy()\n\nc.append(3)\nprint(a)\nprint(c)",
+      "output": "[1, 2]\n[1, 2, 3]"
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Variable",
+          "means": "A name that points to something, like a tag on a notebook."
+        },
+        {
+          "word": "Object",
+          "means": "The actual thing in the computer’s memory: the notebook itself."
+        },
+        {
+          "word": "True / False",
+          "means": "Python’s words for yes and no."
+        },
+        {
+          "word": "None",
+          "means": "Python’s way to say “nothing here”. There is only one None."
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Which one should I use?",
+      "items": [
+        {
+          "title": "Use == almost always",
+          "text": "Comparing numbers, words or lists? You want to know if the values match, so use ==."
+        },
+        {
+          "title": "Use is for None",
+          "text": "Write “if x is None” to check that something is empty. There’s only one None, so asking “is it the very same thing?” makes sense."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does “is” sometimes work for numbers?",
+          "a": "Python saves memory by reusing some small numbers and short words, so two names can end up on one object. You can’t rely on it. Use == for values."
+        },
+        {
+          "q": "What’s the difference between = and ==?",
+          "a": "One equals sign gives something a name: a = 5. Two equals signs ask a question: is a equal to 5?"
+        },
+        {
+          "q": "Why do interviewers ask this?",
+          "a": "It shows whether you know that a variable is a name for something, and not the thing itself. Many real bugs come from mixing those up."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "After c = a, what does “c is a” give you?",
+      "options": [
+        "True",
+        "False",
+        "It depends on the numbers"
+      ],
+      "answer": 0,
+      "why": "c and a are two tags on the very same notebook."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "“== checks if two things have ==equal values.== The word is checks if two names point to ==the same object.== I use == for values, and is for None.”"
+    }
+  ],
+  "guess": {
+    "q": "a = [1, 2] and b = [1, 2]. What does “a is b” give you?",
+    "options": [
+      "True",
+      "False",
+      "An error"
+    ],
+    "answer": 1,
+    "why": "They hold the same values, but they are two separate lists."
+  },
+  "also": "coding code programming equals equal list lists variable interview"
+}

@@ -1,0 +1,232 @@
+{
+  "topic": "Why phone batteries get worse with age",
+  "series": "wonder",
+  "posted": "2026-12-19T09:08:41.072Z",
+  "title": "Why phone batteries get tired",
+  "hook": {
+    "title": "A new phone lasts all day. Two years later, it’s empty by tea time.",
+    "text": "Nothing is broken. The battery has simply aged.",
+    "icons": [
+      {
+        "icon": "battery-low"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What is a battery, really?",
+      "text": [
+        "A battery doesn’t hold electricity like a tank holds water. It holds ==chemicals that can make electricity== when your phone asks for it.",
+        "Nearly every phone uses a **lithium‑ion** battery. Lithium is a very light metal, and tiny charged pieces of it, called ions, do all the work."
+      ],
+      "icons": [
+        {
+          "icon": "battery",
+          "label": "chemicals inside"
+        },
+        {
+          "icon": "phone",
+          "label": "power for this"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "Picture two rooms and a door",
+      "text": [
+        "Inside the battery are two sides. When you **charge** the phone, the tiny lithium pieces are pushed from one room into the other.",
+        "When you **use** the phone, they walk back, and that movement powers your screen. Charging and using is just ==the same crowd going back and forth.=="
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "room one"
+        },
+        {
+          "icon": "house",
+          "label": "room two"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "Each trip, a few get stuck",
+      "text": [
+        "The trip isn’t perfect. A thin crust slowly builds up inside, and some of the lithium gets trapped in it for good.",
+        "Fewer pieces can make the next trip, so the battery holds a little ==less than before.== One trip doesn’t matter. Hundreds of them do."
+      ],
+      "icons": [
+        {
+          "icon": "battery",
+          "label": "new: full crowd"
+        },
+        {
+          "icon": "battery-low",
+          "label": "old: fewer left"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "Then why does it still say 100%?",
+      "text": [
+        "100% means “as full as this battery can get today”. It doesn’t mean “as full as when it was new”.",
+        "Think of a cup that slowly shrinks. You can still fill it ==to the top,== but there’s less tea in it."
+      ],
+      "icons": [
+        {
+          "icon": "battery",
+          "label": "100% when new"
+        },
+        {
+          "icon": "battery-low",
+          "label": "100% today"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why it can switch off at 20%",
+      "text": [
+        "An old battery also finds it harder to give power ==quickly.== It’s like drinking a thick milkshake through a thin straw.",
+        "Open the camera or a heavy game and the phone suddenly wants a lot. If the battery can’t keep up, the phone may shut down, even with some charge left."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "sudden demand"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "What makes it age faster?",
+      "items": [
+        {
+          "title": "Heat",
+          "text": "This is the big one. Heat speeds up the unwanted reactions inside. A hot car or a phone under a pillow is hard on the battery."
+        },
+        {
+          "title": "Sitting completely full or empty",
+          "text": "Both ends put strain on the chemicals. The middle is the comfortable zone."
+        },
+        {
+          "title": "Lots of charging",
+          "text": "Every full trip adds a little wear. You can’t avoid it. It’s what a battery is for."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Lithium‑ion",
+          "means": "The type of battery in almost every phone, laptop and pair of earbuds."
+        },
+        {
+          "word": "Charge cycle",
+          "means": "Using up 100% in total. Going from 100 to 50 on two days counts as one cycle, not two."
+        },
+        {
+          "word": "Battery health",
+          "means": "How much your battery can hold now, compared with when it was new."
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How long should one last?",
+      "text": [
+        "Many phones are designed to keep about ==80% of their capacity== after 500 to 1,000 charge cycles. For many people that’s around two to four years.",
+        "So a battery that has faded after three years isn’t faulty. It did its job, and it can usually be replaced for much less than a new phone."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "a few years"
+        },
+        {
+          "icon": "battery-low",
+          "label": "about 80% left"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "dos",
+      "title": "Easy ways to be kind to it",
+      "good_title": "Do this",
+      "good": [
+        "Keep the phone out of the sun",
+        "Turn on “optimised” or “limit” charging",
+        "Charge whenever it suits you"
+      ],
+      "bad_title": "Try to avoid",
+      "bad": [
+        "Gaming while it’s hot and charging",
+        "Leaving it at 0% for weeks",
+        "Damaged or very cheap chargers"
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is charging overnight bad?",
+          "a": "It’s safe, because the phone stops taking power when it’s full. But staying at 100% for hours adds a little wear. Many phones now wait and finish just before you wake up."
+        },
+        {
+          "q": "Should I let it drop to 0% first?",
+          "a": "No. That advice was for older types of battery. Lithium‑ion prefers small top‑ups."
+        },
+        {
+          "q": "Does fast charging ruin a battery?",
+          "a": "It makes more heat, so it can add some wear, but phones slow it down when they get warm. Using it when you need it is fine."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On an iPhone, open Settings and then Battery. On Android, look under Settings, Battery. Some models show it under “About phone”.",
+        "Look for “battery health” or “maximum capacity”.",
+        "Not every Android phone shows it, so don’t worry if it’s missing."
+      ],
+      "result": "A number like 87% means your battery now holds 87% of what it held when it was new."
+    },
+    {
+      "layout": "check",
+      "q": "You charge from 50% to 100% today, and again tomorrow. How many charge cycles is that?",
+      "options": [
+        "One",
+        "Two",
+        "None"
+      ],
+      "answer": 0,
+      "why": "Two halves make one whole. A cycle counts the total charge used, not how often you plug in."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A battery is a cup that ==slowly shrinks.== You can’t stop it, but keeping it cool slows it down."
+    }
+  ],
+  "guess": {
+    "q": "Which of these wears your phone’s battery out faster?",
+    "options": [
+      "Dark mode",
+      "Heat",
+      "Airplane mode"
+    ],
+    "answer": 1,
+    "why": "A hot car or strong sun is hard on the chemicals inside."
+  },
+  "also": "charger charging charge mobile iphone android lithium power"
+}

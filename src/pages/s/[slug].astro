@@ -1,0 +1,136 @@
+---
+import Page from '../../layouts/Page.astro';
+import Ink from '../../components/Ink.astro';
+import Tear from '../../components/Tear.astro';
+import { topics, rich, plain, FOLDED } from '../../lib/topics.mjs';
+export const getStaticPaths = () => {
+  // The next sketch is the following one in another colour, so the page change is easy to see.
+  const after = (i: number) => { const o = topics.slice(i + 1).concat(topics.slice(0, i)); return o.find(x => x.theme !== topics[i].theme) ?? o[0] ?? topics[i]; };
+  return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: after(i) } }));
+};
+const { t, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Word list, questions and "try it" are folded into one sheet, just before the quick check.
+const all = t.slides.slice(1), parts = all.filter((s: any) => FOLDED.includes(s.layout)), rest = all.filter((s: any) => !FOLDED.includes(s.layout));
+const end = rest.findIndex((s: any) => s.layout === 'check' || s.layout === 'say');
+if (parts.length) rest.splice(end < 0 ? rest.length : end, 0, { layout: 'more', title: 'Want to know more?', parts });
+const jump = rest.map((s: any, i: number) => ({ id: s.layout === 'say' ? 'short' : `part-${i + 1}`, name: s.layout === 'check' ? 'Quick check' : s.layout === 'say' ? 'The short version' : plain(s.title) }));
+const names = [...new Set<string>(t.slides.flatMap((s: any) => [...(s.icons ?? []), ...(s.steps ?? [])].map((x: any) => x.icon)))];
+const extra = ['bulb', 'gear', 'chip', 'cloud', 'search'].filter(n => !names.includes(n));
+const doodles = [...names, ...extra].slice(0, 5);
+const share = encodeURIComponent(`${t.title}, explained simply, with sketches: `);
+// Sheets alternate so two neighbours never share a colour.
+const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
+---
+<Page title={`${t.title} | Tech in Sketches`} description={`${t.about} Explained from zero, with drawings.`} theme={t.theme} preview={t.slug}>
+  <article class="topic" data-theme={t.theme} data-slug={t.slug}>
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <details class="jump"><summary>Jump to</summary><ol>{jump.map(j => <li><a href={`#${j.id}`}>{j.name}</a></li>)}</ol></details>
+    <section class="open">
+      <div class="doodles" aria-hidden="true">{doodles.map((n, i) => <Ink name={n} data-plx={[1.7, 0.6, 2.2, 1, 1.4][i]} />)}</div>
+      <div class="wrap open-in">
+        <div class="open-copy">
+          <h1 data-write>{t.title}</h1>
+          <p class="open-hook">{plain(t.hook.title) !== t.title && t.hook.layout !== 'quiz' && <span set:html={rich(t.hook.title) + ' '} />}<span set:html={rich(t.hook.text ?? 'Read the code. What does it print?')} /></p>
+          <p class="open-series">{t.minutes} minute read</p>
+          <p class="open-short"><a class="link" href="#short">In a hurry? Read the short version</a></p>
+        </div>
+        <div class="page open-page" data-plx="-0.5">
+          {t.hook.layout === 'quiz' ? <pre class="codebox"><code>{t.hook.code}</code></pre>
+            : t.hook.icons.map((k: any, i: number) => <figure><Ink name={k.icon} class="fit" data-draw />{k.label && <figcaption>{k.label}</figcaption>}</figure>)}
+        </div>
+      </div>
+    </section>
+
+    {t.guess && (
+      <section class="sheet guess" data-sheet="deep" data-answer={t.guess.answer}>
+        <Tear seed={1} />
+        <div class="wrap">
+          <h2>{t.guess.q}</h2>
+          <div class="opts">{t.guess.options.map((o: string, i: number) => <button type="button" class="opt" data-i={i}>{o}</button>)}</div>
+          <p class="guess-why" aria-live="polite" data-why={t.guess.why}>Take a guess. Tap one to see the answer.</p>
+        </div>
+      </section>
+    )}
+
+    {rest.map((s: any, i: number) => (
+      <section class:list={['sheet', 'part', `part-${s.layout}`, s.layout === 'check' && 'guess']} data-sheet={s.layout === 'check' ? 'deep' : tone(i)} data-answer={s.answer} id={jump[i].id}>
+        <Tear seed={i + 5} />
+        <div class="wrap">
+          {s.layout === 'idea' && (
+            <div class:list={['idea', i % 2 && 'flip']}>
+              <div class="idea-copy"><h2 set:html={rich(s.title)} />{[s.text].flat().map((p: string) => <p set:html={rich(p)} />)}{s.note && <p class="aside" set:html={rich(s.note)} />}</div>
+              <div class:list={['page', 'idea-page', s.connected && 'connected', `n${s.icons.length}`]} data-plx="-0.6" data-swing>
+                {s.icons.map((k: any) => <figure><Ink name={k.icon} class="fit" data-draw />{k.label && <figcaption>{k.label}</figcaption>}</figure>)}
+              </div>
+            </div>
+          )}
+          {s.layout === 'flow' && (
+            <>
+              <h2 set:html={rich(s.title)} />
+              <div class="flow">
+                <div class="flow-line" aria-hidden="true"><i></i></div>
+                <ol>{s.steps.map((k: any) => <li><div class="page flow-pic"><Ink name={k.icon} class="fit" data-draw /></div><div class="flow-copy"><h3 set:html={rich(k.title)} /><p set:html={rich(k.text)} /></div></li>)}</ol>
+              </div>
+            </>
+          )}
+          {s.layout === 'compare' && (
+            <>
+              <h2 set:html={rich(s.title)} />
+              <table class="vs"><thead><tr><td></td><th scope="col">{s.a}</th><th scope="col">{s.b}</th></tr></thead>
+                <tbody>{s.rows.map((r: any) => <tr><th scope="row">{r.name}</th><td data-k={s.a} set:html={rich(r.a)} /><td data-k={s.b} set:html={rich(r.b)} /></tr>)}</tbody></table>
+            </>
+          )}
+          {s.layout === 'cards' && (
+            <>
+              <h2 set:html={rich(s.title)} />
+              <div class="pile">{s.items.map((k: any, n: number) => <div class="pile-card" style={`--n:${n}`}><h3 set:html={rich(k.title)} /><p set:html={rich(k.text)} /></div>)}</div>
+              {s.note && <p class="aside" set:html={rich(s.note)} />}
+            </>
+          )}
+          {s.layout === 'dos' && (
+            <>
+              <h2 set:html={rich(s.title)} />
+              <div class="dos">{[['good', s.good_title, s.good], ['bad', s.bad_title, s.bad]].map(([k, h, list]: any) => (
+                <div class={`page dos-${k}`}><h3>{h}</h3><ul>{list.map((x: string) => <li><svg viewBox="0 0 40 40" class="ink mark" aria-hidden="true">{k === 'good' ? <path class="s" pathLength="1" d="M5 21 Q11 27 15 33 Q22 15 36 6" /> : <><path class="s" pathLength="1" d="M7 8 Q20 18 33 33" /><path class="s" pathLength="1" d="M33 7 Q19 20 8 34" /></>}</svg><span set:html={rich(x)} /></li>)}</ul></div>
+              ))}</div>
+            </>
+          )}
+          {s.layout === 'code' && (
+            <div class="idea"><div class="idea-copy"><h2 set:html={rich(s.title)} /><p set:html={rich(s.text)} /></div>
+              <div class="run"><pre class="codebox"><code>{s.code}</code></pre><button type="button" class="btn" data-run>Run it</button><pre class="codebox out" aria-live="polite" data-out={s.output}><code>{s.output}</code></pre></div></div>
+          )}
+          {s.layout === 'more' && (
+            <div class="more"><div><h2>Want to know more?</h2><p>Open what you need, or keep scrolling.</p></div>
+              <div>{s.parts.map((x: any) => (
+                <details class="fold"><summary>{x.title}</summary>
+                  {x.layout === 'words' && <dl>{x.items.map((k: any) => <div><dt>{k.word}</dt><dd set:html={rich(k.means)} /></div>)}</dl>}
+                  {x.layout === 'faq' && <dl>{x.items.map((k: any) => <div><dt>{k.q}</dt><dd set:html={rich(k.a)} /></div>)}</dl>}
+                  {x.layout === 'try' && <div class="try"><ol>{x.steps.map((k: string) => <li set:html={rich(k)} />)}</ol><p class="aside" set:html={rich(x.result)} /></div>}
+                </details>
+              ))}</div></div>
+          )}
+          {s.layout === 'check' && (
+            <>
+              <h2>Quick check: {s.q}</h2>
+              <div class="opts">{s.options.map((o: string, n: number) => <button type="button" class="opt" data-i={n}>{o}</button>)}</div>
+              <p class="guess-why" aria-live="polite" data-why={s.why}>One question to see if it clicked.</p>
+            </>
+          )}
+          {s.layout === 'say' && (
+            <div class="say"><h2>{s.title}</h2><blockquote data-ink-in set:html={rich(s.quote)} />
+              <div class="say-go">
+                <button type="button" class="btn" data-share data-title={t.title}>Share this sketch</button>
+                <a class="link" data-wa={share} href={`https://wa.me/?text=${share}`} rel="noopener">Send on WhatsApp</a>
+                {t.link && <a class="link" href={t.link} rel="noopener">See it on Instagram</a>}
+              </div></div>
+          )}
+        </div>
+      </section>
+    ))}
+    <a class="sheet next" data-sheet="next" data-theme={next.theme} data-theme-to={next.theme} data-title={next.title} href={`${base}/s/${next.slug}/`}>
+      <Tear seed={8} />
+      <span class="wrap next-in"><span class="next-copy"><span class="next-label">Next sketch</span><span class="next-title">{next.title}</span></span><span class="next-art" data-plx="-1">{next.icons.slice(0, 1).map((n: string) => <Ink name={n} data-draw />)}</span></span>
+    </a>
+  </article>
+</Page>

@@ -1,0 +1,292 @@
+{
+  "topic": "SQL vs NoSQL databases",
+  "series": "vs",
+  "posted": "2026-12-19T11:59:05.275Z",
+  "title": "SQL vs NoSQL: two ways to store data",
+  "hook": {
+    "title": "Every app has to remember things. But how does it keep them tidy?",
+    "text": "Think of a shop that uses a ruled register, and another that uses folders.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "SQL"
+      },
+      {
+        "icon": "folder",
+        "label": "NoSQL"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "An app is like a shop that takes notes",
+      "connected": true,
+      "text": [
+        "Picture a shopkeeper who writes down every order: who bought, what they bought, and where to send it. Without notes, everything would be forgotten.",
+        "Apps do the same. The place where an app keeps its notes, neatly, is called a **database**."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you order"
+        },
+        {
+          "icon": "phone",
+          "label": "the app"
+        },
+        {
+          "icon": "database",
+          "label": "its notes"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One way: a ruled register",
+      "connected": true,
+      "text": [
+        "The first shopkeeper rules columns going down: name, item, price. Each order fills one row, a line going across. In a database, this grid is called a **table**.",
+        "You decide the columns before writing. This plan is called a **schema**. It ==keeps every row in the same shape.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "columns first"
+        },
+        {
+          "icon": "database",
+          "label": "then the rows"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Registers can point to each other",
+      "connected": true,
+      "text": [
+        "Writing Ravi’s address on every order is wasteful. So one table lists customers with their addresses. Another lists orders, noting only Ravi’s customer number.",
+        "A **join** links rows from two tables by ==matching something they share,== like that number."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "customers"
+        },
+        {
+          "icon": "card",
+          "label": "customer number"
+        },
+        {
+          "icon": "page",
+          "label": "orders"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "SQL is how you ask the register",
+      "connected": true,
+      "text": [
+        "You don’t flip through pages yourself. You write a request, meaning “show me all of Ravi’s orders”, in a special language called **SQL**, short for Structured Query Language.",
+        "Databases built on linked tables are usually called ==SQL databases.== MySQL is one."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your question"
+        },
+        {
+          "icon": "search",
+          "label": "finds the rows"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Another way: one folder per order",
+      "text": [
+        "The second shopkeeper puts everything about an order into one folder: name, address, items. One folder can have a gift note, and the next needn’t.",
+        "This is a **NoSQL** database, often read as “not only SQL”. Here a folder is called a **document**: one bundle of all the details about one order."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "order 1"
+        },
+        {
+          "icon": "folder",
+          "label": "order 2 + gift note"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Folders have a catch",
+      "text": [
+        "Opening one folder shows you the whole order at once. That’s handy. But Ravi’s address may now be copied into many folders.",
+        "If he moves, the shop may have to ==correct many copies.== In the register way, you change it once, in the customer list."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "old address"
+        },
+        {
+          "icon": "folder",
+          "label": "old address again"
+        },
+        {
+          "icon": "warning",
+          "label": "fix them all"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "SQL",
+      "b": "NoSQL",
+      "rows": [
+        {
+          "name": "How data is kept",
+          "a": "Linked tables",
+          "b": "Often documents; there are other kinds too"
+        },
+        {
+          "name": "Shape of the data",
+          "a": "Planned first, same for every row",
+          "b": "Usually flexible"
+        },
+        {
+          "name": "Connecting data",
+          "a": "Joins link the tables",
+          "b": "Related details are often kept together"
+        },
+        {
+          "name": "Handling much more data",
+          "a": "Often a bigger computer first; can also add more",
+          "b": "Often adds more computers to share the work"
+        },
+        {
+          "name": "Reading just after a change",
+          "a": "Usually you get the newest data",
+          "b": "Some may show old data for a moment"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Which one to pick?",
+      "good_title": "SQL suits",
+      "good": [
+        "Money records that must stay correct",
+        "Data with many links, like students and courses",
+        "Data whose shape you know well"
+      ],
+      "bad_title": "NoSQL suits",
+      "bad": [
+        "Items with very different details",
+        "Data whose shape keeps changing",
+        "Huge amounts of data shared across many computers"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Database",
+          "means": "A place where an app keeps information in order, so it can be found again."
+        },
+        {
+          "word": "Schema",
+          "means": "The plan that says what columns there are and what goes in each."
+        },
+        {
+          "word": "SQL",
+          "means": "A language for asking a database to find, add, change or remove information."
+        },
+        {
+          "word": "NoSQL",
+          "means": "A family of databases that don’t rely on the usual linked tables."
+        },
+        {
+          "word": "Document",
+          "means": "One bundle of details about one thing, like a folder for one order."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is NoSQL newer and better than SQL?",
+          "a": "Not better, only different. The name NoSQL became popular around 2009, while SQL dates to the 1970s. SQL is still widely used. The right choice depends on the data and how the app uses it."
+        },
+        {
+          "q": "Are folders the only kind of NoSQL?",
+          "a": "No. Some keep a label and its value, like a locker number and what’s inside. Some keep rows that can each have many different columns. Graph databases focus on connections, like who knows whom."
+        },
+        {
+          "q": "Can one app use both?",
+          "a": "Yes. One app can use two kinds of database side by side. For example, it might keep payments in an SQL database and product details in a NoSQL one. Each does the job it suits."
+        },
+        {
+          "q": "What should I say in an interview?",
+          "a": "“SQL databases use linked tables with a planned shape. NoSQL databases use other forms, like documents, and are often more flexible. I’d choose based on the data and how it’s used.”"
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open any notes app and type three orders, each as: name, item, price.",
+        "Now add a gift message to only the second order.",
+        "Think: in a ruled table, where would that message go?"
+      ],
+      "result": "In your note, you just typed it. A table would need a gift message column, left empty for the other two orders."
+    },
+    {
+      "layout": "check",
+      "q": "A school links students, courses and marks in many ways. What fits well?",
+      "options": [
+        "No database at all",
+        "A NoSQL database, always",
+        "An SQL database"
+      ],
+      "answer": 2,
+      "why": "The data has a clear shape and many links. Linked tables and joins handle that well, though other designs are possible."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "SQL is like ==linked, ruled registers.== NoSQL is often like folders that can each hold different things. Pick by your data, not by which sounds newer."
+    }
+  ],
+  "guess": {
+    "q": "An app wants to save a new detail for only some orders. What’s easier?",
+    "options": [
+      "A table with fixed columns",
+      "A separate folder for each order",
+      "Neither can ever do it"
+    ],
+    "answer": 1,
+    "why": "A folder can hold one extra paper without touching the others. A table usually needs a new column first, though it can be left empty."
+  },
+  "also": "database databases DBMS MySQL PostgreSQL MongoDB table data storage schema query relational document interview backend",
+  "art": [
+    "database",
+    "folder"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "SQL",
+    "NoSQL"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T11:59:05.275Z"
+}

@@ -1,0 +1,283 @@
+{
+  "topic": "Encryption vs hashing",
+  "series": "vs",
+  "posted": "2026-12-19T11:55:31.788Z",
+  "title": "Encryption vs hashing",
+  "hook": {
+    "title": "A good website can check your password without keeping a copy of it.",
+    "text": "The trick is called hashing. People often mix it up with encryption. Let’s meet both.",
+    "icons": [
+      {
+        "icon": "key",
+        "label": "can be opened"
+      },
+      {
+        "icon": "gear",
+        "label": "can’t be undone"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Two things a kitchen can do to food",
+      "text": [
+        "You pack lunch in a tiffin box and shut it. Later you open it, and the same food comes out.",
+        "Now you grind coconut and chillies into chutney. You can’t get the whole coconut back. ==One can be undone, the other can’t.== Phones and websites do both to information."
+      ],
+      "icons": [
+        {
+          "icon": "lock",
+          "label": "box: opens again"
+        },
+        {
+          "icon": "gear",
+          "label": "grinder: no way back"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Encryption is a locked tiffin box",
+      "connected": true,
+      "text": [
+        "**Encryption** means scrambling information so that others can’t read it. Imagine locking your tiffin box. Anyone may carry it, but they can’t get inside.",
+        "The **key** is a secret that unlocks it. In a phone it’s a very long secret code. With the right key, ==you get the original back exactly.=="
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "your message"
+        },
+        {
+          "icon": "lock",
+          "label": "scrambled"
+        },
+        {
+          "icon": "key",
+          "label": "opened with a key"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Hashing is the mixer grinder",
+      "connected": true,
+      "text": [
+        "**Hashing** puts information through a fixed recipe that mashes it into a short jumble of letters and numbers. That jumble is called a **hash**.",
+        "There is no key that turns a hash back. ==It was never meant to be opened.== So what use is it? It’s very good for checking."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your information"
+        },
+        {
+          "icon": "gear",
+          "label": "the recipe"
+        },
+        {
+          "icon": "card",
+          "label": "the hash"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Same ingredients, same chutney",
+      "text": [
+        "This grinder is very exact. Put in the same word, with the same recipe, and ==you always get the same hash.==",
+        "Change even one letter and the hash looks completely different. And with a given recipe, one word or a whole book gives a hash of the same length, like a bowl of fixed size."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "compare two hashes"
+        },
+        {
+          "icon": "warning",
+          "label": "different? it changed"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How a website checks your password",
+      "steps": [
+        {
+          "title": "You create a password",
+          "text": "The website puts it through the grinder and gets a hash.",
+          "icon": "person"
+        },
+        {
+          "title": "It stores the hash",
+          "text": "A well-built website saves the hash, and not the password itself.",
+          "icon": "database"
+        },
+        {
+          "title": "You log in later",
+          "text": "You type your password again, and it travels to the website.",
+          "icon": "phone"
+        },
+        {
+          "title": "It grinds what you typed",
+          "text": "The same recipe makes a new hash from it.",
+          "icon": "gear"
+        },
+        {
+          "title": "It compares the two",
+          "text": "If the hashes match, you’re in. If not, it says wrong password.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Box or grinder?",
+      "a": "Encryption",
+      "b": "Hashing",
+      "rows": [
+        {
+          "name": "Can you get the original back?",
+          "a": "Yes, with the right key",
+          "b": "No, it’s one way"
+        },
+        {
+          "name": "Is a key needed?",
+          "a": "Yes",
+          "b": "Usually not"
+        },
+        {
+          "name": "How long is the result?",
+          "a": "Longer message, longer result",
+          "b": "Same length for a given recipe"
+        },
+        {
+          "name": "What is it for?",
+          "a": "Keeping things private",
+          "b": "Checking that something matches"
+        },
+        {
+          "name": "Everyday example",
+          "a": "WhatsApp chats",
+          "b": "Stored passwords"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Which one should you pick?",
+      "items": [
+        {
+          "title": "Need to read it later? Encrypt",
+          "text": "A message is useless if your friend can’t open it. So it goes in the locked box, and your friend’s phone has the key."
+        },
+        {
+          "title": "Only need to check it? Hash",
+          "text": "A website doesn’t need to read your password. It only needs to know that you typed the right one."
+        },
+        {
+          "title": "For passwords, add salt",
+          "text": "Thieves can guess common passwords, hash them and look for a match. So good websites mix in random text, called **salt**, that differs for each person."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Encryption",
+          "means": "Scrambling information so that only someone with the right key can read it."
+        },
+        {
+          "word": "Key",
+          "means": "A secret code that locks or unlocks scrambled information."
+        },
+        {
+          "word": "Hashing",
+          "means": "Mashing information into a short jumble that can’t be turned back."
+        },
+        {
+          "word": "Hash",
+          "means": "The jumble that comes out. The same input and recipe always give the same one."
+        },
+        {
+          "word": "Salt",
+          "means": "Random extra text mixed into a password before hashing, to make guessing harder."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "If hashing is one way, can a password still be stolen?",
+          "a": "Yes. A thief who copies the hashes can keep guessing passwords until one matches. Long, unusual passwords are much harder to guess. Don’t reuse one across websites."
+        },
+        {
+          "q": "Can two different things give the same hash?",
+          "a": "In theory, yes, because hashes have a fixed length and possible inputs are endless. With a good modern recipe, finding such a pair is practically impossible."
+        },
+        {
+          "q": "Where else is hashing used?",
+          "a": "To check that a file arrived unchanged. You compare its hash with the one the maker published. If they differ, the file is not the same."
+        },
+        {
+          "q": "Can encryption be broken?",
+          "a": "Good modern encryption is practically impossible to open without the key. But someone can still steal the key, or read the message on an unlocked phone."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the login page of a website you use, in a private window.",
+        "Tap “Forgot password” and enter your own email or number.",
+        "Read the message it sends you. You don’t have to change anything."
+      ],
+      "result": "You’ll usually be offered a way to set a new password, not be told the old one. That fits with hashing, though it isn’t proof."
+    },
+    {
+      "layout": "check",
+      "q": "A shopping app must show your saved address on screen. What fits?",
+      "options": [
+        "Hash it, so nobody can undo it",
+        "Encrypt it, so it can be opened",
+        "Hash it first, then add salt"
+      ],
+      "answer": 1,
+      "why": "The app needs the real address back. A hash can only check a match, so it could never show the address again."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Encryption is a ==locked box==: the right key opens it. Hashing is a grinder: there’s no way back, but you can check whether two things match."
+    }
+  ],
+  "guess": {
+    "q": "A well-built website has stored your password. Can it read it back?",
+    "options": [
+      "No, it keeps only a scrambled mark",
+      "Yes, it keeps a copy to compare",
+      "Only when its staff unlock it"
+    ],
+    "answer": 0,
+    "why": "It usually keeps a one-way scramble of your password. It can check what you type, but can’t turn the scramble back."
+  },
+  "also": "encrypt decrypt hash password security salt key cryptography whatsapp privacy login interview scramble",
+  "art": [
+    "lock",
+    "key"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Encryption",
+    "Hash function"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "gemini:gemini-helium",
+  "written": "2026-12-19T11:55:31.788Z"
+}

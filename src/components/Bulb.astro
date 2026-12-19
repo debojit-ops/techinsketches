@@ -1,0 +1,10 @@
+---
+import Ink from './Ink.astro';
+const bulb = ({ path, line, circle, INK, white }: any) => {
+  path('M-26 40 C-28 14 -62 2 -60 -34 C-56 -98 56 -98 60 -34 C62 2 28 14 26 40 Z', { fill: white, strokeWidth: 7 });
+  line(-22, 56, 22, 56, { strokeWidth: 7 }); line(-16, 72, 16, 72, { strokeWidth: 7 });
+  circle(-20, -36, 9, { fill: INK, strokeWidth: 4 }); circle(20, -36, 9, { fill: INK, strokeWidth: 4 });
+  path('M-20 -12 Q0 8 20 -12', { strokeWidth: 6 });
+};
+---
+<Ink draw={['mascot', 150, 184, bulb]} class={Astro.props.class} />

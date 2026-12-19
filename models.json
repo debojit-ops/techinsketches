@@ -1,0 +1,14 @@
+{
+  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used on a computer where Claude Code is signed in. gemini-helium is left to the Instagram project: it allows only 20 free requests a day.",
+  "writer": [
+    "claude:sonnet",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-3.6-flash",
+    "groq:openai/gpt-oss-120b"
+  ],
+  "checker": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.6-flash",
+    "gemini:gemini-3.8-flash"
+  ]
+}

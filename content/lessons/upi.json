@@ -1,0 +1,222 @@
+{
+  "topic": "How UPI moves your money in seconds",
+  "series": "how",
+  "posted": "2026-12-19T09:17:29.271Z",
+  "title": "How UPI moves your money",
+  "hook": {
+    "title": "You scan, type a PIN, and the shop’s phone says “received”.",
+    "text": "Here is what happens in those few seconds.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your phone"
+      },
+      {
+        "icon": "coin",
+        "label": "the money"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Your money lives in a bank, not in the app",
+      "text": [
+        "Apps like Google Pay and PhonePe look like they hold your money. Usually they don’t. Your money stays in your **bank account** the whole time.",
+        "The app is more like a remote control. It sends an instruction: “Please move ₹50 from my account to this shop.”"
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "app: the remote"
+        },
+        {
+          "icon": "server",
+          "label": "bank: has the money"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "The problem: there are hundreds of banks",
+      "text": [
+        "You may use one bank and the shop another. If every bank had to connect to every other bank, it would be a mess of wires.",
+        "So India built one shared meeting point in the middle. Every bank connects to it, and it ==passes messages between them.== That system is **UPI**, short for Unified Payments Interface."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "your bank"
+        },
+        {
+          "icon": "gear",
+          "label": "UPI in the middle"
+        },
+        {
+          "icon": "server",
+          "label": "shop’s bank"
+        }
+      ],
+      "connected": true,
+      "note": "It is run by an organisation called NPCI."
+    },
+    {
+      "layout": "idea",
+      "title": "A UPI ID is a nickname for your account",
+      "text": [
+        "Sending money used to mean typing a long account number and a bank code. One wrong digit was a problem.",
+        "A **UPI ID** looks like ==name@bank.== It points to your account without showing the number. A QR code is the same ID drawn as a picture, so your phone can read it without you typing."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "name@bank"
+        },
+        {
+          "icon": "database",
+          "label": "your account"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "flow",
+      "title": "Follow ₹50 to the shop",
+      "steps": [
+        {
+          "title": "You scan the code",
+          "text": "Your app reads the shop’s UPI ID from the picture.",
+          "icon": "phone"
+        },
+        {
+          "title": "You type your PIN",
+          "text": "This proves it’s really you. The PIN is locked on your phone, and your bank checks it.",
+          "icon": "key"
+        },
+        {
+          "title": "UPI asks your bank",
+          "text": "“Is the PIN right? Is there enough money?” If yes, your bank takes ₹50 out of your account.",
+          "icon": "server"
+        },
+        {
+          "title": "UPI tells the shop’s bank",
+          "text": "The shop’s bank adds ₹50 to the shop’s account.",
+          "icon": "coin"
+        },
+        {
+          "title": "Everyone gets the news",
+          "text": "Your app shows a tick, and the shop gets its message.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "UPI ID",
+          "means": "A short name that points to your bank account, like name@bank."
+        },
+        {
+          "word": "UPI PIN",
+          "means": "A secret 4 or 6 digit number that allows money to leave your account."
+        },
+        {
+          "word": "Debit",
+          "means": "Money going out of an account."
+        },
+        {
+          "word": "Credit",
+          "means": "Money coming into an account."
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Three rules that keep you safe",
+      "items": [
+        {
+          "title": "A PIN only sends money",
+          "text": "You never need your PIN to receive money. If someone says “enter your PIN to get your refund”, it’s a scam."
+        },
+        {
+          "title": "Read the name first",
+          "text": "After scanning, your app shows who you are paying. Check it before you type your PIN."
+        },
+        {
+          "title": "Never share the PIN",
+          "text": "Your bank will not call and ask for it. Nobody else needs it, ever."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Money left my account but the shop got nothing. Is it lost?",
+          "a": "Usually not. If the second half of the trip fails, the money is normally sent back to you. Check the payment’s status in your app, and contact your bank if it doesn’t return."
+        },
+        {
+          "q": "Does the payment app know my PIN?",
+          "a": "No. The PIN is locked on your phone before it is sent, and only the bank’s side can check it."
+        },
+        {
+          "q": "Can I use my fingerprint instead of the PIN?",
+          "a": "In many apps, yes. Since late 2025 you can switch on fingerprint or face approval for smaller payments, up to ₹5,000 when this was written. Your PIN still works too."
+        },
+        {
+          "q": "Why does it work at midnight?",
+          "a": "No person has to approve it. Computers at the banks and at UPI answer each other all day and all night."
+        },
+        {
+          "q": "Does the app ever hold money?",
+          "a": "Some apps also have a wallet, or a feature for small payments without a PIN. A normal UPI payment goes from bank to bank."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your payment app and go to your profile.",
+        "Find your UPI ID. It has an @ in the middle.",
+        "Open any old payment and look for the “UPI transaction ID”."
+      ],
+      "result": "That long number is the payment’s tracking number. If a payment ever goes wrong, it’s what your bank will ask for."
+    },
+    {
+      "layout": "check",
+      "q": "Someone says: “I’m sending you ₹500. Just enter your UPI PIN to accept it.” What should you do?",
+      "options": [
+        "Enter the PIN quickly",
+        "Stop, it’s a scam",
+        "Send them your UPI PIN in a message"
+      ],
+      "answer": 1,
+      "why": "Receiving money never needs a PIN. Typing it would send your money to them."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "UPI is a ==messenger between banks.== Your app asks, your PIN proves it’s you, and the money moves from one bank account to another."
+    }
+  ],
+  "guess": {
+    "q": "You scan a QR code and pay by UPI. Where does the money usually come from?",
+    "options": [
+      "A wallet inside the app",
+      "Straight from your bank account",
+      "The shop’s bank"
+    ],
+    "answer": 1,
+    "why": "Your app only sends the request. The money moves from bank to bank."
+  },
+  "also": "paytm phonepe gpay google pay bhim payment payments rupee rupees bank banking npci qr scan money transfer",
+  "art": [
+    "coin",
+    "clock"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "topic": "How Bluetooth connects your earbuds",
+  "series": "wonder",
+  "posted": "2026-12-19T10:04:23.981Z",
+  "title": "How Bluetooth finds your earbuds",
+  "hook": {
+    "title": "No wire, no internet, and still the music reaches your ears.",
+    "text": "How do two small gadgets find each other in a crowded room?",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your phone"
+      },
+      {
+        "icon": "headphones",
+        "label": "your earbuds"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "It’s a tiny radio",
+      "text": [
+        "A radio station sends invisible waves through the air, and the radio in a car turns them back into sound. **Bluetooth** works the same way, only much weaker.",
+        "Your phone has a tiny radio inside. So does each earbud. Their signal is made to reach ==across a room,== not across a city."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "sends waves"
+        },
+        {
+          "icon": "headphones",
+          "label": "catches them"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "It doesn’t need the internet",
+      "text": [
+        "Bluetooth is a direct link between two devices near each other. Nothing goes through a tower or a website.",
+        "If your song is saved on your phone, it plays ==even in flight mode== with Bluetooth switched on. You only need internet if the song itself is being streamed."
+      ],
+      "icons": [
+        {
+          "icon": "wifi",
+          "label": "not needed"
+        },
+        {
+          "icon": "headphones",
+          "label": "still works"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The first meeting: pairing",
+      "steps": [
+        {
+          "title": "The earbuds call out",
+          "text": "In pairing mode they keep saying: “I’m here, and this is my name.”",
+          "icon": "headphones"
+        },
+        {
+          "title": "Your phone listens",
+          "text": "It shows you a list of every name it hears nearby.",
+          "icon": "search"
+        },
+        {
+          "title": "You choose one",
+          "text": "You tap the name. This is you saying, “Yes, trust these.”",
+          "icon": "phone"
+        },
+        {
+          "title": "They agree on a secret key",
+          "text": "Both sides work out a shared key, and use it to lock what they send.",
+          "icon": "key"
+        },
+        {
+          "title": "They save each other",
+          "text": "Like saving a contact. Next time they connect on their own.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How a song travels through the air",
+      "text": [
+        "Your phone turns the song into numbers and squeezes them so there is less to send. Then it cuts them into small pieces called **packets**.",
+        "The earbuds catch the packets, put them in order and turn the numbers ==back into sound.== They keep a few pieces waiting, so one late packet doesn’t cause a gap."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "song as numbers"
+        },
+        {
+          "icon": "envelope",
+          "label": "small packets"
+        },
+        {
+          "icon": "headphones",
+          "label": "sound again"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "The air is crowded",
+      "text": [
+        "Wi‑Fi, other people’s earbuds and even a microwave oven can use the same part of the air. Imagine a room where everyone talks at once.",
+        "So Bluetooth has a trick. It splits its space into many **channels** and keeps jumping between them. Classic Bluetooth, the kind most earbuds use for music, jumps ==1,600 times a second.=="
+      ],
+      "icons": [
+        {
+          "icon": "tower",
+          "label": "lots of signals"
+        },
+        {
+          "icon": "gear",
+          "label": "keep jumping"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why don’t they lose each other?",
+      "text": [
+        "Both devices follow ==the same secret pattern of jumps,== so they always land on the same channel together.",
+        "If one channel is noisy, only a tiny piece is lost. It gets sent again, or the gap is too small to hear. Bluetooth can also learn to skip the bad channels."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "jumps"
+        },
+        {
+          "icon": "headphones",
+          "label": "jumps along"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Pairing",
+          "means": "The first meeting, when two devices agree to trust each other."
+        },
+        {
+          "word": "Channel",
+          "means": "One narrow slice of the radio space, like one lane on a road."
+        },
+        {
+          "word": "Packet",
+          "means": "A small piece of a bigger message."
+        },
+        {
+          "word": "Codec",
+          "means": "The method used to squeeze sound before sending it and open it up again after."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What it’s good at, and what it isn’t",
+      "good_title": "Good at",
+      "good": [
+        "Using very little battery",
+        "Linking gadgets a few metres apart",
+        "Connecting again on its own"
+      ],
+      "bad_title": "Not so good at",
+      "bad": [
+        "Going through thick walls",
+        "Sending big files quickly",
+        "Sound with no delay at all"
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does the sound cut out when my phone is in my back pocket?",
+          "a": "Your body is mostly water, and water soaks up this kind of radio wave. Moving the phone to the other side often helps."
+        },
+        {
+          "q": "Why is the sound late when I play games?",
+          "a": "Squeezing, sending and unpacking the sound takes a moment. Video apps hide it by delaying the picture too. Games can’t, because they react to you."
+        },
+        {
+          "q": "Can a stranger listen to my earbuds?",
+          "a": "It’s very unlikely. The link is locked with the key from pairing. Keep your phone and earbuds updated, and turn down pairing requests you didn’t start."
+        },
+        {
+          "q": "Why is it called Bluetooth?",
+          "a": "It’s named after Harald Bluetooth, a king who united parts of Scandinavia about a thousand years ago. The technology unites devices."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Play a song saved on your phone through your earbuds.",
+        "Switch on flight mode. If Bluetooth goes off, switch it back on.",
+        "Leave your phone on a table and walk away slowly."
+      ],
+      "result": "The music plays without any internet. After some metres and a wall or two, it starts to break up. You’ve just found the edge of that tiny radio’s reach."
+    },
+    {
+      "layout": "check",
+      "q": "Why does Bluetooth keep jumping between channels?",
+      "options": [
+        "To save your songs",
+        "To dodge other signals in the air",
+        "To reach the internet"
+      ],
+      "answer": 1,
+      "why": "If one channel is noisy, it has already moved to another one a moment later."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Bluetooth is ==two tiny radios== that meet once, share a secret, and then jump from channel to channel together."
+    }
+  ],
+  "guess": {
+    "q": "The Bluetooth in most earbuds keeps jumping between radio channels. How often?",
+    "options": [
+      "16 times a second",
+      "160 times a second",
+      "1,600 times a second"
+    ],
+    "answer": 2,
+    "why": "Constant hopping helps it dodge Wi‑Fi and other signals nearby."
+  },
+  "also": "earphone earphones headphone headphones airpods speaker wireless pairing music",
+  "art": [
+    "headphones",
+    "search"
+  ]
+}

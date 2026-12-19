@@ -1,0 +1,27 @@
+{
+  "name": "techinsketches-learn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lesson": "node scripts/update.mjs",
+    "test": "node --test",
+    "dev": "astro dev --port 4321",
+    "build": "node scripts/previews.mjs && astro build",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.0",
+    "@fontsource-variable/shantell-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "7.4.1",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "@paper-design/shaders-react": "0.0.84",
+    "playwright-core": "^1.66.1"
+  }
+}

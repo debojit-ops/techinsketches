@@ -1,0 +1,264 @@
+{
+  "topic": "Why Dark Mode Saves Battery Only on OLED Screens",
+  "series": "wonder",
+  "posted": "2026-12-19T12:03:12.402Z",
+  "title": "Why dark mode saves battery on OLED screens",
+  "hook": {
+    "title": "Dark mode can save battery on one phone and barely help on another.",
+    "text": "The secret is where your screen’s light comes from.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your screen"
+      },
+      {
+        "icon": "battery",
+        "label": "your battery"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Making light uses power",
+      "connected": true,
+      "text": [
+        "Think of the bulbs in your home. A bulb that is on uses electricity. A bulb that is off uses none.",
+        "Your phone’s screen also makes light, and that power comes from your battery. The screen is often ==one of the biggest battery users.=="
+      ],
+      "icons": [
+        {
+          "icon": "battery",
+          "label": "battery"
+        },
+        {
+          "icon": "bulb",
+          "label": "makes light"
+        },
+        {
+          "icon": "phone",
+          "label": "your screen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your screen is made of tiny dots",
+      "connected": true,
+      "text": [
+        "Look at a photo on your phone. It is really millions of tiny coloured dots, packed very close together. Each dot is called a **pixel**.",
+        "**Dark mode** is a setting that makes most of those dots dark, with light writing on top. But ==does a dark dot save power?== That depends on where its light comes from."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "millions of dots"
+        },
+        {
+          "icon": "search",
+          "label": "look closer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "OLED: every dot is its own bulb",
+      "text": [
+        "On some screens, every dot makes its own light, like a wall covered in tiny bulbs. This kind of screen is called **OLED**. You may also see the name AMOLED, a type of OLED.",
+        "To show a dimmer dot, its bulb glows less and uses less power. To show pure black, ==the bulb is switched off.=="
+      ],
+      "icons": [
+        {
+          "icon": "bulb",
+          "label": "bright dot: on"
+        },
+        {
+          "icon": "battery",
+          "label": "black dot: off"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "LCD: one big light behind curtains",
+      "connected": true,
+      "text": [
+        "Another kind of screen is called **LCD**. Its dots make no light. A big light sits behind them, called the **backlight**.",
+        "Each dot works like a tiny curtain. It opens to let light through, or closes to look dark. But ==the big light usually stays on,== even when the curtains are closed."
+      ],
+      "icons": [
+        {
+          "icon": "bulb",
+          "label": "big light, on"
+        },
+        {
+          "icon": "phone",
+          "label": "tiny curtains"
+        },
+        {
+          "icon": "eye",
+          "label": "you see dark"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Same dark mode, different result",
+      "a": "OLED",
+      "b": "LCD",
+      "rows": [
+        {
+          "name": "Where light comes from",
+          "a": "Each dot makes its own",
+          "b": "A big light behind the dots"
+        },
+        {
+          "name": "A black dot",
+          "a": "Its bulb is off",
+          "b": "Its curtain is closed, the light stays on"
+        },
+        {
+          "name": "A white page",
+          "a": "Many bulbs working hard",
+          "b": "Curtains open, same big light"
+        },
+        {
+          "name": "Battery saved by dark mode",
+          "a": "Can be a good amount",
+          "b": "Usually little or none"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "How much can an OLED screen save?",
+      "items": [
+        {
+          "title": "It depends on what’s on screen",
+          "text": "The more of the screen that is dark, the less light it makes. A bright photo stays bright, even with dark mode on."
+        },
+        {
+          "title": "It depends on your brightness",
+          "text": "You usually save more when your screen brightness is high. At low brightness, there is less power to save in the first place."
+        },
+        {
+          "title": "Dark grey is nearly as good",
+          "text": "Many apps use very dark grey, not pure black. Its bulbs glow only faintly, so the extra saving from pure black is usually very small."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "When does dark mode help?",
+      "good_title": "Saves more",
+      "good": [
+        "You have an OLED or AMOLED screen",
+        "Your apps show large dark areas",
+        "You often use high brightness"
+      ],
+      "bad_title": "Saves little",
+      "bad": [
+        "You have an ordinary LCD screen",
+        "You mostly watch bright videos or photos",
+        "Your apps stay white despite dark mode"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Pixel",
+          "means": "One of the tiny dots that together make the picture on your screen."
+        },
+        {
+          "word": "Dark mode",
+          "means": "A setting that shows light writing on a dark background."
+        },
+        {
+          "word": "OLED",
+          "means": "A screen where every dot makes its own light, like its own tiny bulb."
+        },
+        {
+          "word": "LCD",
+          "means": "A screen where tiny curtains let light through from a big light behind them."
+        },
+        {
+          "word": "Backlight",
+          "means": "The big light behind an LCD screen."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do all LCD screens save nothing?",
+          "a": "Not all. Some can dim parts of the backlight separately. Those can save some power when large areas of the picture are dark."
+        },
+        {
+          "q": "Is dark mode better for my eyes?",
+          "a": "People disagree. Some find it more comfortable, especially in a dark room. Others read more easily with dark writing on white. Use what feels good to you."
+        },
+        {
+          "q": "Will a black wallpaper help too?",
+          "a": "On an OLED screen, it can help a little, because those dots are off. It only counts while the wallpaper is actually showing."
+        },
+        {
+          "q": "I have OLED. Will my battery now last all day?",
+          "a": "Dark mode alone can’t promise that. Your phone also spends power on apps, mobile signal and more. Lowering screen brightness helps too."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Search the web for your phone’s model name and “display type”.",
+        "Look for OLED or AMOLED. LCD or IPS means it is an LCD screen.",
+        "Search for a “pure black image” and open it full screen.",
+        "View it in a dark room with the brightness turned up."
+      ],
+      "result": "On OLED, truly black areas look switched off. On LCD, they usually give a faint glow from the light behind."
+    },
+    {
+      "layout": "check",
+      "q": "Ravi’s phone has an ordinary LCD screen. He turns on dark mode. What happens?",
+      "options": [
+        "His battery lasts much longer",
+        "The light behind the screen turns off",
+        "It looks darker but saves little or nothing"
+      ],
+      "answer": 2,
+      "why": "The tiny curtains close to make the picture dark, but the big light behind them stays on."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "On OLED, each dot is its own bulb, so ==dark dots save power.== On an ordinary LCD, one big light stays on, so dark mode mostly changes the look."
+    }
+  ],
+  "guess": {
+    "q": "Your screen is showing plain black. Is it spending power on light?",
+    "options": [
+      "It depends on the kind of screen",
+      "Yes, black always needs light",
+      "No, black always means no light"
+    ],
+    "answer": 0,
+    "why": "Some screens can switch off the light for black dots. Others keep a light on behind the whole picture."
+  },
+  "also": "battery dark theme night mode oled amoled lcd display screen black wallpaper charge brightness pixel ips",
+  "art": [
+    "phone",
+    "battery"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "Dark mode"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T12:03:12.402Z"
+}

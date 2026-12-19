@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import TopicCard from '../components/TopicCard.astro';
+import Tear from '../components/Tear.astro';
+import Ink from '../components/Ink.astro';
+import { icon } from '../lib/pen.mjs';
+import { topics, SERIES } from '../lib/topics.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The newest cards carry their own drawing, which gets drawn stroke by stroke. Older ones share one copy of each drawing.
+const OWN = 12, shared = [...new Set<string>(topics.slice(OWN).flatMap(t => t.icons.slice(0, 2)))];
+const used = Object.entries(SERIES).filter(([k]) => topics.some(t => t.series === k));
+---
+<Page title="Tech in Sketches: tech explained from zero, with drawings" description="Hand-drawn lessons that explain how technology works, in plain words. Made for complete beginners." theme="blue">
+  <section class="lib-head" data-theme="blue">
+    <div class="doodles" aria-hidden="true"><Ink name="search" data-plx="1.6" /><Ink name="cloud" data-plx="0.6" /><Ink name="bulb" data-plx="1.1" /><Ink name="chip" data-plx="2" /></div>
+    <div class="wrap">
+      <h1 data-write>What are you curious about?</h1>
+      <p class="lib-sub">Tech explained from zero, with drawings. No experience needed.</p>
+      <form class="find" role="search" onsubmit="return false">
+        <label for="q">Search the sketches</label>
+        <input id="q" type="search" placeholder="Try “password” or “Python”" autocomplete="off" enterkeyhint="search" />
+      </form>
+      <div class="chips" role="group" aria-label="Kind of question">
+        <button type="button" class="chip" data-kind="" aria-pressed="true">Everything</button>
+        {used.map(([k, s]) => <button type="button" class="chip" data-kind={k} data-theme={s.theme} aria-pressed="false">{s.name}</button>)}
+      </div>
+    </div>
+  </section>
+  {shared.length > 0 && <svg class="ink" aria-hidden="true" style="position:absolute;width:0;height:0">{shared.map(n => { const d = icon(n); return <symbol id={`ink-${n}`} viewBox={`${-d.w / 2} ${-d.h / 2} ${d.w} ${d.h}`} overflow="visible" set:html={`<g class="ink-shared">${d.svg}</g>`} />; })}</svg>}
+  <section class="sheet wall-sheet" data-sheet="paper">
+    <Tear seed={3} />
+    <div class="wrap">
+      <p class="count" aria-live="polite">{topics.length} sketches</p>
+      <div class="wall" id="library">{topics.map((t, i) => <TopicCard t={t} i={i} tag="h2" shared={i >= OWN} />)}</div>
+      <p class="wall-more" hidden><button type="button" class="btn" data-more>Show more sketches</button></p>
+      <div class="none" hidden><Ink name="ghost" /><p>Nothing drawn about that yet. Try another word, or <button type="button" class="link" data-surprise>get a surprise</button>.</p></div>
+    </div>
+  </section>
+  <a class="sheet next" data-sheet="next" data-theme="yellow" data-theme-to="yellow" data-title="You tap send. Then what?" href={`${base}/story/`}>
+    <Tear seed={8} />
+    <span class="wrap next-in"><span class="next-copy"><span class="next-title">You tap send. Then what?</span><span class="next-label">Follow one message around the world.</span></span><span class="next-art" data-plx="-1"><Ink name="envelope" data-draw /></span></span>
+  </a>
+</Page>

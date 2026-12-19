@@ -1,0 +1,260 @@
+{
+  "topic": "HTTP vs HTTPS",
+  "series": "vs",
+  "posted": "2026-12-19T08:23:10.332Z",
+  "title": "HTTP vs HTTPS",
+  "hook": {
+    "title": "One small S at the start of a web address.",
+    "text": "It decides whether strangers can read what you send.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "HTTP: a postcard"
+      },
+      {
+        "icon": "envelope",
+        "label": "HTTPS: a sealed letter"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What happens when you open a website?",
+      "text": [
+        "Your **browser** is the app you read websites with, like Chrome or Safari. A website lives on another computer, called a **server**.",
+        "Your browser asks, “Can I have this page?” The server sends it back. Every tap on a link is another ==question and answer.=="
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "your browser"
+        },
+        {
+          "icon": "server",
+          "label": "the server"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "HTTP is the language they speak",
+      "text": [
+        "Both computers have to agree on how to ask and how to answer. Those rules are called **HTTP**. The letters stand for Hypertext Transfer Protocol, but you can think of it as ==good manners for web computers.==",
+        "HTTP has one big weakness: everything is sent as plain, readable text."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "shared rules"
+        },
+        {
+          "icon": "page",
+          "label": "plain text"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Plain HTTP is a postcard",
+      "text": [
+        "On its way to the website, your message passes through many machines: the Wi‑Fi box, your internet company and more.",
+        "A postcard can be read by anyone who handles it. They could even ==change the words.== If your password is on it, they have it."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "you"
+        },
+        {
+          "icon": "wifi",
+          "label": "café Wi‑Fi"
+        },
+        {
+          "icon": "eye",
+          "label": "a nosy stranger"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "idea",
+      "title": "HTTPS seals the envelope",
+      "text": [
+        "The S stands for **Secure**. It’s the same language, but every message is **encrypted** first. That means it is scrambled, and only the other side can unscramble it.",
+        "Someone in the middle sees nonsense like ==x9$kQ2.== If they try to change it, your browser notices."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "your message"
+        },
+        {
+          "icon": "lock",
+          "label": "sealed"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "flow",
+      "title": "How two computers agree on a secret",
+      "steps": [
+        {
+          "title": "Your browser says hello",
+          "text": "“I’d like to talk privately, please.”",
+          "icon": "laptop"
+        },
+        {
+          "title": "The website shows its ID card",
+          "text": "It’s called a certificate. It proves the website really owns that address.",
+          "icon": "card"
+        },
+        {
+          "title": "Your browser checks the card",
+          "text": "Is it signed by someone it trusts? Is it for the right website? If not, you get a big warning.",
+          "icon": "search"
+        },
+        {
+          "title": "They make a secret key",
+          "text": "Using clever maths, both sides end up with the same key without ever sending it.",
+          "icon": "key"
+        },
+        {
+          "title": "Now everything is sealed",
+          "text": "Each message is locked with that key. The whole start usually takes less than a second.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "HTTP",
+      "b": "HTTPS",
+      "rows": [
+        {
+          "name": "It’s like",
+          "a": "A postcard",
+          "b": "A sealed letter"
+        },
+        {
+          "name": "Can a stranger read it?",
+          "a": "Yes",
+          "b": "No"
+        },
+        {
+          "name": "Can a stranger change it?",
+          "a": "Yes, and you may not notice",
+          "b": "Your browser would notice"
+        },
+        {
+          "name": "Does the website prove who it is?",
+          "a": "No",
+          "b": "Yes, with a certificate"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Safe trip doesn’t mean honest website",
+      "text": [
+        "This is the part many people get wrong. HTTPS protects the ==journey.== It says nothing about who is waiting at the other end.",
+        "A scammer can get a certificate for their own fake shop. Your card number would travel safely, straight to the scammer. So always read the address too."
+      ],
+      "icons": [
+        {
+          "icon": "lock",
+          "label": "safe trip"
+        },
+        {
+          "icon": "ghost",
+          "label": "still a scam"
+        }
+      ],
+      "connected": true
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Browser",
+          "means": "The app you open websites with."
+        },
+        {
+          "word": "Server",
+          "means": "A computer that stores a website and sends it to people who ask."
+        },
+        {
+          "word": "Certificate",
+          "means": "A website’s ID card, signed by an organisation that browsers trust."
+        },
+        {
+          "word": "TLS",
+          "means": "The name of the technology that does the sealing. HTTPS is HTTP plus TLS."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does HTTPS hide which website I visit?",
+          "a": "Not completely. Your internet company can usually still see the site’s name, but not which page you read or what you type."
+        },
+        {
+          "q": "My browser says “Not secure”. What now?",
+          "a": "Don’t type passwords or card numbers there. Reading a page is less risky, but what you see could have been changed on the way."
+        },
+        {
+          "q": "Does anyone still use plain HTTP?",
+          "a": "Yes. Some old websites do, and developers use it when testing on their own computer, where nothing travels over the internet."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open any website on a computer.",
+        "Click the small icon to the left of the address.",
+        "Look for a line about the connection being secure, then open the certificate details."
+      ],
+      "result": "You’ll see who the certificate was made for and the date it runs out. That is the ID card your browser checked."
+    },
+    {
+      "layout": "check",
+      "q": "A shop’s address starts with https, but you’ve never heard of it. Is it safe to pay there?",
+      "options": [
+        "Yes, https means it’s a real shop",
+        "Not for sure, check the shop first",
+        "No, https is dangerous"
+      ],
+      "answer": 1,
+      "why": "HTTPS only promises a private trip. You still have to decide whether to trust the shop."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "“HTTPS is HTTP sent over TLS. It ==encrypts== the data, notices if it was changed, and uses a certificate to check the server’s identity.”"
+    }
+  ],
+  "guess": {
+    "q": "Your browser says a website’s connection is secure. What does that tell you?",
+    "options": [
+      "The website is honest",
+      "Nobody on the way can read it",
+      "It has no viruses"
+    ],
+    "answer": 1,
+    "why": "HTTPS protects the trip, not your trust. A scam site can use it too."
+  },
+  "also": "website web ssl tls padlock lock certificate security secure url link",
+  "art": [
+    "page",
+    "lock"
+  ]
+}
