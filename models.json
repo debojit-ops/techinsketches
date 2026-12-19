@@ -1,5 +1,5 @@
 {
-  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used on a computer where Claude Code is signed in. gemini-helium is left to the Instagram project: it allows only 20 free requests a day.",
+  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used where Claude Code is signed in: the owner's computer, or GitHub with the CLAUDE_CODE_OAUTH_TOKEN secret. gemini-helium is left to the Instagram project: it allows only 20 free requests a day.",
   "writer": [
     "claude:sonnet",
     "gemini:gemini-3.8-flash",

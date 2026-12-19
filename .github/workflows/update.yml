@@ -22,10 +22,15 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Get Claude ready
+        if: github.event_name != 'push'
+        env: { HAS_CLAUDE: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}" }
+        run: if [ "$HAS_CLAUDE" = true ]; then npm install -g --no-audit --no-fund @anthropic-ai/claude-code || echo "Claude Code did not install, so the other models will write"; fi
       - name: Write the next lesson
         id: lesson
         if: github.event_name != 'push'
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PYTHON: python3
