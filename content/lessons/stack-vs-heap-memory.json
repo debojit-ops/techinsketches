@@ -1,0 +1,265 @@
+{
+  "topic": "Stack vs heap memory",
+  "series": "vs",
+  "posted": "2026-12-19T14:44:15.222Z",
+  "title": "Stack vs heap memory",
+  "hook": {
+    "title": "A program keeps its things in two places. Why two?",
+    "text": "One is quick and tidy. The other is big and flexible. Here is why a program needs both.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "stack"
+      },
+      {
+        "icon": "folder",
+        "label": "heap"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A program needs a place to keep things",
+      "text": [
+        "When you add two numbers in your head, you hold them in your mind for a moment. A program does the same, but it holds them in **memory**.",
+        "**Memory** is the space where a computer keeps what it is working on right now. Think of it as a workroom with a desk and a storeroom."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "memory"
+        },
+        {
+          "icon": "house",
+          "label": "workroom"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The stack is a pile of notes on your desk",
+      "text": [
+        "A program is split into small jobs called **functions**. Each time a function starts, it gets a fresh note on top of a pile. It writes its small, short-term things there.",
+        "This pile is the **stack**. You only add to the top and take from the top. The last note put on is the first one removed. ==Last in, first out.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "new note on top"
+        },
+        {
+          "icon": "folder",
+          "label": "the pile"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one function through the pile",
+      "steps": [
+        {
+          "title": "A function starts",
+          "text": "The program puts a new note on top of the pile for it.",
+          "icon": "page"
+        },
+        {
+          "title": "It writes its small things",
+          "text": "Its own numbers and short-term values go on that note.",
+          "icon": "gear"
+        },
+        {
+          "title": "It calls another function",
+          "text": "A second note goes on top. The first note waits underneath.",
+          "icon": "folder"
+        },
+        {
+          "title": "The top function finishes",
+          "text": "Its note is removed, and the space is free again. Nobody has to clean up.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The heap is a big storeroom",
+      "connected": true,
+      "text": [
+        "Some things are too big for a note. Others must stay after the function ends. These go in the **heap**, a large pool of memory, like a storeroom with many shelves.",
+        "The program asks for a space of the size it needs. The computer looks for a free spot and hands it over. This takes ==more effort== than adding a note."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "storeroom"
+        },
+        {
+          "icon": "search",
+          "label": "find a free spot"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Stack and heap side by side",
+      "a": "Stack",
+      "b": "Heap",
+      "rows": [
+        {
+          "name": "Picture",
+          "a": "A pile of notes on a desk",
+          "b": "A big storeroom with shelves"
+        },
+        {
+          "name": "Speed",
+          "a": "Usually much faster",
+          "b": "Usually slower; a spot must be found"
+        },
+        {
+          "name": "Cleaning up",
+          "a": "Automatic when the function ends",
+          "b": "In C, you give space back by hand"
+        },
+        {
+          "name": "How long things stay",
+          "a": "Until their function finishes",
+          "b": "Until they are given back"
+        },
+        {
+          "name": "Good for",
+          "a": "Small, short-term things",
+          "b": "Big or long-lasting things"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "How to tell which one fits",
+      "items": [
+        {
+          "title": "Small and short-lived: stack",
+          "text": "A counter used inside one function is a good fit. It is quick to make and disappears on its own when the function ends."
+        },
+        {
+          "title": "Must outlive the function: heap",
+          "text": "If you need the data after the function ends, it must be moved to the heap. A note on the pile is thrown away."
+        },
+        {
+          "title": "Size not known in advance: heap",
+          "text": "A list that keeps growing, like photos a user adds, needs room that can stretch. The heap can give that."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What can go wrong",
+      "good_title": "Stack problem",
+      "good": [
+        "Stack overflow: the pile gets too tall",
+        "Often caused by a function calling itself forever"
+      ],
+      "bad_title": "Heap problem",
+      "bad": [
+        "Memory leak: space taken, never given back",
+        "The storeroom slowly fills up"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Memory",
+          "means": "The space where a computer keeps what it is working on right now."
+        },
+        {
+          "word": "Function",
+          "means": "A small job inside a program, like “add these two numbers”."
+        },
+        {
+          "word": "Stack",
+          "means": "A tidy pile of short-term things. You add and remove only at the top."
+        },
+        {
+          "word": "Heap",
+          "means": "A large pool of memory for big things or things that must stay longer."
+        },
+        {
+          "word": "Memory leak",
+          "means": "When a program takes space and never gives it back, so memory slowly runs out."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is this the same as my phone’s storage?",
+          "a": "No. Storage keeps your photos and apps even when the phone is off. This memory is the working space a running program uses, and it is cleared when the program stops."
+        },
+        {
+          "q": "Do I have to manage the heap myself?",
+          "a": "It depends on the language. In C, the programmer asks for space and gives it back by hand. Many other languages clean up the heap for you, though the heap is still there."
+        },
+        {
+          "q": "Why not put everything in the heap?",
+          "a": "You could, but it is usually slower, because a free spot must be found each time. The stack is quick and clears itself, so it suits small, short-term things."
+        },
+        {
+          "q": "What is a stack overflow?",
+          "a": "It happens when the pile of notes grows past the space set aside for it. A common cause is a function that keeps calling itself and never stops. The program usually crashes."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Settings on your phone.",
+        "Tap into one menu, then into another menu inside it.",
+        "Press the back button or swipe back, one screen at a time."
+      ],
+      "result": "Screens usually come back in the opposite order you opened them. The last one opened closes first, like notes coming off the top of a pile."
+    },
+    {
+      "layout": "check",
+      "q": "A function makes a big list that must still exist after the function ends. Where should it go?",
+      "options": [
+        "On the stack",
+        "On the heap",
+        "Nowhere, it will vanish"
+      ],
+      "answer": 1,
+      "why": "Stack space is taken back when the function ends. Things that must stay need a place that lasts, and that is the heap."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "The stack is a quick pile of short-term notes that clears itself. The ==heap== is a big storeroom for things that are large or must stay longer."
+    }
+  ],
+  "guess": {
+    "q": "A small job in a program ends. What happens to its stack memory?",
+    "options": [
+      "It stays until the phone restarts",
+      "You must clear it by hand",
+      "It is cleared automatically"
+    ],
+    "answer": 2,
+    "why": "The stack is built to clean itself. When a job finishes, the space it used is taken back at once, with no extra work."
+  },
+  "also": "stack heap memory ram malloc overflow leak interview pointers allocation lifo recursion",
+  "art": [
+    "folder",
+    "chip"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Stack-based memory allocation",
+    "Memory management"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T14:44:15.222Z"
+}
