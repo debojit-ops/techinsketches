@@ -1,0 +1,279 @@
+{
+  "topic": "Array vs linked list",
+  "series": "vs",
+  "posted": "2026-12-19T22:35:02.044Z",
+  "title": "Array vs linked list",
+  "hook": {
+    "title": "Two lists can hold the same things and still behave very differently.",
+    "text": "One is a row of neighbours. The other is a treasure hunt. Let’s see what each is good at.",
+    "icons": [
+      {
+        "icon": "house",
+        "label": "array"
+      },
+      {
+        "icon": "pin",
+        "label": "linked list"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Memory is a street of numbered houses",
+      "text": [
+        "Your phone keeps things in **memory**. Think of memory as a very long street. Every house has a number, and each house can hold one small thing.",
+        "To store a list, such as the names of your friends, the computer must pick houses for them. How it picks is the whole difference between an array and a linked list."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "house 1"
+        },
+        {
+          "icon": "house",
+          "label": "house 2"
+        },
+        {
+          "icon": "house",
+          "label": "house 3"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "An array is a row of neighbours",
+      "connected": false,
+      "text": [
+        "An **array** puts the items in houses right next to each other, with no gaps. The first item is in one house, the second is next door, and so on.",
+        "Because they sit in order, the computer can work out where any item lives. To get the fifth item, it ==goes straight to that house.== Each item also has a position number, called an **index**."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "first"
+        },
+        {
+          "icon": "house",
+          "label": "next door"
+        },
+        {
+          "icon": "house",
+          "label": "next door"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A linked list is a treasure hunt",
+      "connected": true,
+      "text": [
+        "A **linked list** puts items in houses anywhere on the street. Each item comes with a note that says which house holds the next item. One item plus its note is called a **node**.",
+        "The computer only knows where the first node is. To reach the others, it ==follows the notes== one by one."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "first node"
+        },
+        {
+          "icon": "page",
+          "label": "note: go here"
+        },
+        {
+          "icon": "house",
+          "label": "next node"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Finding the 4th item in a linked list",
+      "steps": [
+        {
+          "title": "Start at the first node",
+          "text": "This is the only house the computer knows for sure.",
+          "icon": "house"
+        },
+        {
+          "title": "Read its note",
+          "text": "The note says where the second node lives.",
+          "icon": "page"
+        },
+        {
+          "title": "Go there and read again",
+          "text": "Repeat for the third node, then the fourth.",
+          "icon": "pin"
+        },
+        {
+          "title": "You arrive",
+          "text": "The fourth item is found, after following every note before it.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Adding an item in the middle",
+      "connected": false,
+      "text": [
+        "Say you add a new friend between the 2nd and 3rd names. In an array, everyone after that spot must shuffle one house along to make room. That can mean a lot of moving.",
+        "In a linked list, the new item can go in any free house. You only change two notes so they point to it. ==Nobody has to move.=="
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "array: all shift"
+        },
+        {
+          "icon": "page",
+          "label": "list: change notes"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "Array",
+      "b": "Linked list",
+      "rows": [
+        {
+          "name": "Jump to the 100th item",
+          "a": "Fast, go straight to it",
+          "b": "Slow, follow 100 notes"
+        },
+        {
+          "name": "Add in the middle",
+          "a": "Slower, items must shift",
+          "b": "Quick once you are at that spot"
+        },
+        {
+          "name": "Where items live",
+          "a": "Side by side",
+          "b": "Anywhere"
+        },
+        {
+          "name": "Extra memory",
+          "a": "Only the items",
+          "b": "Items plus a note for each"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Which one should you pick?",
+      "items": [
+        {
+          "title": "Pick an array to look things up",
+          "text": "If you often ask for “the item at position 500”, an array answers fast. Many everyday lists in programs are arrays or work like them."
+        },
+        {
+          "title": "Pick a linked list to keep changing",
+          "text": "If you often add or remove items in the middle, and you are already at that spot, a linked list changes only a few notes."
+        },
+        {
+          "title": "Often the choice is about habits",
+          "text": "Ask yourself: do I mostly read by position, or mostly add and remove? Your answer usually points to one of them."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Memory",
+          "means": "The place inside a computer where it keeps things while it works, like a street of numbered houses."
+        },
+        {
+          "word": "Array",
+          "means": "A list whose items sit side by side in memory, each with a position number."
+        },
+        {
+          "word": "Index",
+          "means": "The position number of an item in a list. Most programming languages start counting at 0."
+        },
+        {
+          "word": "Linked list",
+          "means": "A list where each item holds a note saying where the next item is."
+        },
+        {
+          "word": "Node",
+          "means": "One item in a linked list, together with its note to the next item."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why do programmers start counting at 0?",
+          "a": "In many languages the index says how far you step from the first house. The first item is zero steps away, so its index is 0. Some languages start at 1, but 0 is very common."
+        },
+        {
+          "q": "What if an array runs out of room?",
+          "a": "Houses next door may already be taken. Many languages then find a bigger free row and copy everything over. This is done for you, but it takes time."
+        },
+        {
+          "q": "Is a linked list always better for adding items?",
+          "a": "No. It is quick only when you are already at the right spot. Getting to that spot means following notes from the start, which can take a long time."
+        },
+        {
+          "q": "Do real programmers use linked lists?",
+          "a": "Yes, they appear in many programs and are a common interview topic. Still, arrays are often the first choice for simple lists."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open any notes app, or take a paper and pen.",
+        "Write five items in a column, one under the other, such as five fruits.",
+        "Point to the 4th item. Notice you can go straight to it by its place.",
+        "Now add a new item between the 2nd and 3rd. Look at what happens to the places after it."
+      ],
+      "result": "You can jump straight to the 4th item, like an array. After the new item goes in the middle, every item below it moves one place later, which is the shuffling an array needs."
+    },
+    {
+      "layout": "check",
+      "q": "A program holds a million items and keeps asking for the 500,000th one. Which list suits it?",
+      "options": [
+        "Array, to jump straight there",
+        "Linked list, to follow the notes",
+        "Neither can do it"
+      ],
+      "answer": 0,
+      "why": "The job is reading by position. A list that can work out an item’s house is far quicker than one that follows half a million notes."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "An array is a row of neighbours: quick to jump to any item. A linked list is a treasure hunt: easy to add items, but slow to reach one far along."
+    }
+  ],
+  "guess": {
+    "q": "Which list lets you jump straight to the 100th item?",
+    "options": [
+      "Both, equally fast",
+      "Linked list",
+      "Array"
+    ],
+    "answer": 2,
+    "why": "One kind of list keeps items side by side, so the position can be worked out. The other kind has to be followed one step at a time."
+  },
+  "also": "array linked list data structure data structures interview coding interview programming list node pointer index memory dsa",
+  "art": [
+    "house",
+    "pin"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Linked list",
+    "Array (data structure)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T22:35:02.044Z"
+}
