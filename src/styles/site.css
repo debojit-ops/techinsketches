@@ -28,6 +28,9 @@ p { text-wrap: pretty; max-width: 62ch }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px }
 button, input { font: inherit; color: inherit }
 button { cursor: pointer; background: none; border: 0; padding: 0 }
+/* Phones paint a blue box over anything tapped. A soft fade replaces it. */
+html { -webkit-tap-highlight-color: transparent }
+a:active, button:active, summary:active, label:active { opacity: .72 }
 ul, ol { list-style: none; padding: 0 }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px }
 [data-sheet='ink'] :focus-visible, [data-sheet='deep'] :focus-visible { outline-color: var(--paper) }
