@@ -1,0 +1,234 @@
+{
+  "topic": "Check if brackets are balanced",
+  "series": "interview",
+  "posted": "2026-12-19T20:34:52.159Z",
+  "title": "Check if brackets are balanced",
+  "hook": {
+    "layout": "quiz",
+    "title": "How does a computer know every bracket has its partner?",
+    "text": "With a pile of plates. Let’s see how a pile can check brackets.",
+    "code": "( [ ] )   but   ( [ ) ]"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Brackets come in pairs, like lids and boxes",
+      "connected": true,
+      "text": [
+        "A **bracket** is a mark like ( or [. One mark opens, and another closes. Each opening bracket needs its own closing partner, the way each box needs its own lid.",
+        "Brackets are **balanced** when every opener has a partner and the partners close in the right order."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "opens"
+        },
+        {
+          "icon": "lock",
+          "label": "closes"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Pairs can sit inside other pairs",
+      "text": [
+        "In ( [ ] ) the small pair [ ] sits inside the big pair ( ). The inside pair must close first, before the outside one.",
+        "So ( [ ) ] is wrong. The ) tries to close the big pair while the [ is still open."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "( [ ] )"
+        },
+        {
+          "icon": "warning",
+          "label": "( [ ) ]"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A pile of plates remembers the last opener",
+      "text": [
+        "Think of a pile of plates. You can only add a plate on top, and only take the top plate off. The last plate you added is the first one to leave.",
+        "Computers call this a **stack**. Adding a plate is a **push**. Taking the top plate off is a **pop**."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "push: add on top"
+        },
+        {
+          "icon": "page",
+          "label": "pop: take from top"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Check brackets with the pile",
+      "steps": [
+        {
+          "title": "Read one mark at a time",
+          "text": "Go from left to right. Look only at the mark in front of you.",
+          "icon": "eye"
+        },
+        {
+          "title": "Opener: put a plate on the pile",
+          "text": "For ( or [, push a plate with that mark on top.",
+          "icon": "folder"
+        },
+        {
+          "title": "Closer: look at the top plate",
+          "text": "For ) or ], the top plate must be its partner. If not, stop: not balanced.",
+          "icon": "search"
+        },
+        {
+          "title": "A match: take the plate off",
+          "text": "The pair is done. Pop the top plate and read the next mark.",
+          "icon": "gear"
+        },
+        {
+          "title": "At the end, look at the pile",
+          "text": "If no plates are left, the brackets are balanced.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "One that works, one that fails",
+      "a": "Balanced",
+      "b": "Not balanced",
+      "rows": [
+        {
+          "name": "Example",
+          "a": "( [ ] )",
+          "b": "( [ ) ]"
+        },
+        {
+          "name": "What happens at the first closer",
+          "a": "] meets [ on top. A match.",
+          "b": ") meets [ on top. No match."
+        },
+        {
+          "name": "Pile at the end",
+          "a": "Empty",
+          "b": "We stopped early at the mismatch"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Three ways brackets go wrong",
+      "items": [
+        {
+          "title": "A closer with an empty pile",
+          "text": "In ) ( the first mark is a closer, but the pile is empty. There is no partner, so it is not balanced."
+        },
+        {
+          "title": "Plates left at the end",
+          "text": "In ( ( the marks end, but plates remain. Some openers never closed, so it is not balanced."
+        },
+        {
+          "title": "The wrong kind on top",
+          "text": "In ( ] the top plate is (, but ] needs [. The kinds must match, not only the count."
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same idea in Python",
+      "text": "Here the list st is the pile. append is push and pop is pop. A closer that finds the wrong plate, or no plate, gives False. At the end, an empty pile gives True.",
+      "code": "def ok(s):\n    m = {\")\": \"(\", \"]\": \"[\"}\n    st = []\n    for c in s:\n        if c in \"([\": st.append(c)\n        elif not st or st.pop() != m[c]:\n            return False\n    return not st\nprint(ok(\"([])\"), ok(\"(]\"), ok(\"((\"))",
+      "output": "True False False"
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Bracket",
+          "means": "A mark like ( or [ that comes in pairs. One opens and one closes."
+        },
+        {
+          "word": "Balanced",
+          "means": "Every opening bracket has a partner, and they close in the right order."
+        },
+        {
+          "word": "Stack",
+          "means": "A pile where you only add and remove at the top, like plates."
+        },
+        {
+          "word": "Push",
+          "means": "To put a new item on top of the pile."
+        },
+        {
+          "word": "Pop",
+          "means": "To take the top item off the pile."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not just count the openers and closers?",
+          "a": "Counting is not enough. ( [ ) ] has two openers and two closers, but the order is wrong. The pile checks the order too."
+        },
+        {
+          "q": "Why is it called a stack?",
+          "a": "It is named after a stack of physical things, like plates. You usually work only with the top item, and the last one added is the first one removed."
+        },
+        {
+          "q": "Is this question asked in interviews?",
+          "a": "Often, yes. It is a common beginner question because it shows whether you can use a stack. The idea is the same as the one here."
+        },
+        {
+          "q": "What if the text has other letters in it?",
+          "a": "Usually you skip them and look only at brackets. The short code here handles brackets only, to keep the idea clear."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You read ( ( [ ] ) and reach the end. What does the pile hold?",
+      "options": [
+        "One ( plate, so it is not balanced",
+        "Nothing, it is balanced",
+        "One [ plate, so it is not balanced"
+      ],
+      "answer": 0,
+      "why": "The ] removes the [, and the ) removes one (. The first ( never found its closer, so it stays on the pile."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "To check brackets, ==push each opener on a pile== and pop it when its partner arrives. If the pile is empty at the end, the brackets are balanced."
+    }
+  ],
+  "guess": {
+    "q": "Which brackets are balanced?",
+    "options": [
+      "( [ ) ]",
+      "( [ ] )",
+      "( ( ]"
+    ],
+    "answer": 1,
+    "why": "Each bracket opened last must be closed first. Only the middle one closes in the right order, like a lid on its own box."
+  },
+  "also": "brackets parentheses balanced parentheses valid parentheses stack push pop interview python leetcode coding braces",
+  "art": [
+    "folder",
+    "warning"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Stack (abstract data type)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T20:34:52.159Z"
+}
