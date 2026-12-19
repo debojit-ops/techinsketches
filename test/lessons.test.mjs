@@ -99,3 +99,8 @@ test("old addresses lead to the same page on the new site", async () => {
   assert.equal(go("/techinsketches/"), "https://new.example/");
   assert.equal(go("/techinsketches"), "https://new.example/");
 });
+test("a key is found in a messy paste", async () => {
+  const { keyParts } = await import("../scripts/publish.mjs"), k = "a".repeat(20) + "_" + "b".repeat(25);
+  assert.equal(keyParts(k)[0], k);
+  assert.ok(keyParts(k.slice(0, 20) + "\n" + k.slice(20)).includes(k) && keyParts(k + "\n" + k).includes(k) && keyParts("curl -H Bearer " + k + "\nverify").includes(k));
+});
