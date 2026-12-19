@@ -1,0 +1,209 @@
+{
+  "topic": "Python puzzle: copying a nested list",
+  "series": "interview",
+  "posted": "2026-12-19T12:48:36.917Z",
+  "title": "Python puzzle: copying a nested list",
+  "hook": {
+    "layout": "quiz",
+    "title": "Why did both lists change?",
+    "text": "You copy a list and edit one number. Suddenly the original list changes too.",
+    "code": "a = [[1, 2]]\nb = a.copy()\n\nb[0].append(3)\nprint(a)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A folder inside a folder",
+      "text": [
+        "In Python, a **list** holds items in square brackets. A list can hold other lists inside it. Programmers call this a **nested list**.",
+        "Think of an office folder. A big folder holds smaller folders inside. Each inner folder holds its own papers. ==Lists work the exact same way.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "outer folder"
+        },
+        {
+          "icon": "folder",
+          "label": "inner folder"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What copy really copies",
+      "text": [
+        "When you copy a list, Python creates a new outer folder. But for inner folders, it only copies their location.",
+        "This is called a **shallow copy**. It ==only duplicates the top folder.== Both outer folders still share the inner folder inside."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "new outer folder"
+        },
+        {
+          "icon": "folder",
+          "label": "shared inner folder"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "See the surprise in action",
+      "text": "The word **append** means adding an item to the end of a list. Here we add 3 to the inner list in b. Run it to see what happens to a.",
+      "code": "a = [[1, 2]]\nb = a.copy()\n\nb[0].append(3)\nprint(a)\nprint(b)",
+      "output": "[[1, 2, 3]]\n[[1, 2, 3]]"
+    },
+    {
+      "layout": "flow",
+      "title": "Why both lists changed",
+      "steps": [
+        {
+          "title": "You create list a",
+          "text": "Python makes an outer folder. Inside sits an inner folder with 1 and 2.",
+          "icon": "folder"
+        },
+        {
+          "title": "You run a.copy()",
+          "text": "Python makes a new outer folder. It does not duplicate the folder inside.",
+          "icon": "folder"
+        },
+        {
+          "title": "Both share inner folder",
+          "text": "Both outer folders now hold a pointer to the exact same inner folder.",
+          "icon": "pin"
+        },
+        {
+          "title": "You modify list b",
+          "text": "You add 3 to that shared inner folder. Both lists show the new number.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Copying every inner folder",
+      "text": [
+        "To make a true separate copy, you must copy each inner list too. Python lets you loop through and duplicate each inner list.",
+        "This creates a **deep copy**. Now both outer folders have ==their own separate inner folders.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "original inner"
+        },
+        {
+          "icon": "folder",
+          "label": "copied inner"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Fixing the copy puzzle",
+      "text": "We copy each inner list one by one. Now changing b leaves list a completely untouched.",
+      "code": "a = [[1, 2]]\nb = [item.copy() for item in a]\n\nb[0].append(3)\nprint(a)\nprint(b)",
+      "output": "[[1, 2]]\n[[1, 2, 3]]"
+    },
+    {
+      "layout": "compare",
+      "title": "Shallow copy vs deep copy",
+      "a": "Shallow copy",
+      "b": "Deep copy",
+      "rows": [
+        {
+          "name": "Outer folder",
+          "a": "Gets a new copy",
+          "b": "Gets a new copy"
+        },
+        {
+          "name": "Inner folders",
+          "a": "Shared with original list",
+          "b": "Copied fresh into new folders"
+        },
+        {
+          "name": "Original list",
+          "a": "Changes when shared inner list edits",
+          "b": "Stays safe and unchanged"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Nested list",
+          "means": "A list that holds other lists inside it, like folders inside a folder."
+        },
+        {
+          "word": "Shallow copy",
+          "means": "A copy that duplicates the outer container but shares all inner folders inside."
+        },
+        {
+          "word": "Deep copy",
+          "means": "A complete copy that duplicates both the outer container and all inner items."
+        },
+        {
+          "word": "Append",
+          "means": "To attach or add a new item to the very end of a list."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why is shallow copy the default in Python?",
+          "a": "Copying every inner item takes extra memory and time. Python keeps the default fast so you choose when to make deep copies."
+        },
+        {
+          "q": "Does a[:] make a deep copy?",
+          "a": "No. Writing b = a[:] makes a shallow copy. It still shares any inner folders."
+        },
+        {
+          "q": "When should I worry about shallow copies?",
+          "a": "Worry when your list contains other lists, dictionaries, or objects, and you plan to edit them."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You make a full copy of each inner list using [item.copy() for item in a] and add a number to b. What happens to a?",
+      "options": [
+        "List a changes too",
+        "Python gives an error",
+        "List a stays unchanged"
+      ],
+      "answer": 2,
+      "why": "Copying each inner list creates completely independent folders, so editing b never affects a."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A ==shallow copy== duplicates only the outer list, sharing the inner lists. A ==deep copy== duplicates every inner list, keeping your data completely separate."
+    }
+  ],
+  "guess": {
+    "q": "We run b = a.copy() on [[1, 2]]. What does print(a) show after b[0].append(3)?",
+    "options": [
+      "[[1, 2]]",
+      "[[1, 2, 3]]",
+      "An error"
+    ],
+    "answer": 1,
+    "why": "The copy method duplicates the outer list only. Both lists still hold the exact same inner list."
+  },
+  "also": "python list lists nested shallow deepcopy copy clone array arrays coding interview",
+  "art": [
+    "laptop",
+    "folder"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Object copying"
+  ],
+  "writer": "gemini:gemini-3.6-flash",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T12:48:36.917Z"
+}
