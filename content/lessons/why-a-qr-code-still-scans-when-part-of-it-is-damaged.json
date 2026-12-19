@@ -1,0 +1,272 @@
+{
+  "topic": "Why a QR code still scans when part of it is damaged",
+  "series": "wonder",
+  "posted": "2026-12-19T16:35:24.447Z",
+  "title": "Why a damaged QR code still scans",
+  "hook": {
+    "title": "Scratch a QR code, spill chai on it, and it often still works.",
+    "text": "A hidden backup inside the code makes that possible. Let’s see how.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "damaged code"
+      },
+      {
+        "icon": "phone",
+        "label": "still scans"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A message can survive if you repeat it",
+      "connected": true,
+      "text": [
+        "Imagine you tell a friend your phone number over a noisy road. He may miss a digit. So you say it twice, or add a clue like “the digits add up to 40”.",
+        "That extra part carries no new news. It is only there to help if something gets lost. This is the idea behind the whole lesson."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your message"
+        },
+        {
+          "icon": "warning",
+          "label": "noise"
+        },
+        {
+          "icon": "person",
+          "label": "friend"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A QR code is a letter written in squares",
+      "connected": true,
+      "text": [
+        "A **QR code** is a square picture made of small black and white squares. Together they spell out a message, like a web address. A phone camera reads the squares, the way you read letters.",
+        "If a few squares are stained, the letter has gaps. Three big squares sit in the corners. These **position marks** show the phone where the code is and which way it faces. Damage there is hard to fix."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "QR code"
+        },
+        {
+          "icon": "eye",
+          "label": "camera reads"
+        },
+        {
+          "icon": "phone",
+          "label": "your phone"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The code carries a spare copy of clues",
+      "text": [
+        "When a QR code is made, the message is cut into small pieces. Then extra pieces, called **backup bytes**, are worked out from it by maths. They are stored in the code with the message.",
+        "The method is called **error correction**. The backup is not a plain copy. It is a set of clues that can ==rebuild missing pieces== of the message."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "message pieces"
+        },
+        {
+          "icon": "key",
+          "label": "backup clues"
+        },
+        {
+          "icon": "page",
+          "label": "both in the code"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What your phone does with a damaged code",
+      "steps": [
+        {
+          "title": "The camera sees the squares",
+          "text": "Some squares are clear. Others are stained, torn or hidden.",
+          "icon": "eye"
+        },
+        {
+          "title": "The phone spots what is unreadable",
+          "text": "It marks the pieces it cannot read with confidence.",
+          "icon": "search"
+        },
+        {
+          "title": "It uses the backup clues",
+          "text": "Maths turns the clues and the good pieces into the missing pieces.",
+          "icon": "gear"
+        },
+        {
+          "title": "The message is whole again",
+          "text": "The phone opens the web address, as if nothing was damaged.",
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Same code, different damage",
+      "a": "Spread-out damage",
+      "b": "Damage in a key spot",
+      "rows": [
+        {
+          "name": "What is lost",
+          "a": "A few pieces here and there",
+          "b": "The big corner squares or other key parts"
+        },
+        {
+          "name": "Backup clues left",
+          "a": "Usually enough",
+          "b": "May not help at all"
+        },
+        {
+          "name": "Does it scan?",
+          "a": "Often yes",
+          "b": "Often no"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Backup has a limit, and a logo uses it",
+      "connected": true,
+      "text": [
+        "A code is made at one of four **error correction levels**: L, M, Q and H. They can often lose about 7%, 15%, 25% and 30% of their pieces. H is the strongest, and L the weakest.",
+        "Some codes put a logo in the middle, often at level H. The phone treats the logo as damage and rebuilds under it. That ==spends the backup== early, so real scratches are tolerated less."
+      ],
+      "icons": [
+        {
+          "icon": "battery",
+          "label": "full backup"
+        },
+        {
+          "icon": "battery-low",
+          "label": "logo uses some"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Caring for a QR code",
+      "good_title": "Good idea",
+      "good": [
+        "Print it large and clear",
+        "Keep logos small if you add one",
+        "Test it with a phone first"
+      ],
+      "bad_title": "Avoid",
+      "bad": [
+        "Covering the three big corner squares",
+        "Trusting it because it scans",
+        "Folding it across the middle"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "QR code",
+          "means": "A square picture of black and white squares that a camera can read, often holding a web address."
+        },
+        {
+          "word": "Position marks",
+          "means": "The three big squares in the corners of a QR code. They help the phone find the code and see which way it faces."
+        },
+        {
+          "word": "Error correction",
+          "means": "Extra information stored with a message so mistakes or missing pieces can be fixed."
+        },
+        {
+          "word": "Backup bytes",
+          "means": "Extra pieces worked out from the message. They help rebuild what is lost. Their technical name is error correction codewords."
+        },
+        {
+          "word": "Error correction level",
+          "means": "How much backup a QR code carries. There are four: L, M, Q and H. H has the most and can lose about 30%."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can I cover half of a QR code and still scan it?",
+          "a": "No. Even the strongest level, H, can often lose only up to about 30% of its pieces. That is the best case, and it depends on where the damage is."
+        },
+        {
+          "q": "Why do some QR codes have a logo in the middle?",
+          "a": "The logo sits where the backup can rebuild the hidden squares. It looks nice, but it uses up part of the code’s backup."
+        },
+        {
+          "q": "Does a working scan mean the code is safe?",
+          "a": "No. Scanning only means the phone could read it. The web address inside could still lead to a fake site, so look at the address before you open it."
+        },
+        {
+          "q": "Is this idea used only in QR codes?",
+          "a": "No. A similar backup method, called Reed–Solomon, is also used in other square barcodes and in CDs and DVDs, so small scratches rarely stop them."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Find a QR code on a bill, poster or screen.",
+        "Open your phone camera and scan it normally.",
+        "Now cover a small patch of the code with your finger, away from the three big corner squares.",
+        "Scan again."
+      ],
+      "result": "A small covered patch may still scan, because of the backup clues. Results can differ by code and phone."
+    },
+    {
+      "layout": "check",
+      "q": "Two QR codes lose the same amount. One scans, one does not. What may explain it?",
+      "options": [
+        "The damage hit key parts of one code",
+        "The phone chose one at random",
+        "One code had no squares"
+      ],
+      "answer": 0,
+      "why": "Backup helps most when the loss is spread out. Damage to key parts, like the big corner squares, can stop a scan even if little is lost."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A QR code carries ==backup clues== along with its message. The phone uses them to rebuild missing squares, up to a limit."
+    }
+  ],
+  "guess": {
+    "q": "A QR code has a stain on it. Why can it still scan?",
+    "options": [
+      "The camera guesses randomly",
+      "It carries extra backup information",
+      "The phone fetches a clean copy"
+    ],
+    "answer": 1,
+    "why": "The code stores extra backup information along with the message. The scanner uses it to rebuild what the stain covers."
+  },
+  "also": "qr qrcode scan barcode scanner camera paytm phonepe gpay upi errorcorrection logo damaged",
+  "art": [
+    "page",
+    "eye"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "QR code",
+    "Reed–Solomon error correction"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-19T16:35:24.447Z"
+}
