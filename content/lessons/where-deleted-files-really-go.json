@@ -1,0 +1,278 @@
+{
+  "topic": "Where deleted files really go",
+  "series": "wonder",
+  "posted": "2026-12-20T02:34:48.090Z",
+  "title": "Where deleted files really go",
+  "hook": {
+    "title": "You delete a photo. Is it really gone?",
+    "text": "Often it isn’t, at least not right away. Let’s see why.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "deleted photo"
+      },
+      {
+        "icon": "search",
+        "label": "still there?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Your phone keeps files like a notebook",
+      "connected": false,
+      "text": [
+        "Everything you save is written somewhere in the phone’s **storage**. That is the part that remembers things even when the phone is off. Think of it as a big notebook.",
+        "At the front is an **index**. It is a simple list that tells the phone which page holds which file. The phone reads it to find your photo."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "index"
+        },
+        {
+          "icon": "page",
+          "label": "pages"
+        },
+        {
+          "icon": "phone",
+          "label": "your phone"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Deleting crosses out the index line",
+      "connected": true,
+      "text": [
+        "When you delete a file, the phone usually crosses out its line in the index. It now thinks those pages are empty and free to use.",
+        "But it often doesn’t rub out the writing. ==The pages still hold your photo== until new data is written on top. This is called **overwriting**."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "line crossed out"
+        },
+        {
+          "icon": "page",
+          "label": "writing still there"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one deleted photo",
+      "steps": [
+        {
+          "title": "You tap delete",
+          "text": "You ask the phone to get rid of the photo.",
+          "icon": "phone"
+        },
+        {
+          "title": "The index line is crossed out",
+          "text": "The phone no longer knows where the photo is.",
+          "icon": "folder"
+        },
+        {
+          "title": "The pages are marked as free",
+          "text": "The photo’s data usually stays there for now.",
+          "icon": "page"
+        },
+        {
+          "title": "New files arrive",
+          "text": "Later, a new photo or app may be written on those pages.",
+          "icon": "database"
+        },
+        {
+          "title": "The old data is overwritten",
+          "text": "New data is written over the old, so the old photo is damaged or gone.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why recovery apps can work",
+      "connected": true,
+      "text": [
+        "A **recovery** program looks through the pages for writing that no index line points to. If the old data is still there, it can often bring the file back.",
+        "It is a race. The longer you keep using the phone, the more ==new writing covers the old== pages."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "recovery app"
+        },
+        {
+          "icon": "page",
+          "label": "old data"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Deleted is not the same as overwritten",
+      "a": "Only deleted",
+      "b": "Overwritten",
+      "rows": [
+        {
+          "name": "The index line",
+          "a": "Crossed out",
+          "b": "Crossed out"
+        },
+        {
+          "name": "The old data",
+          "a": "Often still on the pages",
+          "b": "Covered by new data"
+        },
+        {
+          "name": "Can it be recovered?",
+          "a": "Often, with the right tool",
+          "b": "Usually not, or only in pieces"
+        },
+        {
+          "name": "What decides it",
+          "a": "Nothing new written yet",
+          "b": "New files used the space"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why this matters when you sell a device",
+      "connected": true,
+      "text": [
+        "In 2003, two researchers bought 158 used hard drives. Only 12 had been properly cleaned. Many still held deleted files, including more than 5,000 credit card numbers.",
+        "That was an old kind of drive. But the lesson holds: ==deleting is not erasing==. A buyer with a recovery tool might find what you left."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "old phone"
+        },
+        {
+          "icon": "person",
+          "label": "new owner"
+        },
+        {
+          "icon": "eye",
+          "label": "can look"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Before you sell or give away a device",
+      "good_title": "Do this",
+      "good": [
+        "Back up what you want to keep",
+        "Use a full-wipe reset if your phone has one",
+        "Sign out of your accounts first"
+      ],
+      "bad_title": "Don’t rely on this",
+      "bad": [
+        "Deleting files one by one",
+        "Thinking an empty-looking gallery means clean",
+        "Handing it over without any reset"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Storage",
+          "means": "The part of a phone or computer that keeps your files, even when it is switched off."
+        },
+        {
+          "word": "Index",
+          "means": "A list at the front that says where each file is kept, like a contents page."
+        },
+        {
+          "word": "Overwrite",
+          "means": "To write new data on top of old data, so the old data is lost."
+        },
+        {
+          "word": "Recovery",
+          "means": "Getting back a file that seemed lost, using a special program."
+        },
+        {
+          "word": "Erase",
+          "means": "To remove a file’s data for real, not only the note about where it is."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does emptying the trash or bin erase the file for good?",
+          "a": "Not always. It usually removes the file from view and frees its space. The data itself may stay on the storage until new data is written over it."
+        },
+        {
+          "q": "Can I get back a file I deleted by mistake?",
+          "a": "Sometimes. Check the trash or bin first, then any backup. A recovery program may help, but stop using the device, because new files can overwrite the old one."
+        },
+        {
+          "q": "Is a factory reset enough before selling my phone?",
+          "a": "On many modern phones it is a good step, especially if yours offers a full-wipe option. What is available differs between devices, so check your phone maker’s advice. If the data is very sensitive, ask an expert."
+        },
+        {
+          "q": "Do cloud files disappear when I delete them from my phone?",
+          "a": "Not necessarily. If a photo is backed up online, deleting it on the phone may or may not remove the online copy. It depends on the app and its settings."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your photos or gallery app.",
+        "Look for a folder named Trash, Bin or Recently Deleted.",
+        "Open it if you find one, but don’t delete anything."
+      ],
+      "result": "Many apps keep deleted photos there for a while before removing them. That is a first safety net, and it is separate from the hidden data on storage."
+    },
+    {
+      "layout": "check",
+      "q": "You delete a file, then save many new videos. What happens to the old file?",
+      "options": [
+        "It is surely still recoverable",
+        "It may get overwritten and be lost",
+        "It moves to the index"
+      ],
+      "answer": 1,
+      "why": "New videos can use the pages the old file sat on. Once written over, the old data is damaged or gone."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Deleting usually ==crosses out the index line==, not the writing on the page. The data is truly gone only when new data covers it, or when it is properly erased."
+    }
+  ],
+  "guess": {
+    "q": "You delete a photo. What does your phone usually do first?",
+    "options": [
+      "Wipes the photo’s data at once",
+      "Forgets where the photo is",
+      "Sends it to the cloud"
+    ],
+    "answer": 1,
+    "why": "Wiping takes work. It is quicker to forget where the file is and reuse the space later."
+  },
+  "also": "delete deleted recover recovery trash bin recycle recyclebin undelete photos gallery factory reset erase privacy storage restore",
+  "art": [
+    "page",
+    "search"
+  ],
+  "path": "Stay safe online",
+  "sources": [
+    "File deletion",
+    "Data recovery"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T02:34:48.090Z"
+}
