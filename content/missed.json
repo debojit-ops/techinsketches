@@ -2,5 +2,9 @@
   "why-websites-ask-about-cookies": {
     "tries": 1,
     "why": "failed the fact check: Suggests that rejecting cookies does not stop any cookies, which is misleading; rejecting typically blocks non-essential cookies while necessary ones may still be set."
+  },
+  "where-deleted-files-really-go": {
+    "tries": 1,
+    "why": "failed the fact check: Potentially misleading about the effectiveness of secure erase on SSDs and flash‑based devices"
   }
 }

@@ -1,0 +1,264 @@
+{
+  "topic": "How video streaming changes quality when your internet slows",
+  "series": "how",
+  "posted": "2026-12-20T00:35:44.591Z",
+  "title": "Why video gets blurry when internet slows",
+  "hook": {
+    "title": "Your video went blurry for a moment, then got sharp again. Why?",
+    "text": "Your phone didn’t break. It made a clever choice. Let’s see how.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your video"
+      },
+      {
+        "icon": "wifi",
+        "label": "slow internet"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A video arrives like lunch boxes",
+      "connected": true,
+      "text": [
+        "A video doesn’t come to your phone in one go. A **server**, a computer that answers other computers, cuts it into short pieces. Think of a kitchen sending lunch boxes, one after another.",
+        "Your phone opens each box and plays it. While you eat one, the next box is already on its way."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "kitchen"
+        },
+        {
+          "icon": "folder",
+          "label": "lunch boxes"
+        },
+        {
+          "icon": "phone",
+          "label": "you"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A sharper picture needs a bigger box",
+      "text": [
+        "The kitchen cooks each piece in several sizes. A sharp picture holds more information, so its box is big. A blurry picture holds less, so its box is small.",
+        "The amount of information for each second of video is called the **bitrate**. Higher bitrate usually means a sharper picture."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "big box: sharp"
+        },
+        {
+          "icon": "folder",
+          "label": "small box: blurry"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your phone keeps a few boxes on the table",
+      "text": [
+        "Your phone doesn’t play a box the moment it arrives. It keeps a few waiting, like boxes on your table. This stock is called the **buffer**.",
+        "As long as there are boxes on the table, ==the video keeps playing== even if the road gets slow for a moment."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "a few seconds ahead"
+        },
+        {
+          "icon": "phone",
+          "label": "table"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when the road gets slow",
+      "steps": [
+        {
+          "title": "The app times each box",
+          "text": "It watches how fast the last piece arrived.",
+          "icon": "clock"
+        },
+        {
+          "title": "It sees the road is slow",
+          "text": "Big boxes now take too long. The table would soon be empty.",
+          "icon": "wifi"
+        },
+        {
+          "title": "It asks for a smaller box",
+          "text": "The server sends the next piece in a lighter, blurrier version.",
+          "icon": "server"
+        },
+        {
+          "title": "The video keeps playing",
+          "text": "When the road clears, the app asks for bigger boxes again.",
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Fast road, slow road",
+      "a": "Fast internet",
+      "b": "Slow internet",
+      "rows": [
+        {
+          "name": "Box size the app asks for",
+          "a": "Usually big",
+          "b": "Usually small"
+        },
+        {
+          "name": "Picture",
+          "a": "Sharp",
+          "b": "Often blurry"
+        },
+        {
+          "name": "Boxes on the table",
+          "a": "Enough, so no waiting",
+          "b": "Kept from running out"
+        },
+        {
+          "name": "Who decides",
+          "a": "The app, on its own",
+          "b": "The app, on its own"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Why not always send the biggest box?",
+      "items": [
+        {
+          "title": "The road may be slow",
+          "text": "A big box on a slow road arrives late. The table empties and you see the spinning circle."
+        },
+        {
+          "title": "Your screen may be small",
+          "text": "A small phone screen can’t show every tiny detail. A lighter version can look nearly as good there."
+        },
+        {
+          "title": "Your data pack is limited",
+          "text": "Big boxes use more of your mobile data. Smaller boxes let your pack last longer."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Getting a smoother video",
+      "good_title": "Helps",
+      "good": [
+        "Leave the quality on Auto",
+        "Sit closer to your Wi‑Fi router",
+        "Choose a lower quality to save data"
+      ],
+      "bad_title": "Often doesn’t help",
+      "bad": [
+        "Forcing the highest quality on a weak signal",
+        "Restarting the video again and again"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Streaming",
+          "means": "Watching a video while it is still arriving, instead of waiting for all of it."
+        },
+        {
+          "word": "Bitrate",
+          "means": "How much information is sent for each second of video. More means a sharper picture."
+        },
+        {
+          "word": "Buffer",
+          "means": "The few seconds of video your phone keeps ready, like boxes waiting on your table."
+        },
+        {
+          "word": "Server",
+          "means": "A computer whose job is to answer other computers."
+        },
+        {
+          "word": "Adaptive streaming",
+          "means": "When the app changes video quality by itself to match your internet speed."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does the video sometimes still stop and spin?",
+          "a": "The internet may have become so slow that even the smallest boxes arrive late. Then the table runs empty and the video must wait."
+        },
+        {
+          "q": "Why is the start often blurry?",
+          "a": "The app doesn’t know your speed yet. Many apps start with a lighter version, check how fast it arrives, then move up."
+        },
+        {
+          "q": "Is it my phone or my internet?",
+          "a": "Usually it’s the internet. The app mostly looks at how fast boxes arrive. Your device type can matter too, such as phone or TV."
+        },
+        {
+          "q": "Do all video apps do this?",
+          "a": "Many big streaming services do, and have for years. Details differ between apps, and some let you choose a fixed quality."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a video app you already use and start any video.",
+        "Tap the screen, then look for a settings or gear button.",
+        "Open the quality choices and look at the list."
+      ],
+      "result": "You will often see an Auto choice and a list of fixed qualities. Auto is the app choosing the box size for you."
+    },
+    {
+      "layout": "check",
+      "q": "A video is sharp, then goes blurry for a few seconds, then sharp again. What most likely happened?",
+      "options": [
+        "The video file was broken",
+        "The app changed box size as the speed changed",
+        "The phone deleted the video"
+      ],
+      "answer": 1,
+      "why": "The app watches your speed and asks for smaller or bigger pieces. The video itself is fine."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Video comes in small pieces, and the app can ask for ==bigger or smaller== ones. When your internet slows, it picks smaller, blurrier pieces so the video keeps playing."
+    }
+  ],
+  "guess": {
+    "q": "Your internet slows down in the middle of a video. What does the app often do?",
+    "options": [
+      "Stops until the internet is fast",
+      "Downloads the whole video first",
+      "Asks for a smaller, blurrier version"
+    ],
+    "answer": 2,
+    "why": "Most big video apps switch to a lighter version so the video keeps playing. When the internet improves, they switch back."
+  },
+  "also": "youtube netflix hotstar prime video buffering lag slow internet video quality resolution hd streaming bitrate blurry spinning circle",
+  "art": [
+    "wifi",
+    "phone"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "Adaptive bitrate streaming"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T00:35:44.591Z"
+}
