@@ -1,0 +1,281 @@
+{
+  "topic": "Compiler vs interpreter",
+  "series": "vs",
+  "posted": "2026-12-20T10:35:49.113Z",
+  "title": "Compiler vs interpreter",
+  "hook": {
+    "title": "A computer can't read the code people write. So who translates it?",
+    "text": "Two kinds of translators exist. They work in very different ways.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "code you write"
+      },
+      {
+        "icon": "chip",
+        "label": "what it runs"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A cook who knows only one language",
+      "connected": true,
+      "text": [
+        "Imagine a cook who understands only one language. You hand over a recipe written in another language. The cook is stuck until someone translates it.",
+        "A computer is that cook. It follows instructions very well, but only in its own language."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "recipe"
+        },
+        {
+          "icon": "person",
+          "label": "translator"
+        },
+        {
+          "icon": "chip",
+          "label": "cook (computer)"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "People write one way, chips read another",
+      "connected": true,
+      "text": [
+        "People write instructions in a **programming language**, which is close to English. What they write is called **source code**.",
+        "A computer's chip understands only **machine code**, a long list of tiny number instructions. So ==source code must be translated== first."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "source code"
+        },
+        {
+          "icon": "chip",
+          "label": "machine code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A compiler translates the whole recipe first",
+      "connected": true,
+      "text": [
+        "A **compiler** is a program that translates all your source code into machine code before anything runs. Think of a translator who rewrites the entire recipe book.",
+        "You then hand the finished book to the cook. The cook ==never needs the translator again== and can start cooking at once."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "whole book"
+        },
+        {
+          "icon": "gear",
+          "label": "compiler"
+        },
+        {
+          "icon": "folder",
+          "label": "finished program"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "An interpreter translates as you go",
+      "connected": true,
+      "text": [
+        "An **interpreter** is a program that carries out your code itself, without making a finished machine-code book first. It is like a translator standing next to the cook.",
+        "Many interpreters first turn the code into a simpler middle form, then ==carry that out step by step==. The translator stays in the kitchen every time."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "interpreter"
+        },
+        {
+          "icon": "chat",
+          "label": "step by step"
+        },
+        {
+          "icon": "chip",
+          "label": "computer"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "How they differ day to day",
+      "a": "Compiler",
+      "b": "Interpreter",
+      "rows": [
+        {
+          "name": "When is it translated?",
+          "a": "All at once, before running",
+          "b": "Step by step, while running"
+        },
+        {
+          "name": "Speed when running",
+          "a": "Usually faster",
+          "b": "Often a little slower"
+        },
+        {
+          "name": "Trying a small change",
+          "a": "Translate the whole book again",
+          "b": "Change a line and run it"
+        },
+        {
+          "name": "Mistakes in the code",
+          "a": "Many caught before it runs; some still appear later",
+          "b": "Often found when that line is reached"
+        },
+        {
+          "name": "What you give to users",
+          "a": "The finished program",
+          "b": "The code plus an interpreter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many languages use a mix of both",
+      "connected": true,
+      "text": [
+        "The two ideas are not strict opposites. Some systems first translate code into a middle form called **bytecode**, a simpler list of steps that is not yet machine code.",
+        "Then another program runs that bytecode. Java and .NET often work this way, and some translate busy parts into machine code while running."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "source code"
+        },
+        {
+          "icon": "folder",
+          "label": "bytecode"
+        },
+        {
+          "icon": "chip",
+          "label": "runs"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Which one fits which job?",
+      "items": [
+        {
+          "title": "Compiler: when speed matters",
+          "text": "Programs that must run fast, or that you hand to many people as a finished file, often use a compiler."
+        },
+        {
+          "title": "Interpreter: when you try ideas",
+          "text": "Learning, small scripts and quick tests suit an interpreter. You change a line and see the result straight away."
+        },
+        {
+          "title": "It is not about the language",
+          "text": "In theory, any language can use either one. In practice, most languages are used mainly with one."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Source code",
+          "means": "The instructions a person writes in a programming language, before they are translated."
+        },
+        {
+          "word": "Machine code",
+          "means": "The tiny number instructions a computer chip can follow directly."
+        },
+        {
+          "word": "Compiler",
+          "means": "A program that translates all your code into machine code before it runs."
+        },
+        {
+          "word": "Interpreter",
+          "means": "A program that carries out your code itself, often by running a simpler middle form step by step."
+        },
+        {
+          "word": "Bytecode",
+          "means": "A simpler middle form of code, not yet machine code, made to be run by another program."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is a compiler better than an interpreter?",
+          "a": "Neither is better in every case. A compiler often gives faster programs. An interpreter is often easier for learning and quick changes. People choose by the job."
+        },
+        {
+          "q": "Which one does Python use?",
+          "a": "Python is usually run with an interpreter. It often turns your code into bytecode first, the simpler middle form explained in this lesson, then runs that. So the line between the two is a bit blurry."
+        },
+        {
+          "q": "Do I need to know this to write code?",
+          "a": "Not on day one. But it explains why some programs arrive as ready-to-run files and others need extra software to run. It also comes up in interviews."
+        },
+        {
+          "q": "Can the same language be compiled and interpreted?",
+          "a": "Yes, in theory any language can. Some even have both kinds of tools. In practice, most languages are mainly used with one of them."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Remember that a translator means a compiler or an interpreter, the program that turns code into something a chip can follow.",
+        "Open any app on your phone or computer.",
+        "Notice that it starts as a finished program, and you did not set up any translator yourself."
+      ],
+      "result": "The app just opens. Its code was either translated ahead of time or is run by software already on your device, so you rarely notice the translator."
+    },
+    {
+      "layout": "check",
+      "q": "A friend sends you a finished app file that runs on its own, without extra software. What was probably used?",
+      "options": [
+        "An interpreter on your phone",
+        "A compiler before it was sent",
+        "Neither, it needed no translating"
+      ],
+      "answer": 1,
+      "why": "A finished file that runs by itself was most likely translated ahead of time. The translating work was done before it reached you."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A **compiler** translates the whole book first, then the cook works alone. An **interpreter** stays beside the cook and carries out the code, often through a simpler middle form. Many systems mix both."
+    }
+  ],
+  "guess": {
+    "q": "Once a program is running, which one is usually faster?",
+    "options": [
+      "Translated all at once, before",
+      "Translated line by line, while running",
+      "Both are always equal"
+    ],
+    "answer": 0,
+    "why": "When translating is done before, the computer only has to run. Translating while running adds work, so it is usually slower. Some modern tricks can narrow that gap."
+  },
+  "also": "compiler interpreter compile interpret source code machine code bytecode python java programming translate interview jit",
+  "art": [
+    "gear",
+    "chip"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Interpreter (computing)",
+    "Compiler"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T10:35:49.113Z"
+}
