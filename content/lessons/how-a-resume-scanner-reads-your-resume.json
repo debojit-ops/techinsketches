@@ -1,0 +1,265 @@
+{
+  "topic": "How a resume scanner reads your resume",
+  "series": "career",
+  "posted": "2026-12-20T06:32:44.199Z",
+  "title": "How a resume scanner reads your resume",
+  "hook": {
+    "title": "Your resume may be read by a machine before any person sees it.",
+    "text": "Let’s see what the machine looks for, so your resume is easy to read.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "your resume"
+      },
+      {
+        "icon": "robot",
+        "label": "the scanner"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of a hiring desk with a big pile",
+      "connected": true,
+      "text": [
+        "Imagine a small office with a huge pile of letters for one job. One person can’t read every letter slowly. So they need a helper to sort the pile.",
+        "Companies often have the same problem with resumes. A **resume** is a one or two page paper that shows your education, skills and projects."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "pile of resumes"
+        },
+        {
+          "icon": "person",
+          "label": "recruiter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The sorting helper is software",
+      "connected": true,
+      "text": [
+        "Many companies use an **applicant tracking system**, often called an ATS. It is software that collects resumes, stores them and helps recruiters search them.",
+        "It works like a clerk with filing cabinets. The clerk ==reads your paper, copies the details== into labelled boxes, and files it. This is called **parsing**. How much the clerk does varies by company."
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "the clerk"
+        },
+        {
+          "icon": "database",
+          "label": "filing boxes"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens after you apply",
+      "steps": [
+        {
+          "title": "You upload your resume",
+          "text": "You send a file, often a PDF or a Word file, through the company’s website.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The software reads the text",
+          "text": "This is the parsing step. It pulls out words like your name, college and skills.",
+          "icon": "robot"
+        },
+        {
+          "title": "Details go into boxes",
+          "text": "Your college goes in the education box. Your skills go in the skills box.",
+          "icon": "database"
+        },
+        {
+          "title": "A recruiter searches",
+          "text": "They may type a skill, like “Python”, and look at the resumes that match.",
+          "icon": "search"
+        },
+        {
+          "title": "A person decides",
+          "text": "Often a person reads the resumes that look relevant. It varies by company.",
+          "icon": "person"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The clerk can only read what it can copy",
+      "text": [
+        "If your resume is a picture, or the text sits in odd boxes and fancy columns, the clerk may copy it wrongly. Your skills could land in the wrong box, or nowhere.",
+        "So a plain, clear layout is safer. Use normal headings like Education, Skills and Projects. Use one common font and simple bullet points."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "plain layout"
+        },
+        {
+          "icon": "warning",
+          "label": "fancy layout"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Use the same words as the job post",
+      "connected": true,
+      "text": [
+        "A recruiter types words into the search. If the job post says “Python” and “SQL”, and you really know them, write those exact words.",
+        "Don’t add a skill you don’t have. Only ==match the words== for things you have really done. An interviewer will ask about them."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "recruiter types"
+        },
+        {
+          "icon": "page",
+          "label": "your words"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A weak line and a stronger line",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Project line",
+          "a": "Did a college project on websites",
+          "b": "Built a quiz website with HTML, CSS and JavaScript"
+        },
+        {
+          "name": "What it shows",
+          "a": "Little detail to search or judge",
+          "b": "Names the skills and the work you did"
+        },
+        {
+          "name": "Skills section",
+          "a": "Good at computers",
+          "b": "Python, SQL, Git, HTML"
+        },
+        {
+          "name": "Result",
+          "a": "Hard to match to a job",
+          "b": "Easy to find and easy to talk about"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "A small checklist",
+      "good_title": "Do",
+      "good": [
+        "Use headings like Skills and Projects",
+        "Use the format the job post asks for",
+        "Read the job post and match true skills"
+      ],
+      "bad_title": "Don’t",
+      "bad": [
+        "Put your skills inside a picture",
+        "Copy a sample resume word for word",
+        "Claim a skill you can’t explain"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Resume",
+          "means": "A short paper about you: your studies, skills and projects, made for a job application."
+        },
+        {
+          "word": "ATS",
+          "means": "Applicant tracking system. Software that collects, stores and searches job applications."
+        },
+        {
+          "word": "Parsing",
+          "means": "Reading a file and copying its details into the right boxes."
+        },
+        {
+          "word": "Keyword",
+          "means": "An important word a recruiter might search for, like Python."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does the scanner reject my resume?",
+          "a": "It varies by company. Often it only sorts and stores resumes, and a person decides. Some companies do set filters, so a clear resume that matches the job helps."
+        },
+        {
+          "q": "Should I add hidden white words to trick it?",
+          "a": "No. It is dishonest, and a recruiter may spot it. Write true, clear words that a real person will also enjoy reading."
+        },
+        {
+          "q": "Is a PDF or a Word file better?",
+          "a": "Many systems read both Word (DOCX) files and text-based PDF files. Use the format the job post asks for. If it names none, either a Word file or a text-based PDF is a fair choice. A PDF made from a picture can’t be read."
+        },
+        {
+          "q": "Can I use an AI tool to write my resume?",
+          "a": "You can use it for ideas, but check every line and make it yours. AI text often sounds the same as everyone else’s, and you must be able to explain every claim."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Find your saved resume file, for example in the Downloads folder, and tap or double-click it to open.",
+        "Try to select a few words of text with your finger or mouse.",
+        "Copy them and paste them into a notes app."
+      ],
+      "result": "If the words paste neatly, a scanner can likely read them too. If nothing pastes, your resume may be a picture."
+    },
+    {
+      "layout": "check",
+      "q": "A job post asks for SQL. You have never used it. What is the best move?",
+      "options": [
+        "Add SQL to your skills",
+        "Hide SQL in white text",
+        "Learn it, build something, then add it"
+      ],
+      "answer": 2,
+      "why": "Matching words only works when they are true. Learning it and building a small project gives you something honest to write and talk about."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A resume scanner is like a clerk who copies your paper into boxes. Keep the layout plain, use true words from the job post, and be ready to explain every line."
+    }
+  ],
+  "guess": {
+    "q": "A company gets hundreds of resumes. What does a resume scanner do first?",
+    "options": [
+      "Picks the best person",
+      "Reads and sorts the text",
+      "Calls each student"
+    ],
+    "answer": 1,
+    "why": "A scanner first pulls the words out of your resume and files them in tidy boxes. People then search and decide."
+  },
+  "also": "ats resume cv resumescanner keywords job fresher interview naukri linkedin shortlist applicanttracking",
+  "art": [
+    "page",
+    "robot"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Applicant tracking system",
+    "Résumé"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T06:32:44.199Z"
+}
