@@ -1,0 +1,260 @@
+{
+  "topic": "How to describe a college project on a resume",
+  "series": "career",
+  "posted": "2026-12-20T07:34:42.927Z",
+  "title": "How to describe a college project on a resume",
+  "hook": {
+    "title": "Two students build the same project. One gets a call, one doesn't.",
+    "text": "Often the difference is how the project is written down. Let’s learn how.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "your resume"
+      },
+      {
+        "icon": "eye",
+        "label": "the reader"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A resume is a shop window",
+      "connected": true,
+      "text": [
+        "A **resume** is a one or two page paper that shows your skills and what you have done. A **recruiter** is the person at a company who reads resumes and decides who to call for a talk.",
+        "Think of a shop window. People walk past quickly. If they can’t see what is inside, they move on. Each line should show one thing clearly."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your resume"
+        },
+        {
+          "icon": "person",
+          "label": "recruiter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A project is your proof",
+      "text": [
+        "If you have no job yet, a **project** is your proof. It is something you built, with a start and an end, like a small app or a website.",
+        "A recruiter often can’t see your work. So your words in the window must say what you built, how, and what you did. Class projects count."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "what you built"
+        },
+        {
+          "icon": "bulb",
+          "label": "your idea"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A weak line and a stronger one",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "What it says",
+          "a": "Made a website for college project",
+          "b": "Built a website where students book library seats"
+        },
+        {
+          "name": "Tools",
+          "a": "Used HTML, CSS, JavaScript, Python",
+          "b": "Used Python and a database to save the bookings"
+        },
+        {
+          "name": "Your part",
+          "a": "Worked in a team",
+          "b": "I wrote the booking page and the database"
+        },
+        {
+          "name": "Result",
+          "a": "Got good marks",
+          "b": "Tested with 10 classmates and fixed 4 errors"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Write one project in four steps",
+      "steps": [
+        {
+          "title": "Say what it is",
+          "text": "One short line: what you built and who it is for.",
+          "icon": "page"
+        },
+        {
+          "title": "Name the tools you used",
+          "text": "List only tools you really used and could explain.",
+          "icon": "gear"
+        },
+        {
+          "title": "Say your own part",
+          "text": "Use “I” for your work. Say “team of 4” if it was a group.",
+          "icon": "person"
+        },
+        {
+          "title": "Add something you can check",
+          "text": "A real result, such as people who tried it. Skip it if you have none.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Small things that help",
+      "items": [
+        {
+          "title": "Begin with an action word",
+          "text": "An **action word** is a word that says what you did, like built, designed, tested or fixed. Start each project line with one."
+        },
+        {
+          "title": "Add a link only if it works",
+          "text": "If your code is online, put the address on the resume. Open it first to check it loads."
+        },
+        {
+          "title": "Keep numbers true",
+          "text": "Use a number only if you counted it. Never make one up. You may be asked how you got it."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Honest and clear",
+      "good_title": "Do",
+      "good": [
+        "Write what you personally did",
+        "Keep to 2 or 3 lines per project",
+        "Be ready to explain every word"
+      ],
+      "bad_title": "Don’t",
+      "bad": [
+        "Claim a tool you never used",
+        "Hide that it was a team project",
+        "Pile on big words to look smart"
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Say it out loud too",
+      "connected": true,
+      "text": [
+        "In an interview, which is a talk where a company asks you questions, someone will often say, “Tell me about this project.” Your resume lines are a good outline.",
+        "Try this shape: what it is, what you did, one thing you learned. For example: “It’s a seat booking site. I built the booking page. I learned how a database saves data.”"
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your answer"
+        },
+        {
+          "icon": "bulb",
+          "label": "what you learned"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Resume",
+          "means": "A one or two page paper that shows who you are, what you know and what you have done."
+        },
+        {
+          "word": "Recruiter",
+          "means": "A person at a company who reads resumes and picks who to talk to."
+        },
+        {
+          "word": "Project",
+          "means": "Something you build with a start and an end, like a small app or website."
+        },
+        {
+          "word": "Action word",
+          "means": "A word like built, fixed or tested that says what you did."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "My project was only for marks. Does it still count?",
+          "a": "Yes. Many fresh graduates have mostly college projects, and recruiters know that. Say honestly that it was a college project and what you did."
+        },
+        {
+          "q": "What if I did it in a group?",
+          "a": "Say so, for example “team of 4”. Then say your own part. Interviewers often ask who did what, so write only what is true."
+        },
+        {
+          "q": "How many projects should I list?",
+          "a": "It varies, but two or three good ones usually read better than seven thin ones. Pick those you can explain well."
+        },
+        {
+          "q": "I have no numbers. What do I write?",
+          "a": "Leave numbers out. A clear line about what you built and did is better than a made-up number. Only add a number you really counted."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your resume, or a notes app if you have none yet.",
+        "Pick one project and write one line: what you built and for whom.",
+        "Add a second line starting with “I”, saying your own part.",
+        "Read both lines aloud as if telling a friend."
+      ],
+      "result": "If you can say both lines easily and every word is true, they are ready for your resume."
+    },
+    {
+      "layout": "check",
+      "q": "Your team of 4 built an app, and you wrote only the login page. What is the best line?",
+      "options": [
+        "Built a complete app alone",
+        "In a team of 4, I built the login page of an app",
+        "Worked on an app with my team"
+      ],
+      "answer": 1,
+      "why": "It is true and specific. It tells the reader your exact part, and you can explain it in an interview."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Treat your resume as a shop window. For each project, say what you built, what you did and what you used, and keep it all true."
+    }
+  ],
+  "guess": {
+    "q": "A company person reads your project line. What helps most?",
+    "options": [
+      "What you built and did",
+      "A long list of tools",
+      "Big words like “innovative”"
+    ],
+    "answer": 0,
+    "why": "A reader wants to picture you at work. Saying what you built, and what you did yourself, makes that easy."
+  },
+  "also": "resume cv project college fresher internship job interview btech engineering student portfolio github",
+  "art": [
+    "page",
+    "laptop"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Résumé",
+    "Project management"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T07:34:42.927Z"
+}
