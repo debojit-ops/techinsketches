@@ -2,9 +2,15 @@
   "paused": false,
   "perDay": null,
   "done": [
+    "1797790999203-9ln71q",
     "first-check"
   ],
   "log": [
+    {
+      "at": "2026-12-20T18:23:51.707Z",
+      "text": "Next in line: TCP vs UDP",
+      "ok": true
+    },
     {
       "at": "2026-12-20T17:34:16.724Z",
       "text": "New lesson: Authentication vs authorization",
