@@ -15,7 +15,7 @@ const all = t.slides.slice(1), parts = all.filter((s: any) => FOLDED.includes(s.
 const end = rest.findIndex((s: any) => s.layout === 'check' || s.layout === 'say');
 if (parts.length) rest.splice(end < 0 ? rest.length : end, 0, { layout: 'more', title: 'Want to know more?', parts });
 const jump = rest.map((s: any, i: number) => ({ id: s.layout === 'say' ? 'short' : `part-${i + 1}`, name: s.layout === 'check' ? 'Quick check' : s.layout === 'say' ? 'The short version' : plain(s.title) }));
-const names = [...new Set<string>(t.slides.flatMap((s: any) => [...(s.icons ?? []), ...(s.steps ?? [])].map((x: any) => x.icon)))];
+const names = [...new Set<string>(t.slides.flatMap((s: any) => [...(s.icons ?? []), ...(s.steps ?? [])].map((x: any) => x.icon)).filter(Boolean))]; // the steps of "try" have no drawing
 const extra = ['bulb', 'gear', 'chip', 'cloud', 'search'].filter(n => !names.includes(n));
 const doodles = [...names, ...extra].slice(0, 5);
 const share = encodeURIComponent(`${t.title}, explained simply, with sketches: `);

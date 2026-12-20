@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions: { contents: write }
-    outputs: { publish: '${{ steps.save.outputs.publish }}', stuck: '${{ steps.lesson.outputs.stuck }}' }
+    outputs: { publish: '${{ steps.need.outputs.publish }}', stuck: '${{ steps.lesson.outputs.stuck }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -36,42 +36,45 @@ jobs:
           PYTHON: python3
           NOW: ${{ inputs.now && '--now' || '' }}
         run: node scripts/update.mjs $NOW
-      - name: Check every lesson
-        env: { PYTHON: python3 }
-        run: node --test
-      - name: Save it
-        id: save
-        env: { EVENT: '${{ github.event_name }}', MADE: '${{ steps.lesson.outputs.made }}' }
+      - name: See whether the website is behind
+        id: need
+        env: { EVENT: '${{ github.event_name }}', MADE: '${{ steps.lesson.outputs.made }}', SITE_URL: '${{ vars.SITE_URL }}' }
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content
-          if ! git diff --cached --quiet; then git commit -qm "Add today's next lesson"; git pull -q --rebase; git push -q; fi
-          if [ "$EVENT" != schedule ] || [ "${MADE:-0}" != 0 ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+          live=$(curl -fsS --max-time 20 "$SITE_URL/version.txt" | head -c 40 || true)
+          if [ "$EVENT" = push ] || [ "${MADE:-0}" != 0 ] || [ "$live" != "$(git rev-parse HEAD)" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
       - name: Keep link pictures that are already drawn
-        if: steps.save.outputs.publish == 'true'
+        if: steps.need.outputs.publish == 'true'
         uses: actions/cache@v4
         with:
           path: public/og
           key: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-${{ github.run_id }}
           restore-keys: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-
-      - name: Build
-        if: steps.save.outputs.publish == 'true'
+      - name: Check and build # before saving, so a lesson that breaks the website is thrown away and never blocks the others
+        if: steps.need.outputs.publish == 'true'
         env:
+          PYTHON: python3
           SITE_URL: ${{ vars.SITE_URL }}
           SITE_BASE: ${{ vars.SITE_BASE }}
         run: |
           npm ci --prefer-offline --no-audit --no-fund
-          npm run build
+          check() { node --test && npm run build; }
+          check || { node scripts/drop.mjs && check; }
+      - name: Save it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content
+          if ! git diff --cached --quiet; then git commit -qm "Add today's next lesson"; git pull -q --rebase; git push -q; fi
+          if [ -d dist ]; then git rev-parse HEAD > dist/version.txt; fi
       - name: Publish to Cloudflare
-        if: steps.save.outputs.publish == 'true'
+        if: steps.need.outputs.publish == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: node scripts/publish.mjs
       - uses: actions/upload-pages-artifact@v3
-        if: steps.save.outputs.publish == 'true'
+        if: steps.need.outputs.publish == 'true'
         with: { path: redirects }
 
   # The old address, debojit-ops.github.io/techinsketches, sends visitors to the new one
