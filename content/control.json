@@ -1,6 +1,14 @@
 {
   "paused": false,
   "perDay": null,
-  "done": [],
-  "log": []
+  "done": [
+    "first-check"
+  ],
+  "log": [
+    {
+      "at": "2026-12-20T10:58:09.386Z",
+      "text": "Back to the usual pace",
+      "ok": true
+    }
+  ]
 }
