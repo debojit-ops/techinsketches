@@ -1,0 +1,1 @@
+export const GET = ({ site }) => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + '/sitemap.xml', site ?? 'http://localhost:4321').href}\n`, { headers: { 'Content-Type': 'text/plain' } });

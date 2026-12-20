@@ -1,6 +1,6 @@
 name: Update the website
 on:
-  schedule: # looks every hour; a lesson is written when two hours have passed since the last one
+  schedule: # looks every hour; a lesson is written when its turn has come, see scripts/plan.mjs
     - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
@@ -94,4 +94,4 @@ jobs:
     if: needs.build.outputs.stuck == 'true'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "No new lesson for over 12 hours. The build job says why."; exit 1
+      - run: echo "No new lesson for too long. The build job says why."; exit 1

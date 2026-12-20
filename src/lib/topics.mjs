@@ -11,6 +11,7 @@ export const SERIES = {
   vs: { name: 'This vs That', theme: 'blue' },
   wonder: { name: 'Ever wondered?', theme: 'purple' },
   interview: { name: 'Crack the interview', theme: 'orange' },
+  career: { name: 'Get hired', theme: 'yellow' },
   hot: { name: 'Hot right now', theme: 'red' },
 };
 export const plain = s => (s ?? '').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => a ?? b);
@@ -26,7 +27,7 @@ export const topics = fs.readdirSync(DIR).map(f => {
     const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question)":/g, ' '));
     return {
       slug, title, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme,
-      slides, hook: slides[0], guess: x.guess, posted: x.posted, path: x.path, link: x.link,
+      slides, hook: slides[0], guess: x.guess, posted: x.posted, written: x.written, path: x.path, link: x.link,
       icons: x.art ?? slides[0].icons?.map(i => i.icon) ?? ['laptop'],
       about: plain(`${slides[0].title} ${slides[0].text ?? ''}`),
       words: words(`${text} ${x.also ?? ''} ${series.name}`),

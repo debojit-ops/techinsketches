@@ -1,5 +1,6 @@
 [
   { "name": "Stay safe online", "text": "Who can see you, who can trick you, and what protects you.", "stops": ["http-vs-https", "vpn", "upi", "prompt-injection"] },
   { "name": "Inside your phone", "text": "What goes on behind the glass all day.", "stops": ["phone-batteries", "bluetooth", "process-vs-thread"] },
-  { "name": "Your first tech interview", "text": "Questions that come up often, explained from zero.", "stops": ["process-vs-thread", "http-vs-https", "python-is-vs-equals"] }
+  { "name": "Your first tech interview", "text": "Questions that come up often, explained from zero.", "stops": ["process-vs-thread", "http-vs-https", "python-is-vs-equals"] },
+  { "name": "Get your first tech job", "text": "Resume, projects and interviews, one small step at a time.", "stops": [] }
 ]

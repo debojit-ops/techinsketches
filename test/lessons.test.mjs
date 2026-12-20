@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { lessonProblems, codeProblems, placeAnswer, toForm, toPage, writeLesson } from '../scripts/lesson.mjs';
-import { due, candidates, newIdeas } from '../scripts/plan.mjs';
+import { due, candidates, newIdeas, SHARE } from '../scripts/plan.mjs';
 import { find, words } from '../src/lib/find.mjs';
 import { runPython } from '../engine/run-python.mjs';
 
@@ -67,14 +67,20 @@ test('search forgives typos but does not match inside words', () => {
   const plural = [{ words: words('Why phone batteries get tired') }];
   for (const q of ['battery', 'batery', 'phones']) assert.equal(find(q, plural).hits.length, 1, q);
 });
-test('a lesson is due every two hours, with one extra after a long gap', () => {
-  const now = Date.parse('2026-12-19T12:00:00Z'), ago = min => new Date(now - min * 60_000).toISOString();
-  assert.deepEqual([30, 100, 106, 200, 240, 2000].map(m => due(ago(m), now)), [0, 0, 1, 1, 2, 2]);
+test('there are 10 turns a day, spread out, then 2 a day once there is enough', () => {
+  const day = Date.parse('2026-12-21T00:00:00Z'), run = count => { let last = '2026-12-20T23:59:00Z', made = []; for (let h = 0; h < 24; h++) { const now = day + h * 3600_000 + 200_000; if (due(last, count, now)) { last = new Date(now).toISOString(); made.push(h); } } return made; };
+  assert.equal(run(22).length, 10); assert.equal(run(150).length, 2);
+  assert.ok(run(22).every((h, i, a) => !i || h - a[i - 1] >= 2));
+  assert.equal(due('2026-12-20T23:59:00Z', 22, day + 20 * 3600_000), 2);
+  assert.equal(due('2026-12-21T00:10:00Z', 22, day + 3600_000), 0);
 });
-test('topics take turns, and used or failed ones are left out', () => {
-  const list = [['how', 'How GPS knows where you are'], ['how', 'How a QR code works'], ['vs', 'Stack vs heap memory'], ['vs', 'TCP vs UDP'], ['wonder', 'Why phones get hot']].map(([series, title]) => ({ series, title }));
-  const lessons = [{ topic: 'TCP vs UDP Protocols', title: 'TCP vs UDP: careful or quick', series: 'vs', posted: '2026-12-19T10:00:00Z' }];
-  assert.deepEqual(candidates(list, lessons, { 'why-phones-get-hot': { tries: 2 } }).map(t => t.title), ['How GPS knows where you are', 'Stack vs heap memory', 'How a QR code works']);
+test('interview and career lessons lead, and used or failed topics are left out', () => {
+  const list = Object.keys(SHARE).flatMap(series => Array.from({ length: 60 }, (_, i) => ({ series, title: `${series}word${i} thing${i}` }))), lessons = [];
+  for (let i = 0; i < 80; i++) { const t = candidates(list, lessons, {})[0]; lessons.push({ topic: t.title, title: t.title, series: t.series, posted: new Date(1.8e12 + i * 1e6).toISOString() }); }
+  const n = s => lessons.slice(8).filter(l => l.series === s).length / 72;
+  for (const s of Object.keys(SHARE)) assert.ok(Math.abs(n(s) - SHARE[s]) < 0.06, `${s} ${n(s)}`);
+  const few = [['how', 'How GPS knows where you are'], ['vs', 'TCP vs UDP'], ['wonder', 'Why phones get hot']].map(([series, title]) => ({ series, title }));
+  assert.deepEqual(candidates(few, [{ topic: 'TCP vs UDP Protocols', title: 'TCP vs UDP: careful or quick', series: 'vs', posted: '2026-12-19T10:00:00Z' }], { 'why-phones-get-hot': { tries: 2 } }).map(t => t.title), ['How GPS knows where you are']);
 });
 test('new ideas are cleaned before they join the list', () => {
   const idea = (title, series = 'how') => ({ title, series, wiki: ['A', 'B', 'C'] });

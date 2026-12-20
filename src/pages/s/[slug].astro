@@ -20,9 +20,11 @@ const extra = ['bulb', 'gear', 'chip', 'cloud', 'search'].filter(n => !names.inc
 const doodles = [...names, ...extra].slice(0, 5);
 const share = encodeURIComponent(`${t.title}, explained simply, with sketches: `);
 // Sheets alternate so two neighbours never share a colour.
+const maker = { '@type': 'Organization', name: 'Tech in Sketches', url: Astro.site?.href, sameAs: ['https://www.instagram.com/techinsketches/'] };
+const facts = { '@type': ['Article', 'LearningResource'], headline: t.title, name: t.title, description: t.about, datePublished: t.posted, dateModified: t.written ?? t.posted, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: 'Beginner', timeRequired: `PT${t.minutes}M`, author: maker, publisher: maker };
 const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
 ---
-<Page title={`${t.title} | Tech in Sketches`} description={`${t.about} Explained from zero, with drawings.`} theme={t.theme} preview={t.slug}>
+<Page title={`${t.title} | Tech in Sketches`} description={`${t.about} Explained from zero, with drawings.`} theme={t.theme} preview={t.slug} facts={facts}>
   <article class="topic" data-theme={t.theme} data-slug={t.slug}>
     <div class="progress" aria-hidden="true"><i></i></div>
     <details class="jump"><summary>Jump to</summary><ol>{jump.map(j => <li><a href={`#${j.id}`}>{j.name}</a></li>)}</ol></details>

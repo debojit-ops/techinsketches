@@ -2,21 +2,29 @@
 import { isRepeat } from '../engine/topics.mjs';
 import { slugify } from '../src/lib/slug.mjs';
 
-export const EVERY_MIN = 120, EARLY_MIN = 15, MAX_TRIES = 2, MAX_AT_ONCE = 2;
-export const SERIES = ['how', 'vs', 'wonder', 'interview'];
+export const MAX_TRIES = 2, MAX_AT_ONCE = 2;
+// 10 lessons a day until there is enough to explore, then 2 a day.
+export const ENOUGH = 150;
+export const everyMin = count => (count >= ENOUGH ? 12 * 60 : 144);
+// How much of the website each kind should be. Interview and career lessons lead; the fun ones bring people in.
+export const SHARE = { interview: 0.3, career: 0.25, vs: 0.2, how: 0.125, wonder: 0.125 };
+export const SERIES = Object.keys(SHARE);
 
-/** How many lessons to write now. GitHub's timer can skip turns, so a longer gap allows one extra. */
-export function due(lastPosted, now = Date.now()) {
+/** How many lessons to write now. The day is cut into equal turns, so there are never more lessons than turns, however late the timer is. */
+export function due(lastPosted, count = 0, now = Date.now()) {
   if (!lastPosted) return 1;
-  return Math.max(0, Math.min(MAX_AT_ONCE, Math.floor((now - Date.parse(lastPosted) + EARLY_MIN * 60_000) / (EVERY_MIN * 60_000))));
+  const turn = t => Math.floor(t / (everyMin(count) * 60_000));
+  return Math.max(0, Math.min(MAX_AT_ONCE, turn(now) - turn(Date.parse(lastPosted))));
 }
 
-/** Topics that can still be written, the kind that has waited longest first. */
+const RECENT = 8;
+/** Topics that can still be written. The kind that is furthest behind its share of the latest lessons comes first. */
 export function candidates(list, lessons, missed) {
-  const used = lessons.flatMap(l => [l.topic, l.title]);
-  const last = Object.fromEntries(SERIES.map(s => [s, lessons.filter(l => l.series === s).map(l => l.posted).sort().at(-1) ?? '']));
+  const used = lessons.flatMap(l => [l.topic, l.title]), latest = [...lessons].sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''));
+  const behind = Object.fromEntries(SERIES.map(s => [s, SHARE[s] * RECENT - latest.slice(0, RECENT).filter(l => l.series === s).length]));
+  const last = Object.fromEntries(SERIES.map(s => [s, latest.find(l => l.series === s)?.posted ?? '']));
   const open = list.filter(t => SERIES.includes(t.series) && (missed[slugify(t.title)]?.tries ?? 0) < MAX_TRIES && !isRepeat(t.title, used));
-  const order = [...SERIES].sort((a, b) => last[a].localeCompare(last[b]));
+  const order = [...SERIES].sort((a, b) => behind[b] - behind[a] || last[a].localeCompare(last[b]));
   const rows = order.map(s => open.filter(t => t.series === s));
   return Array.from({ length: Math.max(0, ...rows.map(r => r.length)) }, (_, i) => rows.map(r => r[i]).filter(Boolean)).flat();
 }
@@ -33,11 +41,12 @@ Kinds:
 - how: what really happens inside an app or technology people use every day. "How GPS knows where you are".
 - vs: two ideas from computer science that people mix up. "Stack vs heap memory".
 - wonder: a curious everyday tech question or a common myth. "Why your phone gets hot".
-- interview: a classic computer science interview question, or a short Python output puzzle that starts with "Python puzzle:".
+- interview: a classic technical interview question for one of these jobs: full stack, frontend, backend, data analyst, AI or machine learning engineer, cloud, cyber security. Or a short Python output puzzle that starts with "Python puzzle:".
+- career: practical help for a student looking for a first tech job: resume, projects, LinkedIn, GitHub, interviews, choosing a role. "How to describe a college project on a resume".
 Choose lasting, well-documented topics that one short lesson can explain and simple drawings can show.
 Avoid news, prices, politics, health claims, product reviews, how to break into things, and anything that will be out of date in a year.
 title: under 60 characters, in plain words. wiki: the exact titles of 1 or 2 English Wikipedia articles with the facts.`,
-  prompt: `Give 12 new topics of each kind, 48 in all. Don't repeat any of these, also not in other words:\n${taken.map(t => `- ${t}`).join('\n')}`,
+  prompt: `Give 10 new topics of each kind, 50 in all. Don't repeat any of these, also not in other words:\n${taken.map(t => `- ${t}`).join('\n')}`,
 });
 /** Keeps only ideas that are well formed and new. */
 export function newIdeas(ideas, taken) {

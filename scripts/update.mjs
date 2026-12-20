@@ -1,4 +1,4 @@
-// npm run lesson                    writes the next lesson if two hours have passed since the last one
+// npm run lesson                    writes the next lesson if its turn has come (10 a day, later 2)
 // npm run lesson -- --now           writes one straight away
 // npm run lesson -- --again <slug>  writes that lesson again, keeping its place and date
 // GitHub runs this every hour (.github/workflows/update.yml). It needs GEMINI_API_KEY and GROQ_API_KEY.
@@ -9,7 +9,7 @@ import { createAsk, isPassing } from '../engine/llm.mjs';
 import { wikiFacts, findArticles } from '../engine/sources.mjs';
 import { runPython } from '../engine/run-python.mjs';
 import { writeLesson, toPage } from './lesson.mjs';
-import { due, candidates, ideasPrompt, newIdeas, IDEAS_SCHEMA } from './plan.mjs';
+import { due, everyMin, candidates, ideasPrompt, newIdeas, IDEAS_SCHEMA } from './plan.mjs';
 import { slugify } from '../src/lib/slug.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), at = (...p) => path.join(ROOT, ...p);
@@ -20,7 +20,7 @@ const { values } = parseArgs({ options: { now: { type: 'boolean' }, again: { typ
 const lessons = readdirSync(at('content/lessons')).map(f => ({ slug: f.replace('.json', ''), ...read(at('content/lessons', f)) }));
 const redo = values.again && lessons.find(l => l.slug === values.again);
 if (values.again && !redo) { console.error(`No lesson called "${values.again}".`); process.exit(1); }
-const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : due(last);
+const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : due(last, lessons.length);
 if (!wanted) { console.log(`Nothing due. The last lesson came out at ${last}.`); process.exit(); }
 
 for (const f of [at('.env'), at('../.env')]) if (existsSync(f)) { process.loadEnvFile(f); break; }
@@ -37,7 +37,7 @@ async function write(t, old) {
   console.log(t.title);
   let facts = await wikiFacts(t.wiki ?? [], t.title);
   if (!facts.text) facts = await wikiFacts(await findArticles(t.title), t.title);
-  const r = await writeLesson({ title: t.title, code: /python/i.test(t.title) }, { ask, facts: facts.text, runPython, paths, log: console.log });
+  const r = await writeLesson({ title: t.title, series: t.series, code: /python/i.test(t.title) }, { ask, facts: facts.text, runPython, paths, log: console.log });
   const slug = old?.slug ?? slugify(t.title);
   if (r.rejected) {
     if (!old) { missed[slug] = { tries: (missed[slug]?.tries ?? 0) + 1, why: r.rejected }; save(MISSED, missed); }
@@ -79,4 +79,4 @@ try {
   console.log(`The free AI limits are used up or a service is down: ${e.message}\nThe next run tries again.`);
 }
 console.log(`Wrote ${made} ${made === 1 ? 'lesson' : 'lessons'}.`);
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `made=${made}\nstuck=${!made && Date.now() - Date.parse(last) > 12 * 3600_000}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `made=${made}\nstuck=${!made && Date.now() - Date.parse(last) > Math.max(12 * 60, 2.5 * everyMin(lessons.length)) * 60_000}\n`);

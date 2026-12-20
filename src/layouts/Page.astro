@@ -4,11 +4,12 @@ import { ClientRouter } from 'astro:transitions';
 import Bulb from '../components/Bulb.astro';
 import Tear from '../components/Tear.astro';
 import { topics } from '../lib/topics.mjs';
-interface Props { title: string; description: string; theme?: string; preview?: string }
-const { title, description, theme = 'yellow', preview = 'home' } = Astro.props;
+interface Props { title: string; description: string; theme?: string; preview?: string; hidden?: boolean; facts?: object }
+const { title, description, theme = 'yellow', preview = 'home', hidden = false, facts } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Chat apps only show a preview picture when its address is complete, so SITE_URL must be set when the site goes online.
 const full = (p: string) => new URL(base + p, Astro.site ?? 'http://localhost:4321').href;
+const here = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').href;
 const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.theme }));
 ---
 <!doctype html>
@@ -18,6 +19,8 @@ const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.them
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={here} />}
+    {!hidden && <meta property="og:url" content={here} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -29,6 +32,7 @@ const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.them
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffd445" />
     <link rel="icon" type="image/png" href={`${base}/icon.png`} />
+    {facts && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', url: here, image: full(`/og/${preview}.jpg`), ...facts }).replace(/</g, '\\u003c')} />}
     <script is:inline>document.documentElement.classList.add('js')</script>
     <ClientRouter fallback="swap" />
   </head>

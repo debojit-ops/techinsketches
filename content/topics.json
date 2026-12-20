@@ -451,5 +451,222 @@
     "wiki": [
       "Database index"
     ]
+  },
+  {
+    "series": "career",
+    "title": "How a resume scanner reads your resume",
+    "wiki": [
+      "Applicant tracking system",
+      "Résumé"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to describe a college project on a resume",
+    "wiki": [
+      "Résumé",
+      "Project management"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "What to write when you have no work experience",
+    "wiki": [
+      "Résumé",
+      "Internship"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to answer “Tell me about yourself”",
+    "wiki": [
+      "Job interview"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to make your GitHub profile help you",
+    "wiki": [
+      "GitHub"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "Resume vs CV: which one do you need?",
+    "wiki": [
+      "Résumé",
+      "Curriculum vitae"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to explain your project in an interview",
+    "wiki": [
+      "Job interview"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "What a full stack developer really does",
+    "wiki": [
+      "Solution stack",
+      "Web development"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "What an AI or machine learning engineer does",
+    "wiki": [
+      "Machine learning",
+      "Artificial intelligence engineering"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to write a resume summary that says something",
+    "wiki": [
+      "Résumé"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to set up a LinkedIn profile as a student",
+    "wiki": [
+      "LinkedIn"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "The STAR way to answer HR questions",
+    "wiki": [
+      "Situation, task, action, result"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to prepare for an interview in 7 days",
+    "wiki": [
+      "Job interview"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "What a data analyst does all day",
+    "wiki": [
+      "Data analysis"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "What to ask at the end of an interview",
+    "wiki": [
+      "Job interview"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How a cover letter helps, and when to skip it",
+    "wiki": [
+      "Cover letter"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How online coding tests work",
+    "wiki": [
+      "Online assessment",
+      "Competitive programming"
+    ]
+  },
+  {
+    "series": "career",
+    "title": "How to say “I don’t know” in an interview",
+    "wiki": [
+      "Job interview"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What happens when a model learns too much: overfitting",
+    "wiki": [
+      "Overfitting"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What is an API, in one clear answer",
+    "wiki": [
+      "API"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What REST means and how to explain it",
+    "wiki": [
+      "REST"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "How a SQL JOIN puts two tables together",
+    "wiki": [
+      "Join (SQL)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What the virtual DOM in React does",
+    "wiki": [
+      "React (software)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Why we split data into training and test sets",
+    "wiki": [
+      "Training, validation, and test data sets"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What is a closure in JavaScript",
+    "wiki": [
+      "Closure (computer programming)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What a load balancer does",
+    "wiki": [
+      "Load balancing (computing)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "Precision and recall without the confusion",
+    "wiki": [
+      "Precision and recall"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What caching is and when it goes wrong",
+    "wiki": [
+      "Cache (computing)"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What is SQL injection and how to prevent it",
+    "wiki": [
+      "SQL injection"
+    ]
+  },
+  {
+    "series": "interview",
+    "title": "What CI/CD means in a real team",
+    "wiki": [
+      "CI/CD"
+    ]
   }
 ]
