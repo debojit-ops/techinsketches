@@ -6,6 +6,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-20T12:37:07.401Z",
+      "text": "New lesson: Binary search and off-by-one errors",
+      "ok": true
+    },
+    {
       "at": "2026-12-20T10:58:09.386Z",
       "text": "Back to the usual pace",
       "ok": true

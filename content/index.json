@@ -1,5 +1,12 @@
 [
   {
+    "slug": "binary-search-and-its-classic-off-by-one-mistake",
+    "title": "Binary search and off-by-one errors",
+    "topic": "Binary search and its classic off-by-one mistake",
+    "series": "interview",
+    "posted": "2026-12-20T12:37:07.400Z"
+  },
+  {
     "slug": "compiler-vs-interpreter",
     "title": "Compiler vs interpreter",
     "topic": "Compiler vs interpreter",

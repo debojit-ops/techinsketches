@@ -1,0 +1,225 @@
+{
+  "topic": "Binary search and its classic off-by-one mistake",
+  "series": "interview",
+  "posted": "2026-12-20T12:37:07.400Z",
+  "title": "Binary search and off-by-one errors",
+  "hook": {
+    "layout": "quiz",
+    "title": "How do you find a word in a 1,000-page book?",
+    "text": "You do not read page by page. You open right to the middle and cut the search in half.",
+    "code": "low, high = 0, len(items) - 1"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Finding a name in a dictionary",
+      "connected": true,
+      "text": [
+        "Imagine looking up a word in a dictionary. You open to the middle page first.",
+        "If your target word comes earlier, you ignore the right half. You repeat this cut until you find the word. The book must be ==sorted== in alphabetical order first."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "open in middle"
+        },
+        {
+          "icon": "search",
+          "label": "check left or right"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Meet binary search",
+      "text": [
+        "Computers use this exact cut-in-half strategy. It is called **binary search**.",
+        "Instead of checking items one by one, it eliminates half the list at every step. It tracks positions using an **index**, which is a slot number starting at zero."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "binary search"
+        },
+        {
+          "icon": "pin",
+          "label": "index position"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How binary search works",
+      "steps": [
+        {
+          "title": "Check middle item",
+          "text": "Look at the item right in the center of your current range.",
+          "icon": "search"
+        },
+        {
+          "title": "Compare target value",
+          "text": "If the target is smaller, ignore the right half. If bigger, ignore the left.",
+          "icon": "page"
+        },
+        {
+          "title": "Update pointers",
+          "text": "Move your start or end markers to narrow down the remaining list.",
+          "icon": "pin"
+        },
+        {
+          "title": "Stop when found",
+          "text": "Repeat until you find the item or run out of choices.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The classic off-by-one trap",
+      "text": [
+        "Binary search sounds simple, but programmers often make an **off-by-one error**.",
+        "If you write `low < high` instead of `low <= high`, your search stops one step early. That ==misses the last item== when only one choice remains."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "off-by-one bug"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Binary search in Python",
+      "text": "Notice the low <= high loop condition and updating bounds with + 1 or - 1.",
+      "code": "def find(a, t):\n    l, r = 0, len(a) - 1\n    while l <= r:\n        m = (l + r) // 2\n        if a[m] == t: return m\n        if a[m] < t: l = m + 1\n        else: r = m - 1\n    return -1\nprint(find([10, 20, 30], 30))",
+      "output": "2"
+    },
+    {
+      "layout": "compare",
+      "title": "Checking one by one vs binary search",
+      "a": "One by one search",
+      "b": "Binary search",
+      "rows": [
+        {
+          "name": "List requirement",
+          "a": "Works on any list",
+          "b": "List must be sorted"
+        },
+        {
+          "name": "Speed for 1,000 items",
+          "a": "Up to 1,000 checks",
+          "b": "About 10 checks"
+        },
+        {
+          "name": "Common mistake",
+          "a": "Forgetting to stop",
+          "b": "Off-by-one boundary bugs"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "How to avoid index bugs",
+      "good_title": "Do this",
+      "good": [
+        "Use low <= high to inspect the single remaining item",
+        "Move bounds using mid + 1 and mid - 1",
+        "Test your code with a list of just one element"
+      ],
+      "bad_title": "Avoid this",
+      "bad": [
+        "Using low < high which stops one step too soon",
+        "Setting low = mid without adding 1",
+        "Running binary search on unsorted data"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Binary search",
+          "means": "A fast way to find an item in an ordered list by cutting the search area in half at each step."
+        },
+        {
+          "word": "Sorted",
+          "means": "Arranged in order, such as numbers from smallest to largest or names alphabetically."
+        },
+        {
+          "word": "Index",
+          "means": "A number that marks the exact position of an item in a list, starting from zero."
+        },
+        {
+          "word": "Off-by-one error",
+          "means": "A coding bug where a loop runs one time too many or one time too few."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why must the list be sorted first?",
+          "a": "If items are in random order, throwing away half the list might accidentally discard the exact answer you are looking for."
+        },
+        {
+          "q": "What happens if the item is not in the list?",
+          "a": "The low marker moves past the high marker. The condition low <= high becomes false, and the search finishes cleanly returning -1."
+        },
+        {
+          "q": "Why are off-by-one bugs so common in tech interviews?",
+          "a": "It is easy to mix up zero-based index positions with list length, or forget to add 1 when moving boundary markers."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Pick a number between 1 and 100 in your head.",
+        "Guess 50. Is your secret number higher or lower?",
+        "If higher, guess 75; if lower, guess 25. Keep halving the remaining range."
+      ],
+      "result": "You will find any hidden number in 7 guesses or fewer!"
+    },
+    {
+      "layout": "check",
+      "q": "What happens if you write while low < high instead of while low <= high?",
+      "options": [
+        "It skips checking when one item remains",
+        "The program loops forever",
+        "It makes the search twice as fast"
+      ],
+      "answer": 0,
+      "why": "When only one item is left, low equals high. Using < skips checking that final element, which can give the wrong answer."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "==Binary search== repeatedly cuts a sorted list in half. Always check boundary rules like low <= high to avoid off-by-one bugs."
+    }
+  ],
+  "guess": {
+    "q": "You search a sorted list of 1,000 numbers. What is the most checks binary search needs?",
+    "options": [
+      "10 checks",
+      "500 checks",
+      "1,000 checks"
+    ],
+    "answer": 0,
+    "why": "Each step cuts the remaining list in half. A list of 1,000 items reduces to 1 item in about 10 steps."
+  },
+  "also": "binary search algorithm sorted offbyone interview python index array pointer",
+  "art": [
+    "search",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Binary search"
+  ],
+  "writer": "gemini:gemini-3.6-flash",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T12:37:07.400Z"
+}
