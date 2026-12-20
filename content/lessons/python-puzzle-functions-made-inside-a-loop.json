@@ -1,0 +1,200 @@
+{
+  "topic": "Python puzzle: functions made inside a loop",
+  "series": "interview",
+  "posted": "2026-12-20T14:36:21.932Z",
+  "title": "Python puzzle: functions in a loop",
+  "hook": {
+    "layout": "quiz",
+    "title": "What does this loop print?",
+    "text": "We create three small functions inside a loop. Do they print 0, 1, 2? No Python experience needed.",
+    "code": "funcs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nfor f in funcs:\n    print(f())"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Saving an action for later",
+      "text": [
+        "A **function** is a set of saved instructions. In Python, you can write an action down now and ==run it later.==",
+        "A **loop** repeats an action. Here, **range(3)** counts through three numbers: 0, 1, and 2. The variable **i** holds the current count on each turn."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "instruction"
+        },
+        {
+          "icon": "laptop",
+          "label": "runs later"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The blackboard and the slips",
+      "text": [
+        "Picture a classroom with a ==blackboard== at the front. The letter i is written on the board, and its number changes on every lap of the loop.",
+        "The loop creates three paper slips. But a slip does not write down the number itself. It only writes an instruction: “Go read the number on the blackboard.”"
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "paper slip"
+        },
+        {
+          "icon": "eye",
+          "label": "checks board"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Running the puzzle",
+      "text": "The word **lambda** is just a short way to write a tiny function. See what happens when we call each one.",
+      "code": "funcs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\nfor f in funcs:\n    print(f())",
+      "output": "2\n2\n2"
+    },
+    {
+      "layout": "flow",
+      "title": "Why did that happen?",
+      "steps": [
+        {
+          "title": "i is 0",
+          "text": "The board gets 0. We make slip 1: “read the board for i”.",
+          "icon": "page"
+        },
+        {
+          "title": "i is 1",
+          "text": "The board changes to 1. We make slip 2: “read the board for i”.",
+          "icon": "page"
+        },
+        {
+          "title": "i is 2",
+          "text": "The board changes to 2. We make slip 3: “read the board for i”.",
+          "icon": "page"
+        },
+        {
+          "title": "We run all three",
+          "text": "The loop is over. The board still shows 2. Every slip reads the board and sees 2!",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Copy the number onto the slip",
+      "text": [
+        "When an inner function reaches out to use a variable around it, programmers call that a **closure**.",
+        "To fix this bug, each slip needs its ==own copy== of the number right away, instead of sharing the blackboard when called later."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "slip with copy"
+        },
+        {
+          "icon": "lock",
+          "label": "number locked in"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The fix in code",
+      "text": "By setting a default value like x = i, Python copies the current number onto the slip the moment the function is made.",
+      "code": "funcs = []\nfor i in range(3):\n    funcs.append(lambda x=i: x)\n\nfor f in funcs:\n    print(f())",
+      "output": "0\n1\n2"
+    },
+    {
+      "layout": "cards",
+      "title": "Two things to take away",
+      "items": [
+        {
+          "title": "Functions look up names later",
+          "text": "A function does not freeze outer variables when it is created. It searches for their current value only when you actually call it."
+        },
+        {
+          "title": "Default arguments freeze now",
+          "text": "Default values like x = i are calculated immediately when the function is defined, locking the current value in place."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Function",
+          "means": "A saved set of instructions you can run whenever you want."
+        },
+        {
+          "word": "Loop",
+          "means": "A tool that repeats a block of instructions several times."
+        },
+        {
+          "word": "Lambda",
+          "means": "A quick way in Python to create a small function in one line."
+        },
+        {
+          "word": "Closure",
+          "means": "A function that remembers and looks up variables defined outside of itself."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does Python look up the variable later instead of right away?",
+          "a": "It keeps functions flexible. If a variable changes before you call the function, you usually want the newest data. The unexpected part only happens when the variable changes inside a loop."
+        },
+        {
+          "q": "Does this only happen with lambda?",
+          "a": "No. Defining a regular function with def inside a loop behaves the exact same way. It is about when names are looked up, not how you wrote the function."
+        },
+        {
+          "q": "Why do interviewers love this question?",
+          "a": "It checks if you understand how closures really work under the hood, or if you assume functions take an instant snapshot of everything around them."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A loop runs for i in range(5), making functions that return i. What does calling the first function print?",
+      "options": [
+        "0",
+        "5",
+        "4"
+      ],
+      "answer": 2,
+      "why": "range(5) counts up to 4. When the loop finishes, i stays at 4, so all the functions see 4 when called."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Functions look up variables ==when they run,== not when they are created. To freeze a loop variable on each step, pass it as a default argument."
+    }
+  ],
+  "guess": {
+    "q": "What does this loop print when we run all three functions?",
+    "options": [
+      "0, then 1, then 2",
+      "0, then 0, then 0",
+      "2, then 2, then 2"
+    ],
+    "answer": 2,
+    "why": "Each function looks up the value of i later when it runs, after the loop has already finished at 2."
+  },
+  "also": "closure closures lambda loop scope python interview latebinding",
+  "art": [
+    "laptop",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Closure (computer programming)"
+  ],
+  "writer": "gemini:gemini-3.8-flash",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T14:36:21.932Z"
+}
