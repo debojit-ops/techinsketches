@@ -6,6 +6,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-20T17:34:16.724Z",
+      "text": "New lesson: Authentication vs authorization",
+      "ok": true
+    },
+    {
       "at": "2026-12-20T14:36:21.933Z",
       "text": "New lesson: Python puzzle: functions in a loop",
       "ok": true

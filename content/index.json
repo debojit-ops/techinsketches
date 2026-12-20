@@ -1,5 +1,12 @@
 [
   {
+    "slug": "authentication-vs-authorization",
+    "title": "Authentication vs authorization",
+    "topic": "Authentication vs authorization",
+    "series": "vs",
+    "posted": "2026-12-20T17:34:16.724Z"
+  },
+  {
     "slug": "python-puzzle-functions-made-inside-a-loop",
     "title": "Python puzzle: functions in a loop",
     "topic": "Python puzzle: functions made inside a loop",

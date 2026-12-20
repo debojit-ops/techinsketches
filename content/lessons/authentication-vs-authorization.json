@@ -1,0 +1,269 @@
+{
+  "topic": "Authentication vs authorization",
+  "series": "vs",
+  "posted": "2026-12-20T17:34:16.724Z",
+  "title": "Authentication vs authorization",
+  "hook": {
+    "title": "Logging in proves who you are. It doesn’t decide what you can do.",
+    "text": "Two different checks, often mixed up. Let’s pull them apart.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "who are you?"
+      },
+      {
+        "icon": "key",
+        "label": "what can you open?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A guard at the door of a big building",
+      "connected": true,
+      "text": [
+        "Picture an office building with a guard at the gate. Before letting you in, the guard asks who you are and looks at your ID card.",
+        "Once you are inside, you still can’t walk into every room. Some doors need a special key that only some people have."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "card",
+          "label": "ID card"
+        },
+        {
+          "icon": "house",
+          "label": "the building"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "First check: are you really you?",
+      "text": [
+        "The guard looks at your ID card and your face. This is **authentication**: proving that you are who you say you are.",
+        "Online, your password does this job. So can a code sent to your phone, or your fingerprint. ==Authentication answers “who are you?”=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "who are you?"
+        },
+        {
+          "icon": "lock",
+          "label": "password"
+        },
+        {
+          "icon": "phone",
+          "label": "code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Second check: what may you do?",
+      "text": [
+        "Now the guard knows who you are. Next comes a list of rooms you may enter. This is **authorization**: checking what you are allowed to do.",
+        "A new worker may open the shared hall only. The manager may open the records room too. ==Authorization answers “what can you open?”=="
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "your key"
+        },
+        {
+          "icon": "folder",
+          "label": "records room"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you log in to an app",
+      "steps": [
+        {
+          "title": "You say who you are",
+          "text": "You type your name or phone number. This is only a claim so far.",
+          "icon": "person"
+        },
+        {
+          "title": "You prove it",
+          "text": "You give your password or a code. The app checks that it matches.",
+          "icon": "lock"
+        },
+        {
+          "title": "The app knows you",
+          "text": "Authentication is done. The app now believes you are you.",
+          "icon": "card"
+        },
+        {
+          "title": "The app checks your rights",
+          "text": "It looks up what your account is allowed to see and change.",
+          "icon": "key"
+        },
+        {
+          "title": "You get in, up to a limit",
+          "text": "You see your own things. Other people’s things stay closed.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two checks side by side",
+      "a": "Authentication",
+      "b": "Authorization",
+      "rows": [
+        {
+          "name": "The question",
+          "a": "Who are you?",
+          "b": "What are you allowed to do?"
+        },
+        {
+          "name": "Door example",
+          "a": "The guard checks your ID",
+          "b": "Your key opens only some doors"
+        },
+        {
+          "name": "Online example",
+          "a": "Password, code or fingerprint",
+          "b": "Normal user or manager rights"
+        },
+        {
+          "name": "Usually happens",
+          "a": "First",
+          "b": "After you are known"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Why both checks matter",
+      "items": [
+        {
+          "title": "Without the first check",
+          "text": "Anyone could say “I am the manager” and be believed. Nothing would prove it."
+        },
+        {
+          "title": "Without the second check",
+          "text": "Every person who logs in could see everything, including other people’s private files."
+        },
+        {
+          "title": "A small exception",
+          "text": "Sometimes nobody has to log in, yet there are still limits. A public page may let you read but not edit."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Keeping them straight",
+      "good_title": "Think of it like this",
+      "good": [
+        "Authentication is showing your ID",
+        "Authorization is the list of doors you may open"
+      ],
+      "bad_title": "Common mix-ups",
+      "bad": [
+        "Thinking a login means full access",
+        "Thinking a strong password sets your rights"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Authentication",
+          "means": "Proving that you are who you say you are, for example with a password."
+        },
+        {
+          "word": "Authorization",
+          "means": "Deciding what a person is allowed to see or do once we know who they are."
+        },
+        {
+          "word": "Account",
+          "means": "Your personal space in an app or website, with your name and your rights."
+        },
+        {
+          "word": "Access",
+          "means": "Being able to open or use something, like a file or a room."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Which one comes first?",
+          "a": "Usually authentication. The system must know who you are before it can look up what you may do. There are small exceptions, like public pages with limits."
+        },
+        {
+          "q": "Is a password authentication or authorization?",
+          "a": "Authentication. A password only proves who you are. It doesn’t say what you may do."
+        },
+        {
+          "q": "Who decides what I’m allowed to do?",
+          "a": "Usually someone in charge, like a manager, or a system administrator who sets it up for them. The rules are stored in the system."
+        },
+        {
+          "q": "Can my rights change after I log in?",
+          "a": "Yes. Someone in charge can add or remove your rights at any time. You are still the same person. Only your list of allowed things changed."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a shared document or drive app you use, such as a notes or files app.",
+        "Look for a Share or Access setting on one file.",
+        "Notice who is listed and whether each person can view or edit."
+      ],
+      "result": "You will see that people have different rights, like view only or edit. That is authorization at work."
+    },
+    {
+      "layout": "check",
+      "q": "A worker logs in with the right password but can’t open the salary file. What happened?",
+      "options": [
+        "Authentication failed",
+        "Authorization said no",
+        "The password was wrong"
+      ],
+      "answer": 1,
+      "why": "The password worked, so the system knew who the worker was. Their rights simply don’t include that file."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Authentication asks “who are you?” Authorization asks “what may you do?” You ==prove who you are first==, then the system checks your rights."
+    }
+  ],
+  "guess": {
+    "q": "You log in to a company system. Which check decides which files you can open?",
+    "options": [
+      "Authentication",
+      "Both are the same check",
+      "Authorization"
+    ],
+    "answer": 2,
+    "why": "Logging in proves who you are. A second check then looks at your rights and decides what you may open."
+  },
+  "also": "login password permission permissions access access control 2fa otp fingerprint roles admin authn authz sign in",
+  "art": [
+    "key",
+    "lock"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Authentication",
+    "Authorization"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T17:34:16.724Z"
+}
