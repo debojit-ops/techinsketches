@@ -1,0 +1,257 @@
+{
+  "topic": "How a search engine finds pages so fast",
+  "series": "how",
+  "posted": "2026-12-20T22:33:59.208Z",
+  "title": "How a search engine finds pages so fast",
+  "hook": {
+    "title": "The web has a huge number of pages, yet results come in a blink.",
+    "text": "The trick is that the search engine doesn’t search the web when you ask.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "your question"
+      },
+      {
+        "icon": "page",
+        "label": "so many pages"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Finding a word in a thick book",
+      "connected": true,
+      "text": [
+        "Imagine a thick book and you want every page that mentions “mango”. You could read the whole book from page one. That would take very long.",
+        "Or you could open the list at the back. It shows each word and the pages where it appears. You find “mango” and see the page numbers at once."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "thick book"
+        },
+        {
+          "icon": "search",
+          "label": "list at the back"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A search engine is a librarian with a list",
+      "text": [
+        "A **search engine** is a website that finds web pages for you. It works like a librarian who has already read every book and made that list at the back.",
+        "So when you ask, the librarian doesn’t run around the shelves. ==The reading was done before you came.== Only the lookup is left."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "librarian"
+        },
+        {
+          "icon": "folder",
+          "label": "the list"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Four steps from web page to answer",
+      "steps": [
+        {
+          "title": "Visit pages",
+          "text": "A program called a **crawler** moves from link to link and collects pages, like a visitor walking through a library.",
+          "icon": "robot"
+        },
+        {
+          "title": "Write them down",
+          "text": "For each page, it writes down which words appear. This note-taking is called **indexing**.",
+          "icon": "page"
+        },
+        {
+          "title": "Flip the notes",
+          "text": "The notes become a list of words, with the pages where each word appears. This list is the **index**.",
+          "icon": "database"
+        },
+        {
+          "title": "Answer your question",
+          "text": "Only now, when you search, it looks up your words in the index and shows the pages that match.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the flipped list is so fast",
+      "connected": true,
+      "text": [
+        "First the notes say, “this page has these words.” To find one word, you would check every page. That is slow.",
+        "So the notes are flipped: “this word is on these pages.” Now you ==look up the word== and get its pages. A list kept this way is called an **inverted index**, which means a flipped list."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "page, then words"
+        },
+        {
+          "icon": "search",
+          "label": "word, then pages"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two ways to keep notes",
+      "a": "Page, then words",
+      "b": "Word, then pages",
+      "rows": [
+        {
+          "name": "What the list shows",
+          "a": "Each page and its words",
+          "b": "Each word and its pages"
+        },
+        {
+          "name": "To find “mango”",
+          "a": "Check every page one by one",
+          "b": "Open the “mango” entry"
+        },
+        {
+          "name": "Good for search?",
+          "a": "Too slow for so many pages",
+          "b": "Yes, this is what search uses"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many pages match, so it must sort",
+      "connected": true,
+      "text": [
+        "Many pages may contain your words. The search engine puts the ones it thinks are most useful at the top. This is called **ranking**.",
+        "How it ranks is a company’s own method, and it often changes. Links from other pages are widely known to be one important sign."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "many matches"
+        },
+        {
+          "icon": "bulb",
+          "label": "best on top"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "What this means for you",
+      "items": [
+        {
+          "title": "Results can be slightly old",
+          "text": "The engine searches its notes, not the live web. A page that changed today may still show its older version for a while."
+        },
+        {
+          "title": "Some pages are not found",
+          "text": "If the crawler never reaches a page, it isn’t in the index. So it can’t show up in any search."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Crawler",
+          "means": "A program that moves from link to link and collects web pages to read."
+        },
+        {
+          "word": "Indexing",
+          "means": "Writing down which words appear on each page, so they can be looked up later."
+        },
+        {
+          "word": "Index",
+          "means": "A list of words, with the pages where each word appears."
+        },
+        {
+          "word": "Inverted index",
+          "means": "A flipped list that shows each word first, then all the pages that have that word."
+        },
+        {
+          "word": "Ranking",
+          "means": "Putting the most useful results first and the rest below."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does the search engine search the whole internet when I press search?",
+          "a": "No. It looks in its own index, which it built earlier. That is why results come back so fast. The index covers the pages its crawler has found."
+        },
+        {
+          "q": "Why do I see different results from a friend?",
+          "a": "It can happen. Search engines often use things like your language or place to choose results. The exact reasons differ from one engine to another."
+        },
+        {
+          "q": "Are all web pages in a search engine?",
+          "a": "No. A page the crawler hasn’t reached isn’t in the index. Some pages also ask not to be listed, and the crawler usually respects that."
+        },
+        {
+          "q": "Who made the first search engines?",
+          "a": "Early ones appeared in 1993. JumpStation, from December 1993, was the first to combine crawling, indexing and searching. Today Google, Bing and DuckDuckGo are some of the well-known ones."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open any search engine in your browser.",
+        "Search for a word, such as “mango”, and look at the top of the results.",
+        "Look for a line showing roughly how many results it found and how long it took."
+      ],
+      "result": "Many search engines show a big number of results found in a tiny fraction of a second. That is the index lookup at work. Some may not show this line."
+    },
+    {
+      "layout": "check",
+      "q": "A new web page was published a minute ago. Why might a search not show it yet?",
+      "options": [
+        "Your phone is too slow",
+        "Search engines hide new pages",
+        "The crawler may not have visited it"
+      ],
+      "answer": 2,
+      "why": "The engine searches its index, not the live web. A page only appears after the crawler has found and indexed it."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A search engine reads pages ahead of time and keeps a ==list of words and their pages.== When you search, it only looks up that list."
+    }
+  ],
+  "guess": {
+    "q": "You press search. When does the search engine read the web pages?",
+    "options": [
+      "Before, long ago",
+      "After you press search",
+      "It never reads them"
+    ],
+    "answer": 0,
+    "why": "The reading is done in advance and written down. When you search, it only looks up its notes, which is much faster."
+  },
+  "also": "google bing duckduckgo yahoo search crawler index inverted index ranking seo browser results website",
+  "art": [
+    "search",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Search engine",
+    "Inverted index"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T22:33:59.208Z"
+}

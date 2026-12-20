@@ -4,8 +4,8 @@
     "why": "failed the fact check: Suggests that rejecting cookies does not stop any cookies, which is misleading; rejecting typically blocks non-essential cookies while necessary ones may still be set."
   },
   "how-tap-to-pay-works": {
-    "tries": 1,
-    "why": "failed the fact check: Slightly misleading because some older contactless implementations can transmit the actual PAN, and not all phone wallets use tokenization in every circumstance"
+    "tries": 2,
+    "why": "failed the fact check: Most phone wallets allow low‑value tap‑to‑pay without unlocking the device, so the statement is not universally true."
   },
   "why-restarting-fixes-so-many-problems": {
     "tries": 1,
