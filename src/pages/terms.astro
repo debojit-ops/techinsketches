@@ -1,0 +1,17 @@
+---
+import Plain from '../layouts/Plain.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Plain name="Terms of use" description="The simple rules for using Tech in Sketches." updated="20 December 2026">
+  <p>By using this website, you agree to these terms.</p>
+  <h2>Using the lessons</h2>
+  <p>The lessons are free to read and to share by link. Please don’t copy whole lessons or drawings and publish them as your own.</p>
+  <h2>Accuracy</h2>
+  <p>Lessons are written with the help of AI and checked before they go online, but mistakes can still happen. They are for learning only. Check important facts with an official source before you rely on them.</p>
+  <h2>Links to other websites</h2>
+  <p>Some pages link to other websites. We don’t control them and are not responsible for what they show.</p>
+  <h2>The Sketch Poster app</h2>
+  <p>Sketch Poster is a private tool that only the owner of Tech in Sketches uses to upload our own videos to YouTube. It uses YouTube API Services, so the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> apply to that use.</p>
+  <h2>Changes and questions</h2>
+  <p>The website may change or go offline at any time. The newest version of these terms is always on this page. For questions, message <a href="https://www.instagram.com/techinsketches/" rel="noopener">@techinsketches on Instagram</a>, or read our <a href={`${base}/privacy/`}>privacy policy</a>.</p>
+</Plain>

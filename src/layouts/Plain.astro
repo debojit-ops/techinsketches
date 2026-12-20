@@ -1,0 +1,16 @@
+---
+// A quiet page for reading: privacy and terms
+import Page from './Page.astro';
+interface Props { name: string; description: string; updated: string }
+const { name, description, updated } = Astro.props;
+---
+<Page title={`${name} | Tech in Sketches`} description={description} theme="blue">
+  <article class="plain"><h1>{name}</h1><p class="plain-date">Last updated {updated}</p><slot /></article>
+</Page>
+<style is:global>
+  .plain { width: min(68ch, 100% - 2 * var(--edge)); margin-inline: auto; padding-block: clamp(120px, 16vh, 170px) 140px; font-size: 1.125rem; line-height: 1.65 }
+  .plain h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.08 }
+  .plain h2 { margin-top: 2.2em; font-size: 1.5rem; font-weight: 750; line-height: 1.25 }
+  .plain p, .plain ul { margin-top: .8em } .plain ul { padding-left: 1.2em; list-style: disc } .plain li + li { margin-top: .4em }
+  .plain a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere }
+</style>
