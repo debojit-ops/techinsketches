@@ -1,0 +1,226 @@
+{
+  "topic": "Find two numbers that add up to a target",
+  "series": "interview",
+  "posted": "2026-12-20T04:35:04.161Z",
+  "title": "Find two numbers that add up to a target",
+  "hook": {
+    "layout": "quiz",
+    "title": "Which two numbers in a list add up to 9? And how do you find them fast?",
+    "text": "A famous interview question. The answer is a notebook, and you will see how it works.",
+    "code": "nums = [2, 7, 11, 15]\ntarget = 9"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Start with a shopping voucher",
+      "connected": true,
+      "text": [
+        "You have a ₹100 voucher. You want to buy exactly two items that use all of it. So you look through the prices for two that add up to ₹100.",
+        "That is the whole problem. The list is the prices. The **target** is the ₹100 you want to reach."
+      ],
+      "icons": [
+        {
+          "icon": "coin",
+          "label": "₹100 target"
+        },
+        {
+          "icon": "page",
+          "label": "price list"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The slow way: try every pair",
+      "text": [
+        "Take the first price. Add it to every other price, one by one. Then take the second price and do the same. It works.",
+        "But each new price on the list brings ==many more pairs== to check. A long list means a very long wait."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "check every pair"
+        },
+        {
+          "icon": "clock",
+          "label": "slow"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Ask: which partner do I need?",
+      "text": [
+        "Say the target is 100 and you pick a price of 30. The partner you need is 100 minus 30, which is 70. No other price can work.",
+        "So for each number you look for ==one partner==: the target minus that number. You don't need to try the rest."
+      ],
+      "icons": [
+        {
+          "icon": "bulb",
+          "label": "target minus number"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Keep a notebook of what you have seen",
+      "connected": true,
+      "text": [
+        "Walk down the list. Before you write a number in your notebook, check: is my partner already written there? If yes, you are done.",
+        "In Python this notebook is a **dictionary**. It finds an entry by its name, and usually does so fast, because a **hash table** works out where each entry is kept."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "notebook"
+        },
+        {
+          "icon": "search",
+          "label": "partner there?"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Try it: list 2, 7, 11, 15. Target 9.",
+      "steps": [
+        {
+          "title": "Take 2. Partner is 9 - 2 = 7",
+          "text": "The notebook is empty, so 7 is not there. Write down 2 and its position, which is 0.",
+          "icon": "page"
+        },
+        {
+          "title": "Take 7. Partner is 9 - 7 = 2",
+          "text": "Look in the notebook. 2 is there, at position 0. You found the pair.",
+          "icon": "search"
+        },
+        {
+          "title": "Answer: positions 0 and 1",
+          "text": "You only looked at two numbers. You never had to check the rest of the list.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The notebook in Python",
+      "text": "Here seen is the notebook, empty at first. The call enumerate(nums) gives you pairs: the position of each number, called its index, and the number itself. So i is the index and n is the number. We look for the partner first, then write the number down.",
+      "code": "nums = [2, 7, 11, 15]\ntarget = 9\nseen = {}\nfor i, n in enumerate(nums):\n    need = target - n\n    if need in seen:\n        print(seen[need], i)\n    seen[n] = i",
+      "output": "0 1"
+    },
+    {
+      "layout": "compare",
+      "title": "Every pair vs the notebook",
+      "a": "Every pair",
+      "b": "Notebook",
+      "rows": [
+        {
+          "name": "Main idea",
+          "a": "Add each number to all the others",
+          "b": "Look for the partner you need"
+        },
+        {
+          "name": "Work as the list grows",
+          "a": "Grows very fast",
+          "b": "Usually grows in step with the list"
+        },
+        {
+          "name": "Extra memory",
+          "a": "Almost none",
+          "b": "A notebook that grows with the list"
+        },
+        {
+          "name": "Code",
+          "a": "One loop inside another loop",
+          "b": "One loop and a dictionary"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Target",
+          "means": "The number you want your two numbers to add up to."
+        },
+        {
+          "word": "Index",
+          "means": "The position of an item in a list. Python starts counting from 0."
+        },
+        {
+          "word": "Dictionary",
+          "means": "A Python notebook where you look something up by a name, called a key, and get its value."
+        },
+        {
+          "word": "Hash table",
+          "means": "The trick behind a dictionary. It works out where an entry is kept, so it usually finds it fast."
+        },
+        {
+          "word": "Loop",
+          "means": "A way to tell the computer to repeat the same steps for each item."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What if the same number appears twice?",
+          "a": "It still works. For list 3, 3 and target 6, the first 3 is not found, so it is written down. The second 3 then finds it. We check before writing, so a number never pairs with itself."
+        },
+        {
+          "q": "What if no two numbers add up to the target?",
+          "a": "Then the partner is never found. The code above would print nothing. In a real program you decide what to do, such as saying that there is no pair."
+        },
+        {
+          "q": "Why do we write down the index, not only the number?",
+          "a": "Often the question asks for positions, not values. The notebook keeps the index next to each number so you can say where the partner is."
+        },
+        {
+          "q": "Is the notebook always faster?",
+          "a": "Usually, for long lists. It uses extra memory to keep the notebook. For a very short list, checking every pair is also fine."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "In the notebook method, why do we check for the partner before writing the number?",
+      "options": [
+        "Because Python needs it in this order",
+        "So the notebook stays empty",
+        "So a number is never paired with itself"
+      ],
+      "answer": 2,
+      "why": "If you wrote the number first, it could find itself as its own partner. Checking first only uses numbers you saw earlier."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "For each number, the partner you need is ==target minus that number.== Keep a notebook of numbers you have seen, and check it before you write."
+    }
+  ],
+  "guess": {
+    "q": "Which way is faster for a very long list of numbers?",
+    "options": [
+      "Remember what you have seen in a notebook",
+      "Compare every number with every other",
+      "Both take the same time"
+    ],
+    "answer": 0,
+    "why": "Comparing every pair grows very fast as the list grows. A notebook lets you look at each number once and check quickly."
+  },
+  "also": "twosum two sum leetcode interview hashmap hashtable dictionary python pair target sum array coding",
+  "art": [
+    "coin",
+    "search"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Hash table"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T04:35:04.161Z"
+}
