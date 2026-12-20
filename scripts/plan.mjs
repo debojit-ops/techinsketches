@@ -5,15 +5,15 @@ import { slugify } from '../src/lib/slug.mjs';
 export const MAX_TRIES = 2, MAX_AT_ONCE = 2;
 // 10 lessons a day until there is enough to explore, then 2 a day.
 export const ENOUGH = 150;
-export const everyMin = count => (count >= ENOUGH ? 12 * 60 : 144);
+export const everyMin = (count, perDay) => (perDay ? (24 * 60) / perDay : count >= ENOUGH ? 12 * 60 : 144); // perDay: the owner's choice in the Studio
 // How much of the website each kind should be. Interview and career lessons lead; the fun ones bring people in.
 export const SHARE = { interview: 0.3, career: 0.25, vs: 0.2, how: 0.125, wonder: 0.125 };
 export const SERIES = Object.keys(SHARE);
 
 /** How many lessons to write now. The day is cut into equal turns, so there are never more lessons than turns, however late the timer is. */
-export function due(lastPosted, count = 0, now = Date.now()) {
+export function due(lastPosted, count = 0, now = Date.now(), perDay = null) {
   if (!lastPosted) return 1;
-  const turn = t => Math.floor(t / (everyMin(count) * 60_000));
+  const turn = t => Math.floor(t / (everyMin(count, perDay) * 60_000));
   return Math.max(0, Math.min(MAX_AT_ONCE, turn(now) - turn(Date.parse(lastPosted))));
 }
 
@@ -26,7 +26,8 @@ export function candidates(list, lessons, missed) {
   const open = list.filter(t => SERIES.includes(t.series) && (missed[slugify(t.title)]?.tries ?? 0) < MAX_TRIES && !isRepeat(t.title, used));
   const order = [...SERIES].sort((a, b) => behind[b] - behind[a] || last[a].localeCompare(last[b]));
   const rows = order.map(s => open.filter(t => t.series === s));
-  return Array.from({ length: Math.max(0, ...rows.map(r => r.length)) }, (_, i) => rows.map(r => r[i]).filter(Boolean)).flat();
+  const asked = open.filter(t => t.first); // chosen in the Studio, so before everything else
+  return [...asked, ...Array.from({ length: Math.max(0, ...rows.map(r => r.length)) }, (_, i) => rows.map(r => r[i]).filter(Boolean)).flat().filter(t => !t.first)];
 }
 
 const str = { type: 'string' };

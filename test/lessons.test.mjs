@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { openControl } from '../scripts/control.mjs';
 import { lessonProblems, codeProblems, placeAnswer, toForm, toPage, writeLesson } from '../scripts/lesson.mjs';
 import { due, candidates, newIdeas, SHARE } from '../scripts/plan.mjs';
 import { find, words } from '../src/lib/find.mjs';
@@ -109,4 +112,23 @@ test("a key is found in a messy paste", async () => {
   const { keyParts } = await import("../scripts/publish.mjs"), k = "a".repeat(20) + "_" + "b".repeat(25);
   assert.equal(keyParts(k)[0], k);
   assert.ok(keyParts(k.slice(0, 20) + "\n" + k.slice(20)).includes(k) && keyParts(k + "\n" + k).includes(k) && keyParts("curl -H Bearer " + k + "\nverify").includes(k));
+});
+test('the Studio can pause, set the pace, choose topics and take lessons down, each message once', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'site-')), put = (f, v) => { mkdirSync(path.dirname(path.join(root, 'content', f)), { recursive: true }); writeFileSync(path.join(root, 'content', f), JSON.stringify(v)); };
+  put('topics.json', [{ series: 'how', title: 'How radar sees planes' }, { series: 'vs', title: 'Stack vs heap memory' }]); put('lessons/vpn.json', { title: 'VPN', topic: 'How a VPN hides your traffic', series: 'how', posted: '2026-12-19T00:00:00Z' }); put('lessons/gps.json', { title: 'GPS', topic: 'How GPS finds you', series: 'how', posted: '2026-12-20T00:00:00Z' });
+  let n = 0; const tell = (...commands) => { const c = openControl(root), r = c.carryOut(JSON.stringify({ id: `m${++n}`, commands })); c.save(); return { ...r, state: c.state, index: c.index() }; }, topics = () => JSON.parse(readFileSync(path.join(root, 'content/topics.json'), 'utf8'));
+  assert.equal(tell({ do: 'pause' }, { do: 'pace', perDay: 4 }).state.paused, true); assert.equal(tell({ do: 'resume' }).state.perDay, 4); assert.equal(tell({ do: 'pace', perDay: 99 }).state.log[0].ok, false);
+  tell({ do: 'topic-first', title: 'Stack vs heap memory' }); assert.equal(candidates(topics(), [], {})[0].title, 'Stack vs heap memory');
+  tell({ do: 'topic-add', title: 'How noise cancelling works', series: 'how' }); assert.equal(topics()[0].first, true);
+  assert.equal(tell({ do: 'topic-add', title: 'How GPS finds you', series: 'how' }).state.log[0].ok, false);
+  tell({ do: 'topic-remove', title: 'How radar sees planes' }); assert.equal(topics().some(t => /radar/.test(t.title)), false);
+  const down = tell({ do: 'hide', slug: 'gps' }); assert.equal(down.changed, 1); assert.deepEqual(down.index.map(l => [l.slug, !!l.hidden]), [['gps', true], ['vpn', false]]);
+  assert.equal(tell({ do: 'hide', slug: 'vpn' }).changed, 0); assert.equal(tell({ do: 'show', slug: 'gps' }).changed, 1); assert.equal(tell({ do: 'hide', slug: '../../x' }).changed, 0);
+  assert.deepEqual(tell({ do: 'fix', slug: 'gps', say: 'shorter please' }).fix, [{ slug: 'gps', say: 'shorter please' }]);
+  const again = openControl(root); assert.equal(again.carryOut(JSON.stringify({ id: 'm1', commands: [{ do: 'pause' }] })).changed, 0); assert.equal(again.state.paused, false);
+});
+test('the owner\'s pace replaces the usual one', () => { const day = Date.parse('2026-12-21T00:00:00Z'), n = perDay => { let last = '2026-12-20T23:59:00Z', c = 0; for (let h = 0; h < 24; h++) { const now = day + h * 3600_000 + 200_000; if (due(last, 200, now, perDay)) { last = new Date(now).toISOString(); c++; } } return c; }; assert.deepEqual([n(null), n(4), n(12)], [2, 4, 12]); });
+test('a change the owner asks for starts from the finished lesson', async () => {
+  const d = deps([good()]), r = await writeLesson({ title: 'T', series: 'how' }, { ...d, previous: { lesson: good(), problems: ['The owner of the website asks for this change: say less'] } });
+  assert.ok(r.lesson); assert.match(d.asked[0].prompt, /say less/); assert.match(d.asked[0].prompt, /Last version/);
 });

@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "compiler-vs-interpreter",
+    "title": "Compiler vs interpreter",
+    "topic": "Compiler vs interpreter",
+    "series": "vs",
+    "posted": "2026-12-20T10:35:49.113Z"
+  },
+  {
+    "slug": "how-to-describe-a-college-project-on-a-resume",
+    "title": "How to describe a college project on a resume",
+    "topic": "How to describe a college project on a resume",
+    "series": "career",
+    "posted": "2026-12-20T07:34:42.927Z"
+  },
+  {
+    "slug": "how-a-resume-scanner-reads-your-resume",
+    "title": "How a resume scanner reads your resume",
+    "topic": "How a resume scanner reads your resume",
+    "series": "career",
+    "posted": "2026-12-20T06:32:44.199Z"
+  },
+  {
+    "slug": "find-two-numbers-that-add-up-to-a-target",
+    "title": "Find two numbers that add up to a target",
+    "topic": "Find two numbers that add up to a target",
+    "series": "interview",
+    "posted": "2026-12-20T04:35:04.161Z"
+  },
+  {
+    "slug": "where-deleted-files-really-go",
+    "title": "Where deleted files really go",
+    "topic": "Where deleted files really go",
+    "series": "wonder",
+    "posted": "2026-12-20T02:34:48.090Z"
+  },
+  {
+    "slug": "how-video-streaming-changes-quality-when-your-internet-slows",
+    "title": "Why video gets blurry when internet slows",
+    "topic": "How video streaming changes quality when your internet slows",
+    "series": "how",
+    "posted": "2026-12-20T00:35:44.591Z"
+  },
+  {
+    "slug": "array-vs-linked-list",
+    "title": "Array vs linked list",
+    "topic": "Array vs linked list",
+    "series": "vs",
+    "posted": "2026-12-19T22:35:02.044Z"
+  },
+  {
+    "slug": "check-if-brackets-are-balanced",
+    "title": "Check if brackets are balanced",
+    "topic": "Check if brackets are balanced",
+    "series": "interview",
+    "posted": "2026-12-19T20:34:52.159Z"
+  },
+  {
+    "slug": "what-happens-when-you-type-a-website-address-and-press-enter",
+    "title": "What happens when you press Enter",
+    "topic": "What happens when you type a website address and press Enter",
+    "series": "how",
+    "posted": "2026-12-19T18:35:09.783Z"
+  },
+  {
+    "slug": "why-a-qr-code-still-scans-when-part-of-it-is-damaged",
+    "title": "Why a damaged QR code still scans",
+    "topic": "Why a QR code still scans when part of it is damaged",
+    "series": "wonder",
+    "posted": "2026-12-19T16:35:24.447Z"
+  },
+  {
+    "slug": "stack-vs-heap-memory",
+    "title": "Stack vs heap memory",
+    "topic": "Stack vs heap memory",
+    "series": "vs",
+    "posted": "2026-12-19T14:44:15.222Z"
+  },
+  {
+    "slug": "python-puzzle-copying-a-nested-list",
+    "title": "Python puzzle: copying a nested list",
+    "topic": "Python puzzle: copying a nested list",
+    "series": "interview",
+    "posted": "2026-12-19T12:48:36.917Z"
+  },
+  {
+    "slug": "how-gps-knows-where-you-are",
+    "title": "How GPS knows where you are",
+    "topic": "How GPS knows where you are",
+    "series": "how",
+    "posted": "2026-12-19T12:35:21.178Z"
+  },
+  {
+    "slug": "why-dark-mode-saves-battery-only-on-oled-screens",
+    "title": "Why dark mode saves battery on OLED screens",
+    "topic": "Why Dark Mode Saves Battery Only on OLED Screens",
+    "series": "wonder",
+    "posted": "2026-12-19T12:03:12.402Z"
+  },
+  {
+    "slug": "tcp-vs-udp-protocols",
+    "title": "TCP vs UDP: careful or quick",
+    "topic": "TCP vs UDP Protocols",
+    "series": "vs",
+    "posted": "2026-12-19T12:02:32.081Z"
+  },
+  {
+    "slug": "sql-vs-nosql-databases",
+    "title": "SQL vs NoSQL: two ways to store data",
+    "topic": "SQL vs NoSQL databases",
+    "series": "vs",
+    "posted": "2026-12-19T11:59:05.275Z"
+  },
+  {
+    "slug": "encryption-vs-hashing",
+    "title": "Encryption vs hashing",
+    "topic": "Encryption vs hashing",
+    "series": "vs",
+    "posted": "2026-12-19T11:55:31.788Z"
+  },
+  {
+    "slug": "process-vs-thread",
+    "title": "Process vs thread",
+    "topic": "Process vs thread",
+    "series": "vs",
+    "posted": "2026-12-19T10:43:33.643Z"
+  },
+  {
+    "slug": "bluetooth",
+    "title": "How Bluetooth finds your earbuds",
+    "topic": "How Bluetooth connects your earbuds",
+    "series": "wonder",
+    "posted": "2026-12-19T10:04:23.981Z"
+  },
+  {
+    "slug": "python-is-vs-equals",
+    "title": "Python puzzle: is vs ==",
+    "topic": "Python puzzle: is versus ==",
+    "series": "interview",
+    "posted": "2026-12-19T09:18:59.350Z"
+  },
+  {
+    "slug": "vpn",
+    "title": "How a VPN hides your traffic",
+    "topic": "How a VPN hides your traffic",
+    "series": "how",
+    "posted": "2026-12-19T09:18:10.705Z"
+  },
+  {
+    "slug": "upi",
+    "title": "How UPI moves your money",
+    "topic": "How UPI moves your money in seconds",
+    "series": "how",
+    "posted": "2026-12-19T09:17:29.271Z"
+  },
+  {
+    "slug": "prompt-injection",
+    "title": "How strangers trick an AI",
+    "topic": "Understanding Prompt Injection Attacks on AI",
+    "series": "hot",
+    "posted": "2026-12-19T09:13:13.827Z"
+  },
+  {
+    "slug": "phone-batteries",
+    "title": "Why phone batteries get tired",
+    "topic": "Why phone batteries get worse with age",
+    "series": "wonder",
+    "posted": "2026-12-19T09:08:41.072Z"
+  },
+  {
+    "slug": "http-vs-https",
+    "title": "HTTP vs HTTPS",
+    "topic": "HTTP vs HTTPS",
+    "series": "vs",
+    "posted": "2026-12-19T08:23:10.332Z"
+  }
+]

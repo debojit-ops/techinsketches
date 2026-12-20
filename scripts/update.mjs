@@ -1,6 +1,7 @@
 // npm run lesson                    writes the next lesson if its turn has come (10 a day, later 2)
 // npm run lesson -- --now           writes one straight away
 // npm run lesson -- --again <slug>  writes that lesson again, keeping its place and date
+// STUDIO='{ id, commands }'          carries out what the owner asked for in Sketch Studio first, see control.mjs
 // GitHub runs this every hour (.github/workflows/update.yml). It needs GEMINI_API_KEY and GROQ_API_KEY.
 import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,8 @@ import { parseArgs } from 'node:util';
 import { createAsk, isPassing } from '../engine/llm.mjs';
 import { wikiFacts, findArticles } from '../engine/sources.mjs';
 import { runPython } from '../engine/run-python.mjs';
-import { writeLesson, toPage } from './lesson.mjs';
+import { writeLesson, toPage, toForm } from './lesson.mjs';
+import { openControl } from './control.mjs';
 import { due, everyMin, candidates, ideasPrompt, newIdeas, IDEAS_SCHEMA } from './plan.mjs';
 import { slugify } from '../src/lib/slug.mjs';
 
@@ -17,11 +19,14 @@ const read = f => JSON.parse(readFileSync(f, 'utf8')), save = (f, v) => writeFil
 const TOPICS = at('content/topics.json'), MISSED = at('content/missed.json'), KEEP_READY = 24, TRY_TOPICS = 4;
 const { values } = parseArgs({ options: { now: { type: 'boolean' }, again: { type: 'string' } } });
 
+const control = openControl(ROOT), asked = process.env.STUDIO ? control.carryOut(process.env.STUDIO) : { changed: 0, fix: [] };
+if (process.env.STUDIO) control.save();
+const output = made => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, made); };
 const lessons = readdirSync(at('content/lessons')).map(f => ({ slug: f.replace('.json', ''), ...read(at('content/lessons', f)) }));
 const redo = values.again && lessons.find(l => l.slug === values.again);
 if (values.again && !redo) { console.error(`No lesson called "${values.again}".`); process.exit(1); }
-const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : due(last, lessons.length);
-if (!wanted) { console.log(`Nothing due. The last lesson came out at ${last}.`); process.exit(); }
+const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : control.state.paused || process.env.STUDIO ? 0 : due(last, lessons.length, Date.now(), control.state.perDay);
+if (!wanted && !asked.fix.length) { output(`made=${asked.changed}\nstuck=false\n`); console.log(`Nothing due.${control.state.paused ? ' New lessons are paused.' : ''} The last lesson came out at ${last}.`); process.exit(); }
 
 for (const f of [at('.env'), at('../.env')]) if (existsSync(f)) { process.loadEnvFile(f); break; }
 const keys = { gemini: process.env.GEMINI_API_KEY?.trim(), groq: process.env.GROQ_API_KEY?.trim() };
@@ -33,13 +38,14 @@ const ask = createAsk({ keys, settings: { models }, log: console.log });
 const paths = read(at('content/paths.json')), missed = read(MISSED);
 let list = read(TOPICS);
 
-async function write(t, old) {
+async function write(t, old, say) {
   console.log(t.title);
   let facts = await wikiFacts(t.wiki ?? [], t.title);
   if (!facts.text) facts = await wikiFacts(await findArticles(t.title), t.title);
-  const r = await writeLesson({ title: t.title, series: t.series, code: /python/i.test(t.title) }, { ask, facts: facts.text, runPython, paths, log: console.log });
+  const r = await writeLesson({ title: t.title, series: t.series, code: /python/i.test(t.title) }, { ask, facts: facts.text, runPython, paths, log: console.log, ...(say && { previous: { lesson: toForm(old), problems: [`The owner of the website asks for this change: ${say} Keep everything else as it is.`] } }) });
   const slug = old?.slug ?? slugify(t.title);
   if (r.rejected) {
+    if (say) control.note(`Could not change "${old.title}": ${r.rejected}`, false);
     if (!old) { missed[slug] = { tries: (missed[slug]?.tries ?? 0) + 1, why: r.rejected }; save(MISSED, missed); }
     console.log(`  not written: ${r.rejected}`);
     return false;
@@ -47,16 +53,19 @@ async function write(t, old) {
   const now = new Date().toISOString();
   const lesson = { topic: t.title, series: t.series, posted: old?.posted ?? now, ...(old?.link && { link: old.link }), ...toPage(r.lesson, slug, t.series), sources: facts.titles, writer: r.writer, checker: r.checker, written: now };
   save(at('content/lessons', `${slug}.json`), lesson);
-  if (!old) lessons.push({ slug, ...lesson });
+  if (say) control.note(`Changed: ${lesson.title}`);
+  if (!old) { lessons.push({ slug, ...lesson }); control.note(`New lesson: ${lesson.title}`); }
   if (missed[slug]) { delete missed[slug]; save(MISSED, missed); }
   console.log(`  ready after ${r.drafts} ${r.drafts === 1 ? 'draft' : 'drafts'}, written by ${r.writer}, checked by ${r.checker}`);
   return true;
 }
 
-let made = 0;
+let made = asked.changed;
 try {
+  for (const { slug, say } of asked.fix) { const old = lessons.find(l => l.slug === slug); made += await write({ title: old.topic, series: old.series, wiki: old.sources }, old, say); }
   if (redo) made += await write({ title: redo.topic, series: redo.series, wiki: redo.sources }, redo);
-  else {
+  else if (wanted) {
+    lessons.push(...control.hiddenTopics()); // taken down, so not written again
     if (candidates(list, lessons, missed).length < KEEP_READY) {
       const taken = [...new Set([...lessons.flatMap(l => [l.topic, l.title]), ...list.map(t => t.title)])];
       try {
@@ -68,15 +77,17 @@ try {
         console.log(`No new topics this time: ${e.message}`);
       }
     }
-    for (let tried = 0; made < wanted && tried < TRY_TOPICS; tried++) {
+    for (let tried = 0, fresh = 0; fresh < wanted && tried < TRY_TOPICS; tried++) {
       const next = candidates(list, lessons, missed).find(t => !tried || (missed[slugify(t.title)]?.tries ?? 0) === 0);
       if (!next) break;
-      made += await write(next);
+      if (await write(next)) { made++; fresh++; }
     }
   }
 } catch (e) {
   if (!isPassing(e)) throw e;
+  if (asked.fix.length) control.note('The AI limits are used up, so the change could not be made. Ask again later.', false);
   console.log(`The free AI limits are used up or a service is down: ${e.message}\nThe next run tries again.`);
 }
 console.log(`Wrote ${made} ${made === 1 ? 'lesson' : 'lessons'}.`);
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `made=${made}\nstuck=${!made && Date.now() - Date.parse(last) > Math.max(12 * 60, 2.5 * everyMin(lessons.length)) * 60_000}\n`);
+control.save();
+output(`made=${made}\nstuck=${!made && !!wanted && Date.now() - Date.parse(last) > Math.max(12 * 60, 2.5 * everyMin(lessons.length, control.state.perDay)) * 60_000}\n`);
