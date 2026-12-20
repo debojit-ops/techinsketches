@@ -1,0 +1,266 @@
+{
+  "topic": "What to write when you have no work experience",
+  "series": "career",
+  "posted": "2026-12-20T19:37:14.404Z",
+  "title": "What to write with no work experience",
+  "hook": {
+    "title": "Your resume is empty of jobs. Does that mean it is empty?",
+    "text": "No. You have more to show than you think. Let’s find it.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "your resume"
+      },
+      {
+        "icon": "bulb",
+        "label": "what to put in it"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A resume is a shop window",
+      "connected": true,
+      "text": [
+        "A **resume** is a short document about you. It lists your studies, skills and work. A **recruiter** is the person at a company who reads many of them.",
+        "Think of a shop window. The recruiter walks past quickly. If they see something useful in a few seconds, they stop and look closer."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "recruiter"
+        },
+        {
+          "icon": "page",
+          "label": "your resume"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The recruiter wants proof, not a job title",
+      "text": [
+        "Having no job is normal for a student. The recruiter is not really asking “where did you work?” They are asking “can this person do the work?”",
+        "So your window needs ==things you have done==. A small project, a course or a college task all count, if you can show them."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "looking for proof"
+        },
+        {
+          "icon": "laptop",
+          "label": "things you made"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What goes in your window",
+      "text": [
+        "Put in what you actually have. Often that means projects, college work and short courses. It can also mean a **certificate** (a paper that says you finished a course). An **internship** (a short work period for students) counts too, if you did one.",
+        "Small roles count too. Helping run a college event or fixing a friend’s laptop shows you can finish things. Keep it true and keep it short."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "projects"
+        },
+        {
+          "icon": "card",
+          "label": "courses"
+        },
+        {
+          "icon": "person",
+          "label": "college roles"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A weak line and a stronger one",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "About a project",
+          "a": "Made a website",
+          "b": "Built a 3-page website for a small tea stall"
+        },
+        {
+          "name": "About a skill",
+          "a": "Good at Python",
+          "b": "Wrote a Python program that sorts my expense list"
+        },
+        {
+          "name": "About teamwork",
+          "a": "Team player",
+          "b": "Worked with 3 friends to finish a college project"
+        },
+        {
+          "name": "About learning",
+          "a": "Hard worker, fast learner",
+          "b": "Finished a 4-week course and built a small quiz app"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Turn one thing you did into a line",
+      "steps": [
+        {
+          "title": "Pick one thing you did",
+          "text": "A college project, a small app, a course task. Choose something you can explain.",
+          "icon": "folder"
+        },
+        {
+          "title": "Start with an action word",
+          "text": "Use words like built, wrote, fixed, designed or organised.",
+          "icon": "gear"
+        },
+        {
+          "title": "Say what it was",
+          "text": "Name the thing in plain words, so a stranger understands it.",
+          "icon": "page"
+        },
+        {
+          "title": "Add what came of it",
+          "text": "Only add a number if it is true. If not, say what it did or who used it.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Keep it honest",
+      "good_title": "Do",
+      "good": [
+        "Write only what you can explain aloud",
+        "Add a link to your work if you have one",
+        "Keep it to one page"
+      ],
+      "bad_title": "Don’t",
+      "bad": [
+        "Claim skills you have not used",
+        "Invent a job or a number",
+        "Copy another person’s resume words"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Words to say when they ask",
+      "items": [
+        {
+          "title": "“I have no experience.”",
+          "text": "Try this: “I have not had a job yet. But I built a small project, and I can show you how it works.”"
+        },
+        {
+          "title": "“Tell me about yourself.”",
+          "text": "Try this: “I am a final-year student. I enjoy building small apps. My latest one helps me track my expenses.”"
+        },
+        {
+          "title": "If you don’t know something",
+          "text": "Try this: “I have not used that yet. I would learn it by starting with…” This is honest and shows you can learn."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Resume",
+          "means": "A short paper about you. It tells a company your studies, skills and what you have done."
+        },
+        {
+          "word": "Recruiter",
+          "means": "A person at a company whose job is to find and choose people to hire."
+        },
+        {
+          "word": "Project",
+          "means": "Something you build or do on your own or with friends, to practise and to show others."
+        },
+        {
+          "word": "Internship",
+          "means": "A short period of work for a student, to learn how a real job works."
+        },
+        {
+          "word": "Certificate",
+          "means": "A paper or online page that says you finished a course."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Should I put a list of skills with star ratings?",
+          "a": "Often it is better not to. Stars are your own guess and prove nothing. A plain list of tools you have really used, next to a project that used them, is usually clearer."
+        },
+        {
+          "q": "Can I put college projects on my resume?",
+          "a": "Yes. Many recruiters expect a student’s resume to be mostly projects and studies. Say what the project was, what you did yourself, and what tools you used."
+        },
+        {
+          "q": "Is a one-page resume enough?",
+          "a": "For a student, one page is usually enough, and many recruiters like it. It varies by company, but short and clear is a safe choice."
+        },
+        {
+          "q": "What if all my projects came from a course?",
+          "a": "That is fine, if you say so honestly. Better still, change it a little in your own way, such as a new feature, and be ready to explain what you changed."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the notes app on your phone.",
+        "Write down three things you have made or done in college or on your own.",
+        "Under each one, write one line starting with an action word like built, wrote or organised."
+      ],
+      "result": "You will have three honest lines. These are a first draft of your resume’s main part."
+    },
+    {
+      "layout": "check",
+      "q": "Which line is better for a student with no job?",
+      "options": [
+        "Built a small quiz app with 2 friends using Python",
+        "Hardworking and passionate",
+        "Expert in all computer skills"
+      ],
+      "answer": 0,
+      "why": "It says what you made, with whom and with what. It is specific and true, so a recruiter can ask about it. The others are only claims."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "No job does not mean no proof. Show ==what you made or did==, in plain and true words, and be ready to explain every line."
+    }
+  ],
+  "guess": {
+    "q": "You have no job yet. What helps a recruiter most on your resume?",
+    "options": [
+      "A long list of skills",
+      "Something you built or did",
+      "A very fancy design"
+    ],
+    "answer": 1,
+    "why": "A recruiter wants proof. Something you made or did shows your skill. A list of words only says you have it."
+  },
+  "also": "resume cv fresher fresherjob firstjob internship project college student campus placement recruiter career interview",
+  "art": [
+    "page",
+    "bulb"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Résumé",
+    "Internship"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-20T19:37:14.404Z"
+}

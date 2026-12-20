@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-20T19:37:14.405Z",
+      "text": "New lesson: What to write with no work experience",
+      "ok": true
+    },
+    {
       "at": "2026-12-20T18:23:51.707Z",
       "text": "Next in line: TCP vs UDP",
       "ok": true
