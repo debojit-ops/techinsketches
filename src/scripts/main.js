@@ -187,12 +187,13 @@ function tools() {
   const q = $('#q');
   if (!q) return;
   const STEP = 24, more = $('.wall-more');
-  let kind = '', limit = STEP;
+  const kinds = new Set(); let limit = STEP; // several kinds can be chosen; none means everything
+  const fits = c => !kinds.size || kinds.has(c.dataset.series);
   const cards = $$('#library .tcard'), read = store.get('read') ?? [], items = cards.map(c => ({ c, words: c.dataset.words.split(' ') })), names = cards.map(c => ({ c, words: words(c.dataset.title) }));
   for (const c of cards) $('.tcard-read', c).hidden = !read.includes(c.dataset.slug);
   const apply = () => {
     const asked = q.value.trim(), { hits, close } = asked ? find(asked, items) : { hits: items };
-    const found = hits.map(x => x.c).filter(c => !kind || c.dataset.series === kind), show = asked ? found : found.slice(0, limit), done = found.filter(c => read.includes(c.dataset.slug)).length;
+    const found = hits.map(x => x.c).filter(fits), show = asked ? found : found.slice(0, limit), done = found.filter(c => read.includes(c.dataset.slug)).length;
     const named = asked ? find(asked, names).hits.map(x => x.c) : []; // lessons with the word in their title come first
     show.sort((a, b) => named.includes(b) - named.includes(a) || cards.indexOf(a) - cards.indexOf(b));
     for (const c of cards) c.hidden = !show.includes(c);
@@ -206,9 +207,13 @@ function tools() {
   if (read.length) $('.count').textContent = `${cards.length} sketches, ${cards.filter(c => read.includes(c.dataset.slug)).length} read`;
   cards.forEach((c, i) => { c.hidden = i >= limit; });
   more.hidden = cards.length <= limit;
-  $('[data-more]').addEventListener('click', () => { const next = cards.filter(c => c.hidden && (!kind || c.dataset.series === kind))[0]; limit += STEP; apply(); next?.focus({ preventScroll: true }); });
+  $('[data-more]').addEventListener('click', () => { const next = cards.filter(c => c.hidden && fits(c))[0]; limit += STEP; apply(); next?.focus({ preventScroll: true }); });
   q.addEventListener('input', apply);
-  for (const c of $$('button.chip')) c.addEventListener('click', () => { kind = c.dataset.kind; limit = STEP; for (const x of $$('.chip')) x.setAttribute('aria-pressed', x === c); c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); apply(); });
+  for (const c of $$('button.chip')) c.addEventListener('click', () => {
+    const k = c.dataset.kind;
+    if (!k) kinds.clear(); else if (!kinds.delete(k)) kinds.add(k); // tap again to take one away
+    limit = STEP; for (const x of $$('button.chip')) x.setAttribute('aria-pressed', x.dataset.kind ? kinds.has(x.dataset.kind) : !kinds.size);
+    c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); apply(); });
 }
 
 // ---- changing page: a torn sheet in the next topic's colour slides over the screen ----

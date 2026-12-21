@@ -20,7 +20,7 @@ const used = Object.entries(SERIES).filter(([k]) => topics.some(t => t.series ==
         <label for="q">Search the sketches</label>
         <input id="q" type="search" placeholder="Try “password” or “Python”" autocomplete="off" enterkeyhint="search" />
       </form>
-      <div class="chips" role="group" aria-label="Kind of question">
+      <div class="chips" role="group" aria-label="Kinds of question: choose one or more">
         <button type="button" class="chip" data-kind="" aria-pressed="true">Everything</button>
         {used.map(([k, s]) => <button type="button" class="chip" data-kind={k} data-theme={s.theme} aria-pressed="false">{s.name}</button>)}
       </div>
