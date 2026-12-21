@@ -21,6 +21,7 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
         <div><dt>Before you start</dt><dd>{r.before}</dd></div>
         <div><dt>Pace</dt><dd>{r.pace}</dd></div>
       </dl>
+      <p class="map-ready">Every step has its own lesson on this site{r.ready < r.steps ? `: ${r.ready} of ${r.steps} are ready, and new ones are added every day.` : '.'}</p>
       <div class="map-bar" aria-hidden="true"><i data-bar></i></div>
       <div class="map-row">
         <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
@@ -47,13 +48,20 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
             <p class="rm-stage-n">Stage {i + 1}</p>
             <h3>{s.title}</h3>
             <p class="rm-stage-why">{s.why}</p>
-            <div class="rm-learn"><h4>Learn</h4><button type="button" class="link" data-stage-all>I already know this</button></div>
-            <ul class="ticks">{s.learn.map((x, j) => <li><label><input type="checkbox" data-step={id(i, j)} /> <span>{x}</span></label></li>)}</ul>
+            <div class="rm-learn"><h4>Learn, one lesson at a time</h4><button type="button" class="link" data-stage-all>I already know this</button></div>
+            <ul class="ticks">{s.learn.map((x, j) => (
+              <li>
+                <label><input type="checkbox" data-step={id(i, j)} /> <span>{x.text}</span></label>
+                {x.lesson
+                  ? <a class="rm-read" href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>Read the lesson · {x.lesson.minutes} min<span class="sr-only">: {x.lesson.title}</span></a>
+                  : <span class="rm-soon">Lesson being drawn</span>}
+              </li>
+            ))}</ul>
             <h4>Build</h4>
             <p>{s.build}</p>
-            {s.ours.length > 0 && <><h4>Our sketches</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
-            <h4>Free to read</h4>
-            <ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul>
+            {s.ours.length > 0 && <><h4>Also on this site</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
+            <details class="rm-more"><summary>Go further, if you want (optional)</summary>
+            <ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul></details>
           </li>
         ))}
       </ol>

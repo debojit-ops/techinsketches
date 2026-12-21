@@ -29,7 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a class="map-card page" id={`map-${r.slug}`} href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
           <span class="map-art"><Ink name={r.icon} class="fit" /></span>
           <h2>{r.name}</h2><p>{r.short}</p>
-          <p class="map-meta">{r.stages.length} stages · {r.steps} steps</p>
+          <p class="map-meta">{r.stages.length} stages · {r.steps} lessons{r.ready < r.steps && ` · ${r.ready} ready so far`}</p>
         </a>
       ))}
       {soon.map(r => (

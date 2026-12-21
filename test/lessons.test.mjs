@@ -33,7 +33,8 @@ test('problems are found', () => {
   broken(l => { l.guess.answer = 3; }, /0, 1 or 2/);
   broken(l => { l.guess.why = 'The second one is right.'; }, /by its place/);
   broken(l => { l.body[0].icons[0].icon = 'dragon'; }, /no "dragon"/);
-  broken(l => { l.faq[0].a = 'See https://example.com'; }, /links/);
+  broken(l => { l.faq[0].a = 'See https://shop.test/sale'; }, /links/);
+  assert.deepEqual(lessonProblems((() => { const l = good(); l.try.steps[0] = 'Run: curl -I https://example.com'; return l; })()), []); // the address kept for examples is fine
   broken(l => { l.body[0].text[0] = 'An ==open mark.'; }, /unclosed/);
   broken(l => { delete l.try; }, /try, steps is missing/);
 });

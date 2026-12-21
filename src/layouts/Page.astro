@@ -11,6 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const full = (p: string) => new URL(base + p, Astro.site ?? 'http://localhost:4321').href;
 const here = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').href;
 const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.theme }));
+import Bell from '../components/Bell.astro';
 ---
 <!doctype html>
 <html lang="en" data-theme={theme}>
@@ -44,6 +45,7 @@ const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.them
         <a href={`${base}/roadmaps/`} data-title="Roadmaps" data-theme-to="blue">Roadmaps</a>
         <a href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Explore</a>
         <button type="button" class="surprise" data-surprise>Surprise me</button>
+        <Bell />
       </nav>
     </header>
     <main id="main"><slot /></main>

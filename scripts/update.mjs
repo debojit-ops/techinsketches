@@ -11,6 +11,7 @@ import { wikiFacts, findArticles } from '../engine/sources.mjs';
 import { runPython } from '../engine/run-python.mjs';
 import { writeLesson, toPage, toForm } from './lesson.mjs';
 import { openControl } from './control.mjs';
+import { stepTopics } from '../src/lib/steps.mjs';
 import { due, everyMin, candidates, ideasPrompt, newIdeas, IDEAS_SCHEMA } from './plan.mjs';
 import { slugify } from '../src/lib/slug.mjs';
 
@@ -37,12 +38,18 @@ if (process.env.CI && !process.env.CLAUDE_CODE_OAUTH_TOKEN) for (const role of [
 const ask = createAsk({ keys, settings: { models }, log: console.log });
 const paths = read(at('content/paths.json')), missed = read(MISSED);
 let list = read(TOPICS);
+// Every roadmap step gets its own lesson here, so nobody has to leave the site to learn it.
+const steps = stepTopics(readdirSync(at('content/roadmaps')).filter(f => f.endsWith('.json')).map(f => read(at('content/roadmaps', f))), list, lessons);
+if (steps.length) { save(TOPICS, list = [...list, ...steps]); console.log(`Queued ${steps.length} roadmap steps to write as lessons.`); }
+
+// A lesson written again keeps its roadmap step, so it stays deep.
+const again = old => { const step = list.find(t => t.title === old.topic && t.roadmap); return { title: old.topic, series: old.series, wiki: old.sources, ...(step && { roadmap: step.roadmap }) }; };
 
 async function write(t, old, say) {
   console.log(t.title);
   let facts = await wikiFacts(t.wiki ?? [], t.title);
   if (!facts.text) facts = await wikiFacts(await findArticles(t.title), t.title);
-  const r = await writeLesson({ title: t.title, series: t.series, code: /python/i.test(t.title) }, { ask, facts: facts.text, runPython, paths, log: console.log, ...(say && { previous: { lesson: toForm(old), problems: [`The owner of the website asks for this change: ${say} Keep everything else as it is.`] } }) });
+  const r = await writeLesson({ title: t.title, series: t.series, code: /python/i.test(t.title), ...(t.roadmap && { roadmap: t.roadmap }) }, { ask, facts: facts.text, runPython, paths, log: console.log, ...(say && { previous: { lesson: toForm(old), problems: [`The owner of the website asks for this change: ${say} Keep everything else as it is.`] } }) });
   const slug = old?.slug ?? slugify(t.title);
   if (r.rejected) {
     if (say) control.note(`Could not change "${old.title}": ${r.rejected}`, false);
@@ -51,7 +58,7 @@ async function write(t, old, say) {
     return false;
   }
   const now = new Date().toISOString();
-  const lesson = { topic: t.title, series: t.series, posted: old?.posted ?? now, ...(old?.link && { link: old.link }), ...toPage(r.lesson, slug, t.series), sources: facts.titles, writer: r.writer, checker: r.checker, written: now };
+  const lesson = { topic: t.title, series: t.series, ...((t.roadmap || old?.roadmap) && { roadmap: t.roadmap?.slug ?? old.roadmap }), posted: old?.posted ?? now, ...(old?.link && { link: old.link }), ...toPage(r.lesson, slug, t.series), sources: facts.titles, writer: r.writer, checker: r.checker, written: now };
   save(at('content/lessons', `${slug}.json`), lesson);
   if (say) control.note(`Changed: ${lesson.title}`);
   if (!old) { lessons.push({ slug, ...lesson }); control.note(`New lesson: ${lesson.title}`); }
@@ -62,8 +69,8 @@ async function write(t, old, say) {
 
 let made = asked.changed;
 try {
-  for (const { slug, say } of asked.fix) { const old = lessons.find(l => l.slug === slug); made += await write({ title: old.topic, series: old.series, wiki: old.sources }, old, say); }
-  if (redo) made += await write({ title: redo.topic, series: redo.series, wiki: redo.sources }, redo);
+  for (const { slug, say } of asked.fix) { const old = lessons.find(l => l.slug === slug); made += await write(again(old), old, say); }
+  if (redo) made += await write(again(redo), redo);
   else if (wanted) {
     lessons.push(...control.hiddenTopics()); // taken down, so not written again
     if (candidates(list, lessons, missed).length < KEEP_READY) {
