@@ -1,5 +1,12 @@
 [
   {
+    "slug": "client-and-server-request-and-response",
+    "title": "Client and server, request and response",
+    "topic": "Client and server, request and response",
+    "series": "how",
+    "posted": "2026-12-21T16:48:38.322Z"
+  },
+  {
     "slug": "load-balancers-and-health-checks",
     "title": "Load balancers and health checks",
     "topic": "Load balancers and health checks",

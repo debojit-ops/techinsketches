@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-21T16:48:38.322Z",
+      "text": "New lesson: Client and server, request and response",
+      "ok": true
+    },
+    {
       "at": "2026-12-21T13:17:04.455Z",
       "text": "New lesson: What Big O really measures",
       "ok": true

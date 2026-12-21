@@ -1,0 +1,306 @@
+{
+  "topic": "Client and server, request and response",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-21T16:48:38.322Z",
+  "title": "Client and server, request and response",
+  "hook": {
+    "title": "You tap a link and a page appears. Who asked, and who answered?",
+    "text": "Every website is a question and an answer. Let's see who does what.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "client"
+      },
+      {
+        "icon": "server",
+        "label": "server"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Why one side asks and one side waits",
+      "connected": true,
+      "text": [
+        "Picture a restaurant. Customers don't walk into the kitchen and cook. They place an order, and the kitchen makes the food. One kitchen can serve many tables.",
+        "Without this split, every phone would need its own copy of every video, bank record and map. Nothing could stay up to date. Keeping data in one place that ==answers when asked== fixes this."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "customer"
+        },
+        {
+          "icon": "server",
+          "label": "kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Client and server are roles",
+      "connected": true,
+      "text": [
+        "A **client** is a program that starts a conversation and asks for something. A **server** is a program that waits for requests and answers them. Your browser is a client.",
+        "These are roles, not types of machine. A server host is a computer that runs server programs. One laptop can run both a client and a server, which is how developers often ==test their work.=="
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "client: asks"
+        },
+        {
+          "icon": "server",
+          "label": "server: waits"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One page load, step by step",
+      "steps": [
+        {
+          "title": "Find the address",
+          "text": "The browser asks **DNS**, the internet's phone book, to turn example.com into a numbered address.",
+          "icon": "search"
+        },
+        {
+          "title": "Open a connection",
+          "text": "Browser and server set up a reliable link, often using TCP. With https, they also agree on encryption first.",
+          "icon": "wifi"
+        },
+        {
+          "title": "Send the request",
+          "text": "The browser sends a message such as GET /index.html. It asks for one thing, by name.",
+          "icon": "envelope"
+        },
+        {
+          "title": "The server does the work",
+          "text": "It reads the request, may ask a database or run code, then builds an answer.",
+          "icon": "gear"
+        },
+        {
+          "title": "Send the response",
+          "text": "The server replies with a status code and content. The browser shows it, then often asks for images and scripts too.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What is inside the two messages",
+      "connected": true,
+      "text": [
+        "A **request** has a method (the action: GET reads, POST sends data), a path (which thing), headers (extra details) and sometimes a body (the data you send).",
+        "A **response** has a status code, a number saying how it went, then headers and a body. Usually 200 means success, ==404 means not found==, and 500 means the server failed."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "request"
+        },
+        {
+          "icon": "page",
+          "label": "response"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A server can be a client too",
+      "connected": true,
+      "text": [
+        "One click can start many small requests. In online banking, the web server asks a database server to check your login. For that moment, the web server is the ==client.==",
+        "Splitting work like this is called **separation of concerns**: each part does one job. But each hop is another request and response, so every extra hop adds waiting time."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "browser"
+        },
+        {
+          "icon": "server",
+          "label": "web server"
+        },
+        {
+          "icon": "database",
+          "label": "database server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many clients, one server",
+      "connected": true,
+      "text": [
+        "A server may get requests from many clients at once. A computer can do only a limited number of things at a time, so it uses scheduling to decide what to handle first.",
+        "Too many requests can overload a server. Attackers do this on purpose in a **denial of service** attack. So servers often limit each client. Also, HTTP itself ==keeps no memory== between requests."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "many clients"
+        },
+        {
+          "icon": "server",
+          "label": "one server"
+        },
+        {
+          "icon": "warning",
+          "label": "overload"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Use a server for shared data",
+          "text": "When many users need the same up-to-date data or rules, like accounts or payments, one server keeps everyone consistent."
+        },
+        {
+          "title": "Skip it when no sharing is needed",
+          "text": "Work like editing a photo on your phone can often run on the client alone. It is faster and may work offline."
+        },
+        {
+          "title": "What you give up",
+          "text": "You depend on the network and the server. If it is down or slow, every client suffers. It also costs money and effort to run."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about client and server",
+      "good_title": "Fact",
+      "good": [
+        "A server is a program. Any computer can run one.",
+        "An error like 404 is a reply. The server did answer.",
+        "Usually the client asks first, then the server answers."
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A server must be a huge special computer.",
+        "If you see an error page, the server did not reply.",
+        "The server pushes pages to you on its own."
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Who starts the talking",
+          "text": "If AI says a server sends data unprompted, be careful. Open the browser's Network tab and reload. Each row begins as a request from your browser."
+        },
+        {
+          "title": "Status codes",
+          "text": "AI may mix up codes, like calling 404 a crash. Run curl -I example.com/nothing and read the status line. Compare it with what the AI claimed."
+        },
+        {
+          "title": "Where the code runs",
+          "text": "AI may put secret keys or checks in browser code. Anyone can read what the browser receives. Check the Sources tab, and keep secrets on the server."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Client",
+          "means": "A program that starts a conversation by asking another computer for something."
+        },
+        {
+          "word": "Server",
+          "means": "A program that waits for requests and sends back answers."
+        },
+        {
+          "word": "Request",
+          "means": "The message a client sends to ask for something."
+        },
+        {
+          "word": "Response",
+          "means": "The message a server sends back, with a status code and content."
+        },
+        {
+          "word": "Status code",
+          "means": "A number in a response that tells how the request went, like 200 or 404."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What happens when you type a URL and press Enter?",
+          "a": "The browser looks up the address with DNS, opens a connection (with encryption for https), and sends a GET request. The server sends a response, and the browser shows it, often sending more requests for images and scripts."
+        },
+        {
+          "q": "Why is HTTP called stateless, and how do sites remember me?",
+          "a": "Each request carries what the server needs, so the server doesn't have to remember the last one. Sites often remember you with a cookie, a small piece of data the browser sends back with each request."
+        },
+        {
+          "q": "When a server calls another server, who is the client?",
+          "a": "The one that sends the request is the client for that exchange. In a bank flow, the web server asks the database server, so the web server is the client there and the server for your browser."
+        },
+        {
+          "q": "What is an API?",
+          "a": "An API is the agreed menu of requests a server accepts and the format of its replies. Fixing the format makes it easier for different programs and platforms to understand each other."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open example.com in your browser. Open developer tools (F12 on many computers) and click the Network tab.",
+        "Reload the page. Click the first row in the list.",
+        "Look for the request method and the status code.",
+        "In a terminal, run: curl -I example.com"
+      ],
+      "result": "The Network tab shows requests with the method GET and a status code, usually 200. The curl command prints a status line and response headers, but not the page itself."
+    },
+    {
+      "layout": "check",
+      "q": "A web server asks a database server to check your login. In that moment, who is the client?",
+      "options": [
+        "Your browser",
+        "The database server",
+        "The web server"
+      ],
+      "answer": 2,
+      "why": "The client is whoever sends the request in that exchange. Here the web server asks, and the database server answers."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A client starts a request and a server waits and sends a response. Those are roles, so one server can be a client of another."
+    }
+  ],
+  "guess": {
+    "q": "You open a website. Who usually speaks first?",
+    "options": [
+      "Both at the same moment",
+      "The website sends first",
+      "Your browser asks"
+    ],
+    "answer": 2,
+    "why": "The client starts the conversation. The server waits for a request and only then answers."
+  },
+  "also": "client server request response http https api browser backend frontend website 404 status code dns curl web",
+  "art": [
+    "laptop",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Client–server model"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-21T16:48:38.322Z"
+}
