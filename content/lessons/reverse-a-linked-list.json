@@ -1,0 +1,227 @@
+{
+  "topic": "Reverse a linked list",
+  "series": "interview",
+  "posted": "2026-12-21T02:34:59.854Z",
+  "title": "How to reverse a linked list",
+  "hook": {
+    "layout": "quiz",
+    "title": "A chain of clues points forward. How do you make it point backward?",
+    "text": "Turn every arrow around, one at a time, without losing your place.",
+    "code": "1 -> 2 -> 3\n3 -> 2 -> 1"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A treasure hunt made of slips",
+      "connected": true,
+      "text": [
+        "Imagine a treasure hunt. Each paper slip holds a prize and a note: “The next slip is under the red chair.” You never see all slips at once.",
+        "A **linked list** works like this. It is a row of items in a computer, where each item knows only where the next one is."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "slip A"
+        },
+        {
+          "icon": "page",
+          "label": "slip B"
+        },
+        {
+          "icon": "page",
+          "label": "slip C"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Each slip is a node",
+      "connected": true,
+      "text": [
+        "One slip is called a **node**. It has two parts: the prize it holds, and the note about the next slip. That note is called a **pointer**.",
+        "You hold only the first slip, called the **head**. To reach slip C, you must walk through A and then B."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "node: prize + note"
+        },
+        {
+          "icon": "pin",
+          "label": "pointer: next slip"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Reversing means turning the notes around",
+      "text": [
+        "Say the hunt goes A, then B, then C. To reverse it, slip C should say “next is B”, B should say “next is A”, and A should say “this is the end”.",
+        "The prizes don’t move. Only the notes change direction. Then C is the new head."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "A to B to C"
+        },
+        {
+          "icon": "page",
+          "label": "C to B to A"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The trap: losing the rest of the hunt",
+      "text": [
+        "Suppose you stand at slip B and rewrite its note to point to A. Now you have forgotten where B used to lead. ==Slip C is lost== and nobody can find it.",
+        "So before you change a note, you must first write down where it was pointing."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "old note erased"
+        },
+        {
+          "icon": "search",
+          "label": "slip C is lost"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The steps, one slip at a time",
+      "steps": [
+        {
+          "title": "Start with a helper",
+          "text": "Your helper, called prev, starts empty. You, called cur, stand at the head slip.",
+          "icon": "person"
+        },
+        {
+          "title": "Remember the next slip",
+          "text": "Before touching anything, note where your slip points. This keeps the rest of the hunt safe.",
+          "icon": "pin"
+        },
+        {
+          "title": "Turn the note around",
+          "text": "Change your slip so it points to prev, the one behind you. For the first slip, that means the end.",
+          "icon": "gear"
+        },
+        {
+          "title": "Step forward and repeat",
+          "text": "Helper prev moves to your slip. You, cur, move to the slip you saved. Stop when none are left.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same idea in Python",
+      "text": "Here a **dictionary**, a set of pairs, is used. Each pair says a slip's name and the slip it points to, like link[\"A\"] being \"B\". The loop turns every note around, and prev ends as the new head.",
+      "code": "link = {\"A\": \"B\", \"B\": \"C\", \"C\": None}\nprev, cur = None, \"A\"\nwhile cur:\n    after = link[cur]\n    link[cur] = prev\n    prev = cur\n    cur = after\nprint(\"new head:\", prev)\nprint(link)",
+      "output": "new head: C\n{'A': None, 'B': 'A', 'C': 'B'}"
+    },
+    {
+      "layout": "dos",
+      "title": "Common mistakes when reversing",
+      "good_title": "Do",
+      "good": [
+        "Save the next slip before changing a note",
+        "Keep track of the slip behind you",
+        "Return the last slip you reached"
+      ],
+      "bad_title": "Don’t",
+      "bad": [
+        "Change a note before saving the old one",
+        "Forget that the old first slip now ends the list",
+        "Hand back the old head as the answer"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Linked list",
+          "means": "A row of items where each item knows only where the next one is."
+        },
+        {
+          "word": "Node",
+          "means": "One item in a linked list. It holds some data and a note about the next item."
+        },
+        {
+          "word": "Pointer",
+          "means": "The note inside a node that says where the next node is."
+        },
+        {
+          "word": "Head",
+          "means": "The first node of the list. It is the only one you hold from the start."
+        },
+        {
+          "word": "Dictionary",
+          "means": "In Python, a set of pairs. Each pair links a name to a value."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why can’t I just jump to the last slip?",
+          "a": "In a simple linked list, you can’t. Each slip only tells you about the next one, so you usually have to walk through the earlier ones first."
+        },
+        {
+          "q": "Does reversing copy all the data?",
+          "a": "Usually not. The loop above only changes the notes. The prizes stay where they are, and you walk through the list once."
+        },
+        {
+          "q": "Why do interviewers ask this?",
+          "a": "It is a common question. It shows whether you can handle several moving pieces and update them in the right order."
+        },
+        {
+          "q": "Why does the helper start with nothing?",
+          "a": "The first slip becomes the end of the new list. So its note must say “nothing comes next”. In Python, that is None."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You turn slip B’s note to point to A, before saving where B pointed. What goes wrong?",
+      "options": [
+        "The list gets longer",
+        "Nothing, A still leads to C",
+        "You lose the way to slip C"
+      ],
+      "answer": 2,
+      "why": "Slip B was the only one that knew where C was. Once its note is overwritten, nobody can find the rest."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "To reverse a linked list, walk through it once. ==Save the next slip, turn the note around, then step forward.== The last slip becomes the new head."
+    }
+  ],
+  "guess": {
+    "q": "To reverse a chain of clue slips, what do you change?",
+    "options": [
+      "The prize written on each slip",
+      "Where each slip points",
+      "The number of slips"
+    ],
+    "answer": 1,
+    "why": "The prizes stay where they are. Only the direction of each link turns around, so the last slip becomes the first."
+  },
+  "also": "linkedlist linked list reverse interview node pointer python dsa coding leetcode datastructure algorithm",
+  "art": [
+    "page",
+    "pin"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Linked list"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T02:34:59.854Z"
+}

@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-21T02:34:59.855Z",
+      "text": "New lesson: How to reverse a linked list",
+      "ok": true
+    },
+    {
       "at": "2026-12-21T00:35:14.264Z",
       "text": "New lesson: Why restarting fixes so many problems",
       "ok": true
