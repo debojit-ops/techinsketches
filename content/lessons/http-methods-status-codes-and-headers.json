@@ -1,0 +1,322 @@
+{
+  "topic": "HTTP methods, status codes and headers",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-21T23:36:03.123Z",
+  "title": "HTTP methods, status codes and headers",
+  "hook": {
+    "title": "Your app says “payment failed”. But did the money actually go?",
+    "text": "A few small words in every request and reply decide whether trying again is safe.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your app"
+      },
+      {
+        "icon": "swap",
+        "label": "request and reply"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A counter that needs clear slips",
+      "connected": true,
+      "text": [
+        "Picture an office counter serving thousands of strangers. If everyone explains their need in their own way, the clerk must guess. Do you want to read a file, add one, or destroy one?",
+        "**HTTP** (HyperText Transfer Protocol) is the agreed slip format for web requests and replies. It fixes ==what you want, how it went, and the extra notes,== so any client can talk to any server."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many clients"
+        },
+        {
+          "icon": "page",
+          "label": "one slip format"
+        },
+        {
+          "icon": "server",
+          "label": "one server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The method says what you want done",
+      "text": [
+        "The first line of a request has a **method**, the action, and a **path**, which thing you mean. `GET /orders/42` means: show me order 42.",
+        "Common ones: **GET** reads. **POST** submits something, often creating it. **PUT** replaces it. **PATCH** changes part of it. **DELETE** removes it. The server’s code must ==actually behave that way.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "GET reads"
+        },
+        {
+          "icon": "folder",
+          "label": "POST adds"
+        },
+        {
+          "icon": "gear",
+          "label": "PUT, PATCH change"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One order, from slip to reply",
+      "steps": [
+        {
+          "title": "The client writes the first line",
+          "text": "Your app picks the method and path, such as POST /orders.",
+          "icon": "phone"
+        },
+        {
+          "title": "It adds notes and contents",
+          "text": "Headers are notes about the request. The body holds the data, here the items you ordered.",
+          "icon": "envelope"
+        },
+        {
+          "title": "The server checks the slip",
+          "text": "It reads the method, path and headers. Who are you? Are you allowed? Is the data valid?",
+          "icon": "shield"
+        },
+        {
+          "title": "It does the work",
+          "text": "If all is well, it saves the new order, usually in a database.",
+          "icon": "database"
+        },
+        {
+          "title": "It replies",
+          "text": "Back come a status code, such as 201 Created, more headers, and often a body.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The status code is the stamp on the reply",
+      "text": [
+        "A **status code** is a three-digit number saying how it went. The first digit gives the family. 1xx means wait, 2xx success, 3xx look elsewhere or use your copy. 4xx is a problem with the request, 5xx a server failure.",
+        "Worked: 200 OK, 201 Created, 204 No Content. Moved or unchanged: 301 Moved Permanently, 304 Not Modified. Your side: 400 Bad Request, 401 not logged in, 403 not allowed, 404 Not Found, 429 Too Many Requests. Server side: 500 error, 503 unavailable."
+      ],
+      "icons": [
+        {
+          "icon": "shield",
+          "label": "2xx worked"
+        },
+        {
+          "icon": "warning",
+          "label": "4xx fix request"
+        },
+        {
+          "icon": "server",
+          "label": "5xx server failed"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Headers are the notes on the cover",
+      "text": [
+        "A **header** is a name and a value, like `Content-Type: application/json`. It says the body is **JSON**, a common text format for data. `Accept` says what format you want back. `Authorization` carries proof of who you are.",
+        "Replies have them too. `Location` points to another address. `Cache-Control` says how a copy may be **cached**, meaning saved and reused. `Retry-After` says how long to wait. Header names ignore capital letters."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "notes outside"
+        },
+        {
+          "icon": "key",
+          "label": "Authorization"
+        },
+        {
+          "icon": "bolt",
+          "label": "Cache-Control"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the reply gets lost",
+      "steps": [
+        {
+          "title": "You send a POST with a ticket",
+          "text": "The app adds an Idempotency-Key header: a unique ID for this one order.",
+          "icon": "key"
+        },
+        {
+          "title": "The server saves the order",
+          "text": "It also records the key and the reply it is about to send.",
+          "icon": "database"
+        },
+        {
+          "title": "The reply never arrives",
+          "text": "The network drops. After waiting too long (a timeout), your app gives up. It can’t know what happened.",
+          "icon": "wifi"
+        },
+        {
+          "title": "The app tries again",
+          "text": "It sends the same request with the same key, not a new one.",
+          "icon": "clock"
+        },
+        {
+          "title": "The server spots the repeat",
+          "text": "It finds the key and returns the saved result. No second order. The server must be built to do this.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose which method",
+      "items": [
+        {
+          "title": "GET for reading only",
+          "text": "Easy to cache, bookmark and retry. The catch: full addresses often land in logs, the server’s records, so never put passwords there. Don’t use GET to change data."
+        },
+        {
+          "title": "POST for creating or actions",
+          "text": "Good when the server picks the new ID, or for actions like “pay”. You give up safe retries: sending twice may do it twice, unless you add protection."
+        },
+        {
+          "title": "PUT or PATCH for changes",
+          "text": "PUT sends the whole new version, so repeating it is harmless, but missing fields may be wiped. PATCH sends only the changes, but a repeat isn’t always harmless."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "404: the server replied, but found nothing to show",
+        "Without HTTPS (encrypted HTTP), POST bodies can be read",
+        "Some services send 200 with an error inside the body"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "404 means the server is down",
+        "POST is secure because data isn’t in the address",
+        "200 always means your action worked"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is that retry really safe?",
+          "text": "AI code may retry every failed request. Find each POST and PATCH in the retry logic. Ask: if this runs twice, what happens? Then check the server handles a repeat."
+        },
+        {
+          "title": "Are the status codes right?",
+          "text": "Watch for errors returned as 200, or 401 and 403 swapped. Look up each code on MDN, a widely used web reference, and compare with what your code means."
+        },
+        {
+          "title": "Did the headers really go?",
+          "text": "Don’t trust the explanation. Open your browser’s developer tools, go to Network, click the request, and read the headers actually sent and received."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Method",
+          "means": "The action word in a request, like GET to read or POST to submit."
+        },
+        {
+          "word": "Status code",
+          "means": "A three-digit number in the reply that says how your request went."
+        },
+        {
+          "word": "Header",
+          "means": "A named note sent along with a request or reply, such as what format the data is in."
+        },
+        {
+          "word": "Body",
+          "means": "The actual contents being sent, like the papers inside the envelope."
+        },
+        {
+          "word": "Idempotent",
+          "means": "Doing it twice leaves things the same as doing it once, like setting a switch to off."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Which methods are idempotent, and which are safe?",
+          "a": "Safe means meant only for reading: GET, HEAD and OPTIONS. Idempotent means repeating has the same effect as doing it once: the safe ones, plus PUT and DELETE. POST and PATCH are not guaranteed to be. Your server code must keep these promises."
+        },
+        {
+          "q": "What is the difference between 401 and 403?",
+          "a": "401 Unauthorized really means not authenticated: log in, or send valid proof. 403 Forbidden means the server refuses this action, often because it knows who you are and you lack permission."
+        },
+        {
+          "q": "How does 304 Not Modified save data?",
+          "a": "The server can tag a reply with an ETag header, a version label. Next time, your browser sends it back in If-None-Match. If nothing changed, the server replies 304 with no body, and the saved copy is used."
+        },
+        {
+          "q": "What do 502 and 504 tell you?",
+          "a": "They usually come from a go-between server. 502 Bad Gateway means it got an invalid reply from the server behind it. 504 Gateway Timeout means that server didn’t reply in time."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal, a window for typing commands. Run: curl -I example.com (in Windows PowerShell, type curl.exe).",
+        "Now run: curl -I github.com and look for the location line.",
+        "In a browser, open developer tools and choose Network. Then visit example.com and click the first request."
+      ],
+      "result": "You’ll see status codes and headers. The second command usually answers 301 and points to the secure https address. The browser shows the method, status and both sets of headers."
+    },
+    {
+      "layout": "check",
+      "q": "Ravi is logged in. He tries to delete Meena’s post and is refused. Best code?",
+      "options": [
+        "401 Unauthorized",
+        "403 Forbidden",
+        "500 Internal Server Error"
+      ],
+      "answer": 1,
+      "why": "The server knows who Ravi is, but he lacks permission. Logging in again won’t help, and nothing broke on the server."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "The ==method says what to do, the status code says how it went, and headers carry the context.== Before retrying, ask if doing it twice is safe."
+    }
+  ],
+  "guess": {
+    "q": "You send an “add order” request. No reply arrives. What happened?",
+    "options": [
+      "You can’t tell from your side",
+      "The order was definitely created",
+      "The order was definitely not created"
+    ],
+    "answer": 0,
+    "why": "The request may have been lost on the way there, or only the reply on the way back. Both look the same to your app."
+  },
+  "also": "http https api rest get post put patch delete 404 500 status headers idempotent request curl",
+  "art": [
+    "swap",
+    "browser"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "List of HTTP status codes"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-21T23:36:03.123Z"
+}

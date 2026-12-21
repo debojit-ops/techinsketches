@@ -1,17 +1,33 @@
 [
   {
+    "slug": "http-methods-status-codes-and-headers",
+    "title": "HTTP methods, status codes and headers",
+    "topic": "HTTP methods, status codes and headers",
+    "series": "how",
+    "posted": "2026-12-21T23:36:03.123Z"
+  },
+  {
+    "slug": "dns-turning-a-name-into-an-address",
+    "title": "DNS: turning a name into an address",
+    "topic": "DNS: turning a name into an address",
+    "series": "how",
+    "posted": "2026-12-21T23:35:00.827Z"
+  },
+  {
     "slug": "client-and-server-request-and-response",
-    "title": "Client and server, request and response",
+    "title": "Client and server: request and response",
     "topic": "Client and server, request and response",
     "series": "how",
-    "posted": "2026-12-21T16:48:38.322Z"
+    "posted": "2026-12-21T16:48:38.322Z",
+    "written": "2026-12-21T17:02:04.937Z"
   },
   {
     "slug": "load-balancers-and-health-checks",
     "title": "Load balancers and health checks",
     "topic": "Load balancers and health checks",
     "series": "how",
-    "posted": "2026-12-21T14:21:40.474Z"
+    "posted": "2026-12-21T14:21:40.474Z",
+    "written": "2026-12-21T17:04:10.052Z"
   },
   {
     "slug": "what-big-o-really-measures",

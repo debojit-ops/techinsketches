@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-21T23:36:03.123Z",
+      "text": "New lesson: HTTP methods, status codes and headers",
+      "ok": true
+    },
+    {
+      "at": "2026-12-21T23:35:00.828Z",
+      "text": "New lesson: DNS: turning a name into an address",
+      "ok": true
+    },
+    {
       "at": "2026-12-21T16:48:38.322Z",
       "text": "New lesson: Client and server, request and response",
       "ok": true

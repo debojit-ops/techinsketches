@@ -1,0 +1,336 @@
+{
+  "topic": "DNS: turning a name into an address",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-21T23:35:00.827Z",
+  "title": "DNS: turning a name into an address",
+  "hook": {
+    "title": "You type a name, but your device needs a number to connect.",
+    "text": "Let’s follow the question that finds that number, one server at a time.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "shop.example"
+      },
+      {
+        "icon": "search",
+        "label": "which address?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Names for people, numbers for machines",
+      "connected": true,
+      "text": [
+        "To send a request, your device needs the server’s **IP address**, a number like 192.0.2.10. People remember names. It’s like your phone contacts: you tap “Amma”, and the phone finds the number.",
+        "**DNS**, the Domain Name System, does this for the internet. Without it, you’d memorise numbers. If a site moved to a new server, ==every user would need the new number.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you know the name"
+        },
+        {
+          "icon": "search",
+          "label": "DNS looks it up"
+        },
+        {
+          "icon": "server",
+          "label": "machine has a number"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "No single contact list holds every name",
+      "connected": true,
+      "text": [
+        "One giant list would be too big, busy and risky. So DNS splits it up. Read a **domain name**, like shop.example, from right to left: example, then shop. Here, example is a practice ending. Real ones include com and in.",
+        "**Root servers** know who handles each ending. The example servers know who handles shop.example. That owner’s **authoritative name server** holds the real answer. ==Each level points to the next.=="
+      ],
+      "icons": [
+        {
+          "icon": "globe",
+          "label": "root"
+        },
+        {
+          "icon": "folder",
+          "label": "example"
+        },
+        {
+          "icon": "server",
+          "label": "shop.example"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A lookup with nothing saved",
+      "steps": [
+        {
+          "title": "Check saved answers",
+          "text": "The browser and operating system look in their **caches**, which are short-term memories. Here, both are empty.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Ask the resolver",
+          "text": "Your device asks a **recursive resolver**, often run by your internet company: “Find shop.example for me.”",
+          "icon": "swap"
+        },
+        {
+          "title": "Resolver asks a root server",
+          "text": "The root doesn’t know the address. It replies with a referral: “Ask the servers for example.”",
+          "icon": "globe"
+        },
+        {
+          "title": "Resolver asks the next server",
+          "text": "The ending, example here, is the **top-level domain**. Its server replies: “Ask the name servers for shop.example.”",
+          "icon": "folder"
+        },
+        {
+          "title": "The owner’s server answers",
+          "text": "It returns the IP address. The resolver saves it and passes it to you. Now your browser can connect.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A contact can hold more than one detail",
+      "text": [
+        "DNS stores entries called **records**. An **A** record gives an IPv4 address, the dotted kind. An **AAAA** record gives an IPv6 address, the longer, newer kind.",
+        "A **CNAME** says “this name is another name for that one”. **MX** says which servers take email. **NS** says which name servers are in charge. ==Each question asks for one record type.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "A and AAAA: address"
+        },
+        {
+          "icon": "swap",
+          "label": "CNAME: other name"
+        },
+        {
+          "icon": "envelope",
+          "label": "MX: email"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Answers are saved, but not forever",
+      "connected": true,
+      "text": [
+        "You don’t search for Amma’s number before every call. Resolvers also cache answers, meaning they keep a copy to reuse. Most lookups can then skip much of the journey.",
+        "Each record carries a **TTL**, time to live, in seconds. With a TTL of 300, a cache may reuse the answer for up to 5 minutes. ==After that, it must ask again.=="
+      ],
+      "icons": [
+        {
+          "icon": "bolt",
+          "label": "saved answer"
+        },
+        {
+          "icon": "clock",
+          "label": "TTL counts down"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What goes wrong: the old address",
+      "steps": [
+        {
+          "title": "You move your site",
+          "text": "You rent a new server and change the A record to its IP address.",
+          "icon": "gear"
+        },
+        {
+          "title": "A resolver still remembers",
+          "text": "It saved the old address earlier, and that copy’s TTL has not run out.",
+          "icon": "database"
+        },
+        {
+          "title": "Some users reach the old server",
+          "text": "If you switched it off, they see errors. Others reach the new one, so the bug looks random.",
+          "icon": "warning"
+        },
+        {
+          "title": "The saved copy expires",
+          "text": "The resolver asks again and gets the new address. Nobody pushed the change to it.",
+          "icon": "clock"
+        },
+        {
+          "title": "Plan the next move",
+          "text": "Lower the TTL first, wait out the old TTL, then switch. Keep the old server running for a while.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it: short or long TTL",
+      "a": "Short TTL",
+      "b": "Long TTL",
+      "rows": [
+        {
+          "name": "Choose it when",
+          "a": "A move or failover is likely",
+          "b": "The address rarely changes"
+        },
+        {
+          "name": "A change reaches users",
+          "a": "Sooner",
+          "b": "Later"
+        },
+        {
+          "name": "Questions to your DNS servers",
+          "a": "More",
+          "b": "Fewer"
+        },
+        {
+          "name": "If your DNS servers go down",
+          "a": "Saved answers run out sooner",
+          "b": "Saved answers last longer"
+        },
+        {
+          "name": "What you give up",
+          "a": "Some speed from caching",
+          "b": "Quick control over traffic"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that trip people up",
+      "good_title": "Fact",
+      "good": [
+        "Caches ask again after a saved answer’s TTL runs out",
+        "13 root server names are served by many machines",
+        "Many requests reuse a saved answer or open connection"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A DNS change is pushed out to the whole internet",
+        "The internet’s root is only 13 computers",
+        "Every request does a fresh, full DNS lookup"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Who asks whom?",
+          "text": "AI may say your laptop asks the root servers. Usually the resolver does. Run nslookup on a real site name and read the “Server” line to see whom your computer asks."
+        },
+        {
+          "title": "Are the addresses real?",
+          "text": "AI can write outdated or made-up IP addresses and records. Look them up yourself with nslookup -type=A or -type=AAAA, followed by the name."
+        },
+        {
+          "title": "“It takes 48 hours”",
+          "text": "Don’t accept a fixed wait. Check the record’s TTL with dig on macOS or Linux, or nslookup -debug on Windows. A resolver shows the time left on its copy."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "DNS",
+          "means": "The internet’s system for looking up details of a name, such as its IP address."
+        },
+        {
+          "word": "IP address",
+          "means": "The number that says where on a network to send data."
+        },
+        {
+          "word": "Recursive resolver",
+          "means": "The helper that goes and finds the answer for you, and remembers it for a while."
+        },
+        {
+          "word": "Authoritative server",
+          "means": "The server that holds the official records for a domain."
+        },
+        {
+          "word": "TTL",
+          "means": "Time to live. How many seconds a saved answer may be reused."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does DNS use UDP or TCP?",
+          "a": "Classic DNS uses port 53, usually over UDP, which sends a message without setting up a connection. It uses TCP too, for example when an answer is too big. Encrypted forms include DNS over HTTPS and DNS over TLS."
+        },
+        {
+          "q": "Can DNS spread users across several servers?",
+          "a": "Yes. It can return several addresses, or different ones to different users. But caching makes control rough, and plain DNS doesn’t check server health. A load balancer gives finer control."
+        },
+        {
+          "q": "NXDOMAIN or SERVFAIL: what’s the difference?",
+          "a": "NXDOMAIN means the name does not exist. SERVFAIL means the resolver could not complete the lookup, perhaps because the domain’s name servers are broken. A “no such name” answer can be cached too."
+        },
+        {
+          "q": "How do I clear my computer’s saved DNS answers?",
+          "a": "On Windows, ipconfig /flushdns clears the operating system’s DNS cache. Your browser and your resolver may still hold their own copies, so you might still see the old address."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Command Prompt on Windows, or Terminal on macOS or Linux.",
+        "Type nslookup example.com and press Enter.",
+        "Type nslookup -type=NS example.com to ask who is in charge.",
+        "Type nslookup no-such-name.invalid to ask for a name that can’t exist."
+      ],
+      "result": "You see which resolver answered, then the site’s addresses, then its name servers. The last one fails with a message saying the name can’t be found."
+    },
+    {
+      "layout": "check",
+      "q": "You changed your site’s A record. Its TTL was 3600. Ten minutes later, a friend still reaches the old server. Why?",
+      "options": [
+        "The root servers have not copied your new address",
+        "Your new server must first send its address to your friend",
+        "A cache near your friend may still hold the old answer"
+      ],
+      "answer": 2,
+      "why": "A TTL of 3600 seconds is one hour. A copy saved just before your change can still be reused until it expires."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "DNS turns names into records like IP addresses: a resolver follows ==root, top-level domain, then authoritative server==, and caches the answer for its TTL."
+    }
+  ],
+  "guess": {
+    "q": "Your browser has no saved answer. Who usually hunts down the address?",
+    "options": [
+      "The website you want to visit",
+      "A DNS resolver, asking on your behalf",
+      "Your browser, using a built-in list"
+    ],
+    "answer": 1,
+    "why": "A helper server called a resolver does the asking. You can’t ask the website yet, because you don’t know where it is."
+  },
+  "also": "dns domain nslookup resolver nameserver ttl cache ip address url website cname nxdomain flushdns lookup hosting",
+  "art": [
+    "search",
+    "globe"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Ipconfig"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-21T23:35:00.827Z"
+}
