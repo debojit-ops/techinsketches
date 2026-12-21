@@ -53,6 +53,7 @@ const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.them
         <p class="foot-line">New sketches also go up on Instagram.</p>
         <a class="btn" href="https://www.instagram.com/techinsketches/" rel="noopener">Follow @techinsketches</a>
         <p class="foot-links"><a href={`${base}/`}>Home</a> <a href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Explore</a> <button type="button" data-surprise>Surprise me</button> <a href={`${base}/privacy/`} data-title="Privacy">Privacy</a> <a href={`${base}/terms/`} data-title="Terms">Terms</a></p>
+        <p class="foot-copy">© {new Date().getFullYear()} Tech in Sketches. All drawings and lessons are ours. Share the link, not a copy.</p>
       </div>
     </footer>
     <div id="cover" transition:persist aria-hidden="true"><Tear seed={4} /><div class="cover-in"><p id="cover-title"></p></div></div>

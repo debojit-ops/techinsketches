@@ -368,6 +368,9 @@ blockquote { margin-top: 26px; font-size: clamp(1.7rem, 4.2vw, 3.4rem); line-hei
 .foot-bulb .f:first-child { fill: #1f56bd !important }
 .foot-line { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 750; line-height: 1.2 }
 .foot .btn { background: #ffd445; color: #23283a }
+.foot-copy { margin-top: 18px; font-size: .9rem; opacity: .75; text-align: center }
+/* Drawings can't be dragged out or picked up with a selection; text stays selectable for reading and for screen readers */
+svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-top: 14px }
 .foot-links > * { padding: 11px 4px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em }
 

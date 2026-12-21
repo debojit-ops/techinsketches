@@ -15,6 +15,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } },
 };
 let ctx, cleanups = [];
+// No "Save image as" on drawings. Determined people can still take a screenshot; this stops the easy copy.
+document.addEventListener('contextmenu', e => { if (e.target.closest?.('svg, img, canvas')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest?.('svg, img')) e.preventDefault(); });
 
 // ---- the pen: strokes are drawn one after another, colour washes in behind them ----
 function pen(svg, seconds = 1.3) {
