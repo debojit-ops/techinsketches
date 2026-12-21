@@ -1,0 +1,261 @@
+{
+  "topic": "Why restarting fixes so many problems",
+  "series": "wonder",
+  "posted": "2026-12-21T00:35:14.264Z",
+  "title": "Why restarting fixes so many problems",
+  "hook": {
+    "title": "Your phone hangs, you restart it, and it works again. Why?",
+    "text": "The answer is about a messy desk and a clean one.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "stuck"
+      },
+      {
+        "icon": "battery",
+        "label": "fresh start"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of a desk where you work",
+      "connected": false,
+      "text": [
+        "Imagine a desk. You take out papers, a pen, a calculator and a plate. You keep working all day.",
+        "By evening the desk is full. You can’t find anything and there is no room left. Your cupboard at home is still tidy, though."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "messy desk"
+        },
+        {
+          "icon": "house",
+          "label": "tidy cupboard"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your phone has a desk and a cupboard",
+      "connected": false,
+      "text": [
+        "The phone’s desk is its **memory**. It is the space where open apps and the things they are doing sit while you use them.",
+        "The cupboard is **storage**. Your photos, apps and files stay there, even when the phone is off. Memory is usually much smaller."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "memory: the desk"
+        },
+        {
+          "icon": "database",
+          "label": "storage: the cupboard"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Apps can leave things on the desk",
+      "connected": true,
+      "text": [
+        "Each open app puts things on the desk. A well-made app clears them when it is done. Sometimes an app forgets and keeps taking space. This is a **memory leak**: a program that never gives space back.",
+        "The longer the phone runs, the fuller the desk gets. Then the phone often becomes ==slow or stuck==, because there is little room left to work."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "app keeps taking"
+        },
+        {
+          "icon": "battery-low",
+          "label": "desk is full"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you restart",
+      "steps": [
+        {
+          "title": "Apps are told to close",
+          "text": "The phone signals apps to close. Unsaved work may be lost unless the app saves it automatically.",
+          "icon": "phone"
+        },
+        {
+          "title": "The desk is cleared",
+          "text": "Everything on the memory desk goes away, including forgotten leftovers.",
+          "icon": "chip"
+        },
+        {
+          "title": "The phone starts again",
+          "text": "It loads its basic programs from storage, one by one, in a fixed order.",
+          "icon": "gear"
+        },
+        {
+          "title": "You get a clean desk",
+          "text": "Only what the phone needs is open. Your photos and files are untouched.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "It also untangles stuck programs",
+      "connected": false,
+      "text": [
+        "Programs often wait for each other, like two people each waiting for the other to move first. Then both are stuck. A restart ends them all, so none is waiting anymore.",
+        "Some problems come from a small mistake in one program that builds up as it runs. Starting that program fresh often removes it."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "waiting"
+        },
+        {
+          "icon": "person",
+          "label": "waiting too"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "What a restart can and can’t fix",
+      "a": "Restart helps",
+      "b": "Restart doesn't help",
+      "rows": [
+        {
+          "name": "Slow after many days",
+          "a": "Memory is cleared",
+          "b": "A full storage stays full"
+        },
+        {
+          "name": "An app is frozen",
+          "a": "The app starts fresh",
+          "b": "A badly made app may freeze again"
+        },
+        {
+          "name": "Wi‑Fi or Bluetooth acts odd",
+          "a": "Connections are set up again",
+          "b": "A broken router stays broken"
+        },
+        {
+          "name": "Cracked or damaged parts",
+          "a": "Nothing changes",
+          "b": "Needs a repair"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Using restart well",
+      "good_title": "Good habits",
+      "good": [
+        "Save your work first",
+        "Restart now and then, if the phone gets slow",
+        "Install updates when asked"
+      ],
+      "bad_title": "Not a good idea",
+      "bad": [
+        "Pulling out the battery or holding power as a first step",
+        "Restarting again and again with no change",
+        "Ignoring a problem that keeps coming back"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Memory",
+          "means": "The phone’s desk. Open apps keep what they are doing here, and it is cleared when the phone restarts."
+        },
+        {
+          "word": "Storage",
+          "means": "The phone’s cupboard. Photos, apps and files stay here even when the phone is off."
+        },
+        {
+          "word": "Memory leak",
+          "means": "When a program keeps taking space on the desk and forgets to give it back."
+        },
+        {
+          "word": "Restart",
+          "means": "Closing everything and switching the phone back on so it begins fresh."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Will I lose my photos if I restart?",
+          "a": "No. Photos and files are in storage, which stays as it is. You can lose work that you had not saved in an open app, so save first."
+        },
+        {
+          "q": "Is switching off and on the same as restarting?",
+          "a": "Mostly. Both close everything and begin again. On some Windows computers, Fast Startup saves part of the computer’s state when you shut down, so starting again can skip a fully fresh start. Restart usually gives a full one."
+        },
+        {
+          "q": "Why does the problem sometimes come back?",
+          "a": "A restart clears the pile, not the cause. If an app keeps leaking or has a fault, the pile builds up again. Updating the app or phone can help."
+        },
+        {
+          "q": "How often should I restart?",
+          "a": "There is no fixed rule. Many people restart when something feels slow or strange. Phones and computers that run for a long time often benefit more."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Save anything you are working on.",
+        "On most phones, hold the power button and tap Restart. On a Windows computer, open the Start menu, tap the power icon and choose Restart.",
+        "While it starts, notice how long it takes, then open one app."
+      ],
+      "result": "The device comes back with only a few things open, and your photos and files are still there."
+    },
+    {
+      "layout": "check",
+      "q": "A phone is slow after weeks without a restart. Its storage is nearly empty. What is the likely reason a restart helps?",
+      "options": [
+        "It adds more storage",
+        "It clears a full working desk",
+        "It deletes old apps"
+      ],
+      "answer": 1,
+      "why": "Slowness can come from memory, the desk, being full of leftovers. Storage is a separate place, and a restart does not change it."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A restart clears the desk, not the cupboard. It removes leftovers and stuck programs, but it does not fix the cause if an app keeps making a mess."
+    }
+  ],
+  "guess": {
+    "q": "Your phone is slow. What does a restart mainly do?",
+    "options": [
+      "Makes the phone faster for good",
+      "Clears what is open and starts clean",
+      "Deletes your photos and apps"
+    ],
+    "answer": 1,
+    "why": "A restart closes everything that is running and clears the working space. Your saved photos and apps stay where they are."
+  },
+  "also": "restart reboot hang freeze slow phone phone stuck turn off and on memory ram memory leak hang phone fix switch off",
+  "art": [
+    "battery-low",
+    "phone"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "Reboot",
+    "Memory leak"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T00:35:14.264Z"
+}

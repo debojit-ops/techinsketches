@@ -6,9 +6,5 @@
   "how-tap-to-pay-works": {
     "tries": 2,
     "why": "failed the fact check: Most phone wallets allow low‑value tap‑to‑pay without unlocking the device, so the statement is not universally true."
-  },
-  "why-restarting-fixes-so-many-problems": {
-    "tries": 1,
-    "why": "not suitable: Most modern phones have non‑removable batteries, and forcibly removing a battery can be unsafe or damage the device, possibly leading readers to try a risky action."
   }
 }
