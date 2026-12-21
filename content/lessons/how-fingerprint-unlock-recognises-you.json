@@ -1,0 +1,260 @@
+{
+  "topic": "How fingerprint unlock recognises you",
+  "series": "how",
+  "posted": "2026-12-21T07:36:43.907Z",
+  "title": "How fingerprint unlock recognises you",
+  "hook": {
+    "title": "Your phone opens with a touch. How does it know it is you?",
+    "text": "Usually it keeps short notes about your finger, not a plain photo. Let’s see how.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your phone"
+      },
+      {
+        "icon": "key",
+        "label": "your finger"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A door that knows its owner",
+      "connected": true,
+      "text": [
+        "Think of a house door with a guard. The guard knows you and lets you in. He lets nobody else in.",
+        "Your phone needs a guard too. Your finger is a good choice, because the tiny lines on it are very different from person to person."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "the guard"
+        },
+        {
+          "icon": "house",
+          "label": "your phone"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your fingertip has a pattern",
+      "text": [
+        "The skin on your fingertip has tiny raised lines called **ridges**. The low gaps between them are called valleys. Together they make your **fingerprint**.",
+        "Fingerprints are ==very detailed and last a lifetime==. They are also hard to change. That is why they can be used to tell people apart."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "your finger"
+        },
+        {
+          "icon": "eye",
+          "label": "ridges and valleys"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Teaching the guard your finger",
+      "steps": [
+        {
+          "title": "You touch the sensor",
+          "text": "A small part of the phone, called a **sensor**, feels or sees your finger.",
+          "icon": "phone"
+        },
+        {
+          "title": "It reads your pattern",
+          "text": "The sensor collects data about your ridges and valleys. This may be light, electricity or sound, so it is not always a photo.",
+          "icon": "chip"
+        },
+        {
+          "title": "It writes short notes",
+          "text": "The phone turns that data into notes about your pattern. This is your saved **template**.",
+          "icon": "page"
+        },
+        {
+          "title": "It locks the notes away",
+          "text": "The notes usually stay inside the phone, in a protected place.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Different sensors read in different ways",
+      "text": [
+        "An **optical** sensor takes a picture with a small camera. A **capacitive** sensor uses tiny electric parts to feel the ridges. It reads electricity, not light.",
+        "Some sensors use sound waves that are too high to hear. Others sense small ==differences in temperature== between ridges and valleys."
+      ],
+      "icons": [
+        {
+          "icon": "eye",
+          "label": "camera picture"
+        },
+        {
+          "icon": "chip",
+          "label": "electric feel"
+        },
+        {
+          "icon": "headphones",
+          "label": "sound waves"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you unlock",
+      "steps": [
+        {
+          "title": "You touch again",
+          "text": "The sensor reads your finger once more.",
+          "icon": "phone"
+        },
+        {
+          "title": "It makes new notes",
+          "text": "The phone writes notes from this new reading.",
+          "icon": "page"
+        },
+        {
+          "title": "It compares",
+          "text": "It checks the new notes against the saved ones.",
+          "icon": "search"
+        },
+        {
+          "title": "It decides",
+          "text": "If they are close enough, the door opens. If not, it stays shut.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Close enough, not exactly the same",
+      "connected": true,
+      "text": [
+        "Your finger is never placed the same way twice. It may be wet, dusty or slightly turned.",
+        "So the phone does not need a perfect match. It looks for ==a close enough match==. That is why a wet or dirty finger can fail."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "your finger today"
+        },
+        {
+          "icon": "page",
+          "label": "saved notes"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Keeping the guard honest",
+      "good_title": "Helps",
+      "good": [
+        "Keep the sensor and finger clean",
+        "Also set a strong back-up PIN",
+        "Save the same finger more than once"
+      ],
+      "bad_title": "Risky",
+      "bad": [
+        "Thinking no one can ever fake it",
+        "Letting others add their finger",
+        "Using only a simple PIN as backup"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Fingerprint",
+          "means": "The pattern of tiny raised lines on your fingertip."
+        },
+        {
+          "word": "Sensor",
+          "means": "A small part that feels or sees something and tells the phone."
+        },
+        {
+          "word": "Template",
+          "means": "The short notes your phone saves about your fingerprint."
+        },
+        {
+          "word": "Biometric",
+          "means": "Something about your body, like a finger, that proves who you are."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does my phone keep a photo of my finger?",
+          "a": "Usually it keeps a short summary of your pattern, not a normal photo. It is often stored in a protected place on the phone. Details differ between phones."
+        },
+        {
+          "q": "Why does it fail when my hands are wet?",
+          "a": "Water or dirt changes what the sensor reads. The new notes then do not match the saved ones closely enough. Dry the finger and try again."
+        },
+        {
+          "q": "Can a fingerprint be faked?",
+          "a": "Yes, sometimes. All fingerprint scanners can be fooled by copies made from photos or 3D printing. This is hard to do, but it is possible. A strong PIN as back-up still matters."
+        },
+        {
+          "q": "Why does my phone ask for a PIN sometimes?",
+          "a": "Phones often ask for the PIN after a restart, or after several failed tries. It is a safety step in case the fingerprint check is not enough."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your phone’s settings and look for the security or fingerprint section.",
+        "Find the list of saved fingerprints. Do not delete any.",
+        "Notice how many are saved and what each is called."
+      ],
+      "result": "You will see your saved fingerprints listed by name, without any picture of your finger. Menus differ between phones."
+    },
+    {
+      "layout": "check",
+      "q": "Your finger is slightly turned when you touch the sensor. Why might the phone still open?",
+      "options": [
+        "It only checks that a finger is there",
+        "It ignores the saved notes",
+        "It looks for a close enough match"
+      ],
+      "answer": 2,
+      "why": "The phone compares new notes with saved ones and accepts a close match. Your finger never lands in exactly the same way."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Your phone is a house with a ==guard who keeps notes== about your fingerprint. At each touch, it compares new notes with the saved ones. If they are close enough, the door opens."
+    }
+  ],
+  "guess": {
+    "q": "When you set up fingerprint unlock, what does the phone usually store?",
+    "options": [
+      "A notes sheet of your pattern",
+      "A shared copy on the internet",
+      "Nothing, it guesses each time"
+    ],
+    "answer": 0,
+    "why": "Phones usually keep a private summary of your pattern on the device itself. They compare it each time you touch. They do not guess."
+  },
+  "also": "fingerprint touchid biometric unlock scanner sensor phone lock security finger passcode pin iphone android privacy",
+  "art": [
+    "key",
+    "phone"
+  ],
+  "path": "Inside your phone",
+  "sources": [
+    "Fingerprint scanner"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T07:36:43.907Z"
+}
