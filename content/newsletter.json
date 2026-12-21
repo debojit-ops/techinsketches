@@ -1,4 +1,0 @@
-{
-  "_": "buttondown = the Buttondown username. While it is empty the bell is hidden. The weekly email is sent by .github/workflows/digest.yml with the BUTTONDOWN_API_KEY secret.",
-  "buttondown": ""
-}

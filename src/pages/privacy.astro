@@ -1,16 +1,11 @@
 ---
-import fs from 'node:fs';
 import Plain from '../layouts/Plain.astro';
-// The email part is only shown once the bell is switched on (content/newsletter.json).
-const mail = !!(process.env.BUTTONDOWN_USER ?? JSON.parse(fs.readFileSync('content/newsletter.json', 'utf8')).buttondown).trim();
 ---
 <Plain name="Privacy policy" description="What Tech in Sketches does, and does not do, with your information." updated="21 December 2026">
-  <p>Tech in Sketches is a free website with short tech lessons. You don’t need an account, and we never ask for your name or phone number.{mail ? ' We only ask for an email address if you choose to get our weekly email.' : ' We never ask for your email either.'}</p>
+  <p>Tech in Sketches is a free website with short tech lessons. You don’t need an account, and we never ask for your name, email or phone number.</p>
   <h2>What we collect</h2>
   <ul>
-    {mail
-      ? <li><strong>Your email address, only if you give it.</strong> The bell at the top lets you get one email a week with new lessons. Your address is kept by <a href="https://buttondown.com/legal/privacy" rel="noopener">Buttondown</a>, the service that sends the emails, and is used for nothing else. Every email has a link to stop them and remove your address.</li>
-      : <li><strong>Nothing personal.</strong> There are no sign-ups, forms or ads on this website.</li>}
+    <li><strong>Nothing personal.</strong> There are no sign-ups, forms or ads on this website.</li>
     <li><strong>Visitor counts:</strong> we use Cloudflare Web Analytics to see totals, such as page views and countries. It does not use cookies and does not identify you.</li>
     <li><strong>Hosting:</strong> Cloudflare delivers this website and keeps it safe. To do that it handles basic technical data, such as IP addresses. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare’s privacy policy</a>.</li>
   </ul>
@@ -19,7 +14,7 @@ const mail = !!(process.env.BUTTONDOWN_USER ?? JSON.parse(fs.readFileSync('conte
   <h2>What we never do</h2>
   <p>We don’t sell or share your information, we don’t show ads, and we don’t track you across other websites.</p>
   <h2>Children</h2>
-  <p>Anyone can read the lessons. {mail ? 'The weekly email is meant for people aged 13 and over; younger readers should ask a parent first.' : 'Because we collect nothing personal, we hold no information about children or anyone else.'}</p>
+  <p>Anyone can read the lessons. Because we collect nothing personal, we hold no information about children or anyone else.</p>
   <h2>Changes and questions</h2>
   <p>If this policy changes, the new version and its date will be on this page. For questions, message <a href="https://www.instagram.com/techinsketches/" rel="noopener">@techinsketches on Instagram</a>.</p>
 </Plain>
