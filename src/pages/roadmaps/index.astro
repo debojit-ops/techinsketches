@@ -1,0 +1,33 @@
+---
+import Page from '../../layouts/Page.astro';
+import Tear from '../../components/Tear.astro';
+import Ink from '../../components/Ink.astro';
+import { roadmaps, soon } from '../../lib/roadmaps.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Page title="Roadmaps | Tech in Sketches" description="Step-by-step roadmaps for tech careers, made for learning in the age of AI: what to let AI do, and what you must truly understand." theme="blue">
+  <section class="lib-head" data-theme="blue">
+    <div class="wrap">
+      <h1 data-write>Roadmaps you can follow</h1>
+      <p class="lib-sub">One step at a time, with free reading for every step. Built for today: what to hand to AI tools, and what you must understand yourself.</p>
+    </div>
+  </section>
+  <section class="sheet" data-sheet="paper">
+    <Tear seed={5} />
+    <div class="wrap maps">
+      {roadmaps.map(r => (
+        <a class="map-card page" href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
+          <span class="map-art"><Ink name={r.icon} class="fit" /></span>
+          <h2>{r.name}</h2><p>{r.short}</p>
+          <p class="map-meta">{r.stages.length} stages · {r.steps} steps</p>
+        </a>
+      ))}
+      {soon.map(r => (
+        <div class="map-card page soon" data-theme={r.theme} aria-disabled="true">
+          <span class="map-art"><Ink name={r.icon} class="fit" /></span>
+          <h2>{r.name}</h2><p>{r.short}</p><p class="map-meta">Coming soon</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Page>

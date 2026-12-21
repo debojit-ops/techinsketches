@@ -1,0 +1,76 @@
+---
+import Page from '../../layouts/Page.astro';
+import Tear from '../../components/Tear.astro';
+import Ink from '../../components/Ink.astro';
+import { roadmaps } from '../../lib/roadmaps.mjs';
+export const getStaticPaths = () => roadmaps.map(r => ({ params: { slug: r.slug }, props: { r } }));
+const { r } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
+---
+<Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme}
+  facts={{ '@type': 'Course', name: `${r.name} roadmap`, description: r.short, provider: { '@type': 'Organization', name: 'Tech in Sketches' }, isAccessibleForFree: true }}>
+  <section class="lib-head" data-theme={r.theme}>
+    <div class="doodles" aria-hidden="true"><Ink name={r.icon} data-plx="1.4" /></div>
+    <div class="wrap">
+      <p class="map-kicker"><a href={`${base}/roadmaps/`} data-title="Roadmaps" data-theme-to="blue">Roadmaps</a></p>
+      <h1 data-write>{r.name} roadmap</h1>
+      <p class="lib-sub">{r.short}</p>
+      <dl class="map-facts">
+        <div><dt>Who it's for</dt><dd>{r.for}</dd></div>
+        <div><dt>Before you start</dt><dd>{r.before}</dd></div>
+        <div><dt>Pace</dt><dd>{r.pace}</dd></div>
+      </dl>
+      <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
+    </div>
+  </section>
+
+  <section class="sheet" data-sheet="paper" data-theme={r.theme}>
+    <Tear seed={3} />
+    <div class="wrap">
+      <h2 class="map-h">Learning it in the age of AI</h2>
+      <p class="map-lede">AI tools can write a lot of the code now. That makes understanding <b>more</b> valuable, not less: someone has to know whether the answer is right.</p>
+      <div class="map-ai">
+        <div class="page"><h3>Let AI help with</h3><ul>{r.ai.use.map(x => <li>{x}</li>)}</ul></div>
+        <div class="page"><h3>You must own</h3><ul>{r.ai.own.map(x => <li>{x}</li>)}</ul></div>
+        <div class="page"><h3>How to check its answer</h3><ul>{r.ai.check.map(x => <li>{x}</li>)}</ul></div>
+      </div>
+
+      <h2 class="map-h">The steps</h2>
+      <ol class="rm-stages">
+        {r.stages.map((s, i) => (
+          <li class="rm-stage page" id={`stage-${i + 1}`}>
+            <p class="rm-stage-n">Stage {i + 1}</p>
+            <h3>{s.title}</h3>
+            <p class="rm-stage-why">{s.why}</p>
+            <h4>Learn</h4>
+            <ul class="ticks">{s.learn.map((x, j) => <li><label><input type="checkbox" data-step={id(i, j)} /> <span>{x}</span></label></li>)}</ul>
+            <h4>Build</h4>
+            <p>{s.build}</p>
+            {s.ours.length > 0 && <><h4>Our sketches</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
+            <h4>Free to read</h4>
+            <ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <p class="map-end">Finished a stage? Tell us on <a href="https://www.instagram.com/techinsketches/" rel="noopener">Instagram @techinsketches</a>. More roadmaps are on the <a href={`${base}/roadmaps/`}>roadmaps page</a>.</p>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Ticks are kept in this browser only, like lesson progress.
+  const KEY = 'roadmap';
+  const init = () => {
+    const box = document.querySelector('[data-map]'); if (!box) return;
+    let done: string[] = []; try { done = JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch {}
+    const ticks = [...document.querySelectorAll<HTMLInputElement>('input[data-step]')], total = ticks.length;
+    const show = () => { const n = ticks.filter(t => t.checked).length; box.textContent = n ? `${n} of ${total} steps done${n === total ? '. You finished it!' : '.'}` : 'Tick steps as you learn them. Your progress stays on this device.'; };
+    for (const t of ticks) {
+      t.checked = done.includes(t.dataset.step!);
+      t.addEventListener('change', () => { done = t.checked ? [...new Set([...done, t.dataset.step!])] : done.filter(x => x !== t.dataset.step); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} show(); });
+    }
+    show();
+  };
+  document.addEventListener('astro:page-load', init);
+</script>

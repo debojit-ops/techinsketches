@@ -1,0 +1,155 @@
+{
+  "slug": "system-design",
+  "name": "System Design",
+  "theme": "blue",
+  "order": 1,
+  "icon": "server",
+  "short": "How apps like Instagram, UPI and YouTube stay fast for millions of people at once.",
+  "for": "Students and junior developers who can already build a small app and want to understand how real systems grow, or who have a system design interview coming.",
+  "before": "You can write a simple web app or API in any language, and you know what a database table is.",
+  "pace": "About 12 to 16 weeks at an hour a day. Go slower if you like: understanding beats speed.",
+  "ai": {
+    "use": [
+      "Ask it to explain a term three ways until one clicks",
+      "Let it play interviewer: \"Design a URL shortener, ask me follow-ups\"",
+      "Get a first draft of a diagram or an estimate, then fix it",
+      "Ask \"what breaks first if traffic grows 10 times?\""
+    ],
+    "own": [
+      "Why each box in your diagram exists",
+      "The trade-off behind every choice: what you gain, what you give up",
+      "Rough numbers: requests per second, storage per year",
+      "What happens when each part fails"
+    ],
+    "check": [
+      "Ask for the failure cases of its design, not just the happy path",
+      "Redo every number yourself on paper",
+      "Confirm product claims in the official docs (linked below)",
+      "If you can't explain its answer to a friend, you don't own it yet"
+    ]
+  },
+  "stages": [
+    {
+      "title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "learn": [
+        "Client and server, request and response",
+        "DNS: turning a name into an address",
+        "HTTP methods, status codes and headers",
+        "TCP vs UDP, and what HTTPS adds",
+        "Latency vs bandwidth"
+      ],
+      "build": "Write a tiny API with two endpoints. Watch every request in your browser's Network tab and explain each line.",
+      "ours": ["what-happens-when-you-type-a-website-address-and-press-enter", "http-vs-https", "tcp-vs-udp-protocols"],
+      "free": [
+        { "name": "MDN: An overview of HTTP", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" },
+        { "name": "Cloudflare: What is DNS?", "url": "https://www.cloudflare.com/learning/dns/what-is-dns/" }
+      ]
+    },
+    {
+      "title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "learn": [
+        "SQL vs NoSQL, and when each fits",
+        "Indexes: why the same query can be fast or painfully slow",
+        "Transactions and ACID",
+        "Replication: copies of your data",
+        "Sharding: splitting data across machines"
+      ],
+      "build": "Load a table with a million rows. Time a query, add an index, time it again, and write down why it changed.",
+      "ours": ["sql-vs-nosql-databases", "what-big-o-really-measures"],
+      "free": [
+        { "name": "PostgreSQL docs: Indexes", "url": "https://www.postgresql.org/docs/current/indexes.html" },
+        { "name": "PostgreSQL docs: Transactions", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html" }
+      ]
+    },
+    {
+      "title": "Handling more users",
+      "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
+      "learn": [
+        "Vertical vs horizontal scaling",
+        "Load balancers and health checks",
+        "Stateless servers, and where sessions go instead",
+        "Caching: cache-aside, expiry and invalidation",
+        "CDNs for images, video and static files"
+      ],
+      "build": "Put a cache in front of a slow endpoint. Measure before and after, then make the cached answer go stale on purpose and fix it.",
+      "ours": ["how-video-streaming-changes-quality-when-your-internet-slows"],
+      "free": [
+        { "name": "Cloudflare: What is load balancing?", "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/" },
+        { "name": "AWS: Caching overview", "url": "https://aws.amazon.com/caching/" },
+        { "name": "Cloudflare: What is a CDN?", "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/" }
+      ]
+    },
+    {
+      "title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "learn": [
+        "Message queues and pub/sub",
+        "Background workers",
+        "Idempotency: safe to retry",
+        "Rate limiting",
+        "REST vs gRPC, and when microservices make sense"
+      ],
+      "build": "Move a slow task (like sending an email) to a queue with a worker. Make the worker crash halfway and show nothing is lost or done twice.",
+      "ours": ["process-vs-thread"],
+      "free": [
+        { "name": "AWS: What is a message queue?", "url": "https://aws.amazon.com/message-queue/" },
+        { "name": "Apache Kafka: Introduction", "url": "https://kafka.apache.org/intro" },
+        { "name": "Cloudflare: What is rate limiting?", "url": "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/" },
+        { "name": "Martin Fowler: Microservices", "url": "https://martinfowler.com/articles/microservices.html" }
+      ]
+    },
+    {
+      "title": "When machines disagree",
+      "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
+      "learn": [
+        "The CAP theorem in plain words",
+        "Strong vs eventual consistency",
+        "Leader and followers",
+        "Consensus, at the level of the idea"
+      ],
+      "build": "Draw what a user sees during a network split for two designs: one that stays consistent, one that stays available.",
+      "ours": [],
+      "free": [
+        { "name": "The Raft consensus algorithm (visual)", "url": "https://raft.github.io/" }
+      ]
+    },
+    {
+      "title": "Keeping it running",
+      "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
+      "learn": [
+        "Logs, metrics and traces",
+        "SLIs and SLOs: what \"working\" means",
+        "Timeouts, retries with backoff, circuit breakers",
+        "Containers and Kubernetes, the basics"
+      ],
+      "build": "Add a health check and a dashboard to your API. Break a dependency and make sure you notice before a user would.",
+      "ours": [],
+      "free": [
+        { "name": "Google SRE book: Service level objectives", "url": "https://sre.google/sre-book/service-level-objectives/" },
+        { "name": "AWS Builders' Library: Timeouts, retries and backoff", "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" },
+        { "name": "Martin Fowler: Circuit breaker", "url": "https://martinfowler.com/bliki/CircuitBreaker.html" },
+        { "name": "Kubernetes: Overview", "url": "https://kubernetes.io/docs/concepts/overview/" }
+      ]
+    },
+    {
+      "title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "learn": [
+        "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+        "Design a URL shortener",
+        "Design a chat app",
+        "Design a news feed",
+        "Design a rate limiter"
+      ],
+      "build": "Do one design a week out loud for 45 minutes. Then let an AI play the interviewer and push on your weakest part.",
+      "ours": [],
+      "free": [
+        { "name": "The System Design Primer (free, on GitHub)", "url": "https://github.com/donnemartin/system-design-primer" },
+        { "name": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" },
+        { "name": "Google SRE book (free online)", "url": "https://sre.google/sre-book/table-of-contents/" }
+      ]
+    }
+  ]
+}
