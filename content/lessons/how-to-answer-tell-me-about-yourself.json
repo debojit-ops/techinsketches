@@ -1,0 +1,263 @@
+{
+  "topic": "How to answer “Tell me about yourself”",
+  "series": "career",
+  "posted": "2026-12-21T05:35:02.401Z",
+  "title": "How to answer “Tell me about yourself”",
+  "hook": {
+    "title": "Many interviews start with four words: “Tell me about yourself.”",
+    "text": "Some people prepare for it and some do not. Here is a simple shape you can use.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "you"
+      },
+      {
+        "icon": "chat",
+        "label": "“Tell me about yourself”"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of meeting someone at a bus stop",
+      "connected": true,
+      "text": [
+        "Imagine a stranger at a bus stop asks, “So, who are you?” You would not tell them everything. You would say a few clear things and stop.",
+        "An interview is similar. The **interviewer** is the person who asks you questions. They know almost nothing about you yet, and they want a quick introduction."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "chat",
+          "label": "a few clear lines"
+        },
+        {
+          "icon": "person",
+          "label": "interviewer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why this question comes first",
+      "connected": true,
+      "text": [
+        "It is an easy way to start a conversation. It also lets the interviewer hear how you speak and how clearly you think.",
+        "Many interviewers then pick something from your answer to ask about next. So ==your answer steers== the next questions. That is a good reason to plan it."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your answer"
+        },
+        {
+          "icon": "search",
+          "label": "their next question"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A shape: present, past, example, future",
+      "steps": [
+        {
+          "title": "Present: who you are now",
+          "text": "Say what fits you: your course and year, your current job, or your studies so far.",
+          "icon": "person"
+        },
+        {
+          "title": "Past: what you have done",
+          "text": "Name one or two things you built, learned or worked on. Keep them real.",
+          "icon": "folder"
+        },
+        {
+          "title": "Example: one small detail",
+          "text": "Add one short, concrete detail, like what your project did. It shows the skill is real.",
+          "icon": "page"
+        },
+        {
+          "title": "Future: why this job",
+          "text": "Say what you want to learn next and why this role fits.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A weak answer and a stronger one",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Opening",
+          "a": "“My name is Asha, as in my resume.”",
+          "b": "“I’m Asha, a final-year computer science student.”"
+        },
+        {
+          "name": "Skills",
+          "a": "“I am hard-working and a quick learner.”",
+          "b": "“I built a small quiz app using Python.”"
+        },
+        {
+          "name": "Length",
+          "a": "Five minutes about school days",
+          "b": "About one minute, then stop"
+        },
+        {
+          "name": "Ending",
+          "a": "“That’s all.”",
+          "b": "“I’d like to learn testing in this role.”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Put it together in your own words",
+      "connected": true,
+      "text": [
+        "Here is an example from a made-up student: “I’m Asha, a final-year computer science student. I built a small quiz app in Python for my class. I enjoyed finding and fixing its mistakes.”",
+        "Then: “==I’d like to start== as a junior tester or developer and keep learning.” Use your own real facts, not these."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "what you built"
+        },
+        {
+          "icon": "bulb",
+          "label": "what you want next"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Small habits that help",
+      "good_title": "Do",
+      "good": [
+        "Practise out loud, two or three times",
+        "Keep it to about one minute",
+        "Mention only things you can explain"
+      ],
+      "bad_title": "Avoid",
+      "bad": [
+        "Reading your resume word for word",
+        "Claiming skills you do not have",
+        "Telling long family or school stories"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "If you have no job experience",
+      "items": [
+        {
+          "title": "Use projects",
+          "text": "A class project or a small app you made counts. Say what it did and what you learned."
+        },
+        {
+          "title": "Use learning",
+          "text": "A course you finished or a skill you are practising shows effort. Be honest about your level."
+        },
+        {
+          "title": "Be calm and short",
+          "text": "Interviewers often know that freshers have little experience. A clear, honest answer is a good start."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Interviewer",
+          "means": "The person who asks you questions in an interview."
+        },
+        {
+          "word": "Fresher",
+          "means": "Someone looking for their first job, with little or no work experience."
+        },
+        {
+          "word": "Resume",
+          "means": "A one or two page paper that lists your studies, skills and projects."
+        },
+        {
+          "word": "Project",
+          "means": "Something you made or worked on, like a small app or website."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How long should my answer be?",
+          "a": "Often about one minute is a good aim, maybe a little more. Practise with a timer on your phone. If the interviewer wants more, they will ask."
+        },
+        {
+          "q": "Should I repeat everything on my resume?",
+          "a": "No. They have usually read it or will. Pick two or three points that matter most for this job and explain them in your own words."
+        },
+        {
+          "q": "Can I learn my answer by heart?",
+          "a": "Learn the shape, not every word. Reading from memory can sound stiff. Remember four or five key points and say them naturally."
+        },
+        {
+          "q": "What if I have no projects yet?",
+          "a": "Talk about what you studied and what you are learning now. Be honest. Do not make up work. You can say what you plan to build next."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the voice recorder or notes app on your phone.",
+        "Say your answer out loud: present, past, example, future.",
+        "Play it back and check the time."
+      ],
+      "result": "You will hear where you stumble or ramble, and you will see how long your answer really is."
+    },
+    {
+      "layout": "check",
+      "q": "Which opening line is stronger for a fresher?",
+      "options": [
+        "“I’m a final-year student who built a small Python quiz app.”",
+        "“I am a hard-working person.”",
+        "“I have no experience, sorry.”"
+      ],
+      "answer": 0,
+      "why": "It names something real and specific that the interviewer can ask about. Words like “hard-working” are common, but they work better when you back them with a concrete example."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Treat it like a short introduction at a bus stop: ==who you are, what you have done, what you want next.== Keep it true, keep it about a minute."
+    }
+  ],
+  "guess": {
+    "q": "The interviewer says “Tell me about yourself.” What do they usually want?",
+    "options": [
+      "A short overview of your background and interest",
+      "Your whole life story",
+      "Your family and hobbies"
+    ],
+    "answer": 0,
+    "why": "They usually want a brief picture of your background: your studies, any work or projects, and why this role interests you. It also shows how clearly you speak."
+  },
+  "also": "interview fresher introduction selfintroduction hr firstjob resume campus placement tellmeaboutyourself job answer",
+  "art": [
+    "person",
+    "chat"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Job interview"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T05:35:02.401Z"
+}
