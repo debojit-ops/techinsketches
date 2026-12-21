@@ -6,5 +6,9 @@
   "how-tap-to-pay-works": {
     "tries": 2,
     "why": "failed the fact check: Most phone wallets allow low‑value tap‑to‑pay without unlocking the device, so the statement is not universally true."
+  },
+  "what-big-o-really-measures": {
+    "tries": 1,
+    "why": "it broke the website"
   }
 }
