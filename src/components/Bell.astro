@@ -1,0 +1,56 @@
+---
+// The bell in the header: one notification a day about new lessons. No email, no sign-up.
+import { BELL } from '../lib/bell.mjs';
+---
+<button type="button" class="bell" popovertarget="bell-box" aria-label="Notifications for new lessons" data-bell-btn>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 17c1-1.2 1.2-3 1.2-6.2C7.2 7.7 9.3 5.6 12 5.6s4.8 2.1 4.8 5.2c0 3.2.2 5 1.3 6.2z M10.2 19.2c.4.9 1 1.3 1.8 1.3s1.4-.4 1.8-1.3 M12 3.4v2.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</button>
+<div id="bell-box" class="bell-box page" popover data-theme="yellow" data-key={BELL.publicKey} data-worker={BELL.worker}>
+  <h2>Never miss a new lesson</h2>
+  <p data-bell-text>Get one notification a day, in the evening, when new lessons are up. No email, no sign-up. Turn it off any time.</p>
+  <button type="button" class="btn" data-bell-act>Turn on notifications</button>
+  <p class="bell-note">We only get an anonymous delivery address from your browser, never your name. See our <a href="/privacy/">privacy page</a>.</p>
+  <button type="button" class="bell-close" popovertarget="bell-box" popovertargetaction="hide" aria-label="Close">×</button>
+</div>
+<script>
+  const box = () => document.getElementById('bell-box');
+  const toKey = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const iphone = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !(navigator as any).standalone;
+  const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  async function current() { if (!supported()) return null; const reg = await navigator.serviceWorker.getRegistration('/'); return reg?.pushManager.getSubscription() ?? null; }
+  async function tell(path: string, endpoint: string) {
+    const res = await fetch(`${box()!.dataset.worker}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) });
+    if (!res.ok) throw new Error(String(res.status));
+  }
+  async function show() {
+    const b = box(); if (!b) return;
+    const text = b.querySelector<HTMLElement>('[data-bell-text]')!, act = b.querySelector<HTMLButtonElement>('[data-bell-act]')!, on = !!(await current());
+    document.querySelector('[data-bell-btn]')?.classList.toggle('on', on);
+    act.hidden = false;
+    if (iphone()) { text.textContent = 'On iPhone, notifications work from the home screen: tap Share, then "Add to Home Screen", open Tech in Sketches from there, and tap the bell again.'; act.hidden = true; }
+    else if (!supported()) { text.textContent = 'This browser can’t show notifications. Try Chrome, Edge or Firefox.'; act.hidden = true; }
+    else if (Notification.permission === 'denied') { text.textContent = 'Notifications are blocked for this site. Allow them in your browser’s site settings (the icon left of the address), then tap the bell again.'; act.hidden = true; }
+    else if (on) { text.textContent = 'You’re all set. You’ll get one notification in the evening when new lessons are up.'; act.textContent = 'Turn off notifications'; }
+    else { text.textContent = 'Get one notification a day, in the evening, when new lessons are up. No email, no sign-up. Turn it off any time.'; act.textContent = 'Turn on notifications'; }
+  }
+  async function toggle(act: HTMLButtonElement) {
+    act.disabled = true; const was = act.textContent; act.textContent = was?.includes('off') ? 'Turning off…' : 'Turning on… (a few seconds)';
+    try {
+      const sub = await current();
+      if (sub) { await tell('/unsubscribe', sub.endpoint).catch(() => {}); await sub.unsubscribe(); }
+      else {
+        if (await Notification.requestPermission() !== 'granted') { act.textContent = was; act.disabled = false; return show(); }
+        const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' }); await navigator.serviceWorker.ready;
+        const fresh = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(box()!.dataset.key!) });
+        try { await tell('/subscribe', fresh.endpoint); } catch (e) { await fresh.unsubscribe(); throw e; }
+      }
+    } catch { box()!.querySelector<HTMLElement>('[data-bell-text]')!.textContent = 'That didn’t work this time. Please try again in a minute. (Private or incognito windows can’t get notifications.)'; act.textContent = was; act.disabled = false; return; }
+    act.disabled = false; await show();
+  }
+  document.addEventListener('astro:page-load', () => {
+    const act = box()?.querySelector<HTMLButtonElement>('[data-bell-act]'); if (!act || act.dataset.ready) return; act.dataset.ready = '1';
+    act.addEventListener('click', () => toggle(act));
+    box()!.addEventListener('toggle', (e: any) => { if (e.newState === 'open') show(); });
+    show();
+  });
+</script>

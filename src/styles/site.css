@@ -490,3 +490,13 @@ svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: no
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .map-ready { margin-top: 22px; font-weight: 700 }
 @media (max-width: 400px) { .top { gap: 8px; padding-inline: 14px } .top nav { gap: 10px } .top nav a { font-size: 1rem } .brand-bulb { width: 28px } }
+.bell { display: grid; place-items: center; width: 44px; height: 44px; border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; background: var(--paper); color: var(--ink); cursor: pointer; flex: none }
+.bell:hover svg { transform: rotate(-14deg) } .bell svg { transition: transform .3s var(--out) }
+.bell.on { background: var(--ink); color: var(--paper) }
+.bell-box { position: fixed; inset: auto; top: 84px; right: var(--edge); width: min(420px, calc(100vw - 32px)); margin: 0; padding: 26px 26px 22px; background: var(--sheet); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 14px 10px 16px 12px; box-shadow: 6px 7px 0 var(--ink) }
+.bell-box::backdrop { background: rgb(35 40 58 / .25) }
+.bell-box h2 { font-size: 1.6rem; padding-right: 30px } .bell-box > p { margin: 8px 0 16px; line-height: 1.45 }
+.bell-note { margin-top: 14px; font-size: .92rem; line-height: 1.4 } .bell-note a { text-decoration: underline }
+.bell-close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; font: 700 1.6rem/1 var(--display); background: none; border: 0; cursor: pointer; color: var(--ink) }
+@media (max-width: 480px) { .bell-box { top: 72px; right: 16px } }
+@media (max-width: 400px) { .bell { width: 40px; height: 40px } }

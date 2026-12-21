@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
 import Bulb from '../components/Bulb.astro';
 import Tear from '../components/Tear.astro';
+import Bell from '../components/Bell.astro';
 import { topics } from '../lib/topics.mjs';
 interface Props { title: string; description: string; theme?: string; preview?: string; hidden?: boolean; facts?: object }
 const { title, description, theme = 'yellow', preview = 'home', hidden = false, facts } = Astro.props;
@@ -44,6 +45,7 @@ const pool = topics.map(t => ({ u: `${base}/s/${t.slug}/`, t: t.title, c: t.them
         <a href={`${base}/roadmaps/`} data-title="Roadmaps" data-theme-to="blue">Roadmaps</a>
         <a href={`${base}/explore/`} data-title="Explore" data-theme-to="orange">Explore</a>
         <button type="button" class="surprise" data-surprise>Surprise me</button>
+        <Bell />
       </nav>
     </header>
     <main id="main"><slot /></main>
