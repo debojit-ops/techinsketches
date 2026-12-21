@@ -1,0 +1,189 @@
+{
+  "slug": "ar-vr-developer",
+  "name": "AR/VR Developer",
+  "theme": "orange",
+  "order": 5,
+  "icon": "eye",
+  "short": "From 3D basics to apps that place digital things in the real world, or take you somewhere else entirely.",
+  "for": "Students who like games, 3D or design and want to build for headsets and phone AR.",
+  "before": "Basic programming in any language. A headset helps but is not needed to start: phones and the browser work too.",
+  "pace": "About 4 to 6 months at an hour or two a day. 3D thinking takes time to click, so build lots of tiny scenes.",
+  "ai": {
+    "use": [
+      "Explain engine errors and scripting APIs",
+      "Write starter scripts for movement and interaction",
+      "Generate placeholder 3D ideas and test scenes",
+      "Suggest performance fixes to try"
+    ],
+    "own": [
+      "3D coordinates and how the camera sees",
+      "Comfort: what makes people feel sick in VR",
+      "Performance on the actual device",
+      "Testing with real people, not just yourself"
+    ],
+    "check": [
+      "Test every change on the real device or phone",
+      "Watch the frame rate, not just how it looks",
+      "Check APIs against the official docs: they change often",
+      "Ask someone new to try it without help"
+    ]
+  },
+  "stages": [
+    {
+      "title": "3D basics",
+      "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
+      "learn": [
+        "Coordinates, vectors and rotations",
+        "Meshes, materials and lights",
+        "Cameras and field of view",
+        "Making simple 3D models"
+      ],
+      "build": "Model a simple room in Blender and export it for a game engine.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Blender manual",
+          "url": "https://docs.blender.org/manual/en/latest/"
+        },
+        {
+          "name": "3Blue1Brown: Linear algebra (visual)",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra"
+        }
+      ]
+    },
+    {
+      "title": "Pick a game engine",
+      "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
+      "learn": [
+        "Unity with C#, or Godot",
+        "Scenes, objects and components",
+        "Scripts for input and movement",
+        "Physics and collisions"
+      ],
+      "build": "Make a tiny game where you walk around your room and pick things up.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Unity Learn: Unity Essentials",
+          "url": "https://learn.unity.com/pathway/unity-essentials"
+        },
+        {
+          "name": "Godot docs",
+          "url": "https://docs.godotengine.org/en/stable/"
+        }
+      ]
+    },
+    {
+      "title": "How XR works",
+      "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
+      "learn": [
+        "Tracking: 3DoF vs 6DoF",
+        "Frame rate, latency and why they matter",
+        "Controllers vs hand tracking",
+        "OpenXR: one standard across many headsets"
+      ],
+      "build": "Turn your Unity scene into VR: look around, grab objects, and teleport.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Unity Learn: VR development",
+          "url": "https://learn.unity.com/pathway/vr-development"
+        },
+        {
+          "name": "Unity manual: XR",
+          "url": "https://docs.unity3d.com/Manual/XR.html"
+        },
+        {
+          "name": "Khronos: OpenXR",
+          "url": "https://www.khronos.org/openxr/"
+        }
+      ]
+    },
+    {
+      "title": "AR on phones",
+      "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
+      "learn": [
+        "Plane detection: finding floors and tables",
+        "Anchors: keeping objects in place",
+        "Lighting estimation",
+        "ARCore on Android, ARKit on iPhone"
+      ],
+      "build": "Make a phone app that places a life-size object on your floor and lets you walk around it.",
+      "ours": [
+        "how-gps-knows-where-you-are"
+      ],
+      "free": [
+        {
+          "name": "Google ARCore",
+          "url": "https://developers.google.com/ar/develop"
+        },
+        {
+          "name": "Apple ARKit",
+          "url": "https://developer.apple.com/augmented-reality/arkit/"
+        }
+      ]
+    },
+    {
+      "title": "XR in the browser",
+      "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
+      "learn": [
+        "The WebXR Device API",
+        "A 3D library for the web",
+        "Starting an immersive session from a button",
+        "Fallbacks when XR is not available"
+      ],
+      "build": "Put a small VR scene on a web page that friends can open on their phone or headset.",
+      "ours": [],
+      "free": [
+        {
+          "name": "MDN: WebXR Device API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API"
+        },
+        {
+          "name": "Immersive Web (WebXR samples)",
+          "url": "https://immersiveweb.dev/"
+        }
+      ]
+    },
+    {
+      "title": "Comfort, design and performance",
+      "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
+      "learn": [
+        "Motion sickness and how to avoid it",
+        "Text size and distance in 3D",
+        "Designing for hands, eyes and voice",
+        "Keeping the frame rate steady"
+      ],
+      "build": "Test your app with three people, note where they get lost or uncomfortable, and fix the top problem.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Apple: Designing for visionOS",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos"
+        },
+        {
+          "name": "Apple visionOS developer",
+          "url": "https://developer.apple.com/visionos/"
+        }
+      ]
+    },
+    {
+      "title": "Portfolio",
+      "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
+      "learn": [
+        "Two or three small, polished experiences",
+        "A 30-second video of each in use",
+        "A write-up of one design problem you solved",
+        "Sharing builds people can try"
+      ],
+      "build": "Record a short video of your best project in use and put it at the top of your GitHub profile.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Unity Learn",
+          "url": "https://learn.unity.com/"
+        }
+      ]
+    }
+  ]
+}

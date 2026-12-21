@@ -5,7 +5,7 @@ import Ink from '../../components/Ink.astro';
 import { roadmaps, soon } from '../../lib/roadmaps.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Page title="Roadmaps | Tech in Sketches" description="Step-by-step roadmaps for tech careers, made for learning in the age of AI: what to let AI do, and what you must truly understand." theme="blue">
+<Page title="Roadmaps | Tech in Sketches" description="Step-by-step roadmaps for tech careers, made for learning in the age of AI: what to let AI do, and what you must truly understand." theme="blue" preview="roadmaps">
   <section class="lib-head" data-theme="blue">
     <div class="wrap">
       <h1 data-write>Roadmaps you can follow</h1>
@@ -14,9 +14,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
   <section class="sheet" data-sheet="paper">
     <Tear seed={5} />
+    <div class="wrap">
+      <div class="pick page" data-theme="yellow">
+        <h2>Not sure where to start?</h2>
+        <p>Pick what sounds most like you.</p>
+        <div class="chips" role="group" aria-label="What sounds like you">
+          {[['I want to build apps fast with AI', 'vibe-coding-developer'], ['I want to know how big apps really work', 'system-design'], ['I want to teach computers to learn', 'ai-ml-developer'], ['I already code and want AI to do more of it', 'claude-code'], ['I love games, 3D and headsets', 'ar-vr-developer']].map(([t, s]) => <button type="button" class="chip" data-fit={s} aria-pressed="false">{t}</button>)}
+        </div>
+        <p class="pick-out" aria-live="polite"></p>
+      </div>
+    </div>
     <div class="wrap maps">
       {roadmaps.map(r => (
-        <a class="map-card page" href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
+        <a class="map-card page" id={`map-${r.slug}`} href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
           <span class="map-art"><Ink name={r.icon} class="fit" /></span>
           <h2>{r.name}</h2><p>{r.short}</p>
           <p class="map-meta">{r.stages.length} stages · {r.steps} steps</p>
@@ -31,3 +41,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </section>
 </Page>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const out = document.querySelector<HTMLElement>('.pick-out'); if (!out) return;
+    for (const b of document.querySelectorAll<HTMLElement>('[data-fit]')) b.addEventListener('click', () => {
+      for (const x of document.querySelectorAll('[data-fit]')) x.setAttribute('aria-pressed', String(x === b));
+      for (const c of document.querySelectorAll('.map-card')) c.classList.toggle('picked', c.id === `map-${b.dataset.fit}`);
+      const card = document.getElementById(`map-${b.dataset.fit}`), name = card?.querySelector('h2')?.textContent;
+      out.innerHTML = ''; const a = document.createElement('a'); a.className = 'btn'; a.href = card?.getAttribute('href') ?? '#'; a.textContent = `Start the ${name} roadmap`; out.append('Your best start: ', a);
+      card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  });
+</script>

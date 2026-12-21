@@ -1,0 +1,170 @@
+{
+  "slug": "vibe-coding-developer",
+  "name": "Vibe-Coding Developer",
+  "theme": "green",
+  "order": 3,
+  "icon": "laptop",
+  "short": "Build real apps by describing them to AI tools, and know enough to steer, check and fix what they make.",
+  "for": "Beginners, designers and founders who want to build apps with AI tools, and developers who want to build faster without breaking things.",
+  "before": "Nothing. You need a laptop and curiosity. The roadmap adds the basics you can't skip.",
+  "pace": "About 2 to 3 months at an hour a day for a first real app. The checking habits take longer to build, and matter most.",
+  "ai": {
+    "use": [
+      "Write the first version of a page, component or function",
+      "Explain an error message and suggest fixes",
+      "Write tests for code you describe",
+      "Turn a rough idea into a step-by-step plan"
+    ],
+    "own": [
+      "What the app must do, written down before you prompt",
+      "How the pieces fit: frontend, backend, database",
+      "Where secrets live, and who can see what data",
+      "Whether it actually works, tested by you"
+    ],
+    "check": [
+      "Read every change before you accept it",
+      "Run the app and the tests after each small step",
+      "Ask \"what could go wrong with this?\" and test those cases",
+      "Never paste API keys or passwords into prompts or code"
+    ]
+  },
+  "stages": [
+    {
+      "title": "What vibe coding is, and where it breaks",
+      "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
+      "learn": [
+        "The idea: you describe, the AI writes, you steer",
+        "What it does well: prototypes, boilerplate, small apps",
+        "Where it fails: security, edge cases, big messy codebases",
+        "Why reading code still matters"
+      ],
+      "build": "Build a to-do app with an AI tool in one evening. Then list three things that would break if 1,000 people used it.",
+      "ours": [],
+      "free": [
+        {
+          "name": "freeCodeCamp (free curriculum)",
+          "url": "https://www.freecodecamp.org/learn"
+        }
+      ]
+    },
+    {
+      "title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "learn": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events",
+        "How a browser talks to a server",
+        "Git: commit, branch, undo"
+      ],
+      "build": "Hand-edit something the AI made: change a layout, fix a button, and commit each change with Git.",
+      "ours": [
+        "what-happens-when-you-type-a-website-address-and-press-enter",
+        "http-vs-https"
+      ],
+      "free": [
+        {
+          "name": "MDN: Learn web development",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+        },
+        {
+          "name": "Pro Git book (free)",
+          "url": "https://git-scm.com/book/en/v2"
+        }
+      ]
+    },
+    {
+      "title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "learn": [
+        "Write a short spec before you start",
+        "Give context: files, examples, rules for the project",
+        "Ask for a plan first, then small steps",
+        "Review the diff, not just the result",
+        "Start a fresh session when it goes in circles"
+      ],
+      "build": "Write a one-page spec for a small app, then build it in at least five small, reviewed steps.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: Best practices",
+          "url": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "name": "GitHub Copilot docs",
+          "url": "https://docs.github.com/en/copilot"
+        }
+      ]
+    },
+    {
+      "title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "learn": [
+        "Manual testing with a checklist",
+        "Automated tests, and asking AI to write them",
+        "Debugging: read the error, reproduce, fix one thing",
+        "Security basics: secrets, input checks, permissions",
+        "The OWASP Top 10, in plain words"
+      ],
+      "build": "Add tests to your app, then try to break it: wrong inputs, logged-out users, very long text.",
+      "ours": [
+        "prompt-injection",
+        "encryption-vs-hashing"
+      ],
+      "free": [
+        {
+          "name": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "name": "Playwright: Getting started (browser tests)",
+          "url": "https://playwright.dev/docs/intro"
+        }
+      ]
+    },
+    {
+      "title": "Real app pieces: data, logins and going live",
+      "why": "Most apps need to save data, know who the user is, and live on the internet.",
+      "learn": [
+        "A database: tables, and SQL vs NoSQL",
+        "Logins: authentication vs authorization",
+        "Environment variables for secrets",
+        "Deploying to a free host",
+        "Custom domains and HTTPS"
+      ],
+      "build": "Ship your app with real logins and a database on a free host, and share the link with five friends.",
+      "ours": [
+        "sql-vs-nosql-databases",
+        "authentication-vs-authorization"
+      ],
+      "free": [
+        {
+          "name": "Cloudflare Pages docs",
+          "url": "https://developers.cloudflare.com/pages/"
+        },
+        {
+          "name": "MDN: Learn web development",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+        }
+      ]
+    },
+    {
+      "title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "learn": [
+        "Reading logs when something breaks",
+        "Small changes, one at a time, with Git",
+        "Watching costs of AI and hosting",
+        "Privacy: what data you keep, and why",
+        "Accessibility basics so everyone can use it"
+      ],
+      "build": "Fix one real bug reported by a user, with a test that proves it stays fixed.",
+      "ours": [],
+      "free": [
+        {
+          "name": "web.dev: Learn accessibility",
+          "url": "https://web.dev/learn/accessibility"
+        }
+      ]
+    }
+  ]
+}

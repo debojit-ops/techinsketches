@@ -1,6 +1,7 @@
 // Draws the picture that chat apps show under a shared link: public/og/<slug>.jpg and home.jpg.
 import fs from 'node:fs';
 import { topics } from '../src/lib/topics.mjs';
+import { roadmaps } from '../src/lib/roadmaps.mjs';
 import { icon } from '../src/lib/pen.mjs';
 import { chromium } from 'playwright-core';
 
@@ -17,7 +18,7 @@ svg{overflow:visible;min-width:0;max-width:${t.icons.length > 1 ? 180 : 330}px}.
 
 const out = 'public/og';
 fs.mkdirSync(out, { recursive: true });
-const todo = [{ slug: 'home', title: 'Tech explained from zero, with drawings', theme: 'yellow', icons: ['bulb'] }, ...topics].filter(t => process.argv.includes('--all') || !fs.existsSync(`${out}/${t.slug}.jpg`)); // drawn once, or all again with --all
+const todo = [{ slug: 'home', title: 'Tech explained from zero, with drawings', theme: 'yellow', icons: ['bulb'] }, { slug: 'roadmaps', title: 'Free tech roadmaps for the AI era', theme: 'blue', icons: ['pin'] }, ...roadmaps.map(r => ({ slug: `roadmap-${r.slug}`, title: `${r.name} roadmap`, theme: r.theme, icons: [r.icon] })), ...topics].filter(t => process.argv.includes('--all') || !fs.existsSync(`${out}/${t.slug}.jpg`)); // drawn once, or all again with --all
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

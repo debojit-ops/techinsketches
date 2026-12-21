@@ -1,0 +1,168 @@
+{
+  "slug": "claude-code",
+  "name": "Mastering Claude Code",
+  "theme": "red",
+  "order": 4,
+  "icon": "chip",
+  "short": "Use Claude Code, an AI coding agent in your terminal, like a senior teammate, without handing it the wheel.",
+  "for": "Developers and students who already write some code and want to get real work done faster with an AI agent.",
+  "before": "You can use a terminal, run a project locally, and use Git for commits and branches.",
+  "pace": "About 3 to 4 weeks at an hour a day, then keep practising on real projects.",
+  "ai": {
+    "use": [
+      "Exploring a codebase you don't know yet",
+      "Planning a change across many files",
+      "Writing tests, fixing lint errors, small refactors",
+      "Running commands and reading their output for you"
+    ],
+    "own": [
+      "The goal and the definition of done",
+      "Every diff that gets committed",
+      "Which actions it may take without asking",
+      "Secrets, production systems and anything you can't undo"
+    ],
+    "check": [
+      "Ask for a plan first and read it",
+      "Run the tests yourself before you merge",
+      "Review changes in Git, file by file",
+      "Keep risky commands on \"ask first\""
+    ]
+  },
+  "stages": [
+    {
+      "title": "Get started",
+      "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
+      "learn": [
+        "Install and start a session in a project",
+        "Ask it to explain the codebase",
+        "Let it make one small change",
+        "See what it changed with Git"
+      ],
+      "build": "In a project you know, ask Claude Code to explain it, then fix one small bug. Review the diff before committing.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: Overview",
+          "url": "https://code.claude.com/docs/en/overview"
+        },
+        {
+          "name": "Claude Code: Quickstart",
+          "url": "https://code.claude.com/docs/en/quickstart"
+        }
+      ]
+    },
+    {
+      "title": "Give it good context",
+      "why": "An agent is only as good as what it knows about your project and your rules.",
+      "learn": [
+        "A CLAUDE.md with how to build, test and style the project",
+        "Clear tasks: goal, limits, how to check",
+        "Pointing it to the right files and examples",
+        "Plan first for bigger changes"
+      ],
+      "build": "Write a CLAUDE.md for your project. Give the same task with and without it, and compare the results.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: Memory and CLAUDE.md",
+          "url": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "name": "Claude Code: Best practices",
+          "url": "https://code.claude.com/docs/en/best-practices"
+        }
+      ]
+    },
+    {
+      "title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "learn": [
+        "One task per branch",
+        "Tests first, then the change",
+        "Reading diffs before accepting",
+        "Undoing with Git when it goes wrong",
+        "Common workflows: bugs, refactors, tests"
+      ],
+      "build": "Add a feature in three small commits, each with a passing test, all reviewed by you.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: Common workflows",
+          "url": "https://code.claude.com/docs/en/common-workflows"
+        }
+      ]
+    },
+    {
+      "title": "Permissions and safety",
+      "why": "An agent that can run commands needs limits. Setting them is part of the job.",
+      "learn": [
+        "Permission modes and what each allows",
+        "Allow-lists for safe commands, ask for the rest",
+        "Keeping secrets out of reach",
+        "Prompt injection from files and web pages"
+      ],
+      "build": "Set up permissions so tests and reads run freely, but installs, pushes and deletes always ask.",
+      "ours": [
+        "prompt-injection"
+      ],
+      "free": [
+        {
+          "name": "Claude Code: Permissions",
+          "url": "https://code.claude.com/docs/en/permissions"
+        },
+        {
+          "name": "Claude Code: Security",
+          "url": "https://code.claude.com/docs/en/security"
+        }
+      ]
+    },
+    {
+      "title": "Extend it",
+      "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
+      "learn": [
+        "Slash commands and skills for repeated tasks",
+        "MCP servers to connect tools and data",
+        "Hooks that run checks automatically",
+        "Subagents for focused jobs"
+      ],
+      "build": "Make one skill or slash command for a task you repeat weekly, and one hook that runs your formatter.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: Skills",
+          "url": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "name": "Claude Code: MCP",
+          "url": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "name": "Claude Code: Hooks guide",
+          "url": "https://code.claude.com/docs/en/hooks-guide"
+        },
+        {
+          "name": "Claude Code: Subagents",
+          "url": "https://code.claude.com/docs/en/sub-agents"
+        }
+      ]
+    },
+    {
+      "title": "Use it with a team",
+      "why": "The biggest gains come when the agent is part of how the whole team ships.",
+      "learn": [
+        "Shared CLAUDE.md and settings in the repo",
+        "Running it in GitHub Actions",
+        "Human review stays the final gate",
+        "Measuring: is it really saving time?"
+      ],
+      "build": "Set up Claude Code in GitHub Actions on a practice repo and let it open a pull request that you review.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Claude Code: GitHub Actions",
+          "url": "https://code.claude.com/docs/en/github-actions"
+        }
+      ]
+    }
+  ]
+}

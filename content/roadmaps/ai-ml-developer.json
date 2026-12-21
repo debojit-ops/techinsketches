@@ -1,0 +1,205 @@
+{
+  "slug": "ai-ml-developer",
+  "name": "AI/ML Developer",
+  "theme": "purple",
+  "order": 2,
+  "icon": "robot",
+  "short": "From Python and the maths you really need, to training models and shipping AI features people use.",
+  "for": "Students and developers who want to build with machine learning and AI models, not just call a chatbot.",
+  "before": "Basic programming in any language. School-level maths is enough to start; the roadmap adds the rest.",
+  "pace": "About 5 to 7 months at an hour or two a day. The maths and the first models take the longest: that's normal.",
+  "ai": {
+    "use": [
+      "Explain a formula line by line, with a tiny example",
+      "Write boilerplate: data loading, plots, training loops",
+      "Suggest why a model is overfitting, as ideas to test",
+      "Turn a paper's idea into plain words"
+    ],
+    "own": [
+      "Why you split data into train, validation and test",
+      "What your metric means, and when it lies",
+      "Where the data came from and what's missing in it",
+      "Whether a result is real or a leak"
+    ],
+    "check": [
+      "Rerun its code and compare the numbers it claimed",
+      "Look for data leaks: test data touching training",
+      "Try a simple baseline first; AI often skips it",
+      "Read the official docs for every library call you don't know"
+    ]
+  },
+  "stages": [
+    {
+      "title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "learn": [
+        "Python basics: lists, dicts, functions, classes",
+        "NumPy arrays and vector maths",
+        "pandas: load, clean, group and join data",
+        "Plotting to look at data before modelling",
+        "Jupyter notebooks and virtual environments"
+      ],
+      "build": "Take a public dataset, clean it, and answer three questions about it with charts.",
+      "ours": [
+        "what-big-o-really-measures"
+      ],
+      "free": [
+        {
+          "name": "Python tutorial (official)",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "name": "NumPy for absolute beginners",
+          "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+        },
+        {
+          "name": "pandas in 10 minutes",
+          "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+        }
+      ]
+    },
+    {
+      "title": "The maths you actually need",
+      "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
+      "learn": [
+        "Vectors, matrices and dot products",
+        "Mean, variance and distributions",
+        "Probability and conditional probability",
+        "Derivatives and the idea of gradient descent"
+      ],
+      "build": "Write gradient descent from scratch to fit a straight line, and plot the loss going down.",
+      "ours": [],
+      "free": [
+        {
+          "name": "3Blue1Brown: Linear algebra (visual)",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra"
+        },
+        {
+          "name": "Khan Academy: Statistics and probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability"
+        }
+      ]
+    },
+    {
+      "title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "learn": [
+        "Supervised vs unsupervised learning",
+        "Train, validation and test splits",
+        "Linear and logistic regression, decision trees",
+        "Overfitting and regularisation",
+        "Metrics: accuracy, precision, recall, F1"
+      ],
+      "build": "Predict something from a Kaggle dataset. Beat a simple baseline and explain why your metric is the right one.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        },
+        {
+          "name": "scikit-learn: Getting started",
+          "url": "https://scikit-learn.org/stable/getting_started.html"
+        },
+        {
+          "name": "Kaggle Learn (free courses)",
+          "url": "https://www.kaggle.com/learn"
+        }
+      ]
+    },
+    {
+      "title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "learn": [
+        "Neurons, layers and activations",
+        "Backpropagation, at the level of the idea",
+        "Training loops in PyTorch",
+        "CNNs for images, and transfer learning",
+        "GPUs, batches and why training is slow"
+      ],
+      "build": "Fine-tune a small pretrained image model on your own photos and show where it gets confused.",
+      "ours": [],
+      "free": [
+        {
+          "name": "PyTorch: Learn the basics",
+          "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+        },
+        {
+          "name": "fast.ai: Practical deep learning (free)",
+          "url": "https://course.fast.ai/"
+        }
+      ]
+    },
+    {
+      "title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "learn": [
+        "Tokens, context windows and transformers, in plain words",
+        "Embeddings and vector search",
+        "RAG: answering from your own documents",
+        "Prompting that is clear and testable",
+        "Evaluations: measuring whether answers are right",
+        "Prompt injection and other risks"
+      ],
+      "build": "Build a small app that answers questions from your college notes, with a test set of 20 questions you score automatically.",
+      "ours": [
+        "prompt-injection"
+      ],
+      "free": [
+        {
+          "name": "Hugging Face LLM course",
+          "url": "https://huggingface.co/learn/llm-course"
+        },
+        {
+          "name": "Anthropic: Prompt engineering guide",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+        }
+      ]
+    },
+    {
+      "title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "learn": [
+        "Serving a model behind an API",
+        "Logging inputs and outputs",
+        "Data drift: when the world changes under your model",
+        "Cost, speed and privacy trade-offs",
+        "Versioning data and models"
+      ],
+      "build": "Put your model behind an API, log every request, and make a dashboard that warns when inputs start to look different.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Google: Rules of Machine Learning",
+          "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+        },
+        {
+          "name": "Made With ML (free MLOps course)",
+          "url": "https://madewithml.com/"
+        }
+      ]
+    },
+    {
+      "title": "Portfolio and practice",
+      "why": "Interviewers want proof you can take a problem from messy data to a working result.",
+      "learn": [
+        "Two or three projects with a clear problem and result",
+        "A short write-up per project: data, baseline, result, limits",
+        "Reading one paper a month and explaining it simply",
+        "Competitions as practice, not as the goal"
+      ],
+      "build": "Publish one end-to-end project on GitHub with a README a non-expert can follow.",
+      "ours": [],
+      "free": [
+        {
+          "name": "Kaggle Learn",
+          "url": "https://www.kaggle.com/learn"
+        },
+        {
+          "name": "Hugging Face LLM course",
+          "url": "https://huggingface.co/learn/llm-course"
+        }
+      ]
+    }
+  ]
+}

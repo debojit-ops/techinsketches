@@ -8,7 +8,7 @@ const { r } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
 ---
-<Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme}
+<Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme} preview={`roadmap-${r.slug}`}
   facts={{ '@type': 'Course', name: `${r.name} roadmap`, description: r.short, provider: { '@type': 'Organization', name: 'Tech in Sketches' }, isAccessibleForFree: true }}>
   <section class="lib-head" data-theme={r.theme}>
     <div class="doodles" aria-hidden="true"><Ink name={r.icon} data-plx="1.4" /></div>
@@ -21,7 +21,11 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
         <div><dt>Before you start</dt><dd>{r.before}</dd></div>
         <div><dt>Pace</dt><dd>{r.pace}</dd></div>
       </dl>
-      <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
+      <div class="map-bar" aria-hidden="true"><i data-bar></i></div>
+      <div class="map-row">
+        <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
+        <button type="button" class="btn map-share" data-share={`${r.name} roadmap: free, step by step, made for the AI era`}>Share this roadmap</button>
+      </div>
     </div>
   </section>
 
@@ -43,7 +47,7 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
             <p class="rm-stage-n">Stage {i + 1}</p>
             <h3>{s.title}</h3>
             <p class="rm-stage-why">{s.why}</p>
-            <h4>Learn</h4>
+            <div class="rm-learn"><h4>Learn</h4><button type="button" class="link" data-stage-all>I already know this</button></div>
             <ul class="ticks">{s.learn.map((x, j) => <li><label><input type="checkbox" data-step={id(i, j)} /> <span>{x}</span></label></li>)}</ul>
             <h4>Build</h4>
             <p>{s.build}</p>
@@ -53,6 +57,7 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
           </li>
         ))}
       </ol>
+      <div class="map-end-box page"><h3>Found this useful?</h3><p>Send it to one friend who is learning too. Learning together is easier.</p><button type="button" class="btn map-share" data-share={`${r.name} roadmap: free, step by step, made for the AI era`}>Share this roadmap</button></div>
       <p class="map-end">Finished a stage? Tell us on <a href="https://www.instagram.com/techinsketches/" rel="noopener">Instagram @techinsketches</a>. More roadmaps are on the <a href={`${base}/roadmaps/`}>roadmaps page</a>.</p>
     </div>
   </section>
@@ -62,14 +67,22 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
   // Ticks are kept in this browser only, like lesson progress.
   const KEY = 'roadmap';
   const init = () => {
-    const box = document.querySelector('[data-map]'); if (!box) return;
+    const box = document.querySelector<HTMLElement>('[data-map]'); if (!box) return;
     let done: string[] = []; try { done = JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch {}
-    const ticks = [...document.querySelectorAll<HTMLInputElement>('input[data-step]')], total = ticks.length;
-    const show = () => { const n = ticks.filter(t => t.checked).length; box.textContent = n ? `${n} of ${total} steps done${n === total ? '. You finished it!' : '.'}` : 'Tick steps as you learn them. Your progress stays on this device.'; };
-    for (const t of ticks) {
-      t.checked = done.includes(t.dataset.step!);
-      t.addEventListener('change', () => { done = t.checked ? [...new Set([...done, t.dataset.step!])] : done.filter(x => x !== t.dataset.step); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} show(); });
-    }
+    const ticks = [...document.querySelectorAll<HTMLInputElement>('input[data-step]')], total = ticks.length, bar = document.querySelector<HTMLElement>('[data-bar]');
+    const save = () => { done = [...new Set([...done.filter(x => !ticks.some(t => t.dataset.step === x)), ...ticks.filter(t => t.checked).map(t => t.dataset.step!)])]; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} };
+    const show = () => {
+      const n = ticks.filter(t => t.checked).length;
+      box.textContent = n ? `${n} of ${total} steps done${n === total ? '. You finished it!' : '.'}` : 'Tick steps as you learn them. Your progress stays on this device.';
+      if (bar) bar.style.width = `${(100 * n) / total}%`;
+      for (const st of document.querySelectorAll('.rm-stage')) { const mine = [...st.querySelectorAll<HTMLInputElement>('input[data-step]')]; st.classList.toggle('done', mine.every(t => t.checked)); const b = st.querySelector<HTMLElement>('[data-stage-all]'); if (b) b.textContent = mine.every(t => t.checked) ? 'Untick this stage' : 'I already know this'; }
+    };
+    for (const t of ticks) { t.checked = done.includes(t.dataset.step!); t.addEventListener('change', () => { save(); show(); }); }
+    for (const b of document.querySelectorAll<HTMLElement>('[data-stage-all]')) b.addEventListener('click', () => { const mine = [...b.closest('.rm-stage')!.querySelectorAll<HTMLInputElement>('input[data-step]')], all = mine.every(t => t.checked); for (const t of mine) t.checked = !all; save(); show(); });
+    for (const b of document.querySelectorAll<HTMLElement>('[data-share]')) b.addEventListener('click', async () => {
+      const data = { title: document.title, text: b.dataset.share, url: location.href.split('#')[0] };
+      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); const was = b.textContent; b.textContent = 'Link copied'; setTimeout(() => { b.textContent = was; }, 1800); } } catch { /* closed the share sheet */ }
+    });
     show();
   };
   document.addEventListener('astro:page-load', init);
