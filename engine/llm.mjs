@@ -114,7 +114,8 @@ export function createAsk({ keys, settings, fetch = globalThis.fetch, sleep = s 
     for (const entry of rested.length ? rested : usable) {
       const [provider, model] = [entry.slice(0, entry.indexOf(':')), entry.slice(entry.indexOf(':') + 1)];
       try {
-        const value = await callModel(provider, model, request);
+        // A backup model gets the most important rules again at the very end, where it follows them best
+        const value = await callModel(provider, model, request.recap && provider !== 'claude' ? { ...request, prompt: `${request.prompt}\n\n${request.recap}` } : request);
         lastUsed[role] = entry;
         return value;
       }

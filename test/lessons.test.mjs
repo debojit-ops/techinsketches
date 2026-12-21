@@ -71,12 +71,13 @@ test('search forgives typos but does not match inside words', () => {
   const plural = [{ words: words('Why phone batteries get tired') }];
   for (const q of ['battery', 'batery', 'phones']) assert.equal(find(q, plural).hits.length, 1, q);
 });
-test('there are 10 turns a day, spread out, then 2 a day once there is enough', () => {
+test('turns are spread out, at most 2 at once, and none in the quiet night hours (see pace.test.mjs for the counts)', () => {
   const day = Date.parse('2026-12-21T00:00:00Z'), run = count => { let last = '2026-12-20T23:59:00Z', made = []; for (let h = 0; h < 24; h++) { const now = day + h * 3600_000 + 200_000; if (due(last, count, now)) { last = new Date(now).toISOString(); made.push(h); } } return made; };
-  assert.equal(run(22).length, 10); assert.equal(run(150).length, 2);
+  assert.ok(run(22).length >= 8); assert.equal(run(150).length, 2);
   assert.ok(run(22).every((h, i, a) => !i || h - a[i - 1] >= 2));
-  assert.equal(due('2026-12-20T23:59:00Z', 22, day + 20 * 3600_000), 2);
+  assert.equal(due('2026-12-20T23:59:00Z', 22, day + 12 * 3600_000), 2);
   assert.equal(due('2026-12-21T00:10:00Z', 22, day + 3600_000), 0);
+  assert.equal(due('2026-12-20T10:00:00Z', 22, day - 3600_000 * 2), 0, '03:30 in India: quiet');
 });
 test('interview and career lessons lead, and used or failed topics are left out', () => {
   const list = Object.keys(SHARE).flatMap(series => Array.from({ length: 60 }, (_, i) => ({ series, title: `${series}word${i} thing${i}` }))), lessons = [];
@@ -128,7 +129,7 @@ test('the Studio can pause, set the pace, choose topics and take lessons down, e
   assert.deepEqual(tell({ do: 'fix', slug: 'gps', say: 'shorter please' }).fix, [{ slug: 'gps', say: 'shorter please' }]);
   const again = openControl(root); assert.equal(again.carryOut(JSON.stringify({ id: 'm1', commands: [{ do: 'pause' }] })).changed, 0); assert.equal(again.state.paused, false);
 });
-test('the owner\'s pace replaces the usual one', () => { const day = Date.parse('2026-12-21T00:00:00Z'), n = perDay => { let last = '2026-12-20T23:59:00Z', c = 0; for (let h = 0; h < 24; h++) { const now = day + h * 3600_000 + 200_000; if (due(last, 200, now, perDay)) { last = new Date(now).toISOString(); c++; } } return c; }; assert.deepEqual([n(null), n(4), n(12)], [2, 4, 12]); });
+test('the owner\'s pace replaces the usual one', () => { const day = Date.parse('2026-12-21T00:00:00Z'), n = perDay => { let last = '2026-12-20T23:59:00Z', c = 0; for (let h = 0; h < 24; h++) { const now = day + h * 3600_000 + 200_000; if (due(last, 200, now, perDay)) { last = new Date(now).toISOString(); c++; } } return c; }; assert.deepEqual([n(null), n(4)], [2, 4]); assert.ok(n(12) >= 10, 'a few turns fall in the quiet hours'); });
 test('a change the owner asks for starts from the finished lesson', async () => {
   const d = deps([good()]), r = await writeLesson({ title: 'T', series: 'how' }, { ...d, previous: { lesson: good(), problems: ['The owner of the website asks for this change: say less'] } });
   assert.ok(r.lesson); assert.match(d.asked[0].prompt, /say less/); assert.match(d.asked[0].prompt, /Last version/);

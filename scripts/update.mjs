@@ -1,4 +1,4 @@
-// npm run lesson                    writes the next lesson if its turn has come (10 a day, later 2)
+// npm run lesson                    writes the next lesson if its turn has come (about 14 a day while roadmap steps are left, else 10, later 2; none from midnight to 5 am in India)
 // npm run lesson -- --now           writes one straight away
 // npm run lesson -- --again <slug>  writes that lesson again, keeping its place and date
 // STUDIO='{ id, commands }'          carries out what the owner asked for in Sketch Studio first, see control.mjs
@@ -12,7 +12,7 @@ import { runPython } from '../engine/run-python.mjs';
 import { writeLesson, toPage, toForm } from './lesson.mjs';
 import { openControl } from './control.mjs';
 import { stepTopics } from '../src/lib/steps.mjs';
-import { due, everyMin, candidates, ideasPrompt, newIdeas, IDEAS_SCHEMA } from './plan.mjs';
+import { due, everyMin, candidates, ideasPrompt, newIdeas, quiet, writersNow, IDEAS_SCHEMA } from './plan.mjs';
 import { slugify } from '../src/lib/slug.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), at = (...p) => path.join(ROOT, ...p);
@@ -26,15 +26,18 @@ const output = made => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.e
 const lessons = readdirSync(at('content/lessons')).map(f => ({ slug: f.replace('.json', ''), ...read(at('content/lessons', f)) }));
 const redo = values.again && lessons.find(l => l.slug === values.again);
 if (values.again && !redo) { console.error(`No lesson called "${values.again}".`); process.exit(1); }
-const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : control.state.paused || process.env.STUDIO ? 0 : due(last, lessons.length, Date.now(), control.state.perDay);
-if (!wanted && !asked.fix.length) { output(`made=${asked.changed}\nstuck=false\n`); console.log(`Nothing due.${control.state.paused ? ' New lessons are paused.' : ''} The last lesson came out at ${last}.`); process.exit(); }
+// Roadmap steps not written yet: while there are any, the site writes faster
+const written = new Set(lessons.map(l => l.topic)), roadmapLeft = read(TOPICS).filter(t => t.roadmap && !written.has(t.title)).length;
+const last = lessons.map(l => l.posted).sort().at(-1), wanted = redo || values.now ? 1 : control.state.paused || process.env.STUDIO ? 0 : due(last, lessons.length, Date.now(), control.state.perDay, roadmapLeft);
+if (!wanted && !asked.fix.length) { output(`made=${asked.changed}\nstuck=false\n`); console.log(`Nothing due.${control.state.paused ? ' New lessons are paused.' : quiet(Date.now()) ? ' It is midnight to 5 am in India: the Reels use the AI now.' : ''} The last lesson came out at ${last}.`); process.exit(); }
 
 for (const f of [at('.env'), at('../.env')]) if (existsSync(f)) { process.loadEnvFile(f); break; }
 const keys = { gemini: process.env.GEMINI_API_KEY?.trim(), groq: process.env.GROQ_API_KEY?.trim() };
 if (!keys.gemini || !keys.groq) { console.error('GEMINI_API_KEY and GROQ_API_KEY are both needed: one AI writes and another checks.'); process.exit(1); }
-const models = read(at('models.json'));
+let models = read(at('models.json'));
 // Claude only writes where Claude Code is signed in.
 if (process.env.CI && !process.env.CLAUDE_CODE_OAUTH_TOKEN) for (const role of ['writer', 'checker']) models[role] = models[role].filter(m => !m.startsWith('claude:'));
+models = writersNow(models, last); // Claude alone while there is time; backups only after 6 hours without a lesson
 const ask = createAsk({ keys, settings: { models }, log: console.log });
 const paths = read(at('content/paths.json')), missed = read(MISSED);
 let list = read(TOPICS);
@@ -100,4 +103,4 @@ try {
 }
 console.log(`Wrote ${made} ${made === 1 ? 'lesson' : 'lessons'}.`);
 control.save();
-output(`made=${made}\nstuck=${!made && !!wanted && Date.now() - Date.parse(last) > Math.max(12 * 60, 2.5 * everyMin(lessons.length, control.state.perDay)) * 60_000}\n`);
+output(`made=${made}\nstuck=${!made && !!wanted && Date.now() - Date.parse(last) > Math.max(12 * 60, 2.5 * everyMin(lessons.length, control.state.perDay, roadmapLeft)) * 60_000}\n`);
