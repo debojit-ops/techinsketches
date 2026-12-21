@@ -35,7 +35,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       {soon.map(r => (
         <div class="map-card page soon" data-theme={r.theme} aria-disabled="true">
           <span class="map-art"><Ink name={r.icon} class="fit" /></span>
-          <h2>{r.name}</h2><p>{r.short}</p><p class="map-meta">Coming soon</p>
+          <span class="locked"><Ink name="lock" />Coming soon</span>
+          <h2>{r.name}</h2><p>{r.short}</p>
         </div>
       ))}
     </div>

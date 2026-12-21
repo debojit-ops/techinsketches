@@ -6,10 +6,13 @@ import { lessonFor } from './steps.mjs';
 
 const DIR = path.resolve('content/roadmaps');
 export const SOON = [
-  { slug: 'ai-ml-developer', name: 'AI/ML Developer', theme: 'purple', icon: 'robot', short: 'From Python and maths basics to training, using and shipping models.' },
-  { slug: 'vibe-coding-developer', name: 'Vibe-Coding Developer', theme: 'green', icon: 'laptop', short: 'Build real apps with AI tools, and know enough to steer, check and fix them.' },
-  { slug: 'ar-vr-developer', name: 'AR/VR Developer', theme: 'orange', icon: 'eye', short: 'From 3D basics to apps that place things in the real world.' },
-  { slug: 'claude-code', name: 'Mastering Claude Code', theme: 'red', icon: 'chip', short: 'Use an AI coding agent like a senior teammate, without handing it the wheel.' },
+  { slug: 'frontend-developer', name: 'Frontend Developer', theme: 'yellow', icon: 'laptop', short: 'HTML, CSS and JavaScript to real apps people enjoy using, with AI as your helper.' },
+  { slug: 'backend-developer', name: 'Backend Developer', theme: 'purple', icon: 'database', short: 'APIs, databases and logins: the part of an app nobody sees but everyone needs.' },
+  { slug: 'dsa-interviews', name: 'DSA for Interviews', theme: 'orange', icon: 'bulb', short: 'The patterns behind coding rounds, so you recognise a problem instead of memorising it.' },
+  { slug: 'devops-cloud', name: 'DevOps and Cloud', theme: 'blue', icon: 'cloud', short: 'Ship code safely and keep it running: Linux, Docker, CI and the cloud.' },
+  { slug: 'cybersecurity', name: 'Cybersecurity', theme: 'red', icon: 'lock', short: 'How attacks really work and how to defend against them, from passwords to networks.' },
+  { slug: 'data-analyst', name: 'Data Analyst', theme: 'green', icon: 'search', short: 'Excel, SQL and charts that answer real questions, and how to tell when numbers lie.' },
+  { slug: 'android-developer', name: 'Android App Developer', theme: 'purple', icon: 'phone', short: 'From your first screen to an app on the Play Store, built with Kotlin.' },
 ];
 const lesson = slug => topics.find(t => t.slug === slug);
 export const roadmaps = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.endsWith('.json')) : [])

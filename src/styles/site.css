@@ -467,7 +467,8 @@ svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: no
 .map-end { margin-top: 40px; font-size: 1.1rem }
 .maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px }
 .map-card { display: block; padding: 22px 24px 24px; text-decoration: none; background: var(--sheet) }
-.map-card.soon { opacity: .6 }
+.map-card.soon { position: relative; cursor: default; background: var(--paper); border-style: dashed }
+.map-card.soon .map-art, .map-card.soon h2, .map-card.soon p { opacity: .55 }
 .map-card h2 { font-size: 1.5rem; font-weight: 800; margin-top: 10px } .map-card p { margin-top: 6px; line-height: 1.5 }
 .map-meta { font-weight: 700; font-size: .95rem }
 .map-art { display: block; height: 110px; --size: 110px } .map-art .ink { height: 110px; width: auto; max-width: 100% }
@@ -553,3 +554,13 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 @media (max-width: 620px) { .rm-here-nav { grid-template-columns: minmax(0, 1fr); gap: 14px } .rm-here-next { grid-column: auto; order: -1 } }
 .sources { margin-top: 26px; font-size: 1rem; line-height: 1.5; opacity: .85 }
 .sources a { text-decoration: underline; text-underline-offset: .2em }
+
+/* Roadmaps on the way: drawn but locked */
+.locked { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 12px 5px 9px; background: var(--ink); color: var(--paper); font-weight: 750; font-size: .9rem; border-radius: 12px 9px 13px 8px / 9px 12px 8px 13px }
+.locked .ink { width: 16px; height: 18px; flex: none }
+.locked .ink * { stroke: var(--paper) }
+.map-card.soon .locked { position: absolute; top: 18px; right: 18px }
+.start-card.soon { cursor: default; background: var(--paper); border-style: dashed }
+.start-card.soon .start-art, .start-card.soon .start-name { opacity: .55 }
+.start-card.soon .locked { margin-top: 4px }
+.start-card.soon { padding-block: 12px 14px } .start-card.soon .start-art { --size: 40px; height: 44px }

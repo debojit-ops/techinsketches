@@ -5,7 +5,7 @@ import Tear from '../components/Tear.astro';
 import Ink from '../components/Ink.astro';
 import { icon } from '../lib/pen.mjs';
 import { topics, SERIES } from '../lib/topics.mjs';
-import { roadmaps } from '../lib/roadmaps.mjs';
+import { roadmaps, soon } from '../lib/roadmaps.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // The newest cards carry their own drawing, which gets drawn stroke by stroke. Older ones share one copy of each drawing.
 const OWN = 12, shared = [...new Set<string>(topics.slice(OWN).flatMap(t => t.icons.slice(0, 2)))];
@@ -41,6 +41,12 @@ const used = Object.entries(SERIES).filter(([k]) => topics.some(t => t.series ==
               <span class="start-name">{r.name}</span>
               <span class="start-meta">{r.steps} steps</span>
             </a>
+          ))}{soon.slice(0, 5).map(r => (
+            <div class="start-card soon" data-theme={r.theme} aria-disabled="true">
+              <span class="start-art"><Ink name={r.icon} /></span>
+              <span class="start-name">{r.name}</span>
+              <span class="locked"><Ink name="lock" />Coming soon</span>
+            </div>
           ))}</div>
           <p class="start-all"><a class="link" href={`${base}/roadmaps/`} data-title="Roadmaps" data-theme-to="blue">Not sure which? Answer one question</a></p>
         </section>
