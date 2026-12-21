@@ -22,12 +22,18 @@ export const roadmaps = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.
     return { ...s, learn, ours: s.ours.map(lesson).filter(Boolean).filter(t => !learn.some(x => x.lesson?.slug === t.slug)) };
   }) }))
   .map(r => ({ ...r, ready: r.stages.reduce((n, s) => n + s.learn.filter(x => x.lesson).length, 0) }))
-  .sort((a, b) => a.order - b.order);
-export const soon = SOON.filter(s => !roadmaps.some(r => r.slug === s.slug));
+  .sort((a, b) => a.order - b.order)
+  // One roadmap is written at a time, so each one is complete before the next opens: finished ones and the current one are open,
+  // the rest show as "Coming soon" (the first of them as "Up next"). When the current one is finished, the next opens by itself.
+  .map((r, i, all) => { const now = all.find(x => x.ready < x.steps); return { ...r, state: r.ready >= r.steps ? 'done' : r === now ? 'now' : all.indexOf(now) + 1 === i ? 'next' : 'later' }; });
+export const open = roadmaps.filter(r => r.state === 'done' || r.state === 'now');
+export const current = roadmaps.find(r => r.state === 'now');
+// Locked: roadmaps already planned in full but not yet open, then ideas with no plan yet.
+export const soon = [...roadmaps.filter(r => r.state === 'next' || r.state === 'later'), ...SOON.filter(s => !roadmaps.some(r => r.slug === s.slug))];
 
 /** Where a lesson sits in a roadmap: step n of total (id is the roadmap page's tick key), with the steps before and after it. Null if it is in none. */
 export function placeOf(slug) {
-  for (const r of roadmaps) {
+  for (const r of open) {
     const all = r.stages.flatMap((s, i) => s.learn.map((x, j) => ({ ...x, id: `${r.slug}:${i}:${j}`, stage: i + 1, stage_title: s.title })));
     const at = all.findIndex(x => x.lesson?.slug === slug);
     if (at < 0) continue;

@@ -102,6 +102,11 @@ function topic() {
   gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: t, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
   for (const f of $$('.flow')) {
     gsap.fromTo($('.flow-line i', f), { clipPath: 'inset(0px -20px 100% -20px)' }, { clipPath: 'inset(0px -20px 0% -20px)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 72%', end: 'bottom 62%', scrub: 0.5 } });
+    if (!calm()) { // a message travels down the line as you read, and lights up each step it reaches
+      const line = $('.flow-line', f), dot = document.createElement('span'); dot.className = 'flow-dot'; dot.setAttribute('aria-hidden', 'true'); line.append(dot);
+      gsap.fromTo(dot, { y: 0 }, { y: () => line.offsetHeight - 26, ease: 'none', scrollTrigger: { trigger: f, start: 'top 72%', end: 'bottom 62%', scrub: 0.5, invalidateOnRefresh: true } });
+      for (const li of $$('li', f)) ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', toggleClass: 'lit' });
+    }
     $$('li', f).forEach((li, i) => gsap.from($('.flow-copy', li), { x: innerWidth > 820 ? (i % 2 ? -90 : 90) : 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 76%', once: true } }));
   }
   for (const r of $$('.vs tbody tr')) {

@@ -113,6 +113,9 @@ export function lessonProblems(l, { deep = false } = {}) {
     if (!body.some(s => s.layout === 'dos' && /fact/i.test(s.good_title ?? '') && /myth/i.test(s.bad_title ?? ''))) out.push('Add a "dos" section with good_title "Fact" and bad_title "Myth".');
     if (!body.some(s => ['compare', 'cards'].includes(s.layout) && /\b(when|choose|choice|pick)\b/i.test(s.title ?? ''))) out.push('Add a "compare" or "cards" section about when to choose it and when not to.');
     if (!body.some(s => s.layout === 'cards' && /\bAI\b/.test(s.title ?? ''))) out.push('Add a "cards" section titled "Check the AI\'s answer".');
+    // Explained with pictures: what happens is shown step by step, twice, and most sections carry a drawing.
+    if (body.filter(s => s.layout === 'flow').length < 2) out.push('Use at least 2 "flow" sections: what happens step by step, one for the normal path and one for when something goes wrong or a closer look inside.');
+    if (body.filter(s => ['idea', 'flow'].includes(s.layout)).length < 5) out.push('Use at least 5 "idea" or "flow" sections in all, so most of the lesson is explained with drawings.');
   }
 
   for (const w of size(l.words, [3, 5], 'words')) { text(w.word, MAX['words.word'], 'words, word'); text(w.means, MAX['words.means'], `words, "${w.word}"`); }
@@ -204,10 +207,12 @@ ${r.before.length ? `The reader has just read the earlier steps of this stage: $
   2. A "compare" or "cards" section titled like "When to choose it": when to use it, when not to, and what you give up. Smart choices, not one right answer.
   3. A "dos" section with good_title "Fact" and bad_title "Myth": things people commonly believe that are wrong, next to what is true.
   4. A "cards" section titled "Check the AI's answer": 2-3 specific things to verify when an AI tool explains or writes this for you, and how to verify each one yourself.
+  5. Two "flow" sections: what happens step by step, drawn. One for the normal path, and one for when something goes wrong (or a closer look inside one step). Give every step its own fitting drawing.
+- Most of the lesson is pictures: use at least 5 "idea" or "flow" sections in all. Pick drawings that show the thing itself: users for many people, browser for a web page, balancer for spreading work, queue for waiting work, bolt for fast memory or a cache, shield for safety, swap for a request and its response, chart for growth, globe for the internet.
 - faq: the questions an interviewer or a senior colleague would really ask, with honest answers.
 - try: 2-4 safe, free steps to watch it happen on the reader's own computer, and what they will see. Observe, never configure: use only the browser's developer tools or one common built-in command (like nslookup, ping or curl -I with a site name such as example.com). No setup files, servers or extra tools. Required unless there is a code section.
 - remember: one line the reader could say in an interview.
-Before you answer, check the body has all four required sections.
+Before you answer, check the body has all five required kinds of section.
 `;
 
 const example = slug => JSON.stringify(toForm(JSON.parse(readFileSync(new URL(`../content/lessons/${slug}.json`, import.meta.url), 'utf8'))));

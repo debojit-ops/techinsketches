@@ -5,181 +5,183 @@
   "posted": "2026-12-21T14:21:40.474Z",
   "title": "Load balancers and health checks",
   "hook": {
-    "title": "You added three servers. How does a user’s phone know which one to talk to?",
-    "text": "It usually doesn’t. Something in front chooses, and keeps checking who is fit to work.",
+    "title": "You now have three servers. Which one should get the next user’s request?",
+    "text": "Something has to choose, and it must notice when a server breaks. Let’s see how.",
     "icons": [
       {
-        "icon": "phone",
-        "label": "one request"
+        "icon": "users",
+        "label": "many users"
       },
       {
-        "icon": "server",
-        "label": "which server?"
+        "icon": "balancer",
+        "label": "who decides?"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "More servers need one front door",
+      "title": "Three counters, one confused crowd",
       "text": [
-        "Picture a bank with three counters. A **request**, a message asking your app for something, is a customer. Horizontal scaling adds counters. It doesn’t ==distribute the incoming requests among them.==",
-        "Without that, everyone may queue at one server. It gets overloaded while the others sit idle. If it dies, users sent there are stuck."
+        "Picture a bank with three counters. With no one guiding people, everyone joins the first queue. One clerk is swamped while two sit idle.",
+        "Servers have the same problem. Adding more doesn’t help if ==users don’t get spread across them.=="
       ],
       "icons": [
         {
-          "icon": "person",
-          "label": "many users"
+          "icon": "users",
+          "label": "the crowd"
+        },
+        {
+          "icon": "queue",
+          "label": "one long queue"
         },
         {
           "icon": "server",
-          "label": "overloaded"
-        },
-        {
-          "icon": "server",
-          "label": "idle"
+          "label": "idle servers"
         }
       ]
     },
     {
       "layout": "idea",
-      "title": "Put someone at the door",
+      "title": "Put a guide at the door",
       "connected": true,
       "text": [
-        "A **load balancer** is like a helper at the bank door who sends each customer to a counter. It can be a machine, a program or a cloud service.",
-        "Users connect to its address. It forwards each one to a server in its list, called the **pool**. Servers there are often called **backends**. ==Users see one front door.=="
+        "A **load balancer** is that guide. Users send each **request** (a message asking for something) to it. It passes the request to one server behind it, called a **backend server**.",
+        "Users see ==one address==, even if there are two servers or two hundred behind it."
       ],
       "icons": [
         {
-          "icon": "phone",
-          "label": "user"
+          "icon": "users",
+          "label": "users"
         },
         {
-          "icon": "gear",
+          "icon": "balancer",
           "label": "load balancer"
         },
         {
           "icon": "server",
-          "label": "backend pool"
-        }
-      ]
-    },
-    {
-      "layout": "cards",
-      "title": "How the helper picks a counter",
-      "items": [
-        {
-          "title": "Round robin",
-          "text": "Take turns: 1, 2, 3, then 1 again. In **weighted round robin**, each server gets a weight matching its capacity. A higher weight means it receives more requests."
-        },
-        {
-          "title": "Least connections",
-          "text": "Pick the server with the fewest open connections right now. Useful when some requests take far longer than others, like a counter stuck on a long form."
-        },
-        {
-          "title": "Hashing",
-          "text": "Turn something like the user’s IP address (their network address) into a number, and use it to pick. The same input usually lands on the same server while the pool is unchanged."
-        }
-      ]
-    },
-    {
-      "layout": "compare",
-      "title": "Layer 4 or layer 7?",
-      "a": "Layer 4",
-      "b": "Layer 7",
-      "rows": [
-        {
-          "name": "Networking level (layer)",
-          "a": "Connections: sees the queue ticket",
-          "b": "Web messages: reads the filled form"
-        },
-        {
-          "name": "What it looks at",
-          "a": "IP address and port (a numbered door)",
-          "b": "HTTP path, headers (extra notes), cookies"
-        },
-        {
-          "name": "Can route /images apart?",
-          "a": "No",
-          "b": "Yes"
-        },
-        {
-          "name": "Encrypted HTTPS traffic",
-          "a": "Can pass it through still locked",
-          "b": "Unlocks it to read it, called TLS termination"
-        },
-        {
-          "name": "Balancer’s processing per request",
-          "a": "Usually less: forwards data without reading HTTP",
-          "b": "Usually more: parses HTTP, meaning reads its parts"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Health checks: is the counter open?",
-      "connected": true,
-      "text": [
-        "A **health check** tests if a server can take work. In an **active** check, the balancer asks on a timer, often for a page such as /health. A 2xx reply code (200 to 299) typically means healthy. The exact code and reply text can often be configured.",
-        "In a **passive** check, it watches real requests. Repeated errors or timeouts (no reply in time) mark a server as bad. ==A running machine isn’t always a working app.=="
-      ],
-      "icons": [
-        {
-          "icon": "clock",
-          "label": "every few seconds"
-        },
-        {
-          "icon": "search",
-          "label": "GET /health"
-        },
-        {
-          "icon": "server",
-          "label": "expected reply?"
+          "label": "backend servers"
         }
       ]
     },
     {
       "layout": "flow",
-      "title": "When a server dies, step by step",
+      "title": "A normal request, step by step",
       "steps": [
         {
-          "title": "Server 2 stops answering",
-          "text": "Its app crashes. The balancer doesn’t know yet, so some requests sent there may fail.",
-          "icon": "warning"
+          "title": "Your browser asks for a page",
+          "text": "The website’s name leads to the load balancer’s address, so your request arrives there first.",
+          "icon": "browser"
         },
         {
-          "title": "Checks start failing",
-          "text": "One failure could be a blip. The balancer usually waits for several in a row.",
-          "icon": "clock"
+          "title": "The balancer checks its list",
+          "text": "It keeps a list, called a pool, of backend servers. Only the ones marked healthy can be picked.",
+          "icon": "search"
         },
         {
-          "title": "It is marked unhealthy",
-          "text": "New requests now go only to servers 1 and 3. They must have room for the extra load.",
-          "icon": "gear"
+          "title": "It picks one server",
+          "text": "A fixed rule, called an algorithm, makes the choice. Say it picks server B.",
+          "icon": "balancer"
         },
         {
-          "title": "The server recovers",
-          "text": "It is restarted or fixed. Checks begin to pass again.",
+          "title": "It passes the request on",
+          "text": "Server B does the work. The balancer often adds a note with your internet address, since B sees the balancer’s.",
           "icon": "server"
         },
         {
-          "title": "It rejoins the pool",
-          "text": "After enough passes in a row, it usually gets traffic again.",
-          "icon": "search"
+          "title": "The answer comes back",
+          "text": "B’s reply, the **response**, usually travels back through the balancer to your browser.",
+          "icon": "swap"
         }
       ]
     },
     {
       "layout": "idea",
-      "title": "Don’t leave your session at one counter",
+      "title": "How does it choose?",
       "text": [
-        "A **session** is what the app remembers about you, such as being logged in. If only server 1 holds your session, your next request on server 2 may ask you to log in again.",
-        "**Sticky sessions** keep sending you to one server, but its crash can lose your session. Often better: keep sessions in a shared store, so ==any server can serve you.=="
+        "**Round robin** takes turns: A, B, C, then A again. **Least connections** picks the server with the fewest open connections, meaning the clerk with the shortest queue.",
+        "**IP hash** turns your internet address into a number that picks a server. Turns suit similar requests. Least connections helps when some take much longer."
+      ],
+      "icons": [
+        {
+          "icon": "swap",
+          "label": "take turns"
+        },
+        {
+          "icon": "queue",
+          "label": "shortest queue"
+        },
+        {
+          "icon": "pin",
+          "label": "by your address"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Health checks: are you still there?",
+      "connected": true,
+      "text": [
+        "The guide must not send people to an empty counter. So the balancer tests each server again and again. This test is a **health check**.",
+        "Often it requests a page such as /health. A status code 200, meaning “OK”, passes. An error or ==no reply in time== fails."
+      ],
+      "icons": [
+        {
+          "icon": "balancer",
+          "label": "asks: GET /health"
+        },
+        {
+          "icon": "server",
+          "label": "replies: 200 OK"
+        },
+        {
+          "icon": "clock",
+          "label": "repeats on a timer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When server B freezes",
+      "steps": [
+        {
+          "title": "B stops replying",
+          "text": "Requests already sent to B may hang or fail. The balancer hasn’t confirmed the problem yet.",
+          "icon": "warning"
+        },
+        {
+          "title": "Health checks time out",
+          "text": "The balancer waits a set time for each reply. Nothing comes back, so that check counts as a failure.",
+          "icon": "clock"
+        },
+        {
+          "title": "B is marked unhealthy",
+          "text": "Usually it takes several failures in a row. This stops one slow moment from removing a good server.",
+          "icon": "search"
+        },
+        {
+          "title": "Traffic moves to A and C",
+          "text": "New requests skip B. A and C now carry its share, so they need spare room for it.",
+          "icon": "balancer"
+        },
+        {
+          "title": "B earns its way back",
+          "text": "Checks continue. After B passes enough of them, the balancer adds it to the rotation again.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Don’t leave your file at one counter",
+      "text": [
+        "Say server A remembers that you logged in. This memory is a **session**. If your next request goes to B, B doesn’t know you.",
+        "**Sticky sessions** keep sending you to A, but you lose the session if A dies. Often better: keep sessions in a ==shared store== all servers can read."
       ],
       "icons": [
         {
           "icon": "server",
-          "label": "server 1"
+          "label": "server A"
         },
         {
           "icon": "database",
@@ -187,59 +189,69 @@
         },
         {
           "icon": "server",
-          "label": "server 2"
+          "label": "server B"
         }
       ]
     },
     {
-      "layout": "cards",
+      "layout": "compare",
       "title": "When to choose it",
-      "items": [
+      "a": "One server",
+      "b": "Balancer + servers",
+      "rows": [
         {
-          "title": "Use it",
-          "text": "When you run two or more copies of an app, need to survive one failing, or want to update servers one at a time while the rest keep serving."
+          "name": "Good fit",
+          "a": "Small apps where some downtime is acceptable",
+          "b": "Traffic beyond one machine, or downtime that hurts"
         },
         {
-          "title": "Maybe not yet",
-          "text": "A small app on one server, where short downtime is acceptable, may not need it. A balancer can’t fix a slow database that every server shares."
+          "name": "If a server dies",
+          "a": "The app is down",
+          "b": "Others carry on, if they have spare room"
         },
         {
-          "title": "What you give up",
-          "text": "Another part to pay for, set up and watch. It adds a small delay. It also needs a backup, or it becomes the one thing whose failure stops everything."
+          "name": "Cost and effort",
+          "a": "Lower, with fewer things to run",
+          "b": "More machines and settings to manage"
+        },
+        {
+          "name": "What you must handle",
+          "a": "The limit of that one machine",
+          "b": "Shared sessions, and a spare balancer"
         }
       ]
     },
     {
       "layout": "dos",
-      "title": "Clear up the confusion",
+      "title": "Myths that trip people up",
       "good_title": "Fact",
       "good": [
-        "Some requests can fail before a dead server is removed",
-        "A balancer can fail too, so important setups use more than one",
-        "Round robin: equal turns, uneven load if servers or work differ"
+        "A balancer can fail too, so teams often run a spare",
+        "Equal request counts can still mean unequal work",
+        "A passed check proves only what that check tests"
       ],
       "bad_title": "Myth",
       "bad": [
-        "Health checks mean users never see an error",
-        "Adding a load balancer removes every single point of failure",
-        "Equal request counts always mean equal work"
+        "A load balancer can never go down",
+        "Round robin always loads servers equally",
+        "A 200 from /health means every feature works"
       ]
     },
     {
       "layout": "cards",
-      "title": "Check the AI’s answer",
+      "title": "Check the AI's answer",
       "items": [
         {
-          "title": "Does your tool have that check?",
-          "text": "Open source NGINX does passive checks. Its active health_check setting is in the paid NGINX Plus. Look up each setting in the official docs for your edition."
+          "title": "What does /health really test?",
+          "text": "AI code often returns 200 no matter what. Read the handler. Ask: if this app couldn’t do its main job, would this line still say OK?"
         },
         {
-          "title": "How fast is failure noticed?",
-          "text": "Roughly the check interval times the failures needed, plus timeout effects. Every 10 s with 3 failures can take about 30 s. Read the real values in your config."
+          "title": "Can one slow database empty a pool?",
+          "text": "If every check queries the database, one slowdown can fail all servers together. Trace what /health calls, and what happens if that is slow."
         },
         {
-          "title": "What does /health test?",
-          "text": "Read the code. Always returning OK can hide a broken app. Failing whenever a shared service is slow can remove every server at once. Ask what each test would do."
+          "title": "Is retrying safe?",
+          "text": "Retrying a payment can charge twice. A request is **idempotent** if repeating it has the same effect as doing it once. Check your product’s docs for what it retries."
         }
       ]
     },
@@ -249,23 +261,23 @@
       "items": [
         {
           "word": "Load balancer",
-          "means": "A helper in front of your servers that decides which one handles each request or connection."
+          "means": "A go-between that receives requests and shares them among several servers."
         },
         {
-          "word": "Backend pool",
-          "means": "The group of servers the load balancer can send work to."
+          "word": "Backend server",
+          "means": "One of the servers behind the load balancer that does the actual work."
         },
         {
           "word": "Health check",
-          "means": "A test that tells the balancer whether a server is fit to receive work."
+          "means": "A repeated test that asks a server, in effect, “can you still take work?”"
         },
         {
-          "word": "TLS termination",
-          "means": "Unlocking encrypted HTTPS traffic at the balancer, so it can read the request. TLS is the lock HTTPS uses."
+          "word": "Session",
+          "means": "What a server remembers about you between requests, such as the fact that you logged in."
         },
         {
-          "word": "Sticky session",
-          "means": "A rule that keeps sending the same user to the same server."
+          "word": "Idempotent",
+          "means": "Safe to repeat: doing it twice leaves the same result as doing it once."
         }
       ]
     },
@@ -275,19 +287,19 @@
       "items": [
         {
           "q": "Isn’t the load balancer a single point of failure?",
-          "a": "It can be. Teams often run a pair or more. If the active one fails, a standby takes over its address, or several share traffic. Managed cloud balancers usually handle much of this, but check what yours promises."
+          "a": "It is if there’s only one, meaning its failure stops everything. Teams often run a pair, where a spare takes over. Managed cloud balancers usually build this in, but check the service’s documentation."
         },
         {
-          "q": "How do you update a server without cutting users off?",
-          "a": "Use connection draining: the balancer stops sending new traffic to that server, but lets existing connections finish before it goes offline. There is usually a time limit. Then update it and add it back."
+          "q": "What is the difference between Layer 4 and Layer 7?",
+          "a": "A Layer 4 balancer routes using network details such as IP address and port. A Layer 7 balancer reads the web request itself, so it can send /images and /api to different server groups."
         },
         {
-          "q": "What happens if every server fails its health check?",
-          "a": "It depends on the product and settings. Some return an error such as 503, meaning service unavailable. Some use a backup pool. Some try all servers anyway, in case the check itself is wrong."
+          "q": "How does a Layer 7 balancer read HTTPS requests?",
+          "a": "HTTPS is encrypted, so the balancer must decrypt it first. This is called TLS termination. It then forwards the request, either encrypted again or as plain HTTP inside a private network."
         },
         {
-          "q": "What breaks with simple hashing when you add a server?",
-          "a": "If you divide the hash by the server count and use the remainder, changing the count moves most users to another server. Consistent hashing is a method that moves only a smaller share of them."
+          "q": "How do you remove a server without cutting users off?",
+          "a": "Use connection draining. The balancer stops sending new requests to that server, gives current ones time to finish, and then you take it down."
         }
       ]
     },
@@ -295,50 +307,49 @@
       "layout": "try",
       "title": "See it for yourself",
       "steps": [
-        "Open a terminal and run: nslookup example.com",
-        "Note the IP address or addresses given for the name.",
-        "Run: curl -I example.com (in Windows PowerShell, type curl.exe)",
-        "Read the first line of the reply, which holds the status code."
+        "Open a website, open developer tools, pick the Network tab, and reload.",
+        "Look at the Status column. These are the same kind of codes health checks read.",
+        "In a terminal, run: curl -I https://example.com (on Windows, type curl.exe).",
+        "Run: nslookup amazon.com and look at the addresses returned."
       ],
-      "result": "You see the address(es) clients are given, then a status line and headers. 200 means OK. Neither result reliably shows how many servers are behind them. One address can front many."
+      "result": "You see status codes such as 200 for success. nslookup lists the address or addresses for the name. Large sites often have several, and these usually lead to balancers, not single app servers."
     },
     {
       "layout": "check",
-      "q": "Every server’s /health runs a database query. The database slows down. What is the risk?",
+      "q": "A server accepts connections, but its login feature always errors. Which check can catch this?",
       "options": [
-        "All servers may be marked unhealthy together",
-        "Only the first server is removed",
-        "The balancer makes the database faster"
+        "An HTTP check on a route that tests the login parts",
+        "One that only opens a connection to the server",
+        "Switching from round robin to least connections"
       ],
       "answer": 0,
-      "why": "All servers depend on the same database, so their checks can time out together, even for pages that never needed it."
+      "why": "An open connection only shows something is listening. To catch a broken feature, the check has to exercise what that feature depends on."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "A load balancer ==spreads traffic across servers== and uses health checks to stop sending it to broken ones. It needs a backup too, and sessions are best kept outside any one server."
+      "quote": "A load balancer spreads requests across servers and uses ==health checks== to skip broken ones. It needs its own spare, and servers that don’t hoard sessions."
     }
   ],
   "guess": {
-    "q": "You have 3 servers behind a load balancer. One crashes. What happens?",
+    "q": "One of three servers freezes. What should happen to new requests?",
     "options": [
-      "Some requests may fail until the crash is noticed",
-      "Users can never notice a thing",
-      "The whole app goes down"
+      "They go only to the two working servers",
+      "They keep going to all three in turns",
+      "They all wait until the server is fixed"
     ],
     "answer": 0,
-    "why": "The balancer needs a little time to detect a dead server. After that, it sends traffic only to the ones still working."
+    "why": "A load balancer keeps testing its servers. When one keeps failing the test, it stops sending new requests there until that server passes again."
   },
-  "also": "load balancer balancing health check nginx haproxy round robin sticky session failover scaling proxy servers traffic",
+  "also": "loadbalancer load balancing healthcheck roundrobin nginx haproxy failover traffic scaling servers sticky sessions uptime availability",
   "art": [
-    "server",
-    "gear"
+    "balancer",
+    "server"
   ],
-  "path": "Your first tech interview",
   "sources": [
     "Load balancing (computing)"
   ],
   "writer": "claude:sonnet",
-  "checker": "groq:openai/gpt-oss-120b",
-  "written": "2026-12-21T14:21:40.474Z"
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-21T17:04:10.052Z"
 }

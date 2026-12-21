@@ -2,11 +2,13 @@
 import Page from '../../layouts/Page.astro';
 import Tear from '../../components/Tear.astro';
 import Ink from '../../components/Ink.astro';
-import { roadmaps } from '../../lib/roadmaps.mjs';
+import { roadmaps, current } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => roadmaps.map(r => ({ params: { slug: r.slug }, props: { r } }));
 const { r } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
+// Roadmaps open one at a time. A locked one shows its plan, but its lessons come after the current roadmap is finished.
+const locked = r.state === 'next' || r.state === 'later';
 ---
 <Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme} preview={`roadmap-${r.slug}`}
   facts={{ '@type': 'Course', name: `${r.name} roadmap`, description: r.short, provider: { '@type': 'Organization', name: 'Tech in Sketches' }, isAccessibleForFree: true }}>
@@ -21,12 +23,20 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
         <div><dt>Before you start</dt><dd>{r.before}</dd></div>
         <div><dt>Pace</dt><dd>{r.pace}</dd></div>
       </dl>
+      {locked ? (
+        <div class="map-locked page">
+          <span class="locked"><Ink name="lock" />{r.state === 'next' ? 'Up next' : 'Coming soon'}</span>
+          <p>We finish one roadmap completely before opening the next, so every step has a full lesson. This one opens {r.state === 'next' ? 'next, right after' : 'after'} <b>{current?.name}</b>{current && `, which has ${current.ready} of ${current.steps} lessons ready`}. Here is the plan, so you know what's coming.</p>
+          {current && <a class="btn" href={`${base}/roadmaps/${current.slug}/`} data-title={`${current.name} roadmap`} data-theme-to={current.theme}>Start {current.name} meanwhile</a>}
+        </div>
+      ) : (<>
       <p class="map-ready">Every step has its own lesson on this site{r.ready < r.steps ? `: ${r.ready} of ${r.steps} are ready, and new ones are added every day.` : '.'}</p>
-      <div class="map-bar" aria-hidden="true"><i data-bar></i></div>
-      <div class="map-row">
-        <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
-        <button type="button" class="btn map-share" data-share={`${r.name} roadmap: free, step by step, made for the AI era`}>Share this roadmap</button>
-      </div>
+        <div class="map-bar" aria-hidden="true"><i data-bar></i></div>
+        <div class="map-row">
+          <p class="map-progress" data-map={r.slug} data-total={r.steps} aria-live="polite">Tick steps as you learn them. Your progress stays on this device.</p>
+          <button type="button" class="btn map-share" data-share={`${r.name} roadmap: free, step by step, made for the AI era`}>Share this roadmap</button>
+        </div>
+      </>)}
     </div>
   </section>
 
@@ -48,13 +58,16 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
             <p class="rm-stage-n">Stage {i + 1}</p>
             <h3>{s.title}</h3>
             <p class="rm-stage-why">{s.why}</p>
-            <div class="rm-learn"><h4>Learn, one lesson at a time</h4><button type="button" class="link" data-stage-all>I already know this</button></div>
+            <div class="rm-learn"><h4>Learn, one lesson at a time</h4>{!locked && <button type="button" class="link" data-stage-all>I already know this</button>}</div>
             <ul class="ticks">{s.learn.map((x, j) => (
-              <li>
-                <label><input type="checkbox" data-step={id(i, j)} /> <span>{x.text}</span></label>
-                {x.lesson
-                  ? <a class="rm-read" href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>Read the lesson · {x.lesson.minutes} min<span class="sr-only">: {x.lesson.title}</span></a>
-                  : <span class="rm-soon">Lesson being drawn</span>}
+              <li class:list={[x.lesson && !locked && 'rm-ready']}>
+                <label><input type="checkbox" data-step={id(i, j)} disabled={locked} /> <span>{x.text}</span></label>
+                {x.lesson && !locked
+                  ? <a class="rm-step" href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>
+                      <span class="rm-step-art" aria-hidden="true"><Ink name={x.lesson.icons[0]} /></span>
+                      <span class="rm-step-copy"><span class="rm-step-about">{x.lesson.about}</span><span class="rm-read">Read the lesson · {x.lesson.minutes} min<span class="sr-only">: {x.lesson.title}</span></span></span>
+                    </a>
+                  : <span class="rm-soon">{locked ? 'Coming soon' : 'Lesson being drawn'}</span>}
               </li>
             ))}</ul>
             <h4>Build</h4>

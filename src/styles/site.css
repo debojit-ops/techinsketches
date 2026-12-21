@@ -564,3 +564,26 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 .start-card.soon .start-art, .start-card.soon .start-name { opacity: .55 }
 .start-card.soon .locked { margin-top: 4px }
 .start-card.soon { padding-block: 12px 14px } .start-card.soon .start-art { --size: 40px; height: 44px }
+
+/* Roadmaps open one at a time */
+.map-focus { margin-top: 16px; max-width: 60ch; font-size: 1.1rem; line-height: 1.5 }
+.map-locked { display: grid; gap: 14px; justify-items: start; max-width: 640px; margin-top: 26px }
+.map-locked p { line-height: 1.55 }
+.ticks input:disabled { opacity: .35 }
+
+/* A ready roadmap step: its drawing and what it explains */
+.rm-step { display: grid; grid-template-columns: 74px 1fr; gap: 16px; align-items: center; margin: 10px 0 4px 32px; padding: 12px 14px; text-decoration: none; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; border: 2.5px solid var(--ink); border-radius: 14px 10px 15px 9px / 10px 14px 9px 15px; transition: transform .3s var(--out) }
+.rm-step:hover { transform: rotate(-.6deg) translateY(-2px) }
+.rm-step-art { --size: 56px; display: grid; place-items: center; height: 64px }
+.rm-step-art { min-width: 0; overflow: hidden }
+.rm-step-art .ink { width: calc(var(--size) * var(--w) / var(--h)); max-width: 100%; max-height: 64px }
+.rm-step-copy { display: grid; gap: 6px }
+.rm-step-about { line-height: 1.45; font-size: 1rem }
+.rm-step .rm-read { margin-left: 0 }
+@media (max-width: 620px) { .rm-step { grid-template-columns: 52px 1fr; margin-left: 0; gap: 12px } .rm-step-art { --size: 42px; height: 48px } }
+
+/* Step-by-step drawings: a message travels down the line and each step lights up as it arrives */
+.flow-dot { position: absolute; left: 50%; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--accent); border: 3px solid var(--ink); box-shadow: 0 0 0 6px var(--hl); z-index: 2 }
+.flow-pic { transition: transform .5s var(--out), box-shadow .5s var(--out) }
+.flow li.lit .flow-pic { transform: scale(1.06); box-shadow: 0 0 0 5px var(--accent) }
+@media (prefers-reduced-motion: reduce) { .flow-dot { display: none } }

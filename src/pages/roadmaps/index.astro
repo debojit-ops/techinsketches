@@ -2,7 +2,7 @@
 import Page from '../../layouts/Page.astro';
 import Tear from '../../components/Tear.astro';
 import Ink from '../../components/Ink.astro';
-import { roadmaps, soon } from '../../lib/roadmaps.mjs';
+import { open, soon, current } from '../../lib/roadmaps.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Page title="Roadmaps | Tech in Sketches" description="Step-by-step roadmaps for tech careers, made for learning in the age of AI: what to let AI do, and what you must truly understand." theme="blue" preview="roadmaps">
@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="wrap">
       <h1 data-write>Roadmaps you can follow</h1>
       <p class="lib-sub">One step at a time, and every step is its own lesson on this site. Built for today: what to hand to AI tools, and what you must understand yourself.</p>
+      {current && <p class="map-focus">We finish one roadmap completely before opening the next. Now being drawn: <b>{current.name}</b>, {current.ready} of {current.steps} lessons ready.</p>}
     </div>
   </section>
   <section class="sheet" data-sheet="paper">
@@ -25,7 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </div>
     <div class="wrap maps">
-      {roadmaps.map(r => (
+      {open.map(r => (
         <a class="map-card page" id={`map-${r.slug}`} href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
           <span class="map-art"><Ink name={r.icon} class="fit" /></span>
           <h2>{r.name}</h2><p>{r.short}</p>
@@ -33,9 +34,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </a>
       ))}
       {soon.map(r => (
-        <div class="map-card page soon" data-theme={r.theme} aria-disabled="true">
+        <div class="map-card page soon" id={`map-${r.slug}`} data-locked data-theme={r.theme} aria-disabled="true">
           <span class="map-art"><Ink name={r.icon} class="fit" /></span>
-          <span class="locked"><Ink name="lock" />Coming soon</span>
+          <span class="locked"><Ink name="lock" />{r.state === 'next' ? 'Up next' : 'Coming soon'}</span>
           <h2>{r.name}</h2><p>{r.short}</p>
         </div>
       ))}
@@ -49,7 +50,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       for (const x of document.querySelectorAll('[data-fit]')) x.setAttribute('aria-pressed', String(x === b));
       for (const c of document.querySelectorAll('.map-card')) c.classList.toggle('picked', c.id === `map-${b.dataset.fit}`);
       const card = document.getElementById(`map-${b.dataset.fit}`), name = card?.querySelector('h2')?.textContent;
-      out.innerHTML = ''; const a = document.createElement('a'); a.className = 'btn'; a.href = card?.getAttribute('href') ?? '#'; a.textContent = `Start the ${name} roadmap`; out.append('Your best start: ', a);
+      out.innerHTML = ''; const a = document.createElement('a'); a.className = 'btn';
+      if (card?.hasAttribute('data-locked')) { const go = document.querySelector('.map-card:not([data-locked])'); a.href = go?.getAttribute('href') ?? '#'; a.textContent = `Start ${go?.querySelector('h2')?.textContent} meanwhile`; out.append(`${name} is coming soon. `, a); }
+      else { a.href = card?.getAttribute('href') ?? '#'; a.textContent = `Start the ${name} roadmap`; out.append('Your best start: ', a); }
       card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
   });

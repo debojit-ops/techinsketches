@@ -39,11 +39,14 @@ const ask = createAsk({ keys, settings: { models }, log: console.log });
 const paths = read(at('content/paths.json')), missed = read(MISSED);
 let list = read(TOPICS);
 // Every roadmap step gets its own lesson here, so nobody has to leave the site to learn it.
-const steps = stepTopics(readdirSync(at('content/roadmaps')).filter(f => f.endsWith('.json')).map(f => read(at('content/roadmaps', f))), list, lessons);
+const roadmapFiles = readdirSync(at('content/roadmaps')).filter(f => f.endsWith('.json')).map(f => read(at('content/roadmaps', f)));
+const steps = stepTopics(roadmapFiles, list, lessons);
 if (steps.length) { save(TOPICS, list = [...list, ...steps]); console.log(`Queued ${steps.length} roadmap steps to write as lessons.`); }
 
 // A lesson written again keeps its roadmap step, so it stays deep.
-const again = old => { const step = list.find(t => t.title === old.topic && t.roadmap); return { title: old.topic, series: old.series, wiki: old.sources, ...(step && { roadmap: step.roadmap }) }; };
+// A lesson written before its step was queued finds its step in the roadmap itself.
+const stepOf = old => list.find(t => t.title === old.topic && t.roadmap) ?? (old.roadmap && stepTopics(roadmapFiles.filter(r => r.slug === old.roadmap), [], []).find(t => t.title === old.topic));
+const again = old => { const step = stepOf(old); return { title: old.topic, series: old.series, wiki: old.sources, ...(step && { roadmap: step.roadmap }) }; };
 
 async function write(t, old, say) {
   console.log(t.title);
