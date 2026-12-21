@@ -1,0 +1,264 @@
+{
+  "topic": "What Big O really measures",
+  "series": "interview",
+  "posted": "2026-12-21T13:17:04.454Z",
+  "title": "What Big O really measures",
+  "hook": {
+    "title": "Why can an app feel fine with 100 items and crawl with a million?",
+    "text": "Big O explains it. And it doesn’t measure time at all.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "a long list"
+      },
+      {
+        "icon": "search",
+        "label": "how much work?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Finding a name in a notebook",
+      "connected": true,
+      "text": [
+        "Say you keep phone numbers in a notebook, in no order. To find one name, you start at the first line and read one by one.",
+        "With 10 names, that is quick. With 10,000 names, you flip pages for a long time. The job got harder because the notebook got bigger."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "page",
+          "label": "the notebook"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Big O counts steps, not seconds",
+      "text": [
+        "Your friend reads faster than you. She finishes sooner, but you both take the same steps. A **step** is one small action, like looking at one name.",
+        "What you give a job to work on is its **input**. Here, it is the names in the notebook. **Big O** asks: when the input grows, how ==many more steps== does the job need? A clock can’t answer that."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "seconds: they vary"
+        },
+        {
+          "icon": "gear",
+          "label": "steps: we count"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How to read a Big O",
+      "steps": [
+        {
+          "title": "Pick the job",
+          "text": "For example: find one name in the notebook, reading from the top.",
+          "icon": "search"
+        },
+        {
+          "title": "Call the size n",
+          "text": "Count the names in the notebook. That number is the size, and we call it n. With 10 names, n is 10.",
+          "icon": "page"
+        },
+        {
+          "title": "Count steps as n grows",
+          "text": "Reading one by one takes up to 10 looks for 10 names, and up to 1,000 for 1,000 names.",
+          "icon": "eye"
+        },
+        {
+          "title": "Write the pattern",
+          "text": "The steps grow along with n, so we write O(n). You say it “big O of n”.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two ways to find the same name",
+      "a": "Read every name",
+      "b": "Open in the middle",
+      "rows": [
+        {
+          "name": "What the notebook needs",
+          "a": "Names in any order",
+          "b": "Names in A to Z order"
+        },
+        {
+          "name": "10 names",
+          "a": "Up to 10 looks",
+          "b": "At most 4 looks"
+        },
+        {
+          "name": "1,000 names",
+          "a": "Up to 1,000 looks",
+          "b": "At most 10 looks"
+        },
+        {
+          "name": "1,000,000 names",
+          "a": "Up to 1,000,000 looks",
+          "b": "At most 20 looks"
+        },
+        {
+          "name": "Why",
+          "a": "Each look removes one name",
+          "b": "Each look removes half the names"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Three common patterns",
+      "items": [
+        {
+          "title": "O(1): the same work",
+          "text": "Look at the first page. It takes one step whether the notebook has 10 names or 10 million."
+        },
+        {
+          "title": "O(n): work grows with size",
+          "text": "Read every name. Double the names and you roughly double the work."
+        },
+        {
+          "title": "O(log n): grows slowly",
+          "text": "Open in the middle and halve the names each time. Doubling the names adds only one more look."
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Big O keeps only the big picture",
+      "text": [
+        "Say you read every name twice. That is 2 × n steps, but we still write O(n). Big O drops small multipliers and small extras, because they matter less in a huge notebook.",
+        "Big O also gives ==an upper limit.== It says the work grows no faster than this. It doesn’t give the exact count, and a lucky search can finish sooner."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "a huge notebook"
+        },
+        {
+          "icon": "gear",
+          "label": "small details dropped"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What is Big O good for?",
+      "good_title": "Big O helps when",
+      "good": [
+        "You compare two methods on big lists",
+        "You wonder if work will blow up as data grows"
+      ],
+      "bad_title": "Big O can’t tell you",
+      "bad": [
+        "The exact seconds on your phone",
+        "Which method is faster on a tiny list"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Big O",
+          "means": "A way to describe how many more steps a job needs when its input gets bigger."
+        },
+        {
+          "word": "Step",
+          "means": "One small action in a job, like looking at one name in the notebook."
+        },
+        {
+          "word": "Input",
+          "means": "What you give a job to work on, like the list of names in the notebook."
+        },
+        {
+          "word": "n",
+          "means": "A letter that stands for the size of the input, such as how many names there are."
+        },
+        {
+          "word": "Algorithm",
+          "means": "A set of steps for doing a job, like the way you search the notebook."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does the letter O stand for something?",
+          "a": "Yes. It comes from the German word Ordnung, which means order, as in the order of growth. Bachmann proposed the notation in 1894, and Landau extended it in 1909."
+        },
+        {
+          "q": "Is a smaller Big O always better?",
+          "a": "For big inputs, usually. For a tiny list, a simple method with a bigger Big O can be as fast, and easier to write and check."
+        },
+        {
+          "q": "Do I need maths to understand it?",
+          "a": "Not for the main idea. You count the steps, watch how they grow as the input grows, and describe the pattern. The maths makes this exact, but you can start without it."
+        },
+        {
+          "q": "Why must the notebook be in A to Z order to open in the middle?",
+          "a": "Because order tells you which half your name must be in. In a messy notebook, the middle page tells you nothing, so you can’t throw half away."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the contacts app on your phone.",
+        "Scroll with your finger to a name near the end of the list.",
+        "Now go back and type the first letters of that name in the search box."
+      ],
+      "result": "Scrolling takes more effort the longer your list is. Typing to search usually feels quick, however long the list is."
+    },
+    {
+      "layout": "check",
+      "q": "A job takes 5 steps for 10 names and 10 steps for 20 names. What is it closest to?",
+      "options": [
+        "O(n), grows with size",
+        "O(1), the same work",
+        "O(log n), grows slowly"
+      ],
+      "answer": 0,
+      "why": "Double the names and the steps double too. Work that grows along with the size is O(n)."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Big O doesn’t count seconds. It describes how the ==number of steps== grows when the input grows, so you can compare methods before the list gets huge."
+    }
+  ],
+  "guess": {
+    "q": "A faster phone runs the same job. Does its Big O change?",
+    "options": [
+      "Yes, it gets smaller",
+      "No, it stays the same",
+      "Only for long lists"
+    ],
+    "answer": 1,
+    "why": "Big O counts how the amount of work grows with the input, not seconds. A faster phone does each small action quicker, but the amount of work is the same."
+  },
+  "also": "bigo complexity timecomplexity algorithm algorithms interview coding dsa performance speed binarysearch linearsearch logn",
+  "art": [
+    "search",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Big O notation"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T13:17:04.454Z"
+}
