@@ -21,8 +21,8 @@ function deps(drafts, checks = []) {
 const five = () => Array.from({ length: 5 }, good);
 
 for (const f of readdirSync(new URL('../content/lessons', import.meta.url))) test(`lesson ${f} follows the rules and its code is true`, async () => {
-  const l = form(f.replace('.json', ''));
-  assert.deepEqual(lessonProblems(l), []);
+  const l = form(f.replace('.json', '')), deep = !!JSON.parse(readFileSync(new URL(`../content/lessons/${f}`, import.meta.url), 'utf8')).roadmap;
+  assert.deepEqual(lessonProblems(l, { deep }), []);
   assert.deepEqual(await codeProblems(l, runPython), []);
 });
 test('problems are found', () => {
