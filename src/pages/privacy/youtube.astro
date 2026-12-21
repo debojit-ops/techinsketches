@@ -1,0 +1,20 @@
+---
+// The policy Google asks for, for the owner's private upload tool. Not linked from the website and not indexed.
+import Plain from '../../layouts/Plain.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Plain name="Sketch Poster: privacy and terms" description="How the private Sketch Poster tool uses YouTube API Services." updated="21 December 2026" hidden>
+  <p>Sketch Poster is a private tool. Only the owner of Tech in Sketches uses it, to upload our own videos to our own YouTube channel. It is not open to the public.</p>
+  <h2>Privacy</h2>
+  <ul>
+    <li>It uses YouTube API Services. With the owner’s permission, it uploads videos to that channel and reads basic details about the channel and its videos.</li>
+    <li>It does not collect, store or share information about viewers or visitors.</li>
+    <li>The owner’s sign-in permission is stored as an encrypted secret, is used only for this, and is not shared with anyone else.</li>
+    <li>The owner can remove access at any time in their <a href="https://myaccount.google.com/connections" rel="noopener">Google Account settings</a>. Stored permission is then deleted.</li>
+  </ul>
+  <p>Google’s own rules are in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+  <h2>Terms</h2>
+  <p>Because Sketch Poster uses YouTube API Services, the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> apply to that use. The website’s own rules are in our <a href={`${base}/terms/`}>terms of use</a>.</p>
+  <h2>Questions</h2>
+  <p>Message <a href="https://www.instagram.com/techinsketches/" rel="noopener">@techinsketches on Instagram</a>.</p>
+</Plain>

@@ -208,7 +208,7 @@ function tools() {
   more.hidden = cards.length <= limit;
   $('[data-more]').addEventListener('click', () => { const next = cards.filter(c => c.hidden && (!kind || c.dataset.series === kind))[0]; limit += STEP; apply(); next?.focus({ preventScroll: true }); });
   q.addEventListener('input', apply);
-  for (const c of $$('button.chip')) c.addEventListener('click', () => { kind = c.dataset.kind; limit = STEP; for (const x of $$('.chip')) x.setAttribute('aria-pressed', x === c); apply(); });
+  for (const c of $$('button.chip')) c.addEventListener('click', () => { kind = c.dataset.kind; limit = STEP; for (const x of $$('.chip')) x.setAttribute('aria-pressed', x === c); c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); apply(); });
 }
 
 // ---- changing page: a torn sheet in the next topic's colour slides over the screen ----

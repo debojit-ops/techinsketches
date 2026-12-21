@@ -1,10 +1,10 @@
 ---
 // A quiet page for reading: privacy and terms
 import Page from './Page.astro';
-interface Props { name: string; description: string; updated: string }
-const { name, description, updated } = Astro.props;
+interface Props { name: string; description: string; updated: string; hidden?: boolean }
+const { name, description, updated, hidden = false } = Astro.props;
 ---
-<Page title={`${name} | Tech in Sketches`} description={description} theme="blue">
+<Page title={`${name} | Tech in Sketches`} description={description} theme="blue" hidden={hidden}>
   <article class="plain"><h1>{name}</h1><p class="plain-date">Last updated {updated}</p><slot /></article>
 </Page>
 <style is:global>

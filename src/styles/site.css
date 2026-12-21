@@ -240,7 +240,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none }
 .chip { min-height: 46px; padding: 6px 18px 9px; font-weight: 650; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px 16px 22px 15px / 16px 21px 15px 20px }
 .chip[data-theme] { background: var(--sheet) }
 .chip:hover { background: var(--hl) }
-.chip[aria-pressed='true'] { background: var(--ink); color: var(--paper) }
+.chip[aria-pressed='true'], .chip[aria-pressed='true']:hover { background: var(--ink); color: var(--paper) }
+.chip[aria-pressed='true']::before { content: '✓'; display: inline-block; margin-right: 7px; font-weight: 800; color: var(--hl, #ffe07a) } /* a tick, so the chosen one is clear at a glance */
 .count { font-weight: 700 }
 #library { margin-top: 24px }
 .none { text-align: center; padding: 40px 0 }
