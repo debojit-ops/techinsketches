@@ -21,7 +21,7 @@ export const topics = fs.readdirSync(DIR).map(f => {
     const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question)":/g, ' '));
     return {
       slug, title, topic: x.topic, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme,
-      slides, hook: slides[0], guess: x.guess, posted: x.posted, written: x.written, path: x.path, link: x.link,
+      slides, hook: slides[0], guess: x.guess, sources: x.sources ?? [], posted: x.posted, written: x.written, path: x.path, link: x.link,
       icons: x.art ?? slides[0].icons?.map(i => i.icon) ?? ['laptop'],
       about: plain(`${slides[0].title} ${slides[0].text ?? ''}`),
       words: words(`${text} ${x.also ?? ''} ${series.name}`),

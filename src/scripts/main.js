@@ -204,6 +204,7 @@ function tools() {
     more.hidden = show.length === found.length;
     $('.count').textContent = `${found.length} ${found.length === 1 ? 'sketch' : 'sketches'}${close && show.length ? ` close to “${asked}”` : done ? `, ${done} read` : ''}`;
     $('.none').hidden = show.length > 0;
+    const start = $('.start'); if (start) start.hidden = Boolean(asked || kinds.size); // the roadmaps step aside while someone searches
     if (!calm() && show.length) gsap.fromTo(show, { y: 26, rotate: i => (i % 2 ? 2 : -2) }, { y: 0, rotate: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03, overwrite: true });
     ScrollTrigger.refresh();
   };

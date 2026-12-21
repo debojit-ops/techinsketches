@@ -228,7 +228,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none }
 
 /* ---- library ---- */
 .lib-head { position: relative; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; padding: clamp(104px, 15vh, 150px) 0 clamp(92px, 12vh, 120px); overflow: clip }
-.lib-head + .sheet { padding-top: clamp(34px, 5vh, 56px) }
+.lib-head ~ .wall-sheet, .lib-head + .sheet { padding-top: clamp(34px, 5vh, 56px) } /* the drawings' <svg> sits between the two on the home page */
 .lib-head .wrap { position: relative }
 .lib-head h1 { max-width: 13ch }
 .lib-sub { margin-top: 18px; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.4; font-weight: 550; max-width: 34ch }
@@ -511,3 +511,45 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
   @keyframes bell-up { from { transform: translateY(100%) } }
 }
 @media (max-width: 400px) { .bell { width: 40px; height: 40px } }
+
+/* Home: roadmaps first, for people who don't know what to search */
+.start[hidden] { display: none }
+.start { margin-bottom: clamp(48px, 7vw, 84px) }
+.start h2 { font-size: clamp(1.8rem, 4vw, 2.8rem) }
+.start-sub { margin-top: 10px; max-width: 60ch; font-size: 1.15rem; line-height: 1.5 }
+.start-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 24px }
+.start-card { display: grid; gap: 4px; align-content: start; padding: 16px 16px 18px; text-decoration: none; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; border: 2.5px solid var(--ink); border-radius: 16px 12px 18px 11px / 12px 17px 11px 16px; transition: transform .3s var(--out) }
+.start-card:hover { transform: rotate(-1deg) translateY(-3px) }
+.start-art { --size: 54px; height: 58px; display: flex; align-items: center }
+.start-art .ink { width: calc(var(--size) * var(--w) / var(--h)); max-width: 100%; max-height: 58px }
+.start-name { font-weight: 800; font-size: 1.15rem; line-height: 1.15 }
+.start-meta { font-size: .95rem; opacity: .75 }
+.start-all { margin-top: 16px; font-weight: 700 }
+@media (max-width: 900px) { .start-row { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 620px) {
+  .start-row { display: flex; overflow-x: auto; margin-inline: calc(var(--edge) * -1); padding: 4px var(--edge) 10px; scroll-snap-type: x mandatory; scrollbar-width: none }
+  .start-row::-webkit-scrollbar { display: none }
+  .start-card { flex: 0 0 64%; scroll-snap-align: start }
+  .tcard-series { line-height: 1.2; font-size: .95rem }
+  .tcard h2, .tcard h3 { line-height: 1.12 }
+  .open h1 { font-size: clamp(2rem, 8.6vw, 2.5rem) }
+  .part h2, .sheet.guess h2, .rm-here h2 { font-size: clamp(1.65rem, 7.4vw, 2.1rem); max-width: none }
+  .open-hook { font-size: 1.15rem }
+}
+
+/* A lesson that is a roadmap step: where you are, and the steps around it */
+.open-map { margin-top: 12px; font-weight: 700 }
+.rm-here-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .9rem; color: var(--accent) }
+.rm-here h2 { margin-top: 6px }
+.rm-here-done { margin-top: 22px }
+.rm-here-done[aria-pressed='true'] { background: var(--paper); color: var(--ink); border: 2.5px solid var(--ink) }
+.rm-here-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 30px }
+.rm-here-nav a { display: grid; gap: 6px; align-content: start; padding: 20px 22px; text-decoration: none }
+.rm-here-next { grid-column: 2 }
+.rm-here-label { font-weight: 800; font-size: .95rem; color: var(--accent) }
+.rm-here-title { font-weight: 800; font-size: 1.3rem; line-height: 1.2 }
+.rm-here-note { font-size: .95rem; opacity: .7; text-decoration: underline; text-underline-offset: .2em }
+.rm-here-nav a:not(.rm-here-soon):hover .rm-here-title { text-decoration: underline; text-underline-offset: .15em }
+@media (max-width: 620px) { .rm-here-nav { grid-template-columns: minmax(0, 1fr); gap: 14px } .rm-here-next { grid-column: auto; order: -1 } }
+.sources { margin-top: 26px; font-size: 1rem; line-height: 1.5; opacity: .85 }
+.sources a { text-decoration: underline; text-underline-offset: .2em }

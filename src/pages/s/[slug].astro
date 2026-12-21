@@ -3,12 +3,17 @@ import Page from '../../layouts/Page.astro';
 import Ink from '../../components/Ink.astro';
 import Tear from '../../components/Tear.astro';
 import { topics, rich, plain, FOLDED } from '../../lib/topics.mjs';
+import { placeOf } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => {
   // The next sketch is the following one in another colour, so the page change is easy to see.
   const after = (i: number) => { const o = topics.slice(i + 1).concat(topics.slice(0, i)); return o.find(x => x.theme !== topics[i].theme) ?? o[0] ?? topics[i]; };
   return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: after(i) } }));
 };
-const { t, next } = Astro.props;
+const { t } = Astro.props;
+// A lesson that is a roadmap step leads on to the next step when that lesson is ready; otherwise to the next sketch.
+const place = placeOf(t.slug), stepNext = place?.next?.slug && topics.find(x => x.slug === place.next.slug);
+const next = stepNext ?? Astro.props.next;
+const wiki = (a: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(a.replace(/ /g, '_'))}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Word list, questions and "try it" are folded into one sheet, just before the quick check.
 const all = t.slides.slice(1), parts = all.filter((s: any) => FOLDED.includes(s.layout)), rest = all.filter((s: any) => !FOLDED.includes(s.layout));
@@ -35,6 +40,7 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
           <h1 data-write>{t.title}</h1>
           <p class="open-hook">{plain(t.hook.title) !== t.title && t.hook.layout !== 'quiz' && <span set:html={rich(t.hook.title) + ' '} />}<span set:html={rich(t.hook.text ?? 'Read the code. What does it print?')} /></p>
           <p class="open-series">{t.minutes} minute read</p>
+          {place && <p class="open-map"><a class="link" href={`${base}/roadmaps/${place.slug}/`} data-title={`${place.name} roadmap`} data-theme-to={place.theme}>{place.name} roadmap · Step {place.n} of {place.total}</a></p>}
           <p class="open-short"><a class="link" href="#short">In a hurry? Read the short version</a></p>
         </div>
         <div class="page open-page" data-plx="-0.5">
@@ -125,14 +131,45 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
                 <button type="button" class="btn" data-share data-title={t.title}>Share this sketch</button>
                 <a class="link" data-wa={share} href={`https://wa.me/?text=${share}`} rel="noopener">Send on WhatsApp</a>
                 {t.link && <a class="link" href={t.link} rel="noopener">See it on Instagram</a>}
-              </div></div>
+              </div>
+              {t.sources.length > 0 && <p class="sources">Facts in this lesson were checked against Wikipedia: {t.sources.map((a: string, n: number) => <>{n > 0 && ', '}<a href={wiki(a)} rel="noopener">{a}</a></>)}.</p>}
+            </div>
           )}
         </div>
       </section>
     ))}
+    {place && (
+      <section class="sheet rm-here" data-sheet={tone(rest.length)} aria-labelledby="rm-here">
+        <Tear seed={9} />
+        <div class="wrap">
+          <p class="rm-here-kicker">{place.name} roadmap · Stage {place.stage}: {place.stage_title}</p>
+          <h2 id="rm-here">Step {place.n} of {place.total}</h2>
+          <div class="map-bar" aria-hidden="true"><i style={`width:${Math.round(place.n / place.total * 100)}%`}></i></div>
+          <button type="button" class="btn rm-here-done" data-step-done={place.id} aria-pressed="false">Mark this step as learned</button>
+          <div class="rm-here-nav">
+            {[['prev', place.prev, place.n - 1], ['next', place.next, place.n + 1]].map(([k, x, n]: any) => x && (
+              x.slug ? <a class={`page rm-here-${k}`} href={`${base}/s/${x.slug}/`}><span class="rm-here-label">{k === 'prev' ? '← Previous' : 'Next step →'} · Step {n}</span><span class="rm-here-title">{x.text}</span></a>
+                : <a class={`page rm-here-${k} rm-here-soon`} href={`${base}/roadmaps/${place.slug}/`}><span class="rm-here-label">{k === 'prev' ? 'Before this' : 'After this'} · Step {n}</span><span class="rm-here-title">{x.text}</span><span class="rm-here-note">Lesson coming soon. See the whole roadmap</span></a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
     <a class="sheet next" data-sheet="next" data-theme={next.theme} data-theme-to={next.theme} data-title={next.title} href={`${base}/s/${next.slug}/`}>
       <Tear seed={8} />
-      <span class="wrap next-in"><span class="next-copy"><span class="next-label">Next sketch</span><span class="next-title">{next.title}</span></span><span class="next-art" data-plx="-1">{next.icons.slice(0, 1).map((n: string) => <Ink name={n} data-draw />)}</span></span>
+      <span class="wrap next-in"><span class="next-copy"><span class="next-label">{stepNext ? 'Next step on the roadmap' : 'Next sketch'}</span><span class="next-title">{next.title}</span></span><span class="next-art" data-plx="-1">{next.icons.slice(0, 1).map((n: string) => <Ink name={n} data-draw />)}</span></span>
     </a>
   </article>
 </Page>
+<script>
+  // "Mark this step as learned" ticks the same box as the roadmap page (kept on this device only).
+  const KEY = 'roadmap';
+  const init = () => {
+    const b = document.querySelector<HTMLButtonElement>('[data-step-done]'); if (!b) return;
+    const id = b.dataset.stepDone!, read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return []; } };
+    const show = () => { const on = read().includes(id); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Learned ✓' : 'Mark this step as learned'; };
+    b.addEventListener('click', () => { const d = read(), on = d.includes(id); try { localStorage.setItem(KEY, JSON.stringify(on ? d.filter(x => x !== id) : [...d, id])); } catch {} show(); });
+    show();
+  };
+  document.addEventListener('astro:page-load', init);
+</script>
