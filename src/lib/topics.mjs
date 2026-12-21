@@ -2,18 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { words } from './find.mjs';
+import { SERIES } from './series.mjs';
 
 const DIR = path.resolve('content/lessons');
 /** Extra parts of a lesson: shown folded, so the page stays short. */
 export const FOLDED = ['words', 'faq', 'try'];
-export const SERIES = {
-  how: { name: 'How does it work?', theme: 'green' },
-  vs: { name: 'This vs That', theme: 'blue' },
-  wonder: { name: 'Ever wondered?', theme: 'purple' },
-  interview: { name: 'Crack the interview', theme: 'orange' },
-  career: { name: 'Get hired', theme: 'yellow' },
-  hot: { name: 'Hot right now', theme: 'red' },
-};
+export { SERIES };
 export const plain = s => (s ?? '').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => a ?? b);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** ==highlight== and **bold** to HTML */

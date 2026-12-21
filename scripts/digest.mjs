@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { SERIES } from '../src/lib/topics.mjs';
+import { SERIES } from '../src/lib/series.mjs';
 
 const COLOURS = { yellow: '#ffd445', blue: '#86c0ff', green: '#76dba4', purple: '#bda3ff', orange: '#ffb066', red: '#ff98aa', teal: '#7fd8d8' };
 const INK = '#23283a', PAPER = '#fffefa', FONT = "'Shantell Sans', 'Trebuchet MS', Arial, sans-serif", DAYS = 7, MOST = 8;
