@@ -669,5 +669,2277 @@
     "wiki": [
       "CI/CD"
     ]
+  },
+  {
+    "series": "how",
+    "title": "Client and server, request and response",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 1,
+      "stage_title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "DNS: turning a name into an address",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 1,
+      "stage_title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "before": [
+        "Client and server, request and response"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "HTTP methods, status codes and headers",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 1,
+      "stage_title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "before": [
+        "Client and server, request and response",
+        "DNS: turning a name into an address"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "TCP vs UDP, and what HTTPS adds",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 1,
+      "stage_title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "before": [
+        "Client and server, request and response",
+        "DNS: turning a name into an address",
+        "HTTP methods, status codes and headers"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Latency vs bandwidth",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 1,
+      "stage_title": "How the web really works",
+      "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
+      "before": [
+        "Client and server, request and response",
+        "DNS: turning a name into an address",
+        "HTTP methods, status codes and headers",
+        "TCP vs UDP, and what HTTPS adds"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "SQL vs NoSQL, and when each fits",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 2,
+      "stage_title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Indexes: why the same query can be fast or painfully slow",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 2,
+      "stage_title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "before": [
+        "SQL vs NoSQL, and when each fits"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Transactions and ACID",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 2,
+      "stage_title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "before": [
+        "SQL vs NoSQL, and when each fits",
+        "Indexes: why the same query can be fast or painfully slow"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Replication: copies of your data",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 2,
+      "stage_title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "before": [
+        "SQL vs NoSQL, and when each fits",
+        "Indexes: why the same query can be fast or painfully slow",
+        "Transactions and ACID"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Sharding: splitting data across machines",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 2,
+      "stage_title": "Storing data well",
+      "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
+      "before": [
+        "SQL vs NoSQL, and when each fits",
+        "Indexes: why the same query can be fast or painfully slow",
+        "Transactions and ACID",
+        "Replication: copies of your data"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Vertical vs horizontal scaling",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 3,
+      "stage_title": "Handling more users",
+      "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Stateless servers, and where sessions go instead",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 3,
+      "stage_title": "Handling more users",
+      "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
+      "before": [
+        "Vertical vs horizontal scaling",
+        "Load balancers and health checks"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Caching: cache-aside, expiry and invalidation",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 3,
+      "stage_title": "Handling more users",
+      "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
+      "before": [
+        "Vertical vs horizontal scaling",
+        "Load balancers and health checks",
+        "Stateless servers, and where sessions go instead"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "CDNs for images, video and static files",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 3,
+      "stage_title": "Handling more users",
+      "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
+      "before": [
+        "Vertical vs horizontal scaling",
+        "Load balancers and health checks",
+        "Stateless servers, and where sessions go instead",
+        "Caching: cache-aside, expiry and invalidation"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Message queues and pub/sub",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 4,
+      "stage_title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Background workers",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 4,
+      "stage_title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "before": [
+        "Message queues and pub/sub"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Idempotency: safe to retry",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 4,
+      "stage_title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "before": [
+        "Message queues and pub/sub",
+        "Background workers"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Rate limiting",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 4,
+      "stage_title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "before": [
+        "Message queues and pub/sub",
+        "Background workers",
+        "Idempotency: safe to retry"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "REST vs gRPC, and when microservices make sense",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 4,
+      "stage_title": "Doing work later, and talking between services",
+      "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
+      "before": [
+        "Message queues and pub/sub",
+        "Background workers",
+        "Idempotency: safe to retry",
+        "Rate limiting"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "The CAP theorem in plain words",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 5,
+      "stage_title": "When machines disagree",
+      "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
+      "before": []
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Strong vs eventual consistency",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 5,
+      "stage_title": "When machines disagree",
+      "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
+      "before": [
+        "The CAP theorem in plain words"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Leader and followers",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 5,
+      "stage_title": "When machines disagree",
+      "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
+      "before": [
+        "The CAP theorem in plain words",
+        "Strong vs eventual consistency"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Consensus, at the level of the idea",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 5,
+      "stage_title": "When machines disagree",
+      "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
+      "before": [
+        "The CAP theorem in plain words",
+        "Strong vs eventual consistency",
+        "Leader and followers"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Logs, metrics and traces",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 6,
+      "stage_title": "Keeping it running",
+      "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "SLIs and SLOs: what \"working\" means",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 6,
+      "stage_title": "Keeping it running",
+      "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
+      "before": [
+        "Logs, metrics and traces"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Timeouts, retries with backoff, circuit breakers",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 6,
+      "stage_title": "Keeping it running",
+      "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
+      "before": [
+        "Logs, metrics and traces",
+        "SLIs and SLOs: what \"working\" means"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Containers and Kubernetes, the basics",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 6,
+      "stage_title": "Keeping it running",
+      "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
+      "before": [
+        "Logs, metrics and traces",
+        "SLIs and SLOs: what \"working\" means",
+        "Timeouts, retries with backoff, circuit breakers"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 7,
+      "stage_title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Design a URL shortener",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 7,
+      "stage_title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "before": [
+        "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Design a chat app",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 7,
+      "stage_title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "before": [
+        "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+        "Design a URL shortener"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Design a news feed",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 7,
+      "stage_title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "before": [
+        "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+        "Design a URL shortener",
+        "Design a chat app"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Design a rate limiter",
+    "first": true,
+    "roadmap": {
+      "slug": "system-design",
+      "name": "System Design",
+      "stage": 7,
+      "stage_title": "Putting it together: practice designs",
+      "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
+      "before": [
+        "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+        "Design a URL shortener",
+        "Design a chat app",
+        "Design a news feed"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Python basics: lists, dicts, functions, classes",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "NumPy arrays and vector maths",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "pandas: load, clean, group and join data",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "NumPy arrays and vector maths"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Plotting to look at data before modelling",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "NumPy arrays and vector maths",
+        "pandas: load, clean, group and join data"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Jupyter notebooks and virtual environments",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "NumPy arrays and vector maths",
+        "pandas: load, clean, group and join data",
+        "Plotting to look at data before modelling"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Vectors, matrices and dot products",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 2,
+      "stage_title": "The maths you actually need",
+      "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Mean, variance and distributions",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 2,
+      "stage_title": "The maths you actually need",
+      "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
+      "before": [
+        "Vectors, matrices and dot products"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Probability and conditional probability",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 2,
+      "stage_title": "The maths you actually need",
+      "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
+      "before": [
+        "Vectors, matrices and dot products",
+        "Mean, variance and distributions"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Derivatives and the idea of gradient descent",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 2,
+      "stage_title": "The maths you actually need",
+      "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
+      "before": [
+        "Vectors, matrices and dot products",
+        "Mean, variance and distributions",
+        "Probability and conditional probability"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Supervised vs unsupervised learning",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 3,
+      "stage_title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Train, validation and test splits",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 3,
+      "stage_title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "before": [
+        "Supervised vs unsupervised learning"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Linear and logistic regression, decision trees",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 3,
+      "stage_title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "before": [
+        "Supervised vs unsupervised learning",
+        "Train, validation and test splits"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Overfitting and regularisation",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 3,
+      "stage_title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "before": [
+        "Supervised vs unsupervised learning",
+        "Train, validation and test splits",
+        "Linear and logistic regression, decision trees"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Metrics: accuracy, precision, recall, F1",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 3,
+      "stage_title": "Classic machine learning",
+      "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
+      "before": [
+        "Supervised vs unsupervised learning",
+        "Train, validation and test splits",
+        "Linear and logistic regression, decision trees",
+        "Overfitting and regularisation"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Neurons, layers and activations",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 4,
+      "stage_title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Backpropagation, at the level of the idea",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 4,
+      "stage_title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "before": [
+        "Neurons, layers and activations"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Training loops in PyTorch",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 4,
+      "stage_title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "before": [
+        "Neurons, layers and activations",
+        "Backpropagation, at the level of the idea"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "CNNs for images, and transfer learning",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 4,
+      "stage_title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "before": [
+        "Neurons, layers and activations",
+        "Backpropagation, at the level of the idea",
+        "Training loops in PyTorch"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "GPUs, batches and why training is slow",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 4,
+      "stage_title": "Deep learning",
+      "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
+      "before": [
+        "Neurons, layers and activations",
+        "Backpropagation, at the level of the idea",
+        "Training loops in PyTorch",
+        "CNNs for images, and transfer learning"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Tokens, context windows and transformers, in plain words",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Embeddings and vector search",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": [
+        "Tokens, context windows and transformers, in plain words"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "RAG: answering from your own documents",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": [
+        "Tokens, context windows and transformers, in plain words",
+        "Embeddings and vector search"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Prompting that is clear and testable",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": [
+        "Tokens, context windows and transformers, in plain words",
+        "Embeddings and vector search",
+        "RAG: answering from your own documents"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Evaluations: measuring whether answers are right",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": [
+        "Tokens, context windows and transformers, in plain words",
+        "Embeddings and vector search",
+        "RAG: answering from your own documents",
+        "Prompting that is clear and testable"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Prompt injection and other risks",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 5,
+      "stage_title": "LLMs and modern AI apps",
+      "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
+      "before": [
+        "Tokens, context windows and transformers, in plain words",
+        "Embeddings and vector search",
+        "RAG: answering from your own documents",
+        "Prompting that is clear and testable",
+        "Evaluations: measuring whether answers are right"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Serving a model behind an API",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 6,
+      "stage_title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Logging inputs and outputs",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 6,
+      "stage_title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "before": [
+        "Serving a model behind an API"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Data drift: when the world changes under your model",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 6,
+      "stage_title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "before": [
+        "Serving a model behind an API",
+        "Logging inputs and outputs"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Cost, speed and privacy trade-offs",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 6,
+      "stage_title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "before": [
+        "Serving a model behind an API",
+        "Logging inputs and outputs",
+        "Data drift: when the world changes under your model"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Versioning data and models",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 6,
+      "stage_title": "Shipping and keeping models healthy",
+      "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
+      "before": [
+        "Serving a model behind an API",
+        "Logging inputs and outputs",
+        "Data drift: when the world changes under your model",
+        "Cost, speed and privacy trade-offs"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Two or three projects with a clear problem and result",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 7,
+      "stage_title": "Portfolio and practice",
+      "why": "Interviewers want proof you can take a problem from messy data to a working result.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "A short write-up per project: data, baseline, result, limits",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 7,
+      "stage_title": "Portfolio and practice",
+      "why": "Interviewers want proof you can take a problem from messy data to a working result.",
+      "before": [
+        "Two or three projects with a clear problem and result"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Reading one paper a month and explaining it simply",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 7,
+      "stage_title": "Portfolio and practice",
+      "why": "Interviewers want proof you can take a problem from messy data to a working result.",
+      "before": [
+        "Two or three projects with a clear problem and result",
+        "A short write-up per project: data, baseline, result, limits"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Competitions as practice, not as the goal",
+    "first": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 7,
+      "stage_title": "Portfolio and practice",
+      "why": "Interviewers want proof you can take a problem from messy data to a working result.",
+      "before": [
+        "Two or three projects with a clear problem and result",
+        "A short write-up per project: data, baseline, result, limits",
+        "Reading one paper a month and explaining it simply"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "The idea: you describe, the AI writes, you steer",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 1,
+      "stage_title": "What vibe coding is, and where it breaks",
+      "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "What it does well: prototypes, boilerplate, small apps",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 1,
+      "stage_title": "What vibe coding is, and where it breaks",
+      "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
+      "before": [
+        "The idea: you describe, the AI writes, you steer"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Where it fails: security, edge cases, big messy codebases",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 1,
+      "stage_title": "What vibe coding is, and where it breaks",
+      "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
+      "before": [
+        "The idea: you describe, the AI writes, you steer",
+        "What it does well: prototypes, boilerplate, small apps"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Why reading code still matters",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 1,
+      "stage_title": "What vibe coding is, and where it breaks",
+      "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
+      "before": [
+        "The idea: you describe, the AI writes, you steer",
+        "What it does well: prototypes, boilerplate, small apps",
+        "Where it fails: security, edge cases, big messy codebases"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "HTML for structure, CSS for looks",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "JavaScript: variables, functions, events",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "How a browser talks to a server",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Git: commit, branch, undo",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events",
+        "How a browser talks to a server"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Write a short spec before you start",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 3,
+      "stage_title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Give context: files, examples, rules for the project",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 3,
+      "stage_title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "before": [
+        "Write a short spec before you start"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Ask for a plan first, then small steps",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 3,
+      "stage_title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "before": [
+        "Write a short spec before you start",
+        "Give context: files, examples, rules for the project"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Review the diff, not just the result",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 3,
+      "stage_title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "before": [
+        "Write a short spec before you start",
+        "Give context: files, examples, rules for the project",
+        "Ask for a plan first, then small steps"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Start a fresh session when it goes in circles",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 3,
+      "stage_title": "Working well with an AI coding tool",
+      "why": "The same tool gives great or terrible results depending on how you brief it.",
+      "before": [
+        "Write a short spec before you start",
+        "Give context: files, examples, rules for the project",
+        "Ask for a plan first, then small steps",
+        "Review the diff, not just the result"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Manual testing with a checklist",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 4,
+      "stage_title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Automated tests, and asking AI to write them",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 4,
+      "stage_title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "before": [
+        "Manual testing with a checklist"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Debugging: read the error, reproduce, fix one thing",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 4,
+      "stage_title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "before": [
+        "Manual testing with a checklist",
+        "Automated tests, and asking AI to write them"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Security basics: secrets, input checks, permissions",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 4,
+      "stage_title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "before": [
+        "Manual testing with a checklist",
+        "Automated tests, and asking AI to write them",
+        "Debugging: read the error, reproduce, fix one thing"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "The OWASP Top 10, in plain words",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 4,
+      "stage_title": "Checking what the AI wrote",
+      "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
+      "before": [
+        "Manual testing with a checklist",
+        "Automated tests, and asking AI to write them",
+        "Debugging: read the error, reproduce, fix one thing",
+        "Security basics: secrets, input checks, permissions"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "A database: tables, and SQL vs NoSQL",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 5,
+      "stage_title": "Real app pieces: data, logins and going live",
+      "why": "Most apps need to save data, know who the user is, and live on the internet.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Environment variables for secrets",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 5,
+      "stage_title": "Real app pieces: data, logins and going live",
+      "why": "Most apps need to save data, know who the user is, and live on the internet.",
+      "before": [
+        "A database: tables, and SQL vs NoSQL",
+        "Logins: authentication vs authorization"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Deploying to a free host",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 5,
+      "stage_title": "Real app pieces: data, logins and going live",
+      "why": "Most apps need to save data, know who the user is, and live on the internet.",
+      "before": [
+        "A database: tables, and SQL vs NoSQL",
+        "Logins: authentication vs authorization",
+        "Environment variables for secrets"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Custom domains and HTTPS",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 5,
+      "stage_title": "Real app pieces: data, logins and going live",
+      "why": "Most apps need to save data, know who the user is, and live on the internet.",
+      "before": [
+        "A database: tables, and SQL vs NoSQL",
+        "Logins: authentication vs authorization",
+        "Environment variables for secrets",
+        "Deploying to a free host"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Reading logs when something breaks",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 6,
+      "stage_title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Small changes, one at a time, with Git",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 6,
+      "stage_title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "before": [
+        "Reading logs when something breaks"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Watching costs of AI and hosting",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 6,
+      "stage_title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "before": [
+        "Reading logs when something breaks",
+        "Small changes, one at a time, with Git"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Privacy: what data you keep, and why",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 6,
+      "stage_title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "before": [
+        "Reading logs when something breaks",
+        "Small changes, one at a time, with Git",
+        "Watching costs of AI and hosting"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Accessibility basics so everyone can use it",
+    "first": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 6,
+      "stage_title": "Keeping it alive",
+      "why": "Shipping is the start. Bugs, users and costs show up after launch.",
+      "before": [
+        "Reading logs when something breaks",
+        "Small changes, one at a time, with Git",
+        "Watching costs of AI and hosting",
+        "Privacy: what data you keep, and why"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Install and start a session in a project",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 1,
+      "stage_title": "Get started",
+      "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Ask it to explain the codebase",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 1,
+      "stage_title": "Get started",
+      "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
+      "before": [
+        "Install and start a session in a project"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Let it make one small change",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 1,
+      "stage_title": "Get started",
+      "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
+      "before": [
+        "Install and start a session in a project",
+        "Ask it to explain the codebase"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "See what it changed with Git",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 1,
+      "stage_title": "Get started",
+      "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
+      "before": [
+        "Install and start a session in a project",
+        "Ask it to explain the codebase",
+        "Let it make one small change"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "A CLAUDE.md with how to build, test and style the project",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 2,
+      "stage_title": "Give it good context",
+      "why": "An agent is only as good as what it knows about your project and your rules.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Clear tasks: goal, limits, how to check",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 2,
+      "stage_title": "Give it good context",
+      "why": "An agent is only as good as what it knows about your project and your rules.",
+      "before": [
+        "A CLAUDE.md with how to build, test and style the project"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Pointing it to the right files and examples",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 2,
+      "stage_title": "Give it good context",
+      "why": "An agent is only as good as what it knows about your project and your rules.",
+      "before": [
+        "A CLAUDE.md with how to build, test and style the project",
+        "Clear tasks: goal, limits, how to check"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Plan first for bigger changes",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 2,
+      "stage_title": "Give it good context",
+      "why": "An agent is only as good as what it knows about your project and your rules.",
+      "before": [
+        "A CLAUDE.md with how to build, test and style the project",
+        "Clear tasks: goal, limits, how to check",
+        "Pointing it to the right files and examples"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "One task per branch",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 3,
+      "stage_title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Tests first, then the change",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 3,
+      "stage_title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "before": [
+        "One task per branch"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Reading diffs before accepting",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 3,
+      "stage_title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "before": [
+        "One task per branch",
+        "Tests first, then the change"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Undoing with Git when it goes wrong",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 3,
+      "stage_title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "before": [
+        "One task per branch",
+        "Tests first, then the change",
+        "Reading diffs before accepting"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Common workflows: bugs, refactors, tests",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 3,
+      "stage_title": "Work in small, reviewable steps",
+      "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
+      "before": [
+        "One task per branch",
+        "Tests first, then the change",
+        "Reading diffs before accepting",
+        "Undoing with Git when it goes wrong"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Permission modes and what each allows",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 4,
+      "stage_title": "Permissions and safety",
+      "why": "An agent that can run commands needs limits. Setting them is part of the job.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Allow-lists for safe commands, ask for the rest",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 4,
+      "stage_title": "Permissions and safety",
+      "why": "An agent that can run commands needs limits. Setting them is part of the job.",
+      "before": [
+        "Permission modes and what each allows"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Keeping secrets out of reach",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 4,
+      "stage_title": "Permissions and safety",
+      "why": "An agent that can run commands needs limits. Setting them is part of the job.",
+      "before": [
+        "Permission modes and what each allows",
+        "Allow-lists for safe commands, ask for the rest"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Prompt injection from files and web pages",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 4,
+      "stage_title": "Permissions and safety",
+      "why": "An agent that can run commands needs limits. Setting them is part of the job.",
+      "before": [
+        "Permission modes and what each allows",
+        "Allow-lists for safe commands, ask for the rest",
+        "Keeping secrets out of reach"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Slash commands and skills for repeated tasks",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 5,
+      "stage_title": "Extend it",
+      "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "MCP servers to connect tools and data",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 5,
+      "stage_title": "Extend it",
+      "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
+      "before": [
+        "Slash commands and skills for repeated tasks"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Hooks that run checks automatically",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 5,
+      "stage_title": "Extend it",
+      "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
+      "before": [
+        "Slash commands and skills for repeated tasks",
+        "MCP servers to connect tools and data"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Subagents for focused jobs",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 5,
+      "stage_title": "Extend it",
+      "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
+      "before": [
+        "Slash commands and skills for repeated tasks",
+        "MCP servers to connect tools and data",
+        "Hooks that run checks automatically"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Shared CLAUDE.md and settings in the repo",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 6,
+      "stage_title": "Use it with a team",
+      "why": "The biggest gains come when the agent is part of how the whole team ships.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Running it in GitHub Actions",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 6,
+      "stage_title": "Use it with a team",
+      "why": "The biggest gains come when the agent is part of how the whole team ships.",
+      "before": [
+        "Shared CLAUDE.md and settings in the repo"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Human review stays the final gate",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 6,
+      "stage_title": "Use it with a team",
+      "why": "The biggest gains come when the agent is part of how the whole team ships.",
+      "before": [
+        "Shared CLAUDE.md and settings in the repo",
+        "Running it in GitHub Actions"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Measuring: is it really saving time?",
+    "first": true,
+    "roadmap": {
+      "slug": "claude-code",
+      "name": "Mastering Claude Code",
+      "stage": 6,
+      "stage_title": "Use it with a team",
+      "why": "The biggest gains come when the agent is part of how the whole team ships.",
+      "before": [
+        "Shared CLAUDE.md and settings in the repo",
+        "Running it in GitHub Actions",
+        "Human review stays the final gate"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Coordinates, vectors and rotations",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 1,
+      "stage_title": "3D basics",
+      "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Meshes, materials and lights",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 1,
+      "stage_title": "3D basics",
+      "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
+      "before": [
+        "Coordinates, vectors and rotations"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Cameras and field of view",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 1,
+      "stage_title": "3D basics",
+      "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
+      "before": [
+        "Coordinates, vectors and rotations",
+        "Meshes, materials and lights"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Making simple 3D models",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 1,
+      "stage_title": "3D basics",
+      "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
+      "before": [
+        "Coordinates, vectors and rotations",
+        "Meshes, materials and lights",
+        "Cameras and field of view"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Unity with C#, or Godot",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 2,
+      "stage_title": "Pick a game engine",
+      "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Scenes, objects and components",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 2,
+      "stage_title": "Pick a game engine",
+      "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
+      "before": [
+        "Unity with C#, or Godot"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Scripts for input and movement",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 2,
+      "stage_title": "Pick a game engine",
+      "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
+      "before": [
+        "Unity with C#, or Godot",
+        "Scenes, objects and components"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Physics and collisions",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 2,
+      "stage_title": "Pick a game engine",
+      "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
+      "before": [
+        "Unity with C#, or Godot",
+        "Scenes, objects and components",
+        "Scripts for input and movement"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Tracking: 3DoF vs 6DoF",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 3,
+      "stage_title": "How XR works",
+      "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Frame rate, latency and why they matter",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 3,
+      "stage_title": "How XR works",
+      "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
+      "before": [
+        "Tracking: 3DoF vs 6DoF"
+      ]
+    }
+  },
+  {
+    "series": "vs",
+    "title": "Controllers vs hand tracking",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 3,
+      "stage_title": "How XR works",
+      "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
+      "before": [
+        "Tracking: 3DoF vs 6DoF",
+        "Frame rate, latency and why they matter"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "OpenXR: one standard across many headsets",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 3,
+      "stage_title": "How XR works",
+      "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
+      "before": [
+        "Tracking: 3DoF vs 6DoF",
+        "Frame rate, latency and why they matter",
+        "Controllers vs hand tracking"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Plane detection: finding floors and tables",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 4,
+      "stage_title": "AR on phones",
+      "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Anchors: keeping objects in place",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 4,
+      "stage_title": "AR on phones",
+      "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
+      "before": [
+        "Plane detection: finding floors and tables"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Lighting estimation",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 4,
+      "stage_title": "AR on phones",
+      "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
+      "before": [
+        "Plane detection: finding floors and tables",
+        "Anchors: keeping objects in place"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "ARCore on Android, ARKit on iPhone",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 4,
+      "stage_title": "AR on phones",
+      "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
+      "before": [
+        "Plane detection: finding floors and tables",
+        "Anchors: keeping objects in place",
+        "Lighting estimation"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "The WebXR Device API",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 5,
+      "stage_title": "XR in the browser",
+      "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "A 3D library for the web",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 5,
+      "stage_title": "XR in the browser",
+      "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
+      "before": [
+        "The WebXR Device API"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Starting an immersive session from a button",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 5,
+      "stage_title": "XR in the browser",
+      "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
+      "before": [
+        "The WebXR Device API",
+        "A 3D library for the web"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Fallbacks when XR is not available",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 5,
+      "stage_title": "XR in the browser",
+      "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
+      "before": [
+        "The WebXR Device API",
+        "A 3D library for the web",
+        "Starting an immersive session from a button"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Motion sickness and how to avoid it",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 6,
+      "stage_title": "Comfort, design and performance",
+      "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "Text size and distance in 3D",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 6,
+      "stage_title": "Comfort, design and performance",
+      "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
+      "before": [
+        "Motion sickness and how to avoid it"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Designing for hands, eyes and voice",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 6,
+      "stage_title": "Comfort, design and performance",
+      "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
+      "before": [
+        "Motion sickness and how to avoid it",
+        "Text size and distance in 3D"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Keeping the frame rate steady",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 6,
+      "stage_title": "Comfort, design and performance",
+      "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
+      "before": [
+        "Motion sickness and how to avoid it",
+        "Text size and distance in 3D",
+        "Designing for hands, eyes and voice"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Two or three small, polished experiences",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 7,
+      "stage_title": "Portfolio",
+      "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
+      "before": []
+    }
+  },
+  {
+    "series": "how",
+    "title": "A 30-second video of each in use",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 7,
+      "stage_title": "Portfolio",
+      "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
+      "before": [
+        "Two or three small, polished experiences"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "A write-up of one design problem you solved",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 7,
+      "stage_title": "Portfolio",
+      "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
+      "before": [
+        "Two or three small, polished experiences",
+        "A 30-second video of each in use"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Sharing builds people can try",
+    "first": true,
+    "roadmap": {
+      "slug": "ar-vr-developer",
+      "name": "AR/VR Developer",
+      "stage": 7,
+      "stage_title": "Portfolio",
+      "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
+      "before": [
+        "Two or three small, polished experiences",
+        "A 30-second video of each in use",
+        "A write-up of one design problem you solved"
+      ]
+    }
   }
 ]
