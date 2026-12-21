@@ -1,5 +1,5 @@
 {
-  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used where Claude Code is signed in: the owner's computer, or GitHub with the CLAUDE_CODE_OAUTH_TOKEN secret. gemini-helium is left to the Instagram project: it allows only 20 free requests a day.",
+  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used where Claude Code is signed in: the owner's computer, or GitHub with the CLAUDE_CODE_OAUTH_TOKEN secret. gemini-helium is left to the Instagram project: it allows only 20 free requests a day. Checkers: qwen first (its own Groq limit, big enough for the long roadmap lessons); claude:opus only if every free checker fails, and never when it wrote the lesson.",
   "writer": [
     "claude:sonnet",
     "gemini:gemini-3.8-flash",
@@ -7,8 +7,10 @@
     "groq:openai/gpt-oss-120b"
   ],
   "checker": [
+    "groq:qwen/qwen3.8-27b",
     "groq:openai/gpt-oss-120b",
     "gemini:gemini-3.6-flash",
-    "gemini:gemini-3.8-flash"
+    "gemini:gemini-3.8-flash",
+    "claude:opus"
   ]
 }
