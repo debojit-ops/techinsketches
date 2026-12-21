@@ -1,0 +1,232 @@
+{
+  "topic": "BFS vs DFS",
+  "series": "vs",
+  "posted": "2026-12-21T10:35:24.155Z",
+  "title": "BFS vs DFS",
+  "hook": {
+    "title": "Two ways to search a maze can give you very different answers.",
+    "text": "Both look everywhere, but in a different order. Let’s see why that matters.",
+    "icons": [
+      {
+        "icon": "house",
+        "label": "where you start"
+      },
+      {
+        "icon": "key",
+        "label": "what you want"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Looking for keys in a big house",
+      "connected": true,
+      "text": [
+        "Your keys are lost somewhere in a big house. You stand at the front door. Rooms connect to other rooms through doors. You need a plan, or you will miss a room or check one twice.",
+        "Computers face this often: maps, friend lists, mazes. A set of places joined by paths is called a **graph**. BFS and DFS are two plans for searching a graph."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "the house"
+        },
+        {
+          "icon": "search",
+          "label": "a plan"
+        },
+        {
+          "icon": "key",
+          "label": "lost keys"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Plan one: check the close rooms first",
+      "connected": true,
+      "text": [
+        "**Breadth-first search**, or BFS, checks every room next to you first. Then it checks the rooms one door further away. It spreads out like a ripple in water.",
+        "To remember which rooms are left, it uses a **queue**. That is a line at a ticket counter. Whoever joined the line first is served first."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "start here"
+        },
+        {
+          "icon": "person",
+          "label": "line of rooms"
+        },
+        {
+          "icon": "key",
+          "label": "nearest first"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Plan two: follow one path to the end",
+      "connected": true,
+      "text": [
+        "**Depth-first search**, or DFS, picks one door and keeps going until there are no more new rooms. Then it walks back to the last room with an unopened door. That walk back is called **backtracking**.",
+        "It keeps its list as a **stack**. That is a pile of plates. You always take the plate that was put on last."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "start here"
+        },
+        {
+          "icon": "folder",
+          "label": "pile of rooms"
+        },
+        {
+          "icon": "key",
+          "label": "deep first"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "How the two plans differ",
+      "a": "BFS",
+      "b": "DFS",
+      "rows": [
+        {
+          "name": "Which rooms first",
+          "a": "Nearest rooms, then further out",
+          "b": "One path to its end, then back"
+        },
+        {
+          "name": "Its list of rooms",
+          "a": "A queue: first in, first out",
+          "b": "A stack: last in, first out"
+        },
+        {
+          "name": "Fewest doors to the keys",
+          "a": "Finds it, if every door counts the same",
+          "b": "May find a long way round"
+        },
+        {
+          "name": "Extra memory",
+          "a": "Often more",
+          "b": "Often less"
+        },
+        {
+          "name": "Endless paths",
+          "a": "Still finds the keys if they exist",
+          "b": "Can get lost down one path"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same code, with one change",
+      "text": "Here is a tiny house with rooms A to E. The only difference between the two plans is which room we take from the list: the first one, or the last one.",
+      "code": "g = {\"A\": \"BC\", \"B\": \"D\", \"C\": \"E\"}\nfor i in (0, -1):\n    t = [\"A\"]\n    s = \"\"\n    while t:\n        x = t.pop(i)\n        s += x\n        t += g.get(x, \"\")\n    print(s)",
+      "output": "ABCDE\nACEBD"
+    },
+    {
+      "layout": "cards",
+      "title": "Which plan should you pick?",
+      "items": [
+        {
+          "title": "Want the shortest way? BFS",
+          "text": "It checks nearer rooms before farther ones. So the first time it reaches the keys, it has used the fewest doors."
+        },
+        {
+          "title": "Want to explore it all? DFS",
+          "text": "It often needs less memory. It suits mazes and checking every path, because it goes deep and then backtracks."
+        },
+        {
+          "title": "Say why in an interview",
+          "text": "Naming the plan is not enough. Say what you need: the shortest path, or just any path with less memory."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Graph",
+          "means": "A set of places joined by paths, like rooms joined by doors."
+        },
+        {
+          "word": "Queue",
+          "means": "A line where the first one in is the first one out."
+        },
+        {
+          "word": "Stack",
+          "means": "A pile where the last one put on is the first one taken off."
+        },
+        {
+          "word": "Backtracking",
+          "means": "Walking back to the last place that still had an unused choice."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do BFS and DFS both find the keys?",
+          "a": "On a small house, yes. Both visit every room in the end. They differ in the order. DFS can fail on an endless graph, because it may never leave one path."
+        },
+        {
+          "q": "Which one is faster?",
+          "a": "When you search the whole graph, they take about the same time. The choice depends more on the order you want than on speed."
+        },
+        {
+          "q": "Why does BFS find the shortest path?",
+          "a": "It checks all rooms one door away, then two doors away, and so on. So it reaches the keys by the fewest doors. This holds when every door counts the same."
+        },
+        {
+          "q": "Where are these used?",
+          "a": "BFS was used to find the way out of a maze. DFS was studied long ago as a way to solve mazes too. Both are common in interviews."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You want the exit of a maze using the fewest turns. Which plan is the safer pick?",
+      "options": [
+        "BFS",
+        "DFS",
+        "Either, always the same"
+      ],
+      "answer": 0,
+      "why": "BFS reaches nearer rooms before farther ones, so the first time it finds the exit, the route is shortest. DFS may find a long way round."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "BFS checks ==close rooms first== using a queue, so it finds the shortest way. DFS goes ==deep first== using a stack, and often needs less memory."
+    }
+  ],
+  "guess": {
+    "q": "Which search can get lost down one endless path?",
+    "options": [
+      "DFS",
+      "BFS",
+      "Neither one"
+    ],
+    "answer": 0,
+    "why": "DFS follows one path as far as it goes. If that path never ends, it may never come back to try another."
+  },
+  "also": "bfs dfs breadthfirst depthfirst graph tree search algorithm queue stack maze interview traversal backtracking",
+  "art": [
+    "search",
+    "house"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Breadth-first search",
+    "Depth-first search"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-21T10:35:24.155Z"
+}

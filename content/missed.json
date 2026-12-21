@@ -6,9 +6,5 @@
   "how-tap-to-pay-works": {
     "tries": 2,
     "why": "failed the fact check: Most phone wallets allow low‑value tap‑to‑pay without unlocking the device, so the statement is not universally true."
-  },
-  "bfs-vs-dfs": {
-    "tries": 1,
-    "why": "failed the fact check: The historical attribution is overstated and can mislead readers about who first described BFS."
   }
 }
