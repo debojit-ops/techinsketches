@@ -1,5 +1,12 @@
 [
   {
+    "slug": "sharding-splitting-data-across-machines",
+    "title": "Sharding: splitting data across machines",
+    "topic": "Sharding: splitting data across machines",
+    "series": "how",
+    "posted": "2026-12-22T12:36:23.809Z"
+  },
+  {
     "slug": "replication-copies-of-your-data",
     "title": "Replication: copies of your data",
     "topic": "Replication: copies of your data",

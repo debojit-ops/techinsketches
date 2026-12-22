@@ -1,0 +1,357 @@
+{
+  "topic": "Sharding: splitting data across machines",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T12:36:23.809Z",
+  "title": "Sharding: splitting data across machines",
+  "hook": {
+    "title": "Your database machine is running out of room. Can four machines share one table?",
+    "text": "They can. But one early choice decides whether that helps you or hurts you.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "one full machine"
+      },
+      {
+        "icon": "users",
+        "label": "more and more users"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One database machine has a limit",
+      "connected": true,
+      "text": [
+        "Picture an office with every student’s file in one cabinet. The cabinet fills and a queue forms. You can buy a bigger cabinet, but only up to a point.",
+        "Indexes speed up reads, and replicas share them. But each **write**, a change to data, usually still goes to one main copy. ==Writes and data can outgrow that machine.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "more requests"
+        },
+        {
+          "icon": "queue",
+          "label": "waiting"
+        },
+        {
+          "icon": "database",
+          "label": "one main database"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Sharding: each machine keeps some rows",
+      "text": [
+        "So you use four cabinets. Each holds a different group of students. No cabinet has every file, but together they do.",
+        "A **shard** is one such part: same table layout, different rows, usually on its own machine. Splitting by rows is **horizontal partitioning**. Replication copies data. ==Sharding divides it.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "shard 1: some users"
+        },
+        {
+          "icon": "database",
+          "label": "shard 2: other users"
+        },
+        {
+          "icon": "database",
+          "label": "shard 3: the rest"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The shard key decides where a row lives",
+      "connected": true,
+      "text": [
+        "Cabinets need a filing rule. The **shard key** is the column that rule reads, such as user_id. Rows with the same key value go to the same shard.",
+        "A **router**, like a front desk, reads the key and picks the shard. It can be in your app, a separate service or the database. Its list of who holds what is the **shard map**."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "shard key"
+        },
+        {
+          "icon": "balancer",
+          "label": "router"
+        },
+        {
+          "icon": "database",
+          "label": "right shard"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Three ways to assign rows to shards",
+      "items": [
+        {
+          "title": "By range",
+          "text": "Ids 1 to 1000 on one shard, the next 1000 on another. Range queries stay together. But if new ids only increase, new rows all hit the last shard."
+        },
+        {
+          "title": "By hash",
+          "text": "A **hash function** turns the key into a scrambled-looking number that picks the shard. Keys spread well, but a range query often has to ask many shards."
+        },
+        {
+          "title": "By directory",
+          "text": "A lookup table records where each key or customer lives. You can move one big customer on its own. But routing depends on this table, so it must be protected."
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Adding a machine can move most data",
+      "connected": true,
+      "text": [
+        "A simple rule is hash % 4: divide the hash by 4 and keep the remainder, 0 to 3. Now add a fifth shard and use hash % 5. If hashes are evenly spread, this 4 to 5 change sends about 80% of keys to a different shard.",
+        "**Consistent hashing** puts shards and keys on a ring, so a new shard takes over only some ranges. Other systems use many small fixed buckets and move only a few of them. Moving data to even things out is **rebalancing**."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "new machine"
+        },
+        {
+          "icon": "swap",
+          "label": "data moves"
+        },
+        {
+          "icon": "chart",
+          "label": "room to grow"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal path: fetching your orders",
+      "steps": [
+        {
+          "title": "You open My Orders",
+          "text": "The app needs user 42’s orders. Its query includes user_id, which is the shard key here.",
+          "icon": "browser"
+        },
+        {
+          "title": "The router hashes the key",
+          "text": "It runs the hash function on 42. The result points to a bucket or a place on the ring.",
+          "icon": "balancer"
+        },
+        {
+          "title": "It checks the shard map",
+          "text": "The map says which shard owns that place. Routers often keep a copy in fast memory.",
+          "icon": "bolt"
+        },
+        {
+          "title": "One shard does the work",
+          "text": "Only that shard gets the query. It uses its own index to find user 42’s orders.",
+          "icon": "database"
+        },
+        {
+          "title": "The answer comes back",
+          "text": "Rows return through the router. Other shards did nothing, so they stay free for other users.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Trouble: money crosses two shards",
+      "steps": [
+        {
+          "title": "Asha pays Ravi",
+          "text": "Her row is on shard 1, his on shard 3. An ordinary one-machine transaction can’t cover both.",
+          "icon": "coin"
+        },
+        {
+          "title": "A coordinator asks: ready?",
+          "text": "In **two-phase commit**, one coordinator first asks both shards to prepare the change.",
+          "icon": "chat"
+        },
+        {
+          "title": "Both say yes and hold locks",
+          "text": "Each records its promise on disk and locks the row. Other changes to that row must wait.",
+          "icon": "lock"
+        },
+        {
+          "title": "The coordinator crashes",
+          "text": "No final decision arrives. A shard can’t safely guess, so its row may stay locked.",
+          "icon": "warning"
+        },
+        {
+          "title": "Recovery finishes the job",
+          "text": "A restarted or replacement coordinator checks the saved records, then tells both to commit or cancel.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "One database",
+      "b": "Sharded",
+      "rows": [
+        {
+          "name": "Choose it when",
+          "a": "Indexes, caching, replicas or a bigger machine still cope",
+          "b": "Writes or data size outgrow one main machine"
+        },
+        {
+          "name": "Queries across all users",
+          "a": "One database can answer them",
+          "b": "Ask many shards, then combine the answers"
+        },
+        {
+          "name": "Transactions",
+          "a": "Local and well understood",
+          "b": "Easy within a shard, harder and slower across shards"
+        },
+        {
+          "name": "Running it",
+          "a": "Fewer parts to watch and back up",
+          "b": "More machines, routing and rebalancing"
+        },
+        {
+          "name": "Growth",
+          "a": "Limited by one machine for writes",
+          "b": "Can add machines, if the key spreads the load"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about sharding",
+      "good_title": "Fact",
+      "good": [
+        "Replicas copy data, shards split it. Many systems use both",
+        "A query without the shard key may have to ask every shard",
+        "One very busy key can overload its shard"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Sharding and replication are the same thing",
+        "Sharding makes every query faster",
+        "Adding more shards always spreads the load evenly"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Does the shard key fit your queries?",
+          "text": "Write down your most common queries. Check which ones filter by the suggested key. Then ask if any single value, like one huge customer, gets far more traffic."
+        },
+        {
+          "title": "Did it suggest hash % N?",
+          "text": "Ask what happens when N changes. Test a few ids by hand with the old and new N. Count how many land elsewhere, and check how that data would be moved."
+        },
+        {
+          "title": "Does it promise things still work?",
+          "text": "Joins, transactions and unique values across shards have limits in many systems. Search your database’s official docs for each one, for the version you use."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Shard",
+          "means": "One slice of the data, holding some of the rows. All the shards together hold everything."
+        },
+        {
+          "word": "Shard key",
+          "means": "The column used to decide which shard a row belongs to, like the rule on a cabinet label."
+        },
+        {
+          "word": "Router",
+          "means": "The part that reads the key and sends each query to the right shard. Here it is not your Wi-Fi box."
+        },
+        {
+          "word": "Rebalancing",
+          "means": "Moving data between machines so that no machine holds or does far too much."
+        },
+        {
+          "word": "Hot shard",
+          "means": "A shard that gets much more work than the others, like one cabinet everyone queues at."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How would you choose a shard key?",
+          "a": "Start from your most frequent queries. Pick a key they include, with many different values, that spreads data and traffic evenly. For a chat app it might be the conversation id. Changing the key later is usually costly."
+        },
+        {
+          "q": "What do you do about a hot shard?",
+          "a": "Find the cause first. For busy reads, caching or replicas can help. For one huge customer, move it to its own shard. For one key with heavy writes, you may split it into sub-keys, but reads must then combine them."
+        },
+        {
+          "q": "How can you reshard without long downtime?",
+          "a": "Often you copy data to the new shard while the old one keeps serving. Then you apply the changes made meanwhile, check that both match, and switch the router. Some databases automate much of this."
+        },
+        {
+          "q": "Can each shard just use auto-increment ids?",
+          "a": "Not safely on its own, because two shards can both create id 101. Common options are random ids such as UUIDs (universally unique identifiers), a shared id service, or ids that include a shard number."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and pick the Console tab.",
+        "Type this and press Enter: [...Array(20).keys()].filter(id => !(id % 4 - id % 5)).length",
+        "This treats ids 0 to 19 as hashes. It counts those keeping the same remainder when 4 shards become 5."
+      ],
+      "result": "It prints 4. Only 4 of these 20 ids stay put, so the other 16, or 80%, would have to move."
+    },
+    {
+      "layout": "check",
+      "q": "Orders are sharded by user_id. Which request likely needs every shard?",
+      "options": [
+        "Show all orders of user 42",
+        "Add a new order for user 7",
+        "Count all orders placed yesterday"
+      ],
+      "answer": 2,
+      "why": "Yesterday’s orders belong to many users, spread across shards. The request has no user_id, so the router can’t narrow it to one."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Sharding splits rows across machines by a ==shard key== to grow writes and storage. The price is harder cross-shard queries, transactions and rebalancing."
+    }
+  ],
+  "guess": {
+    "q": "You split users over 4 machines by country. Most live in one. Result?",
+    "options": [
+      "All 4 machines share the work equally",
+      "One machine gets most of the work",
+      "The split fixes itself in every database"
+    ],
+    "answer": 1,
+    "why": "The rule you split by decides where rows and requests go. If most users share one value, one machine carries most of the load."
+  },
+  "also": "shard sharding partition partitioning horizontal scaling database hashing consistent hotspot mongodb vitess distributed rebalancing",
+  "art": [
+    "database",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Shard (database architecture)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T12:36:23.809Z"
+}
