@@ -1,0 +1,272 @@
+{
+  "topic": "How to make your GitHub profile help you",
+  "series": "career",
+  "posted": "2026-12-22T07:34:51.886Z",
+  "title": "How to make your GitHub profile help you",
+  "hook": {
+    "title": "Someone opens your GitHub. Can they tell what you’re able to build?",
+    "text": "They may only take a quick look. Let’s make that quick look count.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "a visitor"
+      },
+      {
+        "icon": "laptop",
+        "label": "your work"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of a shop window",
+      "connected": false,
+      "text": [
+        "A good shop window shows a few things, neatly, with labels. You know what the shop offers before you step inside.",
+        "**GitHub** is a website where people keep and share **code**, the written instructions that make apps work. Your page there, called your **profile**, is ==your shop window.=="
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "your shop"
+        },
+        {
+          "icon": "browser",
+          "label": "your profile"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Who looks through the window?",
+      "connected": true,
+      "text": [
+        "A **recruiter**, a person who finds people for jobs, may open your profile. So may an interviewer. Not all of them do, and it varies by company.",
+        "Each project sits in its own folder, called a **repository**. A visitor shouldn’t have to ==dig through every folder== to find your good work."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "visitor"
+        },
+        {
+          "icon": "search",
+          "label": "quick look"
+        },
+        {
+          "icon": "folder",
+          "label": "repository"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Fix your signboard and labels",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Bio (a short line about you)",
+          "a": "Aspiring coder. Very passionate!",
+          "b": "Final-year student. I build small web apps in Python."
+        },
+        {
+          "name": "Project name",
+          "a": "project-final-2",
+          "b": "hostel-mess-menu"
+        },
+        {
+          "name": "Project description",
+          "a": "My project",
+          "b": "Shows today’s hostel mess menu on a phone"
+        },
+        {
+          "name": "Why you built it",
+          "a": "For learning.",
+          "b": "So students can check meals before walking to the mess."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Arrange your window, step by step",
+      "steps": [
+        {
+          "title": "Put up your signboard",
+          "text": "Add your name, a clear photo if you’re comfortable, and a bio saying what you build.",
+          "icon": "person"
+        },
+        {
+          "title": "Choose your best items",
+          "text": "Pick two to four projects that work and that you can explain. Quality matters more than count.",
+          "icon": "search"
+        },
+        {
+          "title": "Pin them to the front",
+          "text": "To **pin** is to fix a project near the top of your profile. You can pin up to six.",
+          "icon": "pin"
+        },
+        {
+          "title": "Label each project",
+          "text": "Give each one a clear name, a one-line description and a short guide. We’ll write that guide next.",
+          "icon": "page"
+        },
+        {
+          "title": "Add a welcome note",
+          "text": "Make a public repository named exactly like your username, with a README file. It shows on your profile.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A README is the card beside each item",
+      "connected": true,
+      "text": [
+        "A **README** is the guide people see on a project’s front page. Say what it does, who it’s for, what you used, how to run it, and add a screenshot.",
+        "Words you can copy: “I built this because ___. It lets you ___. The hardest part was ___, and I solved it by ___.”"
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "project"
+        },
+        {
+          "icon": "page",
+          "label": "README"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the window before you share it",
+      "items": [
+        {
+          "title": "No secrets on display",
+          "text": "Never upload passwords or secret keys (private codes that unlock a service). If one slips out, change it. Deleting the file may leave it in the project’s history."
+        },
+        {
+          "title": "Be honest about help",
+          "text": "Followed a tutorial or worked in a team? Say so, and say which part you did or changed. Only show code you can talk about."
+        },
+        {
+          "title": "Try it like a stranger",
+          "text": "Follow your own README from the start. Open any live demo. Fix broken steps, or write clearly what doesn’t work yet."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What really makes a good profile?",
+      "good_title": "Fact",
+      "good": [
+        "A few finished, explained projects show your skill",
+        "Small projects can impress if they solve a clear problem",
+        "A profile supports your resume and interview"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You need a green activity square every single day",
+        "More repositories always look better",
+        "A good profile guarantees you a job"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "GitHub",
+          "means": "A website where people keep their code, track changes to it and share it."
+        },
+        {
+          "word": "Repository",
+          "means": "A folder for one project, with its files and the history of changes. People often say “repo”."
+        },
+        {
+          "word": "README",
+          "means": "The guide on a project’s front page. It tells visitors what the project is and how to use it."
+        },
+        {
+          "word": "Pin",
+          "means": "To fix a chosen project near the top of your profile, so people see it first."
+        },
+        {
+          "word": "Recruiter",
+          "means": "A person whose work is to find people for jobs."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "I only have college assignments. Can I use them?",
+          "a": "Yes, if your college allows sharing them. Pick one you understand well, improve something in it, and say it began as an assignment."
+        },
+        {
+          "q": "Do the green squares matter?",
+          "a": "They show days with certain activity on GitHub. Some people may notice them, but they don’t show how good your work is. Don’t make empty changes to fill them."
+        },
+        {
+          "q": "What if my code isn’t very good?",
+          "a": "Beginners aren’t expected to be perfect. Tidy what you can, explain your choices, and write what you’d improve next. That shows you’re learning."
+        },
+        {
+          "q": "How do I talk about a project in an interview?",
+          "a": "Try: “I built this to solve ___. My part was ___. I got stuck on ___, and here’s how I fixed it.” Practise it aloud with your own true details."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your GitHub profile. If you have no account, you can make a free one.",
+        "Copy the page address and open it in a private window, where you aren’t logged in.",
+        "Ask yourself: can a stranger tell what I build from the top of this page?"
+      ],
+      "result": "You see your public page much as a visitor would, and can spot what is missing or unclear."
+    },
+    {
+      "layout": "check",
+      "q": "Meena’s quiz app is on GitHub with only code files. What should she do first?",
+      "options": [
+        "Write a README saying what it does and how to run it",
+        "Upload all her old practice files too",
+        "Make a tiny change daily for green squares"
+      ],
+      "answer": 0,
+      "why": "A visitor first needs to understand the project. More files or more activity don’t explain it."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Treat your profile like a ==shop window.== Show a few projects you can explain, label them clearly, and never leave passwords or secret keys on display."
+    }
+  ],
+  "guess": {
+    "q": "A busy visitor opens your profile. What helps them most?",
+    "options": [
+      "A few projects, clearly explained",
+      "Lots of projects with no explanation",
+      "A page full of daily activity"
+    ],
+    "answer": 0,
+    "why": "A visitor can’t judge what they can’t understand. A few clear projects show what you can actually do."
+  },
+  "also": "github git profile readme repo repository portfolio projects resume recruiter fresher placement internship coding job bio",
+  "art": [
+    "laptop",
+    "folder"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "GitHub"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T07:34:51.886Z"
+}
