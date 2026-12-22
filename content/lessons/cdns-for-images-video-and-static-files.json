@@ -1,0 +1,349 @@
+{
+  "topic": "CDNs for images, video and static files",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T23:35:39.091Z",
+  "title": "How a CDN serves files from nearby",
+  "hook": {
+    "title": "Your server is on one continent. Your users are on another.",
+    "text": "Let’s see how their photos and videos can still arrive quickly.",
+    "icons": [
+      {
+        "icon": "server",
+        "label": "one server"
+      },
+      {
+        "icon": "globe",
+        "label": "users everywhere"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One dairy can’t hand everyone their milk",
+      "connected": true,
+      "text": [
+        "Picture one dairy serving a whole country. Every family travels there for milk. The trip is long, and the queue keeps growing. Your single server is that dairy.",
+        "Data in fibre covers roughly 200 km per millisecond. At 10,000 km, one **round trip**, there and back, takes at least 100 milliseconds. Pages often need several. ==More servers in the same place can’t shorten them.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "faraway users"
+        },
+        {
+          "icon": "clock",
+          "label": "long trips"
+        },
+        {
+          "icon": "server",
+          "label": "one busy server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A CDN is a milk booth in every area",
+      "connected": true,
+      "text": [
+        "A **CDN**, or content delivery network, is a company’s servers spread across many cities. Each site is a **point of presence**. Its machines are **edge servers**. Your own server is now called the **origin**.",
+        "Edges keep copies of **static files**: images, scripts and videos that are ==the same for everyone.=="
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "origin (dairy)"
+        },
+        {
+          "icon": "bolt",
+          "label": "edge (booth)"
+        },
+        {
+          "icon": "users",
+          "label": "nearby users"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How you find the nearest booth",
+      "connected": true,
+      "text": [
+        "**DNS**, the internet’s phone book, turns a name into an **IP address**, a machine’s number. A CDN’s DNS can answer with an address suited to where the request seems to come from.",
+        "Many also use **anycast**: many sites share one IP address, and the network usually picks a close route."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "your browser"
+        },
+        {
+          "icon": "search",
+          "label": "DNS lookup"
+        },
+        {
+          "icon": "pin",
+          "label": "a nearby edge"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path: one image request",
+      "steps": [
+        {
+          "title": "The browser asks",
+          "text": "It requests /cat.jpg. The request goes to a nearby edge, not straight to your origin.",
+          "icon": "browser"
+        },
+        {
+          "title": "The edge checks its shelf",
+          "text": "It looks up a **cache key**, the file’s label, usually built from the host, path and often the query string.",
+          "icon": "search"
+        },
+        {
+          "title": "Hit: answer at once",
+          "text": "A fresh copy is there. The edge sends it back, and your origin does no work.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Miss: ask the origin",
+          "text": "No fresh copy? The edge fetches the file from your origin, like a booth ordering from the dairy.",
+          "icon": "server"
+        },
+        {
+          "title": "Keep a copy and reply",
+          "text": "If the rules allow, the edge stores it. The next nearby user can then get a hit.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your headers write the expiry date",
+      "connected": true,
+      "text": [
+        "A response carries **headers**, extra lines of instructions. `Cache-Control: max-age=60` means fresh for 60 seconds. `s-maxage` sets a different time for shared caches like a CDN.",
+        "When a copy expires, the edge can ask, “Has it changed?” using an **ETag**, a version tag. If not, the origin can reply **304 Not Modified** ==without resending the file.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "headers"
+        },
+        {
+          "icon": "clock",
+          "label": "expiry"
+        },
+        {
+          "icon": "swap",
+          "label": "changed? 304"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When it goes wrong: the old file stays",
+      "steps": [
+        {
+          "title": "You ship a new style",
+          "text": "You replace style.css on the origin but keep the same name.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The edge doesn’t know",
+          "text": "Its copy hasn’t expired, so it has no reason to ask your origin.",
+          "icon": "clock"
+        },
+        {
+          "title": "Users get a broken page",
+          "text": "New page, old style. Different users may see different versions.",
+          "icon": "warning"
+        },
+        {
+          "title": "Quick fix: purge",
+          "text": "A **purge** tells the CDN to drop its copy. It can’t clear copies already saved in users’ browsers.",
+          "icon": "gear"
+        },
+        {
+          "title": "Lasting fix: a new name",
+          "text": "Build files like style.3f9a2c.css and point the page to them. New content gets a new name.",
+          "icon": "key"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Video is many small files",
+      "connected": true,
+      "text": [
+        "Streaming video is usually cut into **segments** a few seconds long. A **playlist** file lists them. The player fetches them one by one. **HLS** and **DASH** are two common standards for this.",
+        "Each quality level has its own segments. On a slow network, the player switches to smaller ones."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "playlist"
+        },
+        {
+          "icon": "queue",
+          "label": "segments"
+        },
+        {
+          "icon": "phone",
+          "label": "player"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Use it when",
+          "text": "Many people fetch the same files, or users are far from your origin. Images, video, scripts, styles and downloads fit well."
+        },
+        {
+          "title": "Wait or be careful when",
+          "text": "A small app with users near the server may gain little. Private or per-user replies should not be shared from a cache unless designed very carefully."
+        },
+        {
+          "title": "What you give up",
+          "text": "Updates can lag, debugging gets another layer, and you depend on another company. Cost depends on the provider and your traffic."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that cause real bugs",
+      "good_title": "Fact",
+      "good": [
+        "Headers and CDN rules decide what gets cached",
+        "A CDN purge leaves browser caches untouched",
+        "no-cache allows storing, but check before reuse"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A CDN caches everything by itself",
+        "One purge updates every user at once",
+        "no-cache means never store it"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Could private data be shared?",
+          "text": "Check any suggested public or s-maxage setting. In your browser’s network tools, logged-in replies should usually say private or no-store."
+        },
+        {
+          "title": "Is it really a cache hit?",
+          "text": "Don’t trust “it’s cached now”. Request the file twice with curl -I and read headers such as Age or X-Cache, if your CDN sends them."
+        },
+        {
+          "title": "Are the defaults real?",
+          "text": "Default expiry, query string handling and header names differ between CDNs. Confirm each claim in your own provider’s documentation."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Origin",
+          "means": "Your own server, which holds the real files. It is the dairy that supplies the booths."
+        },
+        {
+          "word": "Edge server",
+          "means": "A CDN machine close to users that keeps copies and hands them out, like a milk booth."
+        },
+        {
+          "word": "Point of presence",
+          "means": "One location where a CDN has its machines. Often shortened to PoP."
+        },
+        {
+          "word": "Purge",
+          "means": "Telling the CDN to throw away its saved copy before it expires."
+        },
+        {
+          "word": "Anycast",
+          "means": "Many places share one IP address, and the internet’s routing picks which one you reach."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is this different from the cache we added to the server?",
+          "a": "That cache usually sits beside your app and saves database or computing work. A CDN sits near users, so a hit never reaches your app at all. Many systems use both."
+        },
+        {
+          "q": "What if thousands of users miss at the same moment?",
+          "a": "They could all hit your origin. Many CDNs can combine identical requests into one fetch, or add an origin shield: a middle cache that edges ask first. Check how yours is set up."
+        },
+        {
+          "q": "Does the site keep working if the origin goes down?",
+          "a": "Partly. Fresh cached files can still be served. Some CDNs can also serve expired copies during errors, for example with stale-if-error. Uncached files, logins and writes will usually fail."
+        },
+        {
+          "q": "Can a CDN help with images beyond copying them?",
+          "a": "Many can resize images or convert them to smaller formats such as WebP or AVIF. Each version is cached separately. A phone then avoids downloading a huge desktop image."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open a large news or shopping site. Press F12 and open the Network tab.",
+        "Reload, choose the image filter, and click one image.",
+        "Under Response Headers, look for cache-control, age, x-cache or cf-cache-status.",
+        "Reload and check the same image again."
+      ],
+      "result": "You can read the caching rules a site sends. Many CDNs also show HIT or MISS, or an age in seconds. Header names differ, and some images show none."
+    },
+    {
+      "layout": "check",
+      "q": "logo.png has max-age of one year. You replace it, keep the name, and purge the CDN. What may a returning user see?",
+      "options": [
+        "The new logo, for certain",
+        "An error until the year ends",
+        "The old logo from their browser"
+      ],
+      "answer": 2,
+      "why": "The purge clears the CDN’s copy only. The browser still holds a fresh one and may not ask again. A new file name avoids this."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A CDN ==caches content close to users==, cutting delay and origin load. I set expiry with Cache-Control and use versioned file names for safe updates."
+    }
+  ],
+  "guess": {
+    "q": "Your server is in the US. Users in India find images slow. What helps most?",
+    "options": [
+      "A bigger server in the US",
+      "A second load balancer in the US",
+      "Copies of the images stored in or near India"
+    ],
+    "answer": 2,
+    "why": "The delay here is mostly distance. More power in the US doesn’t shorten the trip, but a nearby copy does."
+  },
+  "also": "cdn content delivery network cloudflare akamai cloudfront fastly edge cache images video streaming static latency hls",
+  "art": [
+    "globe",
+    "bolt"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Static web page"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T23:35:39.091Z"
+}

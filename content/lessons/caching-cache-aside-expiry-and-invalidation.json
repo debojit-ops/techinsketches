@@ -1,0 +1,335 @@
+{
+  "topic": "Caching: cache-aside, expiry and invalidation",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T23:34:34.270Z",
+  "title": "Caching: cache-aside, expiry, invalidation",
+  "hook": {
+    "title": "The fastest database query is the one your app never has to send.",
+    "text": "See how apps reuse answers, and how they avoid handing you old ones.",
+    "icons": [
+      {
+        "icon": "bolt",
+        "label": "cache"
+      },
+      {
+        "icon": "database",
+        "label": "database"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The same question, again and again",
+      "connected": true,
+      "text": [
+        "Picture a shopkeeper with a price register in the back room. A customer asks the price of rice. He walks back, looks it up, and returns. The next customer asks the same thing.",
+        "Your app does this with its **database**, where data is stored permanently. You added more app servers, but they may all ask that one database. ==Repeated reads can overload it,== and every user waits."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many users"
+        },
+        {
+          "icon": "server",
+          "label": "app servers"
+        },
+        {
+          "icon": "database",
+          "label": "one database"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A cache is a note on the counter",
+      "connected": true,
+      "text": [
+        "So the shopkeeper writes the price on a sticky note at the counter. A **cache** is that note: a copy kept where it is quick to read, usually in memory (RAM). **Redis** and **Memcached** are common cache servers.",
+        "Each note has a **key** (its name, like price:rice) and a **value** (the answer). Finding it is a **hit**. Not finding it is a **miss**. Stateless app servers can ==share one cache,== so a note saved by one helps all."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "any app server"
+        },
+        {
+          "icon": "bolt",
+          "label": "shared cache"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Cache-aside: the normal path",
+      "steps": [
+        {
+          "title": "A request arrives",
+          "text": "A user opens the rice page. The app needs the value for the key price:rice.",
+          "icon": "browser"
+        },
+        {
+          "title": "Ask the cache first",
+          "text": "On a hit, the app returns the value right away. The database is not touched. On a miss, it carries on.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Read the database",
+          "text": "The app itself queries the database. In cache-aside, the cache never fetches anything on its own.",
+          "icon": "database"
+        },
+        {
+          "title": "Save a copy",
+          "text": "The app writes the value into the cache with a time limit, such as SET price:rice 60 EX 600 in Redis.",
+          "icon": "clock"
+        },
+        {
+          "title": "Send the answer",
+          "text": "The user gets the price. Until the copy expires or is removed, later requests can be hits.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Expiry: every note gets a tear-off time",
+      "connected": true,
+      "text": [
+        "The shopkeeper writes “tear off in 10 minutes” on the note. This is **TTL**, time to live. In the Redis command, price:rice holds 60, and EX 600 means remove it after 600 seconds.",
+        "A short TTL means fresher data but more misses. A long TTL spares the database, but old data can stay longer. ==Choose it by asking how old an answer may safely be.== In Redis, a key has no expiry unless you set one."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "TTL runs out"
+        },
+        {
+          "icon": "page",
+          "label": "note removed"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Invalidation: tear the note off early",
+      "connected": true,
+      "text": [
+        "The price changes now. Waiting for the TTL would show the old, or **stale**, price. Removing a cached copy because the real data changed is called **invalidation**.",
+        "The usual recipe: ==update the database first, then delete the key.== The next read misses and fetches the new value. Deleting is often safer than rewriting the note, since two writers can finish in the wrong order and leave the older value."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "1. update"
+        },
+        {
+          "icon": "bolt",
+          "label": "2. delete key"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When it goes wrong: a stale note returns",
+      "steps": [
+        {
+          "title": "Reader A misses",
+          "text": "The note is not there. A reads the database and gets the old price, 60. Then A is delayed.",
+          "icon": "search"
+        },
+        {
+          "title": "Writer B updates",
+          "text": "B changes the price in the database to 70.",
+          "icon": "database"
+        },
+        {
+          "title": "B deletes the key",
+          "text": "There is no note to remove yet, so the delete changes nothing.",
+          "icon": "bolt"
+        },
+        {
+          "title": "A saves the old price",
+          "text": "A wakes up and writes 60 into the cache. The database says 70. This is a race condition: timing decides the result.",
+          "icon": "warning"
+        },
+        {
+          "title": "The TTL rescues you",
+          "text": "The wrong note disappears when it expires. Stricter systems also compare version numbers before saving.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "When a popular note vanishes",
+      "connected": true,
+      "text": [
+        "Imagine the rice note is torn off at rush hour. Every helper sees no note and runs to the back room together. This is a **cache stampede**: many misses for one key hit the database at once.",
+        "One fix lets ==only one request refill the key,== using a short lock, while others wait or take a slightly old copy. Another adds **jitter**, a small random extra to each TTL, so many keys don't expire at the same moment."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "all miss"
+        },
+        {
+          "icon": "queue",
+          "label": "wait in line"
+        },
+        {
+          "icon": "database",
+          "label": "one refill"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Good fit",
+          "text": "Data read far more often than it changes, and slow or costly to produce. Think product details or a popular profile. A little staleness should be acceptable."
+        },
+        {
+          "title": "Poor fit",
+          "text": "Data that must be exact at that instant, like the balance used to approve a payment. Also data rarely asked for twice, because most reads will miss."
+        },
+        {
+          "title": "What you give up",
+          "text": "One more system to run and watch, extra code on every change, and the chance of stale answers. Try simpler fixes too, such as a database index, which helps it find rows faster."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A cache holds copies; the database stays the source of truth",
+        "A TTL limits how long a copy stays in the cache",
+        "A full cache may evict (throw out) keys before their TTL"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Cached data is always the same as database data",
+        "Adding a cache makes every request faster",
+        "A cache keeps your data safe forever"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "The order on writes",
+          "text": "Check that the database is updated before the key is deleted. Trace it yourself: if a read lands between those two steps, what gets cached?"
+        },
+        {
+          "title": "TTL on every save",
+          "text": "Search the code for each cache write and confirm it sets an expiry. On a test system you already have, the Redis command TTL shows -1 for a key with none."
+        },
+        {
+          "title": "Cache failure",
+          "text": "Ask what happens if the cache times out. Read the error handling: does it fall back to the database, with a short timeout? Also check the database could survive that extra load."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Cache",
+          "means": "A nearby, quick-to-read copy of an answer, so you don't have to work it out or fetch it again."
+        },
+        {
+          "word": "Cache-aside",
+          "means": "The app checks the cache, and on a miss reads the database and saves a copy. Also called lazy loading."
+        },
+        {
+          "word": "TTL",
+          "means": "Time to live. How long a cached copy may stay before it is removed."
+        },
+        {
+          "word": "Invalidation",
+          "means": "Removing or marking a cached copy because the real data has changed."
+        },
+        {
+          "word": "Eviction",
+          "means": "Throwing out some cached items to make room when the cache is full."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is cache-aside different from write-through?",
+          "a": "In cache-aside, the app fills the cache after a read misses. In write-through, each write goes through the cache layer, which saves to the database before confirming. That keeps the cache warmer but adds work to writes."
+        },
+        {
+          "q": "What if the database update works but the delete fails?",
+          "a": "The old copy stays. Retry the delete, often through a queue, and keep a TTL as a safety net. The database and cache are separate systems, so one step can succeed while the other fails."
+        },
+        {
+          "q": "Which keys get evicted when the cache is full?",
+          "a": "It depends on the setting. A common rule is LRU, least recently used: drop what hasn't been touched for longest. Redis offers several policies, and its built-in default, noeviction, rejects writes that need more memory."
+        },
+        {
+          "q": "How do you know the cache is helping?",
+          "a": "Watch the hit ratio, the share of reads answered by the cache. At 90%, only 1 read in 10 goes on to the database. Also watch response times and database load, before and after."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In Chrome or Edge, open developer tools and pick the Network tab.",
+        "Keep “Disable cache” unticked. Load a news site, then reload it.",
+        "Look at the Size column, then click a file and find Cache-Control.",
+        "In a terminal, run: curl -I https://example.com and read the headers."
+      ],
+      "result": "Some files often show “memory cache” or “disk cache”. In Cache-Control, max-age is a TTL in seconds. This is your browser's cache, not a server's Redis, but the expiry idea is the same."
+    },
+    {
+      "layout": "check",
+      "q": "An app uses cache-aside. The cache restarts and comes back empty. What happens?",
+      "options": [
+        "The data is lost for good",
+        "Misses refill it, but database load jumps for a while",
+        "The database is emptied to match the cache"
+      ],
+      "answer": 1,
+      "why": "The database still holds the real data. Each miss reads it and saves a copy again, so the database must cope with the extra reads meanwhile."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "In cache-aside, ==read the cache first and fill it on a miss.== On a write, update the database, then delete the key, and keep a TTL as a safety net."
+    }
+  ],
+  "guess": {
+    "q": "A price is cached for 10 minutes. It changes in the database. What do users see?",
+    "options": [
+      "Possibly the old price until the copy is removed",
+      "The new price at once",
+      "An error until the 10 minutes end"
+    ],
+    "answer": 0,
+    "why": "A cache is a separate copy. It usually doesn't know the database changed, unless your code removes the copy or its time runs out."
+  },
+  "also": "cache caching redis memcached ttl invalidation stale stampede lru eviction latency database speed backend",
+  "art": [
+    "bolt",
+    "database"
+  ],
+  "path": "Your first tech interview",
+  "sources": [],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T23:34:34.270Z"
+}

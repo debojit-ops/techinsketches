@@ -1,5 +1,19 @@
 [
   {
+    "slug": "cdns-for-images-video-and-static-files",
+    "title": "How a CDN serves files from nearby",
+    "topic": "CDNs for images, video and static files",
+    "series": "how",
+    "posted": "2026-12-22T23:35:39.091Z"
+  },
+  {
+    "slug": "caching-cache-aside-expiry-and-invalidation",
+    "title": "Caching: cache-aside, expiry, invalidation",
+    "topic": "Caching: cache-aside, expiry and invalidation",
+    "series": "how",
+    "posted": "2026-12-22T23:34:34.270Z"
+  },
+  {
     "slug": "stateless-servers-and-where-sessions-go-instead",
     "title": "Stateless servers and where sessions go",
     "topic": "Stateless servers, and where sessions go instead",
