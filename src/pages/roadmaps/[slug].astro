@@ -9,6 +9,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
 // Roadmaps open one at a time. A locked one shows its plan, but its lessons come after the current roadmap is finished.
 const locked = r.state === 'next' || r.state === 'later';
+// The next lesson to read is the only one shown opened up. The page script moves it along as steps are ticked.
+const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j) => x.lesson && id(i, j))).find(Boolean);
 ---
 <Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme} preview={`roadmap-${r.slug}`}
   facts={{ '@type': 'Course', name: `${r.name} roadmap`, description: r.short, provider: { '@type': 'Organization', name: 'Tech in Sketches' }, isAccessibleForFree: true }}>
@@ -58,18 +60,18 @@ const locked = r.state === 'next' || r.state === 'later';
             <p class="rm-stage-n">Stage {i + 1}</p>
             <h3>{s.title}</h3>
             <p class="rm-stage-why">{s.why}</p>
-            <div class="rm-learn"><h4>Learn, one lesson at a time</h4>{!locked && <button type="button" class="link" data-stage-all>I already know this</button>}</div>
-            <ul class="ticks">{s.learn.map((x, j) => (
-              <li class:list={[x.lesson && !locked && 'rm-ready']}>
-                <label><input type="checkbox" data-step={id(i, j)} disabled={locked} /> <span>{x.text}</span></label>
-                {x.lesson && !locked
-                  ? <a class="rm-step" href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>
-                      <span class="rm-step-art" aria-hidden="true"><Ink name={x.lesson.icons[0]} /></span>
-                      <span class="rm-step-copy"><span class="rm-step-about">{x.lesson.about}</span><span class="rm-read">Read the lesson · {x.lesson.minutes} min<span class="sr-only">: {x.lesson.title}</span></span></span>
-                    </a>
-                  : <span class="rm-soon">{locked ? 'Coming soon' : 'Lesson being drawn'}</span>}
+            <div class="rm-learn"><h4 data-stage-count>{s.learn.length} lessons</h4>{!locked && <button type="button" class="link" data-stage-all>I already know this</button>}</div>
+            <ol class="rm-path">{s.learn.map((x, j) => { const open = x.lesson && !locked; return (
+              <li class:list={['rm-step', open ? 'ready' : 'soon', id(i, j) === first && 'now']}>
+                <span class="rm-num" aria-hidden="true">{j + 1}</span>
+                <div class="rm-copy">
+                  <p class="rm-title">{open ? <a href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>{x.text}</a> : x.text}</p>
+                  {open && <><p class="rm-about">{x.lesson.about}</p><span class="rm-go" aria-hidden="true">Read the lesson</span></>}
+                </div>
+                <span class="rm-min">{open ? `${x.lesson.minutes} min` : locked ? 'Coming soon' : 'Being drawn'}</span>
+                <label class="rm-tick"><input type="checkbox" data-step={id(i, j)} disabled={locked} /><span class="sr-only">I have learned: {x.text}</span></label>
               </li>
-            ))}</ul>
+            ); })}</ol>
             <h4>Build</h4>
             <p>{s.build}</p>
             {s.ours.length > 0 && <><h4>Also on this site</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
@@ -96,7 +98,10 @@ const locked = r.state === 'next' || r.state === 'later';
       const n = ticks.filter(t => t.checked).length;
       box.textContent = n ? `${n} of ${total} steps done${n === total ? '. You finished it!' : '.'}` : 'Tick steps as you learn them. Your progress stays on this device.';
       if (bar) bar.style.width = `${(100 * n) / total}%`;
-      for (const st of document.querySelectorAll('.rm-stage')) { const mine = [...st.querySelectorAll<HTMLInputElement>('input[data-step]')]; st.classList.toggle('done', mine.every(t => t.checked)); const b = st.querySelector<HTMLElement>('[data-stage-all]'); if (b) b.textContent = mine.every(t => t.checked) ? 'Untick this stage' : 'I already know this'; }
+      const steps = [...document.querySelectorAll<HTMLElement>('.rm-step')], learned = (s: HTMLElement) => s.querySelector<HTMLInputElement>('input[data-step]')!.checked;
+      const now = steps.find(s => s.classList.contains('ready') && !learned(s));
+      for (const s of steps) { s.classList.toggle('learned', learned(s)); s.classList.toggle('now', s === now); }
+      for (const st of document.querySelectorAll('.rm-stage')) { const mine = [...st.querySelectorAll<HTMLInputElement>('input[data-step]')]; st.classList.toggle('done', mine.every(t => t.checked)); const c = st.querySelector('[data-stage-count]'); if (c) c.textContent = `${mine.filter(t => t.checked).length} of ${mine.length} lessons done`; const b = st.querySelector<HTMLElement>('[data-stage-all]'); if (b) b.textContent = mine.every(t => t.checked) ? 'Untick this stage' : 'I already know this'; }
     };
     for (const t of ticks) { t.checked = done.includes(t.dataset.step!); t.addEventListener('change', () => { save(); show(); }); }
     for (const b of document.querySelectorAll<HTMLElement>('[data-stage-all]')) b.addEventListener('click', () => { const mine = [...b.closest('.rm-stage')!.querySelectorAll<HTMLInputElement>('input[data-step]')], all = mine.every(t => t.checked); for (const t of mine) t.checked = !all; save(); show(); });
