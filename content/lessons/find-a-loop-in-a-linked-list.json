@@ -1,0 +1,260 @@
+{
+  "topic": "Find a loop in a linked list",
+  "series": "interview",
+  "posted": "2026-12-22T15:34:57.544Z",
+  "title": "Find a loop in a linked list",
+  "hook": {
+    "title": "A list can secretly go in circles, and a computer may never stop reading it.",
+    "text": "Two walkers, one slow and one fast, can catch the circle. Let’s see how.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "slow and fast"
+      },
+      {
+        "icon": "search",
+        "label": "is there a loop?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of a treasure hunt",
+      "connected": true,
+      "text": [
+        "You find a note. It says, “Go to the mango tree.” At the tree, another note sends you to the gate. Each note tells you ==only the next place.==",
+        "You can’t jump to the fifth note. You must follow them one by one, until a note says “Stop”."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "note 1"
+        },
+        {
+          "icon": "page",
+          "label": "note 2"
+        },
+        {
+          "icon": "page",
+          "label": "Stop"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Computers keep lists like this too",
+      "connected": true,
+      "text": [
+        "A **linked list** is a treasure hunt inside a computer. Each item is called a **node**. Think of it as one note.",
+        "A node holds some information, like a song name. It also holds a **pointer**, which says ==where the next node is.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "information"
+        },
+        {
+          "icon": "pin",
+          "label": "pointer to next"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What if a note sends you back?",
+      "connected": true,
+      "text": [
+        "Say there are five notes. By mistake, note 5 says, “Go to note 3.” Now you walk 3, 4, 5, then 3 again, forever.",
+        "This is a **loop**. A program reading such a list may never finish, so it seems stuck. Our job is to ==find out if a loop exists.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "note 3"
+        },
+        {
+          "icon": "page",
+          "label": "note 4"
+        },
+        {
+          "icon": "warning",
+          "label": "5 goes back to 3"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "First idea: write everything down",
+      "text": [
+        "You could carry a notebook and write down every note you visit. If you reach a note that’s already written there, you’ve found a loop.",
+        "It works. But a long hunt needs a long list in your notebook. In a computer, that uses extra **memory**, its working space. ==Can we do it without the notebook?=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your notebook"
+        },
+        {
+          "icon": "chip",
+          "label": "uses memory"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Send two friends instead",
+      "text": [
+        "Both friends start at note 1. In each turn, the slow friend moves ==one note.== The fast friend moves ==two notes==, reading one to reach the next.",
+        "If the fast friend reaches “Stop”, there is no loop. If both land on the same note again, there is a loop."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "slow: 1 step"
+        },
+        {
+          "icon": "bolt",
+          "label": "fast: 2 steps"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Walk through our five notes",
+      "steps": [
+        {
+          "title": "Start together",
+          "text": "Both friends stand at note 1. Remember, note 5 sends you back to note 3.",
+          "icon": "users"
+        },
+        {
+          "title": "Turn 1",
+          "text": "Slow moves to note 2. Fast moves two notes and reaches note 3.",
+          "icon": "person"
+        },
+        {
+          "title": "Turn 2",
+          "text": "Slow moves to note 3. Fast passes note 4 and reaches note 5.",
+          "icon": "swap"
+        },
+        {
+          "title": "Turn 3",
+          "text": "Slow moves to note 4. Fast goes from 5 to 3, then to 4. They meet, so there’s a loop.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why they can’t miss each other",
+      "text": [
+        "Once both are inside the loop, think of the fast friend as chasing the slow one from behind.",
+        "Each turn, fast moves two and slow moves one. So the gap ==shrinks by exactly one note.== A gap of 3 becomes 2, then 1, then 0. Fast can’t skip past. And no notebook is needed."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "chasing"
+        },
+        {
+          "icon": "clock",
+          "label": "gap: 3, 2, 1, 0"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same walk in Python",
+      "text": "Python is a language for giving computers instructions. Here, nxt is a lookup table: it gives the note after each note. The program moves both friends while the fast one can go on, and prints where they stand.",
+      "code": "nxt = {1: 2, 2: 3, 3: 4, 4: 5, 5: 3}\nslow = fast = 1\nwhile fast and nxt[fast]:\n    slow = nxt[slow]\n    fast = nxt[nxt[fast]]\n    print(slow, fast)\n    if slow == fast:\n        print(\"Loop found\")\n        break",
+      "output": "2 3\n3 5\n4 4\nLoop found"
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Linked list",
+          "means": "A chain of items where each one tells you where to find the next, like notes in a treasure hunt."
+        },
+        {
+          "word": "Node",
+          "means": "One item in the chain. It is one note in the hunt."
+        },
+        {
+          "word": "Pointer",
+          "means": "The part of a node that says where the next node is."
+        },
+        {
+          "word": "Loop",
+          "means": "When the chain leads back to an earlier node, so following it never ends. Also called a cycle."
+        },
+        {
+          "word": "Memory",
+          "means": "The space a computer uses to hold things while it is working."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does this method have a name?",
+          "a": "Yes. It is usually called Floyd’s cycle finding method, or the tortoise and hare method. The tortoise is your slow friend and the hare is your fast one."
+        },
+        {
+          "q": "Can I find where the loop begins?",
+          "a": "Yes. After they meet, send one friend back to note 1. Now move both one note at a time. The note where they meet again is where the loop starts."
+        },
+        {
+          "q": "Is the notebook way wrong?",
+          "a": "No, it’s a fine answer and easy to explain. In an interview, you can say it first. Then offer the two friends way, which needs very little memory."
+        },
+        {
+          "q": "Why not stop after walking for a very long time?",
+          "a": "You wouldn’t know how long is long enough. A list without a loop can also be very long. The two friends give a sure answer."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "The fast friend reaches a note that says “Stop”. What do you know?",
+      "options": [
+        "The list has no loop",
+        "The loop starts at that note",
+        "You must wait for the slow friend to be sure"
+      ],
+      "answer": 0,
+      "why": "A loop never lets you reach an end. If anyone reaches “Stop”, the chain does not go round in circles."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Move one friend ==one step== and the other ==two steps.== If they meet again, there is a loop. If the fast one reaches the end, there isn’t."
+    }
+  ],
+  "guess": {
+    "q": "Two friends run on a round track. One is faster. What happens?",
+    "options": [
+      "They always stay the same distance apart",
+      "The faster one catches up from behind",
+      "They never come together again"
+    ],
+    "answer": 1,
+    "why": "On a round track, the faster runner comes around and catches the slower one. This idea solves our puzzle."
+  },
+  "also": "cycle linkedlist floyd tortoise hare slow fast pointer node dsa interview coding python circular",
+  "art": [
+    "search",
+    "users"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Cycle detection"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T15:34:57.544Z"
+}
