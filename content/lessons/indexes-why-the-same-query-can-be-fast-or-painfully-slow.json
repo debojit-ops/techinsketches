@@ -1,0 +1,356 @@
+{
+  "topic": "Indexes: why the same query can be fast or painfully slow",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T06:34:36.762Z",
+  "title": "Indexes: why one query is fast or slow",
+  "hook": {
+    "title": "The same query takes a blink on your laptop, then crawls in production.",
+    "text": "The code didn’t change. The table grew. An index decides how much that matters.",
+    "icons": [
+      {
+        "icon": "clock",
+        "label": "why so slow?"
+      },
+      {
+        "icon": "database",
+        "label": "millions of rows"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A textbook with no index",
+      "connected": true,
+      "text": [
+        "Picture a thick textbook. You need one topic, but there’s no index at the back. You turn page after page until you find it.",
+        "A database without help does the same. It reads every row and tests it. This is a **full table scan**. ==More rows means more work.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "find one email"
+        },
+        {
+          "icon": "page",
+          "label": "read page after page"
+        },
+        {
+          "icon": "clock",
+          "label": "slower as it grows"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "An index is the list at the back",
+      "connected": true,
+      "text": [
+        "A book’s index lists topics in sorted order, with page numbers. A database **index** is a separate, ==sorted copy of a column==, and each entry points to its row.",
+        "You create one like this: CREATE INDEX idx_email ON users(email); The table stays as it is. The database now keeps this extra list too."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "sorted emails"
+        },
+        {
+          "icon": "pin",
+          "label": "where the row is"
+        },
+        {
+          "icon": "database",
+          "label": "the table"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Inside: a tree of signposts",
+      "connected": true,
+      "text": [
+        "The database stores rows and indexes in fixed-size blocks called **pages**. Reading pages, especially from disk, is a big part of a query’s cost.",
+        "Most indexes are a **B-tree**: a top page points to lower pages by value range. Even millions of rows often need ==only 3 or 4 levels.=="
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "root: where to start"
+        },
+        {
+          "icon": "folder",
+          "label": "branch: narrower range"
+        },
+        {
+          "icon": "page",
+          "label": "leaf: value + pointer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path: an indexed search",
+      "steps": [
+        {
+          "title": "You send the query",
+          "text": "SELECT * FROM users WHERE email = 'asha@example.com';",
+          "icon": "laptop"
+        },
+        {
+          "title": "The planner picks a route",
+          "text": "The query planner is the part that compares ways to run your query. It picks the one it estimates is cheapest.",
+          "icon": "gear"
+        },
+        {
+          "title": "Walk down the tree",
+          "text": "Starting at the root, each page says which page to read next, until you reach a leaf.",
+          "icon": "search"
+        },
+        {
+          "title": "Read the leaf",
+          "text": "The leaf holds the email and a pointer to the row. In MySQL’s InnoDB, that pointer is the primary key.",
+          "icon": "pin"
+        },
+        {
+          "title": "Fetch the row",
+          "text": "The database follows the pointer and returns the row. It read a handful of pages, not the whole table.",
+          "icon": "bolt"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Gone wrong: index there, still slow",
+      "steps": [
+        {
+          "title": "A small change in the query",
+          "text": "Someone writes WHERE LOWER(email) = 'asha@example.com' to ignore capital letters.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The index no longer matches",
+          "text": "The index is sorted by email, not by LOWER(email). The database usually can’t search it for this.",
+          "icon": "warning"
+        },
+        {
+          "title": "Back to reading everything",
+          "text": "It scans the table and lowercases each email. No error appears. It is only slow.",
+          "icon": "clock"
+        },
+        {
+          "title": "Ask for the plan",
+          "text": "Put EXPLAIN before the query. It shows the chosen route, such as a sequential (full) scan or an index scan.",
+          "icon": "search"
+        },
+        {
+          "title": "Fix the mismatch",
+          "text": "Store emails in lowercase, or index the expression LOWER(email), if your database supports that.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Two columns: order matters",
+      "connected": true,
+      "text": [
+        "A **composite index** covers several columns, such as (city, name). It sorts by city first, then by name inside each city. A book index does this with topics and subtopics.",
+        "Searching by city, or city and name, fits. ==Name alone usually doesn’t==, as names are scattered across cities."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "first: city"
+        },
+        {
+          "icon": "page",
+          "label": "then: name"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Sometimes reading everything wins",
+      "connected": true,
+      "text": [
+        "If a topic is on almost every page, flipping back and forth to the index wastes time. You’d read the book straight through.",
+        "Likewise, when a query matches a large share of rows, the planner often skips the index. An index shines when it ==narrows the search sharply.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "most rows match"
+        },
+        {
+          "icon": "database",
+          "label": "scan may be cheaper"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "Index likely helps",
+      "b": "Think twice",
+      "rows": [
+        {
+          "name": "Table size",
+          "a": "Large and growing",
+          "b": "Tiny, a scan is already quick"
+        },
+        {
+          "name": "Rows matched",
+          "a": "A small share",
+          "b": "Most of the table"
+        },
+        {
+          "name": "Column use",
+          "a": "Often in WHERE, JOIN or ORDER BY",
+          "b": "Rarely used to filter, join or sort"
+        },
+        {
+          "name": "Workload",
+          "a": "Read often",
+          "b": "Written very heavily"
+        },
+        {
+          "name": "What you give up",
+          "a": "Disk space and some write speed",
+          "b": "Without one, some reads stay slow"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about indexes",
+      "good_title": "Fact",
+      "good": [
+        "Every index adds work when indexed data is written",
+        "The planner may ignore an index if a scan looks cheaper",
+        "A primary key is normally indexed automatically"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "More indexes always make the database faster",
+        "If an index exists, the query will use it",
+        "You must add a second index on the primary key"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "“This index will be used”",
+          "text": "Don’t take its word. Run EXPLAIN on your query, with realistic data. A tiny test table can give a different plan from a large one."
+        },
+        {
+          "title": "Column order and duplicates",
+          "text": "For each composite index, check your WHERE clause uses its first column. List existing indexes too, so you don’t add one that repeats another."
+        },
+        {
+          "title": "Commands for your database",
+          "text": "Syntax and features differ. Check the official docs for your version. Note that EXPLAIN ANALYZE really runs the query, so be careful with deletes or updates."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Full table scan",
+          "means": "Reading every row of a table to find the ones you want. Like turning every page of a book."
+        },
+        {
+          "word": "Index",
+          "means": "An extra sorted list that tells the database where rows are, like the list at the back of a book."
+        },
+        {
+          "word": "B-tree",
+          "means": "A balanced tree of pages. Each level narrows the search until you reach the value."
+        },
+        {
+          "word": "Query planner",
+          "means": "The part of the database that chooses how to run your query."
+        },
+        {
+          "word": "Composite index",
+          "means": "One index on two or more columns, sorted by the first, then the next."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not index every column?",
+          "a": "Each index takes space and must be kept up to date. Inserts and deletes touch the indexes, and updates often do too. Add indexes for queries you really run, and remove unused ones after checking."
+        },
+        {
+          "q": "What is a covering index?",
+          "a": "An index that holds every column a query needs. The database may then answer from the index alone, without visiting the table. In PostgreSQL, this also depends on how recently the table was cleaned up."
+        },
+        {
+          "q": "Clustered or non-clustered: what’s the difference?",
+          "a": "A clustered index stores the rows themselves in key order, so a table has only one. MySQL’s InnoDB does this with the primary key. A non-clustered, or secondary, index is a separate structure that points to rows."
+        },
+        {
+          "q": "Does LIKE '%abc' use a normal B-tree index?",
+          "a": "Usually not for narrowing the search. The index is sorted from the first character, and you haven’t given it. LIKE 'abc%' can use one, though this depends on the database and its text sorting settings."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open a blank browser tab. Open developer tools, then Console. If pasting is blocked, follow the on-screen note.",
+        "Run: const a = Array.from({length: 1000000}, (_, i) => 'u' + i); const m = new Map(a.map((v, i) => [v, i]));",
+        "Run: console.time('scan'); a.indexOf('u999999'); console.timeEnd('scan');",
+        "Run: console.time('index'); m.get('u999999'); console.timeEnd('index');"
+      ],
+      "result": "The scan usually takes longer than the lookup. The Map is a hash table, not a B-tree, but the idea matches: build an extra structure once, then search less."
+    },
+    {
+      "layout": "check",
+      "q": "You have an index on (country, city). Which filter is it least likely to help?",
+      "options": [
+        "WHERE city = 'Pune'",
+        "WHERE country = 'India'",
+        "WHERE country = 'India' AND city = 'Pune'"
+      ],
+      "answer": 0,
+      "why": "The index is sorted by country first. Without a country, the matching cities are scattered across it."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "An index is a ==sorted shortcut to rows==: it can make reads much faster, costs space and write speed, and I confirm it’s used with EXPLAIN."
+    }
+  ],
+  "guess": {
+    "q": "10 million users, no index on email. You search one email. What happens?",
+    "options": [
+      "The database jumps straight to that row",
+      "It may have to check all 10 million rows",
+      "It checks about 20 rows"
+    ],
+    "answer": 1,
+    "why": "With nothing to guide it, the database can’t know where that email sits, or that there is only one. So it reads through the table."
+  },
+  "also": "index indexing database sql query slow btree explain mysql postgresql postgres performance scan composite optimization",
+  "art": [
+    "search",
+    "database"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Triage"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T06:34:36.762Z"
+}

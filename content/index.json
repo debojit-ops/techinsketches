@@ -1,5 +1,12 @@
 [
   {
+    "slug": "indexes-why-the-same-query-can-be-fast-or-painfully-slow",
+    "title": "Indexes: why one query is fast or slow",
+    "topic": "Indexes: why the same query can be fast or painfully slow",
+    "series": "how",
+    "posted": "2026-12-22T06:34:36.762Z"
+  },
+  {
     "slug": "sql-vs-nosql-and-when-each-fits",
     "title": "SQL vs NoSQL: which one fits?",
     "topic": "SQL vs NoSQL, and when each fits",
