@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-22T01:34:04.894Z",
+      "text": "New lesson: TCP vs UDP, and what HTTPS adds",
+      "ok": true
+    },
+    {
       "at": "2026-12-22T00:34:36.292Z",
       "text": "New lesson: Python puzzle: removing items in a loop",
       "ok": true

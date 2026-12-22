@@ -1,0 +1,338 @@
+{
+  "topic": "TCP vs UDP, and what HTTPS adds",
+  "series": "vs",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T01:34:04.894Z",
+  "title": "TCP vs UDP, and what HTTPS adds",
+  "hook": {
+    "title": "The internet can lose parts of your message. So how does a page arrive whole?",
+    "text": "Meet the two ways of sending, and the lock that HTTPS puts on top.",
+    "icons": [
+      {
+        "icon": "envelope",
+        "label": "your message"
+      },
+      {
+        "icon": "globe",
+        "label": "a risky journey"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The post that can lose your pages",
+      "connected": true,
+      "text": [
+        "Imagine posting a long report, one page per envelope. Some envelopes may vanish, arrive twice, or arrive in the wrong order.",
+        "The internet is like that. It moves data in small chunks called **packets**, and ==promises neither delivery nor order.== Without a fix, a page or file could arrive broken."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your data"
+        },
+        {
+          "icon": "envelope",
+          "label": "many packets"
+        },
+        {
+          "icon": "warning",
+          "label": "lost or shuffled"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "TCP: post with numbers and receipts",
+      "connected": true,
+      "text": [
+        "**TCP**, or Transmission Control Protocol, is a set of rules for reliable sending. It runs on your device and the server, not in the postal vans between them.",
+        "It numbers the bytes, expects receipts, resends what is missing, and hands your program ==everything in order.== It also slows down when the receiver or network can’t keep up."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "numbers the data"
+        },
+        {
+          "icon": "swap",
+          "label": "data and receipts"
+        },
+        {
+          "icon": "server",
+          "label": "puts it in order"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a piece goes missing",
+      "steps": [
+        {
+          "title": "Data is cut into segments",
+          "text": "TCP splits your data into chunks called segments. Each carries a sequence number saying where its bytes belong.",
+          "icon": "page"
+        },
+        {
+          "title": "One segment is lost",
+          "text": "Say segments 1, 3, 4 and 5 arrive, but 2 is dropped by a busy network device on the way.",
+          "icon": "ghost"
+        },
+        {
+          "title": "The receiver reports the gap",
+          "text": "It sends an ACK, short for acknowledgement: a receipt. For each later segment it repeats, “I still need 2.”",
+          "icon": "chat"
+        },
+        {
+          "title": "The sender sends it again",
+          "text": "Three repeat receipts usually trigger a resend. If no receipt comes at all, a timer runs out and the sender retries.",
+          "icon": "clock"
+        },
+        {
+          "title": "Order is restored",
+          "text": "Segments 3 to 5 waited in a buffer, a holding area. Once 2 arrives, your program gets all of them in order.",
+          "icon": "queue"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "UDP: drop the postcard and go",
+      "connected": true,
+      "text": [
+        "**UDP**, or User Datagram Protocol, is like dropping postcards in a postbox. There is no setup, no receipt, no resend and no promise of order.",
+        "That sounds careless, but in a live call, ==late sound is useless.== Better to skip a tiny gap than pause everything to fetch it."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "send and move on"
+        },
+        {
+          "icon": "headphones",
+          "label": "live voice"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "TCP",
+      "b": "UDP",
+      "rows": [
+        {
+          "name": "Before sending",
+          "a": "Sets up a connection first",
+          "b": "Sends straight away"
+        },
+        {
+          "name": "A lost piece",
+          "a": "Resent; later data waits",
+          "b": "Gone, unless your app handles it"
+        },
+        {
+          "name": "Good for",
+          "a": "Web APIs, files, email, database queries",
+          "b": "Live calls, fast games, most DNS lookups"
+        },
+        {
+          "name": "What you give up",
+          "a": "Setup time, and waiting after a loss",
+          "b": "Delivery, order and built-in speed control"
+        },
+        {
+          "name": "Smallest header (label on the data)",
+          "a": "20 bytes",
+          "b": "8 bytes"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "HTTPS: seal it and check who gets it",
+      "connected": true,
+      "text": [
+        "TCP delivers, but does not hide anything. Plain HTTP is a postcard inside that reliable post: devices on the way can read it or change it.",
+        "**HTTPS** is HTTP protected by **TLS**, Transport Layer Security. TLS adds three things: ==secrecy, tamper detection and proof of the server’s name.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "HTTP message"
+        },
+        {
+          "icon": "lock",
+          "label": "TLS seals it"
+        },
+        {
+          "icon": "shield",
+          "label": "server is checked"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One HTTPS request over TCP",
+      "steps": [
+        {
+          "title": "TCP handshake",
+          "text": "Your browser sends SYN (“let’s talk”), the server replies SYN-ACK, and your browser answers ACK. Usually on port 443, the HTTPS door.",
+          "icon": "swap"
+        },
+        {
+          "title": "TLS hello",
+          "text": "The browser sends ClientHello: the TLS versions and locking methods it supports, its key share, and usually the site’s name.",
+          "icon": "chat"
+        },
+        {
+          "title": "Server proves who it is",
+          "text": "It sends a certificate, an ID card signed by a trusted authority, and proves it holds the matching secret key.",
+          "icon": "card"
+        },
+        {
+          "title": "Both make the same keys",
+          "text": "Each side combines its own secret with the other’s key share. The shared keys are never sent across the network.",
+          "icon": "key"
+        },
+        {
+          "title": "Locked request and response",
+          "text": "Now your GET and the reply travel encrypted, meaning scrambled. The connection can be reused for later requests.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths worth dropping",
+      "good_title": "Fact",
+      "good": [
+        "UDP skips some waiting, but adds no network speed",
+        "A scam site can use HTTPS too",
+        "HTTP/3 is HTTPS over QUIC, which runs on UDP"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "UDP is always much faster than TCP",
+        "The padlock or HTTPS means a site is honest",
+        "HTTPS always runs on TCP"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "One send equals one receive?",
+          "text": "Wrong for TCP: it is a stream of bytes. Check that socket code marks where each message ends, with a length or separator, and keeps reading until then."
+        },
+        {
+          "title": "Certificate checks turned off?",
+          "text": "Search the code for verify=False, rejectUnauthorized: false, or curl -k. They skip the identity check. Don’t ship them; fix the certificate instead."
+        },
+        {
+          "title": "“HTTPS means TCP”?",
+          "text": "Test the claim. Open developer tools, then Network, and show the Protocol column. h3 means HTTP/3 over UDP. h2 usually means HTTP/2 over TCP."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Packet",
+          "means": "A small chunk of data with an address on it, like one envelope out of many."
+        },
+        {
+          "word": "TCP",
+          "means": "Rules that make sure data arrives complete and in order, by numbering it and resending what’s lost."
+        },
+        {
+          "word": "UDP",
+          "means": "Rules for sending a message without setup or receipts. It may get lost."
+        },
+        {
+          "word": "TLS",
+          "means": "The protection that scrambles data, spots tampering and checks the server’s identity."
+        },
+        {
+          "word": "Certificate",
+          "means": "A website’s ID card, signed by an authority your browser already trusts."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does HTTP/3 use UDP instead of TCP?",
+          "a": "In TCP, one lost segment holds back everything behind it, even unrelated requests sharing the connection. QUIC, built on UDP, keeps separate streams. It adds its own resending and speed control, with TLS 1.3 built in."
+        },
+        {
+          "q": "TCP got an ACK. Did the server process my request?",
+          "a": "Not necessarily. An ACK only says the server’s TCP received the bytes. The app may still crash or fail. Wait for the HTTP response, set a timeout, and be careful when retrying actions like payments."
+        },
+        {
+          "q": "How many round trips before an HTTPS reply?",
+          "a": "A round trip is there and back. On a new connection with TCP and TLS 1.3, usually three: one for TCP, one for TLS, one for the request and reply. TLS 1.2 usually adds one. Reusing a connection skips setup."
+        },
+        {
+          "q": "Does HTTPS hide which website I visit?",
+          "a": "Not fully. It hides the page path, headers and content. The network can still see the server’s IP address, and often the site name from DNS or the TLS hello, unless those are protected too."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open Chrome or Edge, press F12 and choose Network.",
+        "Visit example.com. Right-click the table’s headings and tick Protocol.",
+        "Click the first request and open its Timing tab.",
+        "Click the icon left of the address to view connection security."
+      ],
+      "result": "You’ll see the protocol, such as h2 or h3. For a new connection, Timing shows setup phases; a reused one skips them. The security details show the certificate."
+    },
+    {
+      "layout": "check",
+      "q": "You use an HTTPS app on café Wi‑Fi. What can the Wi‑Fi owner usually learn?",
+      "options": [
+        "Your password and messages",
+        "Nothing at all about your connection",
+        "Which server you contact, not what you send"
+      ],
+      "answer": 2,
+      "why": "TLS scrambles the content, but packets still need an address to be delivered, and the site name is often visible too."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "TCP gives ==reliable, ordered bytes==; UDP sends without those promises. HTTPS adds TLS for secrecy, integrity and server identity, over TCP or, in HTTP/3, over QUIC on UDP."
+    }
+  ],
+  "guess": {
+    "q": "One piece of a web page is lost on the way. Over TCP, what happens?",
+    "options": [
+      "The sender sends that piece again",
+      "The page shows with a hole in it",
+      "The browser reloads the whole page"
+    ],
+    "answer": 0,
+    "why": "TCP tracks what has arrived. The sender resends what is missing, and your browser gets the data complete and in order."
+  },
+  "also": "tcp udp https http tls ssl handshake certificate padlock quic http3 protocol port 443 packet loss networking system design",
+  "art": [
+    "swap",
+    "lock"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Transmission Control Protocol",
+    "HTTPS"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T01:34:04.894Z"
+}

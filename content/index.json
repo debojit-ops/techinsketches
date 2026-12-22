@@ -1,5 +1,12 @@
 [
   {
+    "slug": "tcp-vs-udp-and-what-https-adds",
+    "title": "TCP vs UDP, and what HTTPS adds",
+    "topic": "TCP vs UDP, and what HTTPS adds",
+    "series": "vs",
+    "posted": "2026-12-22T01:34:04.894Z"
+  },
+  {
     "slug": "python-puzzle-changing-a-list-while-looping-over-it",
     "title": "Python puzzle: removing items in a loop",
     "topic": "Python puzzle: changing a list while looping over it",
