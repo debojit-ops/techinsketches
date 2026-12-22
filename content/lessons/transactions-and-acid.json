@@ -1,0 +1,354 @@
+{
+  "topic": "Transactions and ACID",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T09:07:00.411Z",
+  "title": "Transactions and ACID: all or nothing",
+  "hook": {
+    "title": "Your app takes ₹500 from one account. Then it crashes. Where did the money go?",
+    "text": "Databases have a neat answer. See how they avoid half-done work, even when the power fails.",
+    "icons": [
+      {
+        "icon": "coin",
+        "label": "₹500 leaves"
+      },
+      {
+        "icon": "warning",
+        "label": "crash!"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One action, but two changes",
+      "connected": true,
+      "text": [
+        "Think of a shopkeeper’s account book. To move ₹500 from Asha to Ravi, he writes two lines: take 500 from Asha, then add 500 to Ravi.",
+        "In a database, that’s two updates. If the program crashes between them, ==₹500 vanishes.== An error message alone can’t put it back."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha: -500"
+        },
+        {
+          "icon": "warning",
+          "label": "crash here"
+        },
+        {
+          "icon": "person",
+          "label": "Ravi: nothing"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A transaction ties the changes together",
+      "connected": true,
+      "text": [
+        "A **transaction** is a group of steps the database treats as one. You write BEGIN, then your queries. **COMMIT** means “keep it all”. **ROLLBACK** means “cancel it all”.",
+        "This all-or-nothing promise is **atomicity**, the A in ==ACID==. The shopkeeper’s entry counts fully or not at all."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "BEGIN"
+        },
+        {
+          "icon": "swap",
+          "label": "two updates"
+        },
+        {
+          "icon": "shield",
+          "label": "COMMIT"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path: a transfer that works",
+      "steps": [
+        {
+          "title": "BEGIN",
+          "text": "Your code tells the database: the next queries belong together.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Update both rows",
+          "text": "The database locks each row you change. A lock makes other writers of that row wait.",
+          "icon": "lock"
+        },
+        {
+          "title": "Note it in the log",
+          "text": "Changes are recorded in a **write-ahead log**, a diary written before the main data files are updated.",
+          "icon": "page"
+        },
+        {
+          "title": "COMMIT",
+          "text": "The log, with a “committed” mark, is saved to disk, the storage that survives power cuts.",
+          "icon": "database"
+        },
+        {
+          "title": "Reply “done”",
+          "text": "Usually only now does your app hear success. Locks are released. Main data files can catch up later.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the power fails halfway",
+      "steps": [
+        {
+          "title": "Asha’s row is changed",
+          "text": "Money has been taken from Asha inside the transaction. COMMIT has not happened.",
+          "icon": "coin"
+        },
+        {
+          "title": "The server loses power",
+          "text": "Everything in memory, the fast storage that forgets without power, is gone.",
+          "icon": "bolt"
+        },
+        {
+          "title": "The database restarts",
+          "text": "It reads the write-ahead log to find what was committed and what was not.",
+          "icon": "search"
+        },
+        {
+          "title": "It repairs itself",
+          "text": "Committed changes are replayed if needed. Unfinished ones are undone or ignored.",
+          "icon": "gear"
+        },
+        {
+          "title": "You try again",
+          "text": "Both balances are as before. Your app can safely start the transfer as a new transaction.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "C and D: rules hold, and saved stays saved",
+      "text": [
+        "**Consistency** means a transaction moves data from one valid state to another. You declare rules, like “balance can’t go below 0”. A change that breaks a rule is rejected.",
+        "**Durability** means once COMMIT succeeds, ==the change survives a crash.== The log on disk makes this possible. A dead disk is another matter, so keep copies and backups."
+      ],
+      "icons": [
+        {
+          "icon": "shield",
+          "label": "rules checked"
+        },
+        {
+          "icon": "database",
+          "label": "saved to disk"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "I: many people writing at once",
+      "connected": true,
+      "text": [
+        "**Isolation** controls how much running transactions can affect each other. Picture two clerks using one account book.",
+        "Both read a balance of ₹100. Both approve spending ₹80, then each writes 20. ₹160 was spent, but the book shows only ₹80 gone. This is a ==**lost update**.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "both read 100"
+        },
+        {
+          "icon": "database",
+          "label": "balance"
+        },
+        {
+          "icon": "warning",
+          "label": "one write lost"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Isolation levels: how strict?",
+      "a": "Read Committed",
+      "b": "Serializable",
+      "rows": [
+        {
+          "name": "Sees others’ uncommitted data",
+          "a": "No",
+          "b": "No"
+        },
+        {
+          "name": "Reading a row twice",
+          "a": "Answers can differ",
+          "b": "Stays as if you ran alone"
+        },
+        {
+          "name": "Read, then write in your code",
+          "a": "Can overwrite another change",
+          "b": "Protected; one may have to retry"
+        },
+        {
+          "name": "Under heavy traffic",
+          "a": "Usually less waiting",
+          "b": "More waiting or failed attempts"
+        },
+        {
+          "name": "PostgreSQL default",
+          "a": "Yes",
+          "b": "No"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Use one when changes belong together",
+          "text": "Payments, seat bookings, an order plus its stock count. Ask: if only half of this happens, is the data wrong? If yes, use a transaction."
+        },
+        {
+          "title": "Skip or relax when it can be rough",
+          "text": "A single update is already atomic in most databases. A view counter or activity feed can often accept slightly old data in return for speed or scale."
+        },
+        {
+          "title": "Know what you pay",
+          "text": "Locks make others wait. Long transactions make it worse, so never wait for a user or a slow outside service inside one. Across many machines, it costs even more."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that trip people up",
+      "good_title": "Fact",
+      "good": [
+        "Many NoSQL databases offer some transactions",
+        "Default isolation often allows some overlap problems",
+        "ACID’s C: rules hold. CAP’s C: all servers show the same data"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "NoSQL can never do transactions",
+        "A transaction means others wait until you finish",
+        "ACID and the CAP theorem mean the same thing by C"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Is “read then write” really safe?",
+          "text": "BEGIN alone may not stop a lost update. Look for SELECT ... FOR UPDATE (read and lock), a check inside the UPDATE, or a stricter level. Trace two users running it together."
+        },
+        {
+          "title": "Is the default level right?",
+          "text": "PostgreSQL’s default isolation level is Read Committed. MySQL InnoDB’s default is Repeatable Read. Check the official docs for your database and version."
+        },
+        {
+          "title": "What happens on failure?",
+          "text": "Check that errors lead to ROLLBACK, and that deadlocks (two transactions waiting on each other) are retried. An email sent inside can’t be rolled back."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Transaction",
+          "means": "A group of database steps that count as one. All of them are kept, or none."
+        },
+        {
+          "word": "Commit",
+          "means": "Telling the database to keep the changes for good. Like inking a pencil entry."
+        },
+        {
+          "word": "Rollback",
+          "means": "Cancelling a transaction, so its changes are thrown away."
+        },
+        {
+          "word": "Lock",
+          "means": "A “busy” sign on data. Others who want to change it must wait."
+        },
+        {
+          "word": "Write-ahead log",
+          "means": "The database’s diary of changes, written first, so it can recover after a crash."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How do you prevent two people booking the last seat?",
+          "a": "Make the check and the change one safe step: update the seat only WHERE it is still free, then check one row changed. You can also lock the row with SELECT ... FOR UPDATE, or use Serializable and retry."
+        },
+        {
+          "q": "What is a deadlock?",
+          "a": "One transaction holds row 1 and wants row 2. Another holds row 2 and wants row 1. Databases usually detect this and cancel one. Retry it, and lock rows in the same order everywhere to make it rarer."
+        },
+        {
+          "q": "What if the data lives in two databases?",
+          "a": "One local transaction can’t cover both. Two-phase commit asks all to get ready, then tells all to commit, but it can stall if the server in charge fails. Many systems instead use a saga: separate steps, each with an undo action."
+        },
+        {
+          "q": "If the connection drops during COMMIT, did it save?",
+          "a": "You can’t tell from the error alone. It may have committed before the reply was lost. Check the data, or give each request a unique ID so a retry can’t apply it twice."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On example.com press F12 (Mac: Option+Command+I), open Console, and make a “store”: indexedDB.open('txdemo').onupgradeneeded=e=>e.target.result.createObjectStore('s')",
+        "Write 100, then abort (roll back): indexedDB.open('txdemo').onsuccess=e=>{t=e.target.result.transaction('s','readwrite'); t.objectStore('s').put(100,'asha'); t.abort()}",
+        "Read it back: indexedDB.open('txdemo').onsuccess=e=>e.target.result.transaction('s').objectStore('s').get('asha').onsuccess=r=>console.log(r.target.result)",
+        "Repeat step 2 without t.abort(), then step 3. If the browser blocks pasting, follow its on-screen instruction."
+      ],
+      "result": "In your browser’s built-in database, the first read prints undefined: the cancelled write left nothing. The second prints 100, because that write was committed."
+    },
+    {
+      "layout": "check",
+      "q": "Code reads stock = 1, checks it in the app, then writes 0. Two buyers arrive together. Risk?",
+      "options": [
+        "None, if BEGIN and COMMIT are used",
+        "Both may buy the last item",
+        "The database always blocks the read"
+      ],
+      "answer": 1,
+      "why": "At common default levels, plain reads don’t reserve the row. Both can see 1. Lock the row, or put the check inside the UPDATE."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A transaction makes related changes ==all or nothing==; ACID adds rules, isolation and durability, and the isolation level decides how safe concurrent work really is."
+    }
+  ],
+  "guess": {
+    "q": "Money is taken from Asha. The server dies before Ravi gets it. With a transaction?",
+    "options": [
+      "Asha loses the money",
+      "Ravi gets it twice",
+      "Asha’s money is as it was before"
+    ],
+    "answer": 2,
+    "why": "An unfinished transaction doesn’t count. When the database restarts, none of its changes are kept."
+  },
+  "also": "transaction acid atomicity consistency isolation durability commit rollback lock deadlock sql postgresql mysql payment concurrency wal",
+  "art": [
+    "database",
+    "shield"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "ACID"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T09:07:00.411Z"
+}

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "transactions-and-acid",
+    "title": "Transactions and ACID: all or nothing",
+    "topic": "Transactions and ACID",
+    "series": "how",
+    "posted": "2026-12-22T09:07:00.411Z"
+  },
+  {
     "slug": "how-to-make-your-github-profile-help-you",
     "title": "How to make your GitHub profile help you",
     "topic": "How to make your GitHub profile help you",
