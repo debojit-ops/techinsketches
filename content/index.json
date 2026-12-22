@@ -1,5 +1,12 @@
 [
   {
+    "slug": "python-puzzle-changing-a-list-while-looping-over-it",
+    "title": "Python puzzle: removing items in a loop",
+    "topic": "Python puzzle: changing a list while looping over it",
+    "series": "interview",
+    "posted": "2026-12-22T00:34:36.291Z"
+  },
+  {
     "slug": "http-methods-status-codes-and-headers",
     "title": "HTTP methods, status codes and headers",
     "topic": "HTTP methods, status codes and headers",
