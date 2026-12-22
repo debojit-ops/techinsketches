@@ -1,0 +1,362 @@
+{
+  "topic": "Vertical vs horizontal scaling",
+  "series": "vs",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T13:34:41.030Z",
+  "title": "Vertical vs horizontal scaling",
+  "hook": {
+    "title": "Your app is slow because too many people showed up. Now what?",
+    "text": "Buy a bigger machine, or add more machines? Each choice has a price beyond money.",
+    "icons": [
+      {
+        "icon": "server",
+        "label": "one bigger?"
+      },
+      {
+        "icon": "balancer",
+        "label": "or many?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One cook can only cook so fast",
+      "connected": true,
+      "text": [
+        "Picture a dosa stall with one cook. A **server** is that cook: a computer running your app, answering **requests**, which are messages asking for something.",
+        "It has limited CPU (the processor that does the work) and memory (its working space). When either runs out, ==requests wait, slow down or fail.== If that one machine crashes, your whole app is down."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many requests"
+        },
+        {
+          "icon": "queue",
+          "label": "waiting line"
+        },
+        {
+          "icon": "server",
+          "label": "one server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Vertical: give the cook a bigger kitchen",
+      "connected": true,
+      "text": [
+        "**Vertical scaling**, or **scaling up**, means making one machine stronger: more processor cores, more memory or faster storage.",
+        "Your code usually stays the same, so it is ==the easiest first fix.== But the biggest machine has a limit, resizing often needs a restart, and it is still one machine that can fail."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "small machine"
+        },
+        {
+          "icon": "chip",
+          "label": "more CPU, memory"
+        },
+        {
+          "icon": "server",
+          "label": "bigger machine"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Horizontal: open more dosa counters",
+      "connected": true,
+      "text": [
+        "**Horizontal scaling**, or **scaling out**, means adding more machines that do the same job. Three cooks at three counters, all using the same recipe.",
+        "Someone must send each customer to a counter. That is the **load balancer**: it receives requests and ==spreads them across your servers.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "requests"
+        },
+        {
+          "icon": "balancer",
+          "label": "load balancer"
+        },
+        {
+          "icon": "server",
+          "label": "many servers"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A normal request, step by step",
+      "steps": [
+        {
+          "title": "The browser finds the address",
+          "text": "It asks DNS (Domain Name System), the internet's phone book. Here, the answer points to the load balancer.",
+          "icon": "browser"
+        },
+        {
+          "title": "The load balancer receives it",
+          "text": "It is the front counter. Users talk to it and usually never see the servers behind it.",
+          "icon": "balancer"
+        },
+        {
+          "title": "It picks a server",
+          "text": "Common rules: round robin (take turns) or least connections (whoever has the fewest open).",
+          "icon": "swap"
+        },
+        {
+          "title": "That server does the work",
+          "text": "It runs your code and reads or writes shared data, often in a database, an organised store of data.",
+          "icon": "server"
+        },
+        {
+          "title": "The response goes back",
+          "text": "The answer returns to the browser, often through the load balancer. The next request may go elsewhere.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Cooks must not keep orders in their heads",
+      "text": [
+        "If cook A alone remembers your order, cook B cannot serve you. Data remembered between requests is called **state**. A login **session**, the record that you signed in, is one example.",
+        "A **stateless** server keeps no such data only to itself. Put sessions in ==a shared store== that all servers read, such as Redis. Uploaded files also need shared storage, not one server's disk."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "server A"
+        },
+        {
+          "icon": "database",
+          "label": "shared sessions"
+        },
+        {
+          "icon": "server",
+          "label": "server B"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When one server dies",
+      "steps": [
+        {
+          "title": "A server crashes",
+          "text": "Requests it was working on can fail. The other servers keep running.",
+          "icon": "warning"
+        },
+        {
+          "title": "Health checks fail",
+          "text": "The load balancer regularly calls each server to ask if it is fine. This is a health check.",
+          "icon": "search"
+        },
+        {
+          "title": "It is taken out of rotation",
+          "text": "After a set number of failed checks, new requests stop going there. Until then, some may still fail.",
+          "icon": "balancer"
+        },
+        {
+          "title": "The others take the load",
+          "text": "They need spare capacity. If they are already full, they can slow down or fail too.",
+          "icon": "chart"
+        },
+        {
+          "title": "A replacement joins",
+          "text": "A person or an automatic system starts a new server. It gets traffic once it passes health checks.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose which",
+      "a": "Scale up",
+      "b": "Scale out",
+      "rows": [
+        {
+          "name": "Choose it when",
+          "a": "One bigger machine can cover your expected load",
+          "b": "You need to outgrow one machine or survive failures"
+        },
+        {
+          "name": "Changes to your app",
+          "a": "Usually none",
+          "b": "Shared state, and a load balancer in front"
+        },
+        {
+          "name": "The ceiling",
+          "a": "The largest machine you can get",
+          "b": "Much higher, until a shared part becomes full"
+        },
+        {
+          "name": "If one machine dies",
+          "a": "The app goes down, unless there is a standby",
+          "b": "Others carry on, if they have room"
+        },
+        {
+          "name": "What you give up",
+          "a": "Room to grow and failure safety",
+          "b": "Simplicity: more parts to run and debug"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The shared notebook is the hard part",
+      "connected": true,
+      "text": [
+        "All your cooks write in one order notebook: the database. More app servers send it more work. Copying app servers is fairly easy. Copying data that keeps changing is harder.",
+        "**Read replicas** are copies that answer reads, though they may lag behind. **Sharding** splits the data across machines, which ==helps with writes but adds complexity.=="
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "app servers"
+        },
+        {
+          "icon": "database",
+          "label": "main database"
+        },
+        {
+          "icon": "folder",
+          "label": "copies for reads"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up the confusion",
+      "good_title": "Fact",
+      "good": [
+        "Scaling up is often a sensible first step",
+        "Shared parts, like a database, limit the gain",
+        "A load balancer can fail too, so it needs a backup"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Serious apps only ever scale out",
+        "Twice the servers always means twice the capacity",
+        "A load balancer removes every single point of failure"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "\"Just add more servers\"",
+          "text": "Is your app stateless? Search your code for sessions, caches (saved copies), counters and uploaded files kept in one server's memory or disk."
+        },
+        {
+          "title": "\"This will fix the slowness\"",
+          "text": "Ask what is actually full. Check processor, memory and database query times while the app is busy. Adding app servers will not repair one slow query."
+        },
+        {
+          "title": "\"No downtime, no limits\"",
+          "text": "Check your cloud provider's official docs. Does resizing restart the machine? What is the largest size? How many failed health checks remove a server?"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Server",
+          "means": "A computer running a program that answers requests from other computers."
+        },
+        {
+          "word": "Load balancer",
+          "means": "The front counter that receives requests and shares them among several servers."
+        },
+        {
+          "word": "Stateless",
+          "means": "A server that keeps nothing about you that other servers would need for your next request."
+        },
+        {
+          "word": "Health check",
+          "means": "A regular test call that asks a server, \"Are you still able to work?\""
+        },
+        {
+          "word": "Read replica",
+          "means": "A copy of a database used for reading. It can be slightly behind the original."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Which would you do first for a growing app?",
+          "a": "I would measure what is full. If one bigger machine solves it, that is often cheapest in effort. If I need to survive a server failure or expect to outgrow one machine, I would make the app stateless and scale out."
+        },
+        {
+          "q": "Can you use both?",
+          "a": "Yes, and many systems do. You might run several medium or large app servers behind a load balancer, and give the main database one strong machine."
+        },
+        {
+          "q": "What about sticky sessions?",
+          "a": "The load balancer keeps sending one user to the same server. It is a quick fix for sessions in memory, but load can become uneven, and those sessions are lost if that server dies."
+        },
+        {
+          "q": "What is autoscaling?",
+          "a": "A system adds or removes servers based on a measure such as processor use. New servers take time to start, so a sudden spike can still hurt. Set a maximum too, to control cost."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Command Prompt on Windows, or Terminal on Mac or Linux.",
+        "Type nslookup google.com and press Enter.",
+        "Under the answer part, look at the address or addresses listed for the name."
+      ],
+      "result": "You see one or more addresses for one name. The list can differ by network. Even a single address can have a load balancer and many servers behind it, so you cannot count servers this way."
+    },
+    {
+      "layout": "check",
+      "q": "Your app servers are mostly idle, but the database is at its limit. What helps?",
+      "options": [
+        "Add five more app servers",
+        "Add a second load balancer",
+        "Improve or scale the database"
+      ],
+      "answer": 2,
+      "why": "The database is the bottleneck, the part holding everything back. Check slow queries, then consider a bigger machine or read replicas if reads are the load."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Scaling up makes one machine ==bigger==; scaling out adds ==more== machines, which brings more headroom and failure safety but needs load balancing and shared state."
+    }
+  ],
+  "guess": {
+    "q": "You add a second server. Logged-in users start getting logged out. Why?",
+    "options": [
+      "The new server is slower",
+      "Login data sits in one server's memory",
+      "Two servers cannot run the same code"
+    ],
+    "answer": 1,
+    "why": "If one server remembers your login in its own memory, the other has never heard of you. This is the main catch of adding machines."
+  },
+  "also": "scaling scale scalability vertical horizontal scaleup scaleout loadbalancer server stateless autoscaling sharding replica traffic systemdesign interview",
+  "art": [
+    "server",
+    "balancer"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Scalability"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T13:34:41.030Z"
+}

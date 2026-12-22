@@ -1,5 +1,12 @@
 [
   {
+    "slug": "vertical-vs-horizontal-scaling",
+    "title": "Vertical vs horizontal scaling",
+    "topic": "Vertical vs horizontal scaling",
+    "series": "vs",
+    "posted": "2026-12-22T13:34:41.030Z"
+  },
+  {
     "slug": "sharding-splitting-data-across-machines",
     "title": "Sharding: splitting data across machines",
     "topic": "Sharding: splitting data across machines",
