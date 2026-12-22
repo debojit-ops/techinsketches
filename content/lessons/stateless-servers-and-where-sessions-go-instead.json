@@ -1,0 +1,357 @@
+{
+  "topic": "Stateless servers, and where sessions go instead",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T16:35:00.014Z",
+  "title": "Stateless servers and where sessions go",
+  "hook": {
+    "title": "You add a second server, and users start getting logged out at random.",
+    "text": "The code has no new bug. The problem is where your server keeps its memory.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "your users"
+      },
+      {
+        "icon": "balancer",
+        "label": "which server?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The clerk who remembers your face",
+      "connected": true,
+      "text": [
+        "Picture a clinic with one counter. You show your ID once. After that, the clerk remembers you. A server can do the same: after login, it notes in its memory who you are. That note is a **session**.",
+        "Add a second counter, and its clerk has never seen you. Behind a load balancer, your next request may reach a server with no note. ==You look logged out.== A restart wipes the notes too."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "balancer",
+          "label": "picks a counter"
+        },
+        {
+          "icon": "server",
+          "label": "no note here"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Sticky sessions: always the same counter",
+      "connected": true,
+      "text": [
+        "One fix is to make the load balancer send you to the same server every time, often by using a cookie. A **cookie** is a small piece of data your browser stores and sends back to that site. This is a **sticky session**.",
+        "It works, but the note still lives in one place. If that server dies or restarts, its sessions are gone. Busy users can also pile up on one server, so ==the load may become uneven.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "pin",
+          "label": "pinned to one"
+        },
+        {
+          "icon": "server",
+          "label": "server A"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Make the clerks forget",
+      "text": [
+        "The sturdier fix is a **stateless** server. **State** means anything remembered between requests. A stateless server keeps nothing in its own memory that the next request depends on. So ==any server can handle any request.==",
+        "The state does not vanish. It moves somewhere every counter can use: a shared file room, or a stamped slip you carry. The same goes for uploaded files. Keep them in shared storage, not on one server's disk."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "any server"
+        },
+        {
+          "icon": "database",
+          "label": "shared file room"
+        },
+        {
+          "icon": "card",
+          "label": "or your own slip"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal path: login with a session store",
+      "steps": [
+        {
+          "title": "You send your password",
+          "text": "The browser sends it over HTTPS, the locked form of HTTP. The load balancer picks server A.",
+          "icon": "browser"
+        },
+        {
+          "title": "Server A creates a session",
+          "text": "It checks the password and makes a new, long, random session ID that is hard to guess.",
+          "icon": "key"
+        },
+        {
+          "title": "The note goes to a shared store",
+          "text": "A saves ID and user in a session store, often Redis, with an expiry time called TTL (time to live).",
+          "icon": "database"
+        },
+        {
+          "title": "The browser gets only the ID",
+          "text": "The reply has a Set-Cookie header, an extra info line, to save the ID. Later, your browser sends it back to that site in a Cookie header.",
+          "icon": "swap"
+        },
+        {
+          "title": "Server B handles your next click",
+          "text": "The cookie arrives with the request. B looks up the ID in the store and knows it is you.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When something breaks",
+      "steps": [
+        {
+          "title": "Server B crashes",
+          "text": "Requests it was working on may fail. Anything held only in its memory is lost.",
+          "icon": "warning"
+        },
+        {
+          "title": "The health check notices",
+          "text": "After failed checks, the load balancer stops sending traffic to B. This can take a few seconds or more.",
+          "icon": "search"
+        },
+        {
+          "title": "Server A takes your request",
+          "text": "Your browser sends the same cookie. A has never seen you, and it does not need to.",
+          "icon": "balancer"
+        },
+        {
+          "title": "You stay logged in",
+          "text": "A finds your session in the shared store. The crash did not erase your login.",
+          "icon": "shield"
+        },
+        {
+          "title": "But what if the store dies?",
+          "text": "Then no server can check sessions. So teams keep a standby copy, though the newest writes can be lost in a switch.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Or you carry a stamped slip",
+      "connected": true,
+      "text": [
+        "Instead of a file room, the clerk can hand you a slip saying who you are and when it expires, with a stamp that is hard to fake. This is a **signed token**. A common format is **JWT**, short for JSON Web Token.",
+        "The stamp is a **signature**, made with a secret or private key. Any server with the right key can check it without looking up a session. Changing the slip breaks the signature. But signed is not hidden: ==anyone holding it can usually read it.=="
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "the slip"
+        },
+        {
+          "icon": "key",
+          "label": "checked with a key"
+        },
+        {
+          "icon": "server",
+          "label": "any server"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Store or token, side by side",
+      "a": "Session store",
+      "b": "Signed token",
+      "rows": [
+        {
+          "name": "Browser holds",
+          "a": "A random ID that means nothing by itself",
+          "b": "The user details plus a signature"
+        },
+        {
+          "name": "Each request",
+          "a": "Look up the ID in the store",
+          "b": "Check the signature and expiry"
+        },
+        {
+          "name": "Force a logout now",
+          "a": "Easy: delete the session",
+          "b": "Hard: valid until expiry unless you keep a block list"
+        },
+        {
+          "name": "Size sent",
+          "a": "Small",
+          "b": "Larger, and grows with each detail you add"
+        },
+        {
+          "name": "Main risk",
+          "a": "The store is slow or down",
+          "b": "A stolen token or leaked signing key"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "One small server: memory can do",
+          "text": "A class project or small internal tool may not need more. You give up logins on restart, and you must change this before adding servers."
+        },
+        {
+          "title": "Several servers: session store",
+          "text": "A sensible default for web apps, especially if you must log people out at once. You give up simplicity: one more system to run, protect and keep alive."
+        },
+        {
+          "title": "Many services: short-lived tokens",
+          "text": "Useful when separate services must check identity on their own. You give up instant logout. Keep expiry short and plan how to renew tokens."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Stateless servers still use state, kept somewhere shared",
+        "A signed JWT can usually be read by whoever holds it",
+        "A stolen session cookie can let someone act as you"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Stateless means the app remembers nothing",
+        "A JWT is encrypted, so secrets are safe inside",
+        "A load balancer shares memory between servers"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Cookie safety flags",
+          "text": "Look for HttpOnly (page scripts can't read it), Secure (HTTPS only) and SameSite (limits cross-site sending). Verify in your browser's developer tools."
+        },
+        {
+          "title": "Verify, not only decode",
+          "text": "Token code must check signature and expiry, and fix which algorithm is allowed. In a test, change one character in the middle of the token. It must be rejected."
+        },
+        {
+          "title": "Hidden memory in “stateless” code",
+          "text": "Search for lists or maps declared outside request handlers, and for files saved to local disk. For each, ask: would another server need this?"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Session",
+          "means": "The server's note that says who you are after you log in, so you don't log in on every click."
+        },
+        {
+          "word": "Stateless server",
+          "means": "A server that keeps nothing of its own that your next request needs, so any server can help you."
+        },
+        {
+          "word": "Sticky session",
+          "means": "A rule that keeps sending the same visitor to the same server."
+        },
+        {
+          "word": "Session store",
+          "means": "A shared place where all the servers save and look up sessions. Redis is a common choice."
+        },
+        {
+          "word": "Signed token",
+          "means": "A slip of information with a tamper check. If someone changes it, the server can tell."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Doesn't the session store just become the new bottleneck?",
+          "a": "It can. Lookups by ID are small and fast, especially in an in-memory store, but it has limits. Teams watch it, add standby copies, and may split sessions across several machines."
+        },
+        {
+          "q": "Why not keep sessions in the main database?",
+          "a": "You can, and many apps do. It is one less system to run. The cost is extra reads on a database that is often already busy. Move to a faster store when measurements show a need."
+        },
+        {
+          "q": "How would you log a user out if you use JWTs?",
+          "a": "Deleting the cookie only removes that browser's copy. A copied token still works. Use short expiry, plus renewal tokens you can cancel, or keep a block list that servers check."
+        },
+        {
+          "q": "Are WebSocket servers stateless?",
+          "a": "Not fully. A WebSocket is a connection that stays open, and it lives on one server. If that server dies, the client must reconnect. Keep important data in shared storage so another server can continue."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On your own computer, open a website where you are signed in.",
+        "Open developer tools, often with F12. Choose Application, or Storage in Firefox.",
+        "Open Cookies and pick the site. Look at names, expiry, HttpOnly and Secure.",
+        "Don't copy or share any values. They may unlock your account."
+      ],
+      "result": "You will usually see several cookies. Some have long, random-looking values, and some are marked HttpOnly or Secure. Names differ from site to site."
+    },
+    {
+      "layout": "check",
+      "q": "Sessions are in a shared store. One of three app servers dies. What happens to logged-in users?",
+      "options": [
+        "A third of them must log in again",
+        "All of them are logged out",
+        "Most stay logged in on the other servers"
+      ],
+      "answer": 2,
+      "why": "Sessions don't live on the dead server. Once traffic moves, the other servers read them from the store. A few requests may fail during the switch."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Keep app servers ==stateless==: put sessions in a shared store or a signed token, so any server can take any request. A store makes logout easy; a token avoids the lookup but is hard to revoke."
+    }
+  ],
+  "guess": {
+    "q": "Logins live in each server's memory. You add a second server. What happens?",
+    "options": [
+      "Both servers share the logins",
+      "The load balancer copies the logins",
+      "Some requests look logged out"
+    ],
+    "answer": 2,
+    "why": "Each server has its own memory. A login saved on one is unknown to the other, and a load balancer usually only forwards requests."
+  },
+  "also": "session sessions stateless stateful cookie cookies jwt token redis login logout sticky authentication scaling backend interview",
+  "art": [
+    "server",
+    "database"
+  ],
+  "sources": [
+    "HTTP cookie"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T16:35:00.014Z"
+}
