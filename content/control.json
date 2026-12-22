@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-22T03:34:34.867Z",
+      "text": "New lesson: Latency vs bandwidth",
+      "ok": true
+    },
+    {
       "at": "2026-12-22T01:34:04.894Z",
       "text": "New lesson: TCP vs UDP, and what HTTPS adds",
       "ok": true

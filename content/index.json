@@ -1,5 +1,12 @@
 [
   {
+    "slug": "latency-vs-bandwidth",
+    "title": "Latency vs bandwidth",
+    "topic": "Latency vs bandwidth",
+    "series": "vs",
+    "posted": "2026-12-22T03:34:34.866Z"
+  },
+  {
     "slug": "tcp-vs-udp-and-what-https-adds",
     "title": "TCP vs UDP, and what HTTPS adds",
     "topic": "TCP vs UDP, and what HTTPS adds",
