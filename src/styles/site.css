@@ -475,10 +475,6 @@ svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: no
 .rm-learn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap } .rm-learn .link { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; color: var(--accent) }
 .rm-stage.done .rm-stage-n::after { content: ' · done ✓' }
 .map-end-box { margin-top: 50px; max-width: 640px; padding: 26px 28px 28px; background: var(--sheet) } .map-end-box h3 { font-size: 1.5rem; font-weight: 800 } .map-end-box p { margin: 6px 0 16px; line-height: 1.5 }
-.pick { padding: 26px 28px 28px; margin-bottom: 40px; background: var(--sheet) } .pick h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 800 } .pick > p { margin-top: 4px }
-.pick-out { margin-top: 18px; font-weight: 700 } .pick-out .btn { margin-left: 8px }
-.map-card.picked { outline: 4px solid var(--ink); outline-offset: 4px }
-@media (max-width: 620px) { .pick .chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 4px 0; -webkit-mask-image: none } .pick .chip { flex: 1 1 100%; text-align: left } }
 .rm-more { margin-top: 18px } .rm-more summary { cursor: pointer; font-weight: 700 } .rm-more ul { margin-top: 8px }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .map-ready { margin-top: 22px; font-weight: 700 }
