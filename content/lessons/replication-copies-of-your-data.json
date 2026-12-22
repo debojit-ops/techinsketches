@@ -1,0 +1,331 @@
+{
+  "topic": "Replication: copies of your data",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T10:35:18.573Z",
+  "title": "Replication: copies of your data",
+  "hook": {
+    "title": "Your database machine just died. Is your app dead too?",
+    "text": "Not if another machine already holds the same data. Keeping it the same is the hard part.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "original"
+      },
+      {
+        "icon": "database",
+        "label": "live copy"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One notebook is a risky thing",
+      "connected": true,
+      "text": [
+        "Picture a class where only one student has the notes. If that notebook is lost, the notes are gone. If thirty classmates need it, they wait in line.",
+        "A database on one machine is that notebook. If the machine fails, your app stops. ==If too many users read at once, it slows down.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many readers"
+        },
+        {
+          "icon": "database",
+          "label": "only one copy"
+        },
+        {
+          "icon": "warning",
+          "label": "it can fail"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One writes, the others copy",
+      "connected": true,
+      "text": [
+        "**Replication** means keeping copies of the same data on several machines, and updating them as it changes. Each machine holding a copy is a **replica**.",
+        "The usual design has one **leader** (or primary) that accepts writes. The **followers** copy it and can answer reads. The leader is the student taking notes in class."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "leader: writes"
+        },
+        {
+          "icon": "database",
+          "label": "follower: reads"
+        },
+        {
+          "icon": "database",
+          "label": "follower: reads"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you save something",
+      "steps": [
+        {
+          "title": "The app writes to the leader",
+          "text": "An insert, update or delete goes to the leader. In this design, followers refuse writes from your app.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The leader logs the change",
+          "text": "It records it in an ordered change log. PostgreSQL uses the write-ahead log (WAL). MySQL uses the binary log.",
+          "icon": "page"
+        },
+        {
+          "title": "The leader replies “saved”",
+          "text": "By default, PostgreSQL and MySQL don’t wait for followers before replying.",
+          "icon": "swap"
+        },
+        {
+          "title": "The log travels to followers",
+          "text": "Each follower receives the new log entries over the network and remembers how far it has got.",
+          "icon": "globe"
+        },
+        {
+          "title": "Followers replay the changes",
+          "text": "They apply them in the same order, like copying notes line by line. Then reads there show the new data.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Should the leader wait?",
+      "a": "Asynchronous",
+      "b": "Synchronous",
+      "rows": [
+        {
+          "name": "When “saved” is sent",
+          "a": "Without waiting for followers",
+          "b": "After a chosen follower confirms it has the change"
+        },
+        {
+          "name": "Speed of writes",
+          "a": "Usually faster",
+          "b": "Slower, since it waits on the network"
+        },
+        {
+          "name": "Leader dies suddenly",
+          "a": "The latest writes can be lost",
+          "b": "Confirmed writes are on that follower too"
+        },
+        {
+          "name": "That follower is down",
+          "a": "Writes carry on",
+          "b": "Writes can stall until it returns or settings change"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A copy can be a few pages behind",
+      "connected": true,
+      "text": [
+        "The delay between a change on the leader and on a follower is **replication lag**. It is often tiny, but can grow under heavy load or a slow network.",
+        "So you may save a comment, reload, and not see it. A common fix: ==read your own fresh changes from the leader.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "leader: page 10"
+        },
+        {
+          "icon": "clock",
+          "label": "lag"
+        },
+        {
+          "icon": "database",
+          "label": "follower: page 9"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the leader dies",
+      "steps": [
+        {
+          "title": "The leader goes silent",
+          "text": "A crash or a network break stops it from answering. New writes start failing.",
+          "icon": "warning"
+        },
+        {
+          "title": "The silence is noticed",
+          "text": "Machines send regular “I’m alive” signals called heartbeats. Too long without one, and the leader is presumed dead.",
+          "icon": "clock"
+        },
+        {
+          "title": "The best follower is picked",
+          "text": "Usually the one with the most of the log, like the classmate who copied the most pages.",
+          "icon": "search"
+        },
+        {
+          "title": "It is promoted",
+          "text": "That follower becomes the new leader, and the app’s writes are sent to it. This switch is called **failover**.",
+          "icon": "server"
+        },
+        {
+          "title": "The old leader is fenced off",
+          "text": "It must not accept writes if it wakes up. Two leaders at once is called **split brain**, and their data can conflict.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Use it to survive failures",
+          "text": "If downtime hurts, keep a follower ready to take over. You pay for extra machines and must test that failover really works."
+        },
+        {
+          "title": "Use it for heavy reading",
+          "text": "If reads far outnumber writes, spread reads across followers. You give up always-fresh answers, unless those reads go to the leader."
+        },
+        {
+          "title": "Don’t use it for heavy writing",
+          "text": "Every replica must apply every write, so more followers don’t add write capacity. Splitting data across machines, called sharding, targets that."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A wrong delete is copied to followers too",
+        "More followers mainly add read capacity",
+        "A follower can show old data"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Replicas mean you don’t need backups",
+        "More followers make writes faster",
+        "All copies change at the same instant"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "“Synchronous means fresh reads”",
+          "text": "Not always. A follower may have saved a change but not applied it yet. Check your database’s documentation for what exactly the leader waits for."
+        },
+        {
+          "title": "“Failover is automatic”",
+          "text": "It depends on the tool or hosting service. Plain PostgreSQL needs extra software for it. Find who detects the failure and who promotes the follower."
+        },
+        {
+          "title": "Code that reads from replicas",
+          "text": "Trace each read that follows a write, such as saving a profile and then showing it. Check which database that read goes to."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Replica",
+          "means": "A machine that holds a copy of the same data and keeps it updated."
+        },
+        {
+          "word": "Leader",
+          "means": "The replica that accepts the writes. Also called the primary."
+        },
+        {
+          "word": "Follower",
+          "means": "A replica that copies the leader’s changes and can often answer reads."
+        },
+        {
+          "word": "Replication lag",
+          "means": "How far a follower is behind the leader."
+        },
+        {
+          "word": "Failover",
+          "means": "Switching to another machine as leader when the current one fails."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is replication different from a backup?",
+          "a": "Replication follows the live data, including mistakes. A backup is a copy from an earlier time that you can restore. Serious systems usually need both."
+        },
+        {
+          "q": "Can there be more than one leader?",
+          "a": "Yes, in multi-leader replication, often across regions. Each leader accepts writes, so two can change the same data differently. You then need a rule to settle the conflict."
+        },
+        {
+          "q": "What is leaderless replication?",
+          "a": "Writes and reads go to several replicas at once. With n copies, w confirming a write and r answering a read, w + r > n makes the two groups overlap. That helps find new data, but has edge cases."
+        },
+        {
+          "q": "How does replication differ from sharding?",
+          "a": "Replication puts the same data on several machines. Sharding puts different parts of the data on different machines. Large systems often do both: each shard has its own replicas."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Command Prompt or Terminal on your computer.",
+        "Run: nslookup -type=ns example.com to list the servers that hold its address records.",
+        "Run: nslookup example.com NAME, using one listed server as NAME.",
+        "Repeat with another listed server and compare."
+      ],
+      "result": "Separate name servers answer for the same site, usually with the same addresses, perhaps in another order. This is DNS, the internet’s address book, using copies too."
+    },
+    {
+      "layout": "check",
+      "q": "A bad DELETE is committed on the leader. Followers are up to date. What brings the rows back?",
+      "options": [
+        "Restoring from a backup",
+        "Promoting a follower",
+        "Adding more followers"
+      ],
+      "answer": 0,
+      "why": "Followers faithfully replay the delete. You need data saved from before the mistake, which is what a backup gives you."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Replication keeps ==live copies== for availability and read scaling. The price is lag and failover trouble, and it is not a backup."
+    }
+  ],
+  "guess": {
+    "q": "You change your name, refresh, and see the old one. Why might that be?",
+    "options": [
+      "The save always failed",
+      "You read from a copy that is behind",
+      "The database deleted your row"
+    ],
+    "answer": 1,
+    "why": "Apps often read from copies of the database. A copy can receive a change a little late, so it briefly shows old data."
+  },
+  "also": "replica leader follower primary secondary standby master slave failover lag postgres mysql database availability sync async",
+  "art": [
+    "database",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Backup"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T10:35:18.573Z"
+}
