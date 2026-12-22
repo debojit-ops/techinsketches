@@ -1,0 +1,360 @@
+{
+  "topic": "SQL vs NoSQL, and when each fits",
+  "series": "vs",
+  "roadmap": "system-design",
+  "posted": "2026-12-22T04:34:38.554Z",
+  "title": "SQL vs NoSQL: which one fits?",
+  "hook": {
+    "title": "Your app can store one fact once, or copy it wherever it’s needed.",
+    "text": "That choice sits at the heart of SQL vs NoSQL. Let’s see what each one costs you.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "linked tables"
+      },
+      {
+        "icon": "folder",
+        "label": "one full folder"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Why not keep it all in a file?",
+      "connected": true,
+      "text": [
+        "Picture a college office. It records students, courses and fees. Your program could write these into a plain file. That works while one person uses it.",
+        "With many users, two saves can overwrite each other. A crash can leave half a record. A **database** is software built to ==store, find and protect== data."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many users"
+        },
+        {
+          "icon": "page",
+          "label": "one plain file"
+        },
+        {
+          "icon": "warning",
+          "label": "lost or broken data"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "SQL: neat registers that link up",
+      "connected": true,
+      "text": [
+        "A **relational database** is like an office with separate registers. Each register is a **table**. Each entry is a **row**, and each detail is a **column**. The fixed design of these is the **schema**.",
+        "A student’s roll number is a **key**: it ==links rows across tables==. You ask questions in **SQL**, Structured Query Language. PostgreSQL and MySQL are common examples."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "students table"
+        },
+        {
+          "icon": "key",
+          "label": "roll number"
+        },
+        {
+          "icon": "page",
+          "label": "fees table"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you ask in SQL",
+      "steps": [
+        {
+          "title": "Your program sends a query",
+          "text": "A query is a question. “Show Asha’s name and unpaid fees.” You say what you want, not how to find it.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The database checks it",
+          "text": "It reads the SQL, and checks that the tables and columns exist and that you’re allowed to see them.",
+          "icon": "shield"
+        },
+        {
+          "title": "The planner picks a route",
+          "text": "The query planner compares ways to get the answer and picks one it estimates to be cheap.",
+          "icon": "gear"
+        },
+        {
+          "title": "An index finds the rows",
+          "text": "An index is like the index of a book. If a useful one exists, the database can skip reading every row.",
+          "icon": "search"
+        },
+        {
+          "title": "A join combines the tables",
+          "text": "A join matches rows by their key: Asha’s student row with her fee rows. The result comes back as a table.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a save breaks halfway",
+      "steps": [
+        {
+          "title": "Start a transaction",
+          "text": "Asha pays her fee. A transaction groups several changes so they count as one.",
+          "icon": "card"
+        },
+        {
+          "title": "First change: add the receipt",
+          "text": "The database notes the change in a log, a running diary it can use to recover. It isn’t final yet.",
+          "icon": "page"
+        },
+        {
+          "title": "Crash before the second change",
+          "text": "The server stops before the fee is marked paid. The transaction was never committed, meaning confirmed.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Restart and check the log",
+          "text": "The database sees an unfinished transaction. Its half-done changes are not kept.",
+          "icon": "search"
+        },
+        {
+          "title": "Try again safely",
+          "text": "No receipt without a paid fee. Your program can run the whole transaction again, after checking it didn’t already succeed.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "NoSQL: one folder per student",
+      "connected": true,
+      "text": [
+        "**NoSQL** is a name for databases that don’t mainly use linked tables. A popular kind is the **document database**, such as MongoDB.",
+        "It is like one folder per student. A **document** holds her name, courses and fees together, often in a form like JSON: labelled values, nested inside each other."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha"
+        },
+        {
+          "icon": "folder",
+          "label": "everything about her"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "NoSQL is a family, not one thing",
+      "text": [
+        "A **key-value store** is like numbered lockers: give the key, get the item. Redis is one. A **wide-column store**, like Cassandra, spreads huge sets of rows across machines by a chosen key.",
+        "A **graph database**, like Neo4j, stores things and their connections, such as who follows whom. Each kind is ==shaped around certain questions.=="
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "key-value"
+        },
+        {
+          "icon": "database",
+          "label": "wide-column"
+        },
+        {
+          "icon": "users",
+          "label": "graph"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "When one office is not enough",
+      "connected": true,
+      "text": [
+        "You can first buy a bigger machine. Later you may split the folders across several machines. This is **sharding**. A shard key, like roll number, decides where each record lives.",
+        "Many NoSQL databases build this in. SQL data can be sharded too, but ==joins and transactions across machines== are harder and often slower."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "one machine"
+        },
+        {
+          "icon": "balancer",
+          "label": "split by shard key"
+        },
+        {
+          "icon": "database",
+          "label": "many shards"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "SQL",
+      "b": "Document NoSQL",
+      "rows": [
+        {
+          "name": "Pick it when",
+          "a": "Data is linked: orders, payments, bookings",
+          "b": "You usually read or write one whole item together"
+        },
+        {
+          "name": "Shape of data",
+          "a": "Schema is declared and enforced",
+          "b": "Flexible; rules are optional or live in your code"
+        },
+        {
+          "name": "New kinds of questions",
+          "a": "Usually easy with joins",
+          "b": "Can be awkward if documents weren’t shaped for them"
+        },
+        {
+          "name": "Spreading over machines",
+          "a": "Possible, often takes more work",
+          "b": "Often built in, but the shard key must be chosen well"
+        },
+        {
+          "name": "What you give up",
+          "a": "Some freedom to change shape and spread out",
+          "b": "Often easy joins; copied data must be kept in step"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that trip people up",
+      "good_title": "Fact",
+      "good": [
+        "SQL databases can serve very large apps",
+        "Many NoSQL databases support transactions, with limits",
+        "Schemaless data still has a shape your code expects"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "SQL can’t scale",
+        "NoSQL never has transactions",
+        "NoSQL means you never need to design your data"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "“NoSQL is faster”",
+          "text": "Ask: faster for which read or write? Test both with the same realistic data and queries. Speed depends on data shape, indexes and settings."
+        },
+        {
+          "title": "Transaction and freshness claims",
+          "text": "Open the official documentation for your database and version. Check what one transaction covers, and whether a read can return old data."
+        },
+        {
+          "title": "Queries and indexes it writes",
+          "text": "Run them on test data. Put EXPLAIN before an SQL query to see the plan. In many databases, it shows whether an index is used."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Schema",
+          "means": "The plan for your data: which tables or fields exist and what kind of value each one holds."
+        },
+        {
+          "word": "Join",
+          "means": "Matching rows from two tables using a shared value, like a roll number."
+        },
+        {
+          "word": "Transaction",
+          "means": "A group of changes that are all saved together, or not saved at all."
+        },
+        {
+          "word": "Document",
+          "means": "One bundle of labelled details about one thing, like a student’s folder."
+        },
+        {
+          "word": "Sharding",
+          "means": "Splitting data across several machines, so each one holds only a part."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What does ACID mean?",
+          "a": "Four transaction promises. Atomicity: all or nothing. Consistency: declared rules stay true. Isolation: transactions running together are kept apart, to a chosen level. Durability: committed data survives a crash."
+        },
+        {
+          "q": "What is eventual consistency?",
+          "a": "Data is often copied to several machines. With eventual consistency, a copy may briefly show old data. If writes stop, the copies catch up. Many databases let you choose stronger reads, usually at some cost."
+        },
+        {
+          "q": "Why not copy data everywhere and skip joins?",
+          "a": "Reads can get easier, but one change may now need many updates. If a teacher’s name is copied into 500 folders, missing some leaves them disagreeing. Copy what is read often and changes rarely."
+        },
+        {
+          "q": "Can one app use both?",
+          "a": "Yes, and many do. For example, SQL for orders and payments, and Redis to keep popular results in fast memory. The price is more systems to run and keep in step."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In your computer’s browser, press F12, or Option+Command+I on a Mac.",
+        "Open the Network tab. In Safari, first turn on developer features.",
+        "In the address bar, open api.github.com/repos/octocat/Hello-World",
+        "Click that request, open Response, and find the word owner."
+      ],
+      "result": "You see labelled values, with the owner’s details nested inside the repository, like a document. This shows the reply’s shape, not how GitHub stores it."
+    },
+    {
+      "layout": "check",
+      "q": "A shop must reduce stock and record an order together. Reports link customers, orders and products. What fits best to start?",
+      "options": [
+        "A relational (SQL) database",
+        "A key-value store alone",
+        "Separate plain files"
+      ],
+      "answer": 0,
+      "why": "The data is linked, and two changes must succeed together. Joins and transactions are core strengths of relational databases."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "I choose by ==how the data is linked, read and changed==: SQL for linked data and strong rules, NoSQL when its particular shape and way of spreading fit the job."
+    }
+  ],
+  "guess": {
+    "q": "A payment needs two saves. The server crashes between them. What helps?",
+    "options": [
+      "Grouping both saves into one unit",
+      "A faster server",
+      "Storing the data as JSON text"
+    ],
+    "answer": 0,
+    "why": "A database can treat both saves as one unit, called a transaction. Either both are kept or neither is. Speed and text format can’t promise that."
+  },
+  "also": "sql nosql database mysql postgresql postgres mongodb redis cassandra dbms relational sharding acid joins schema system design",
+  "art": [
+    "database",
+    "folder"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "SQL",
+    "Database"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-22T04:34:38.554Z"
+}
