@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Three counters, one confused crowd",
+      "title": "One real world analogy",
       "text": [
         "Picture a bank with three counters. With no one guiding people, everyone joins the first queue. One clerk is swamped while two sit idle.",
         "Servers have the same problem. Adding more doesn’t help if ==users don’t get spread across them.=="

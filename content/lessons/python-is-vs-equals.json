@@ -30,7 +30,7 @@
     },
     {
       "layout": "idea",
-      "title": "Think of two notebooks",
+      "title": "One real world analogy",
       "text": [
         "You write “1, 2” in a notebook. Your friend writes “1, 2” in another one.",
         "Do both say the same thing? Yes. Are they the same notebook? No, there are two on the table. Those are ==two different questions,== and Python has a different way to ask each one."

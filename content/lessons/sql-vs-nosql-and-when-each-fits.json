@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Why not keep it all in a file?",
+      "title": "One real world analogy",
       "connected": true,
       "text": [
         "Picture a college office. It records students, courses and fees. Your program could write these into a plain file. That works while one person uses it.",

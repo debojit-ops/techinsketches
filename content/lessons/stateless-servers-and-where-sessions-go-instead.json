@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "The clerk who remembers your face",
+      "title": "One real world analogy",
       "connected": true,
       "text": [
         "Picture a clinic with one counter. You show your ID once. After that, the clerk remembers you. A server can do the same: after login, it notes in its memory who you are. That note is a **session**.",

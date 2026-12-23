@@ -20,7 +20,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Memory is a street of numbered houses",
+      "title": "One real world analogy",
       "text": [
         "Your phone keeps things in **memory**. Think of memory as a very long street. Every house has a number, and each house can hold one small thing.",
         "To store a list, such as the names of your friends, the computer must pick houses for them. How it picks is the whole difference between an array and a linked list."

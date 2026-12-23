@@ -49,7 +49,7 @@
     },
     {
       "layout": "idea",
-      "title": "A pile of plates remembers the last opener",
+      "title": "One real world analogy",
       "text": [
         "Think of a pile of plates. You can only add a plate on top, and only take the top plate off. The last plate you added is the first one to leave.",
         "Computers call this a **stack**. Adding a plate is a **push**. Taking the top plate off is a **pop**."

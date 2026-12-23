@@ -20,7 +20,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Opening a website is like sending a letter",
+      "title": "One real world analogy",
       "text": [
         "When you open a website, your phone sends it a small message: “Please send me this page.” The website sends the page back.",
         "Your phone can’t reach the website directly. An **internet company** carries the message, the way a postman carries a letter. In India that could be Jio or Airtel."

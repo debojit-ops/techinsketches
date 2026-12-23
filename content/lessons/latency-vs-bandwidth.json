@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "One word, “slow”, two problems",
+      "title": "One real world analogy",
       "text": [
         "Think of data as water in a pipe. When you open a tap, you can wait for the first drop. Or water can arrive at once, but as a thin trickle. ==Both feel slow==, for different reasons.",
         "Apps are the same. If you can’t tell which one you have, you may pay for a wider pipe when the pipe is too long. The bill grows, and the screen still shows a spinner."

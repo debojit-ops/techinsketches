@@ -20,7 +20,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Your money lives in a bank, not in the app",
+      "title": "One real world analogy",
       "text": [
         "Apps like Google Pay and PhonePe look like they hold your money. Usually they don’t. Your money stays in your **bank account** the whole time.",
         "The app is more like a remote control. It sends an instruction: “Please move ₹50 from my account to this shop.”"

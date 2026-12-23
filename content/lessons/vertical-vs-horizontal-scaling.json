@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "One cook can only cook so fast",
+      "title": "One real world analogy",
       "connected": true,
       "text": [
         "Picture a dosa stall with one cook. A **server** is that cook: a computer running your app, answering **requests**, which are messages asking for something.",

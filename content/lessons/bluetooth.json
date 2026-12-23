@@ -20,7 +20,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "It’s a tiny radio",
+      "title": "One real world analogy",
       "text": [
         "A radio station sends invisible waves through the air, and the radio in a car turns them back into sound. **Bluetooth** works the same way, only much weaker.",
         "Your phone has a tiny radio inside. So does each earbud. Their signal is made to reach ==across a room,== not across a city."

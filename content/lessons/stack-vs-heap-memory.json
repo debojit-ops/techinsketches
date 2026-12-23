@@ -20,7 +20,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "A program needs a place to keep things",
+      "title": "One real world analogy",
       "text": [
         "When you add two numbers in your head, you hold them in your mind for a moment. A program does the same, but it holds them in **memory**.",
         "**Memory** is the space where a computer keeps what it is working on right now. Think of it as a workroom with a desk and a storeroom."

@@ -57,7 +57,7 @@
     },
     {
       "layout": "idea",
-      "title": "Plain HTTP is a postcard",
+      "title": "One real world analogy",
       "text": [
         "On its way to the website, your message passes through many machines: the Wi‑Fi box, your internet company and more.",
         "A postcard can be read by anyone who handles it. They could even ==change the words.== If your password is on it, they have it."

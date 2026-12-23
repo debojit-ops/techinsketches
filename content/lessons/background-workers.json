@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "The customer is stuck at the counter",
+      "title": "One real world analogy",
       "connected": true,
       "text": [
         "Picture a food stall. If the person at the counter also cooks each order, the whole line waits. A **web server**, the program that answers your app, has the same problem.",

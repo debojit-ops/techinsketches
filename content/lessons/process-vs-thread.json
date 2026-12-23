@@ -35,7 +35,7 @@
     },
     {
       "layout": "idea",
-      "title": "Open it, and you get a process",
+      "title": "One real world analogy",
       "text": [
         "When you open the app, your device gives it some memory and starts following the instructions. A running program is called a **process**.",
         "Think of a process as ==an open restaurant.== It has its own building, its own kitchen and its own ingredients."

@@ -31,7 +31,7 @@
     },
     {
       "layout": "idea",
-      "title": "Picture a bench",
+      "title": "One real world analogy",
       "text": [
         "Four students sit on a bench. A teacher checks seat 1, then seat 2, then seat 3, and so on.",
         "One student leaves, and everyone after them slides over. The teacher still moves to the next seat. So ==one student can be missed.=="

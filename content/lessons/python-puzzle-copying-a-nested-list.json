@@ -12,7 +12,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "A folder inside a folder",
+      "title": "One real world analogy",
       "text": [
         "In Python, a **list** holds items in square brackets. A list can hold other lists inside it. Programmers call this a **nested list**.",
         "Think of an office folder. A big folder holds smaller folders inside. Each inner folder holds its own papers. ==Lists work the exact same way.=="

@@ -30,7 +30,7 @@
     },
     {
       "layout": "idea",
-      "title": "The blackboard and the slips",
+      "title": "One real world analogy",
       "text": [
         "Picture a classroom with a ==blackboard== at the front. The letter i is written on the board, and its number changes on every lap of the loop.",
         "The loop creates three paper slips. But a slip does not write down the number itself. It only writes an instruction: “Go read the number on the blackboard.”"

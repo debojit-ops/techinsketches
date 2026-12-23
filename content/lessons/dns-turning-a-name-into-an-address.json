@@ -21,7 +21,7 @@
   "sections": [
     {
       "layout": "idea",
-      "title": "Names for people, numbers for machines",
+      "title": "One real world analogy",
       "connected": true,
       "text": [
         "To send a request, your device needs the server’s **IP address**, a number like 192.0.2.10. People remember names. It’s like your phone contacts: you tap “Amma”, and the phone finds the number.",
