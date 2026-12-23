@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-23T23:35:37.613Z",
+      "text": "New lesson: Why recursive Fibonacci is slow",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T23:34:33.582Z",
+      "text": "New lesson: REST vs gRPC, and when to use microservices",
+      "ok": true
+    },
+    {
       "at": "2026-12-23T11:36:29.013Z",
       "text": "New lesson: Rate limiting basics",
       "ok": true
@@ -144,16 +154,6 @@
     {
       "at": "2026-12-21T02:34:59.855Z",
       "text": "New lesson: How to reverse a linked list",
-      "ok": true
-    },
-    {
-      "at": "2026-12-21T00:35:14.264Z",
-      "text": "New lesson: Why restarting fixes so many problems",
-      "ok": true
-    },
-    {
-      "at": "2026-12-20T22:33:59.209Z",
-      "text": "New lesson: How a search engine finds pages so fast",
       "ok": true
     }
   ]

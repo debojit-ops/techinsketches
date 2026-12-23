@@ -1,0 +1,252 @@
+{
+  "topic": "Why a recursive Fibonacci is slow and how memory fixes it",
+  "series": "interview",
+  "posted": "2026-12-23T23:35:37.612Z",
+  "title": "Why recursive Fibonacci is slow",
+  "hook": {
+    "layout": "quiz",
+    "title": "Four short lines of code can do the same sums thousands of times.",
+    "text": "One small memory trick stops the repeats. Let’s see how.",
+    "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n-1) + fib(n-2)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "A friend asks you, “What is 48 times 27?” You work it out on paper. A minute later, they ask the same thing again.",
+        "If you threw the paper away, you must do all the work again. If you wrote the answer in a **notebook**, you ==just look it up.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "page",
+          "label": "your notebook"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The puzzle: add the last two",
+      "connected": true,
+      "text": [
+        "The **Fibonacci sequence** is a list of numbers: 1, 1, 2, 3, 5, 8. After the first two, each number is the ==sum of the two before it.==",
+        "So to find the 5th number, you need the 4th and the 3rd. To find the 4th, you need the 3rd and the 2nd."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "2 and 3"
+        },
+        {
+          "icon": "gear",
+          "label": "add them"
+        },
+        {
+          "icon": "bulb",
+          "label": "next is 5"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "A function that asks itself",
+      "text": "A **function** is a named set of steps. Using it once is a **call**. Here, fib(n) finds the number at position n. It calls itself for earlier positions. This is **recursion**. We count the calls too. Position 20 is 6765, but it takes 13529 calls.",
+      "code": "calls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    if n <= 2:\n        return 1\n    return fib(n-1) + fib(n-2)\nprint(fib(20), calls)",
+      "output": "6765 13529"
+    },
+    {
+      "layout": "flow",
+      "title": "Where all those calls come from",
+      "steps": [
+        {
+          "title": "You ask for fib(5)",
+          "text": "It can’t answer yet. It needs fib(4) and fib(3).",
+          "icon": "person"
+        },
+        {
+          "title": "fib(4) starts working",
+          "text": "It needs fib(3) and fib(2). So it works out fib(3).",
+          "icon": "gear"
+        },
+        {
+          "title": "fib(5) asks for fib(3)",
+          "text": "fib(3) was already worked out, but nobody saved it. All that work happens again.",
+          "icon": "warning"
+        },
+        {
+          "title": "The repeats pile up",
+          "text": "Here it is only 9 calls in all. For bigger numbers, large chunks of work repeat again and again.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Give your function a notebook",
+      "connected": true,
+      "text": [
+        "The fix is to save each answer the first time you find it. Before working anything out, the function checks its notes.",
+        "This is called **memoization**: ==remember an answer, then reuse it.== In Python, the notebook can be a **dictionary**, which stores each answer next to its number."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "check notes"
+        },
+        {
+          "icon": "gear",
+          "label": "work it out once"
+        },
+        {
+          "icon": "page",
+          "label": "save it"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same puzzle, with memory",
+      "text": "Here, memo is the notebook. It starts with the first two answers. If n is missing, the function works out the answer and writes it down. Then it gives back the saved answer. Position 20 now takes only 37 calls, instead of 13529.",
+      "code": "memo = {1: 1, 2: 1}\ncalls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    if n not in memo:\n        memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]\nprint(fib(20), calls)",
+      "output": "6765 37"
+    },
+    {
+      "layout": "compare",
+      "title": "How fast the gap grows",
+      "a": "No memory",
+      "b": "With memory",
+      "rows": [
+        {
+          "name": "Calls for fib(5)",
+          "a": "9",
+          "b": "7"
+        },
+        {
+          "name": "Calls for fib(10)",
+          "a": "109",
+          "b": "17"
+        },
+        {
+          "name": "Calls for fib(20)",
+          "a": "13,529",
+          "b": "37"
+        },
+        {
+          "name": "Calls for fib(30)",
+          "a": "1,664,079",
+          "b": "57"
+        },
+        {
+          "name": "Saved answers",
+          "a": "None",
+          "b": "One for each position"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up two mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "Repeated work makes this code slow",
+        "Memory saves time but takes up space"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Recursion is always slow",
+        "Saving answers helps every program"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Function",
+          "means": "A set of steps with a name. You can use it whenever you need it."
+        },
+        {
+          "word": "Call",
+          "means": "Asking a function to do its job once."
+        },
+        {
+          "word": "Recursion",
+          "means": "When a function calls itself to solve a smaller piece of the same problem."
+        },
+        {
+          "word": "Dictionary",
+          "means": "Python’s lookup list. You give it a label, and it gives back what you saved there."
+        },
+        {
+          "word": "Memoization",
+          "means": "Saving an answer the first time, so you don’t have to work it out again."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can I solve this without recursion?",
+          "a": "Yes. You can use a loop, which repeats steps. Start with 1 and 1, and keep adding the last two. You only need to remember the latest two numbers, so it uses very little memory."
+        },
+        {
+          "q": "Do I have to build the notebook myself?",
+          "a": "No. Python has a ready-made tool for this, called lru_cache. It comes in a toolbox named functools. You put it just above your function, and it saves the answers for you."
+        },
+        {
+          "q": "Does memory let me ask for any big number?",
+          "a": "Not with this code. Each waiting call takes up room, and Python limits how deep calls can go. For a very large n, such as 5000, it usually stops with an error. A loop avoids that."
+        },
+        {
+          "q": "When does saving answers help?",
+          "a": "When the same question comes up again, and the same input always gives the same answer. If every question is new, the notes only take up space."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Which job would gain the most from saving answers?",
+      "options": [
+        "One that gets a new question every time",
+        "One that tells you the current time",
+        "One that repeats the same slow sum"
+      ],
+      "answer": 2,
+      "why": "Saved answers help only when a question repeats and its answer stays the same. Slow repeated work gains the most."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Plain recursive Fibonacci is slow because it ==repeats the same work.== Save each answer once and reuse it. You spend a little memory to save a lot of time."
+    }
+  ],
+  "guess": {
+    "q": "Why does this kind of code get so slow for bigger numbers?",
+    "options": [
+      "The numbers are too big to add",
+      "Python cannot add quickly",
+      "It works out the same answers again"
+    ],
+    "answer": 2,
+    "why": "The adding is easy. The trouble is that the code forgets each answer and works it out again from the start."
+  },
+  "also": "fibonacci recursion recursive memoization memoisation memo cache python dynamic programming dp interview slow lrucache dictionary coding",
+  "art": [
+    "clock",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Memoization",
+    "Fibonacci sequence"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T23:35:37.612Z"
+}

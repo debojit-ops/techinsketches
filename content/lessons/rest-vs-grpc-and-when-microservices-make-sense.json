@@ -1,0 +1,358 @@
+{
+  "topic": "REST vs gRPC, and when microservices make sense",
+  "series": "vs",
+  "roadmap": "system-design",
+  "posted": "2026-12-23T23:34:33.582Z",
+  "title": "REST vs gRPC, and when to use microservices",
+  "hook": {
+    "title": "Calling a function is easy. What if that function lives on another computer?",
+    "text": "See how services talk with REST and gRPC, and when splitting an app is worth the trouble.",
+    "icons": [
+      {
+        "icon": "server",
+        "label": "order service"
+      },
+      {
+        "icon": "server",
+        "label": "payment service"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a small restaurant with one cook. One person takes the order, cooks and bills. An app built as one program is like this. It’s called a **monolith**.",
+        "As orders grow, every job fights for the same cook and space. ==One mistake can stop the whole kitchen.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many orders"
+        },
+        {
+          "icon": "person",
+          "label": "one cook"
+        },
+        {
+          "icon": "queue",
+          "label": "everyone waits"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "When splitting into microservices pays off",
+      "connected": true,
+      "text": [
+        "You can split the kitchen into stations. In software, these are **microservices**: small programs, each with one job, released separately. Each station can get more cooks on its own.",
+        "But now stations must pass messages over a network, which can be slow or fail. Split when ==teams or workloads really need to move separately.== A small team often does better with a monolith."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "orders"
+        },
+        {
+          "icon": "server",
+          "label": "payments"
+        },
+        {
+          "icon": "server",
+          "label": "delivery"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "REST: order slips anyone can read",
+      "connected": true,
+      "text": [
+        "An **API** is the list of requests a program accepts. **REST** is a common style of API. You name things with web addresses, like /orders/42, and act on them using **HTTP**, the web’s request and reply rules.",
+        "GET reads and POST usually creates. The data is often **JSON**, plain text with names and values, like {\"total\": 250}. ==A person can read it directly,== like a handwritten order slip."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "GET /orders/42"
+        },
+        {
+          "icon": "swap",
+          "label": "request, reply"
+        },
+        {
+          "icon": "page",
+          "label": "JSON text"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "gRPC: a printed slip with numbered boxes",
+      "connected": true,
+      "text": [
+        "**gRPC** is a tool where calling another service looks like calling a function. This idea is a **remote procedure call**. You first describe the functions and data in a .proto file, the printed form both stations agree on.",
+        "The data travels as **Protocol Buffers**: compact bytes where each field has a number instead of a name. Tools generate code from the file. It runs on **HTTP/2**, where ==many calls share one connection.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": ".proto file"
+        },
+        {
+          "icon": "gear",
+          "label": "generated code"
+        },
+        {
+          "icon": "bolt",
+          "label": "compact bytes"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One gRPC call, step by step",
+      "steps": [
+        {
+          "title": "Your code calls a function",
+          "text": "The order service calls GetPrice on a stub, a generated stand-in for the far-away service.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The stub packs the data",
+          "text": "It turns your object into Protocol Buffers bytes. This is called serialising.",
+          "icon": "chip"
+        },
+        {
+          "title": "HTTP/2 carries it",
+          "text": "The bytes travel as a stream, one lane on a connection that other calls can share.",
+          "icon": "swap"
+        },
+        {
+          "title": "The price service does the work",
+          "text": "Its generated code unpacks the bytes and runs the real GetPrice function you wrote.",
+          "icon": "server"
+        },
+        {
+          "title": "The reply comes back",
+          "text": "A response and a status code return. OK means success. Your code gets a normal object.",
+          "icon": "envelope"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the other service goes quiet",
+      "steps": [
+        {
+          "title": "Set a deadline first",
+          "text": "A deadline is the latest time you will wait. gRPC sets none by default, so you must choose one.",
+          "icon": "clock"
+        },
+        {
+          "title": "The other side is too slow",
+          "text": "Time runs out. Your call ends with the status DEADLINE_EXCEEDED. The work may still have happened.",
+          "icon": "warning"
+        },
+        {
+          "title": "Retry carefully",
+          "text": "Retry only if repeating is safe, using your idempotency key. Wait longer between tries.",
+          "icon": "key"
+        },
+        {
+          "title": "Stop hammering it",
+          "text": "After many failures, pause calls for a while. This is a circuit breaker. It gives the service room to recover.",
+          "icon": "shield"
+        },
+        {
+          "title": "Give a fallback",
+          "text": "Show “try again shortly”, or queue the work if it can wait. Don’t leave the user staring at a spinner.",
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "REST and gRPC side by side",
+      "a": "REST (usual setup)",
+      "b": "gRPC (usual setup)",
+      "rows": [
+        {
+          "name": "Data format",
+          "a": "JSON text, easy to read",
+          "b": "Protocol Buffers bytes, smaller"
+        },
+        {
+          "name": "Agreed contract",
+          "a": "Optional, often an OpenAPI file",
+          "b": "Required .proto file"
+        },
+        {
+          "name": "Calling from a browser",
+          "a": "Works directly",
+          "b": "Needs gRPC-Web, often with a proxy in between"
+        },
+        {
+          "name": "Streaming",
+          "a": "Not part of the style itself",
+          "b": "Built in: one way or both ways"
+        },
+        {
+          "name": "Debugging by hand",
+          "a": "Easy with browser tools or curl",
+          "b": "Needs tools that understand the .proto"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you pick REST or gRPC?",
+      "items": [
+        {
+          "title": "Pick REST: outsiders call you",
+          "text": "A food app on your phone loads a restaurant menu. REST with JSON is a good fit, because browsers and other developers can use it and read it easily."
+        },
+        {
+          "title": "Pick gRPC: your services chat a lot",
+          "text": "Inside that app, the order service asks the price service thousands of times. gRPC fits, because messages are compact and the contract is checked in code."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must a browser or outside company call this directly? If yes, use REST. If no, consider gRPC. Its main cost is extra tooling and harder debugging by hand."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up three common beliefs",
+      "good_title": "Fact",
+      "good": [
+        "gRPC can save bytes, but a slow database stays slow",
+        "One system can use REST outside and gRPC inside",
+        "A well-built monolith can serve many users"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Switching to gRPC makes any app fast",
+        "You must choose only one for the whole system",
+        "Every serious app needs microservices"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is there a deadline?",
+          "text": "AI code often skips it. Search every remote call for a deadline or timeout. Then add a deliberate delay in a test and see that the call gives up."
+        },
+        {
+          "title": "Were field numbers reused?",
+          "text": "If it edits a .proto file, compare old and new. A number must never get a new meaning. Mark removed numbers as reserved."
+        },
+        {
+          "title": "Is the speed claim real?",
+          "text": "If it says “gRPC is many times faster”, don’t repeat it. Time both with your own data and network, then compare."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Microservices",
+          "means": "Many small programs, each doing one job, that work together as one app."
+        },
+        {
+          "word": "REST",
+          "means": "A style of asking for things using web addresses and actions like GET and POST."
+        },
+        {
+          "word": "gRPC",
+          "means": "A tool that lets one program call a function inside another program over a network."
+        },
+        {
+          "word": "Protocol Buffers",
+          "means": "A compact way to pack data into bytes, using a form both sides agreed on earlier."
+        },
+        {
+          "word": "Deadline",
+          "means": "The latest time you are willing to wait for an answer before giving up."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Should I call another service directly or use a queue?",
+          "a": "Call directly when you need the answer to continue, like a price before payment. Use a queue when the work can happen later, like a receipt email. Many systems use both."
+        },
+        {
+          "q": "Why can gRPC be tricky with a load balancer?",
+          "a": "HTTP/2 keeps one connection open for many calls. A balancer that only spreads connections may send them all to one server. Use one that balances each request, or balance in the client."
+        },
+        {
+          "q": "Should each microservice have its own database?",
+          "a": "Usually each service should own its data, and others ask through its API. This keeps changes separate. The price is that updates across services become much harder."
+        },
+        {
+          "q": "How do you change an API without breaking callers?",
+          "a": "Add new optional fields and keep old ones working. In Protocol Buffers, never reuse a field number. For a breaking change, offer a new version and give callers time to move."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal and run: curl -I https://example.com",
+        "In a computer browser, open developer tools and choose the Network tab.",
+        "Visit example.com, reload, and click the first request in the list."
+      ],
+      "result": "You see a status code and headers such as Content-Type. The browser also shows the GET method. REST APIs use these same HTTP parts."
+    },
+    {
+      "layout": "check",
+      "q": "A payment call hits its deadline. What should the caller do?",
+      "options": [
+        "Check or retry using the same idempotency key",
+        "Assume it failed and charge again as new",
+        "Assume it worked and confirm the order"
+      ],
+      "answer": 0,
+      "why": "A timeout doesn’t say whether money moved. The same key lets the payment service spot a repeat and avoid charging twice."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "I’d usually use ==REST for public APIs and consider gRPC between internal services,== and split a monolith only when teams or scaling needs justify the network’s extra failures."
+    }
+  ],
+  "guess": {
+    "q": "One part of your app calls another over a network. No reply comes. What happened?",
+    "options": [
+      "The work definitely failed",
+      "You can’t tell from silence alone",
+      "The work definitely succeeded"
+    ],
+    "answer": 1,
+    "why": "The request may be lost, the other side may be slow, or the work was done and only the reply got lost."
+  },
+  "also": "api rest grpc protobuf protocol buffers microservice monolith rpc http2 json backend services deadline timeout",
+  "art": [
+    "server",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Distributed computing"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T23:34:33.582Z"
+}
