@@ -1,5 +1,12 @@
 [
   {
+    "slug": "idempotency-safe-to-retry",
+    "title": "Idempotency: safe to retry",
+    "topic": "Idempotency: safe to retry",
+    "series": "how",
+    "posted": "2026-12-23T04:34:32.107Z"
+  },
+  {
     "slug": "background-workers",
     "title": "Background workers: doing work later",
     "topic": "Background workers",

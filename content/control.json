@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-23T04:34:32.108Z",
+      "text": "New lesson: Idempotency: safe to retry",
+      "ok": true
+    },
+    {
       "at": "2026-12-23T03:34:32.759Z",
       "text": "New lesson: Background workers: doing work later",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-20T19:37:14.405Z",
       "text": "New lesson: What to write with no work experience",
-      "ok": true
-    },
-    {
-      "at": "2026-12-20T18:23:51.707Z",
-      "text": "Next in line: TCP vs UDP",
       "ok": true
     }
   ]

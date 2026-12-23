@@ -1,0 +1,345 @@
+{
+  "topic": "Idempotency: safe to retry",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-23T04:34:32.107Z",
+  "title": "Idempotency: safe to retry",
+  "hook": {
+    "title": "You tap Pay, the screen freezes, and you tap again. Do you pay twice?",
+    "text": "In a well built system, no. Here is the trick that makes repeating a request safe.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "tap, tap"
+      },
+      {
+        "icon": "coin",
+        "label": "paid once?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A reply can go missing",
+      "connected": true,
+      "text": [
+        "Picture a busy canteen. You pay and order a dosa through a window. No answer comes back. Did the cook miss your order, or is it already cooking?",
+        "Apps face this with every request. If no reply arrives in time, called a **timeout**, ==the app can’t tell what happened.=="
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "order sent"
+        },
+        {
+          "icon": "server",
+          "label": "kitchen"
+        },
+        {
+          "icon": "warning",
+          "label": "reply lost"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Retrying can do the work twice",
+      "text": [
+        "The natural fix is to **retry**, which means sending the request again. But if the first one worked, you now get two dosas and pay twice.",
+        "An action is **idempotent** if doing it many times ==leaves the same result as doing it once.== Then retrying is safe."
+      ],
+      "icons": [
+        {
+          "icon": "coin",
+          "label": "first charge"
+        },
+        {
+          "icon": "coin",
+          "label": "second charge"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Some actions are already safe",
+      "text": [
+        "“Make my order 2 dosas” can be repeated freely. “Add 1 dosa” cannot. Setting a value is usually idempotent. Adding to it is not.",
+        "In **HTTP**, the web’s request rules, GET, PUT and DELETE are meant to be idempotent. POST and PATCH carry no such promise."
+      ],
+      "icons": [
+        {
+          "icon": "swap",
+          "label": "set to 2: safe"
+        },
+        {
+          "icon": "warning",
+          "label": "add 1: risky"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Give every order a slip number",
+      "connected": true,
+      "text": [
+        "For risky actions, the app creates a unique ID before sending. This is an **idempotency key**. Every retry of that order carries the same key, often in a header named Idempotency-Key.",
+        "The kitchen notes each number. ==A repeated number means a repeated order==, not a new one."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "order slip 7f3a"
+        },
+        {
+          "icon": "database",
+          "label": "notebook of slips"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path, with one lost reply",
+      "steps": [
+        {
+          "title": "The app makes a key",
+          "text": "You tap Pay. The app creates one random ID, often a UUID, a long value that is practically never repeated.",
+          "icon": "key"
+        },
+        {
+          "title": "The server claims the key",
+          "text": "It inserts the key into a database table where each key must be unique. It is new, so the insert works.",
+          "icon": "database"
+        },
+        {
+          "title": "The work is done and saved",
+          "text": "The server records the payment, then stores the response next to the key.",
+          "icon": "coin"
+        },
+        {
+          "title": "The reply gets lost",
+          "text": "The network drops it. The app times out and sends the same request with the same key.",
+          "icon": "wifi"
+        },
+        {
+          "title": "The saved answer comes back",
+          "text": "The server finds the key and returns the stored response. It does not charge again.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the retry arrives too early",
+      "steps": [
+        {
+          "title": "The first request is still working",
+          "text": "The key is claimed and marked “in progress”. The payment has not finished yet.",
+          "icon": "clock"
+        },
+        {
+          "title": "The app gives up waiting",
+          "text": "It retries, so two copies of the same order are now inside the system, maybe on different servers.",
+          "icon": "users"
+        },
+        {
+          "title": "The database blocks the copy",
+          "text": "Its insert hits the unique rule and fails. Only one request can ever own a key.",
+          "icon": "shield"
+        },
+        {
+          "title": "The server says “not yet”",
+          "text": "It often replies with status 409, meaning conflict. It does not start the work again.",
+          "icon": "warning"
+        },
+        {
+          "title": "The app tries again later",
+          "text": "It waits longer between tries, called backoff. Once the work is done, it gets the saved response.",
+          "icon": "queue"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Queue workers need it too",
+      "connected": true,
+      "text": [
+        "Many queues promise **at-least-once delivery**. If a worker finishes a job but crashes before confirming it, the queue hands the job out again. So give each job an ID and check it.",
+        "Save the ID and the database change in one **transaction**, a group of writes that all happen or none do. An email sits outside it, so pass the key to the email service if it accepts one."
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "same job again"
+        },
+        {
+          "icon": "gear",
+          "label": "worker checks ID"
+        },
+        {
+          "icon": "database",
+          "label": "ID + change together"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "Use a key",
+      "b": "No key needed",
+      "rows": [
+        {
+          "name": "Typical actions",
+          "a": "Payments, new orders, sending messages",
+          "b": "Reads, or setting a field to a value"
+        },
+        {
+          "name": "If it runs twice",
+          "a": "Real harm: money, stock or spam",
+          "b": "Same end result"
+        },
+        {
+          "name": "What you pay",
+          "a": "Extra storage, plus a check and a write",
+          "b": "Nothing extra"
+        },
+        {
+          "name": "What you must decide",
+          "a": "How long to keep old keys",
+          "b": "Whether repeating is truly harmless"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about retries",
+      "good_title": "Fact",
+      "good": [
+        "Same effect matters; replies may differ",
+        "The server must enforce it, using the key",
+        "Queues can deliver one job more than once"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Every retry must get an identical reply",
+        "Disabling the Pay button is enough",
+        "A queue means each job runs exactly once"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is check-then-save a race?",
+          "text": "Code that looks up the key, then inserts it, lets two copies both pass. Look for a unique rule in the database. Test by sending two requests at once."
+        },
+        {
+          "title": "What if it crashes halfway?",
+          "text": "Trace the code line by line and imagine a crash after each one. Would a retry repeat the charge, or stay stuck as “in progress” forever?"
+        },
+        {
+          "title": "Is the key made in the right place?",
+          "text": "The key must be created once per action, not once per attempt. Check that it is made outside the retry loop, and that the same key with different data is rejected."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Idempotent",
+          "means": "Safe to repeat. Doing it five times leaves things the same as doing it once."
+        },
+        {
+          "word": "Idempotency key",
+          "means": "A unique slip number for one action, so the server can spot a repeat."
+        },
+        {
+          "word": "Timeout",
+          "means": "Giving up because no reply came in time. It does not say whether the work happened."
+        },
+        {
+          "word": "At-least-once",
+          "means": "A promise that a message will arrive, though it may arrive more than once."
+        },
+        {
+          "word": "Transaction",
+          "means": "A bundle of database changes that all happen together, or not at all."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can we get exactly-once delivery instead?",
+          "a": "Across an unreliable network, you usually can’t rely on it from end to end. Some tools offer it within their own limits. The common design is at-least-once delivery plus idempotent processing, so the effect happens once."
+        },
+        {
+          "q": "Why not detect duplicates by comparing the request data?",
+          "a": "Two identical requests can both be real. You may truly want to order the same dosa twice. A key says whether it is the same attempted action or a new one."
+        },
+        {
+          "q": "How long should you keep keys?",
+          "a": "Longer than any client or queue might still retry. Often that is a day or several days, but it depends. After a key is deleted, a very late retry looks new."
+        },
+        {
+          "q": "Is DELETE idempotent if the second call returns 404?",
+          "a": "Yes. The first call removes the item. The second finds nothing, so it may say 404, not found. The server’s data is the same after both, and that is what counts."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal and run: curl -I https://example.com",
+        "Run the same command again and compare the status line.",
+        "In your browser, open developer tools, then the Network tab, and load example.com.",
+        "Click the first request, find its request method, then reload once."
+      ],
+      "result": "You see GET in the browser, while curl -I sends HEAD. Both only ask for information, so repeating them creates nothing new."
+    },
+    {
+      "layout": "check",
+      "q": "A worker adds 50 reward points, then crashes before confirming the job. What keeps the points right?",
+      "options": [
+        "Retry the job faster after a crash",
+        "Record the job ID in the same transaction as the points",
+        "Add more workers to the queue"
+      ],
+      "answer": 1,
+      "why": "The queue will send the job again. The saved job ID shows the points were already added, and one transaction stops the two records from disagreeing."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Networks lose replies, so clients retry. ==Make retries safe== with one key per action, enforced by a unique rule in the database, and return the saved result for repeats."
+    }
+  ],
+  "guess": {
+    "q": "A payment request times out with no reply. What does the app know?",
+    "options": [
+      "The payment failed",
+      "The payment worked",
+      "It could be either"
+    ],
+    "answer": 2,
+    "why": "Silence proves nothing. The request may have been lost, or the work was done and only the reply was lost."
+  },
+  "also": "idempotent retry duplicate payment upi twice timeout api post queue webhook deduplication exactly once double charge",
+  "art": [
+    "key",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Command Query Responsibility Segregation"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T04:34:32.107Z"
+}
