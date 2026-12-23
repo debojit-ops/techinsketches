@@ -1,0 +1,354 @@
+{
+  "topic": "Message queues and pub/sub",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-23T00:34:34.807Z",
+  "title": "Message queues and pub/sub",
+  "hook": {
+    "title": "You click Sign up, and the page answers before the email is even sent.",
+    "text": "The work isn’t skipped. It’s written down for later. Here’s where it waits.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "Sign up"
+      },
+      {
+        "icon": "queue",
+        "label": "work waiting"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Why should the user wait for an email?",
+      "connected": true,
+      "text": [
+        "Picture a restaurant where the waiter takes your order, cooks it himself, and only then serves the next table. One slow dish holds up everyone.",
+        "A signup request that saves the user, sends an email and makes a thumbnail does the same. If the email service is slow or down, ==the user waits or sees an error.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many users"
+        },
+        {
+          "icon": "server",
+          "label": "one busy request"
+        },
+        {
+          "icon": "clock",
+          "label": "everyone waits"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A queue is the kitchen’s order rail",
+      "connected": true,
+      "text": [
+        "A waiter clips an order slip on a rail and walks away. A free cook takes it. In software, the slip is a **message**, a small packet of data such as “email user 42”. The rail is a **message queue**, a waiting line for messages.",
+        "The code that adds messages is the **producer**. The code that handles them is the **consumer**, or worker. The program that stores the queue is the **broker**, such as RabbitMQ or Amazon SQS. ==Producer and consumer never call each other.=="
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "producer"
+        },
+        {
+          "icon": "queue",
+          "label": "queue in broker"
+        },
+        {
+          "icon": "gear",
+          "label": "consumer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path of one message",
+      "steps": [
+        {
+          "title": "The producer publishes",
+          "text": "Your web server saves the user, then sends the broker a message: send a welcome email to user 42.",
+          "icon": "server"
+        },
+        {
+          "title": "The broker stores it",
+          "text": "It adds the message to the queue. It can save it to disk and confirm receipt, if you set it up that way.",
+          "icon": "queue"
+        },
+        {
+          "title": "The user gets a reply",
+          "text": "The web server answers the browser now. The email has not necessarily been sent yet.",
+          "icon": "browser"
+        },
+        {
+          "title": "A worker takes the message",
+          "text": "The broker pushes it to a free worker, or the worker asks for it. The worker then sends the email.",
+          "icon": "gear"
+        },
+        {
+          "title": "The worker says done",
+          "text": "It sends an **acknowledgement**, or ack: “finished”. Only then should the message be removed.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a worker crashes halfway",
+      "steps": [
+        {
+          "title": "A worker takes a message",
+          "text": "The broker keeps it, marked as in progress, so other workers don’t get it for now.",
+          "icon": "gear"
+        },
+        {
+          "title": "It dies before the ack",
+          "text": "The email may or may not have gone out. The broker has no way to tell.",
+          "icon": "warning"
+        },
+        {
+          "title": "The broker offers it again",
+          "text": "RabbitMQ does this when the worker’s connection closes. SQS waits for a timer, the visibility timeout, to run out.",
+          "icon": "clock"
+        },
+        {
+          "title": "Another worker retries",
+          "text": "The work runs again. If the first worker had already sent the email, the user can get two.",
+          "icon": "swap"
+        },
+        {
+          "title": "Repeated failures are set aside",
+          "text": "With a limit configured, a bad message moves to a **dead letter queue**, a side queue you inspect.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Make repeats harmless",
+      "connected": true,
+      "text": [
+        "Many queues promise **at-least-once delivery**: a message should not be lost, but it may arrive more than once. A cook may see the same slip twice.",
+        "So make your consumer **idempotent**: running it twice has the same effect as once. Give each task a unique ID and record finished IDs in a database. ==Claim the ID in a way two workers can’t both win,== such as a unique column."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "same message twice"
+        },
+        {
+          "icon": "database",
+          "label": "seen this ID?"
+        },
+        {
+          "icon": "shield",
+          "label": "one effect"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Pub/sub: one order, many stations",
+      "connected": true,
+      "text": [
+        "One order may matter to the kitchen, the bar and the billing desk. Each needs its own copy. This is **publish/subscribe**, or **pub/sub**.",
+        "A producer publishes to a **topic**, a named channel. Every **subscriber**, a service that signed up to that topic, gets the message. Publish “user signed up” once, and email and analytics can each react. ==The producer needn’t know who listens.=="
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "publisher"
+        },
+        {
+          "icon": "balancer",
+          "label": "topic"
+        },
+        {
+          "icon": "users",
+          "label": "subscribers"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Queue or pub/sub?",
+      "a": "Queue",
+      "b": "Pub/sub",
+      "rows": [
+        {
+          "name": "Who gets a message",
+          "a": "One of the workers, though retries can repeat it",
+          "b": "Every subscription gets its own copy"
+        },
+        {
+          "name": "What the message means",
+          "a": "Usually a task: “send this email”",
+          "b": "Usually an event: “a user signed up”"
+        },
+        {
+          "name": "Adding one more consumer",
+          "a": "Shares the same work, so it can go faster",
+          "b": "A new subscription hears the same events"
+        },
+        {
+          "name": "Typical use",
+          "a": "Background jobs",
+          "b": "Telling several services about a change"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to choose it",
+      "items": [
+        {
+          "title": "Use it for work that can wait",
+          "text": "Emails, thumbnails, reports. A queue also absorbs a sudden rush: messages pile up, and workers drain them at their own pace."
+        },
+        {
+          "title": "Skip it when you need the answer now",
+          "text": "Checking a password must finish before you reply. A direct call is simpler and tells you at once whether it worked."
+        },
+        {
+          "title": "Know what you give up",
+          "text": "You run one more system, results arrive later, order may not be kept, and bugs are harder to trace. A growing backlog means workers can’t keep up."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A message can be delivered more than once",
+        "Order depends on the product and its settings",
+        "A queue only buys time during a traffic spike"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Each message is always processed exactly once",
+        "Messages always finish in the order sent",
+        "A queue makes slow workers faster"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Where is the ack?",
+          "text": "Find the line that acknowledges. It should run after the work succeeds. Check your library’s docs for automatic ack, which can remove a message too early."
+        },
+        {
+          "title": "What if it runs twice?",
+          "text": "Trace the code with the same message arriving again. Would it charge or email twice? Look for a unique ID check that two workers can’t both pass."
+        },
+        {
+          "title": "Is the promise real?",
+          "text": "If it says “exactly once” or “always in order”, open the official docs for that product. Find which settings and limits the promise depends on."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Message queue",
+          "means": "A waiting line where tasks are kept until a worker is ready for them."
+        },
+        {
+          "word": "Producer and consumer",
+          "means": "The producer writes the order slip. The consumer picks it up and does the work."
+        },
+        {
+          "word": "Acknowledgement",
+          "means": "The worker telling the queue “I’ve finished, you can remove this one”."
+        },
+        {
+          "word": "Pub/sub",
+          "means": "Publish once to a named channel, and everyone who signed up gets a copy."
+        },
+        {
+          "word": "Idempotent",
+          "means": "Doing it twice leaves things the same as doing it once."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can a queue give exactly-once processing?",
+          "a": "Not across every system by itself. Some products offer it within stated limits. If your worker calls an outside service and then crashes, a retry can repeat the call. Aim for at-least-once delivery plus idempotent work."
+        },
+        {
+          "q": "The database saved, but publishing failed. What then?",
+          "a": "The task is lost unless you plan for it. A common fix is the outbox pattern: save the data and the message in one database transaction, then a separate process publishes it. It may publish twice, so consumers still check."
+        },
+        {
+          "q": "Is Kafka a queue or pub/sub?",
+          "a": "It can act as both. Kafka keeps messages in a log for a set time, even after they are read. Consumers in one group share the work. Each separate group reads all the messages for itself."
+        },
+        {
+          "q": "Does a subscriber get messages sent while it was offline?",
+          "a": "It depends. A durable subscription keeps them for later, usually within limits. Plain Redis Pub/Sub does not store them, so an offline subscriber misses them."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and pick the Network tab.",
+        "Reload a website you use often.",
+        "Click the first request and open its timing details.",
+        "Find the time spent waiting for the server to respond."
+      ],
+      "result": "You see how long the browser waited for a reply. Slow work done before replying adds to this wait. The queue itself stays hidden behind the server."
+    },
+    {
+      "layout": "check",
+      "q": "A worker charges a card, then crashes before its ack. What usually happens?",
+      "options": [
+        "The message is gone for good",
+        "It is delivered again, so the card could be charged twice",
+        "The broker sees the charge and deletes the message"
+      ],
+      "answer": 1,
+      "why": "The broker only knows that no ack arrived. It can’t see what the worker already did, so the charge must be safe to repeat."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A queue ==hands each task to a worker== for later; pub/sub gives every subscription a copy. Expect repeats, so make consumers idempotent."
+    }
+  ],
+  "guess": {
+    "q": "Signup queues a welcome email. The email service is down. Now what?",
+    "options": [
+      "The signup fails",
+      "The email task waits and is tried later",
+      "The user’s browser sends the email"
+    ],
+    "answer": 1,
+    "why": "A queue holds the task apart from the signup. If the queue is up and set to retry, the email can go out after the service recovers."
+  },
+  "also": "kafka rabbitmq sqs redis pubsub broker async background jobs worker events topic dlq idempotency microservices",
+  "art": [
+    "queue",
+    "envelope"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Dead letter queue"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T00:34:34.807Z"
+}
