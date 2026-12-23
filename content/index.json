@@ -1,5 +1,12 @@
 [
   {
+    "slug": "rate-limiting",
+    "title": "Rate limiting basics",
+    "topic": "Rate limiting",
+    "series": "how",
+    "posted": "2026-12-23T11:36:29.012Z"
+  },
+  {
     "slug": "idempotency-safe-to-retry",
     "title": "Idempotency: safe to retry",
     "topic": "Idempotency: safe to retry",

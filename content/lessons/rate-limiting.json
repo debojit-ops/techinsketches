@@ -1,0 +1,283 @@
+{
+  "topic": "Rate limiting",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-23T11:36:29.012Z",
+  "title": "Rate limiting basics",
+  "hook": {
+    "title": "Why does a busy site send 429 errors?",
+    "text": "Find out how a traffic light inside a service keeps traffic safe and smooth.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "you"
+      },
+      {
+        "icon": "shield",
+        "label": "limiter"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Imagine a busy street with a traffic light. Cars are requests from phones. The light only lets a few cars pass each second so the road does not jam.",
+        "The traffic light is **rate limiting**. If it stayed green forever, cars would pile up and cause accidents."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "time slice"
+        },
+        {
+          "icon": "bolt",
+          "label": "control"
+        },
+        {
+          "icon": "queue",
+          "label": "waiting cars"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How a limiter works",
+      "connected": true,
+      "text": [
+        "**Token bucket** is an algorithm that adds a token to a bucket at a fixed rate. Each request takes one token; if the bucket is empty the request is rejected.",
+        "**Leaky bucket** works similarly but removes excess requests automatically, keeping a steady outflow."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "algorithm"
+        },
+        {
+          "icon": "shield",
+          "label": "check"
+        },
+        {
+          "icon": "clock",
+          "label": "refill"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Where the limiter lives",
+      "connected": true,
+      "text": [
+        "**API gateway** is a front‑end service that receives all incoming calls. It can hold a counter for each user and apply **rate limiting** before the request reaches the main server.",
+        "You can also place the limiter in a **load balancer**, on a dedicated **hardware appliance**, or directly in application code. The place you choose changes precision and whether encrypted traffic can be inspected."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "app code"
+        },
+        {
+          "icon": "balancer",
+          "label": "load balancer"
+        },
+        {
+          "icon": "gear",
+          "label": "hardware"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal request flow",
+      "steps": [
+        {
+          "title": "User sends request",
+          "text": "Your phone makes an HTTP call to the service.",
+          "icon": "phone"
+        },
+        {
+          "title": "Gateway checks limiter",
+          "text": "The **API gateway** looks at the counter for your user key.",
+          "icon": "shield"
+        },
+        {
+          "title": "Allowed request passes",
+          "text": "If under the limit, the request reaches the backend server.",
+          "icon": "server"
+        },
+        {
+          "title": "Server returns response",
+          "text": "The answer travels back through the same path to your phone.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When limit is exceeded",
+      "steps": [
+        {
+          "title": "User sends request",
+          "text": "Your phone makes an HTTP call to the service.",
+          "icon": "phone"
+        },
+        {
+          "title": "Limiter finds no tokens",
+          "text": "The bucket is empty for this time slice, so the request cannot be accepted.",
+          "icon": "shield"
+        },
+        {
+          "title": "Limiter returns **429 status code**",
+          "text": "The system replies with HTTP 429 Too Many Requests.",
+          "icon": "warning"
+        },
+        {
+          "title": "Client retries later",
+          "text": "A **back‑off** timer tells the app when it may try again.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use rate limiting?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "A photo‑sharing app lets uploads be processed by background workers. Limiting stops the server from being flooded when many users upload at once."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "A login request must be verified instantly. Adding a limiter could block a legitimate single attempt and hurt the user experience."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will the operation be handled later by another service? Yes → add a limiter. No → skip it. The main cost is extra memory for counters."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Fact vs Myth",
+      "good_title": "Fact",
+      "good": [
+        "It protects shared resources from overload",
+        "It gives a quick 429 response instead of a long wait",
+        "It is often placed at an **API gateway** or **load balancer**"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "It makes your API faster",
+        "It blocks all bad traffic",
+        "It works the same for every client"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Limiter location",
+          "text": "AI may say the limiter lives in a database. Verify by looking at your config – it can be in the gateway, load balancer, or middleware."
+        },
+        {
+          "title": "Returned code",
+          "text": "AI might claim 403 is used. Test by sending a request that exceeds the limit; you should see **429 status code**."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "rate limiting",
+          "means": "Controlling how many requests can happen in a given time period."
+        },
+        {
+          "word": "token bucket",
+          "means": "Algorithm that refills a bucket with tokens over time; each request needs a token."
+        },
+        {
+          "word": "leaky bucket",
+          "means": "Algorithm that drops excess requests when they arrive faster than the allowed rate."
+        },
+        {
+          "word": "429 status code",
+          "means": "HTTP response that tells the client it sent too many requests."
+        },
+        {
+          "word": "back‑off",
+          "means": "A pause before retrying after a limit has been hit."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the main benefit of rate limiting?",
+          "a": "It prevents a single user or a burst of traffic from overwhelming the service, keeping it available for others."
+        },
+        {
+          "q": "How does a token bucket allow short bursts?",
+          "a": "Tokens accumulate when traffic is low, so a sudden burst can consume saved tokens up to the bucket size before being rejected."
+        },
+        {
+          "q": "What happens if many users share one IP address?",
+          "a": "All of them count toward the same limit, which can cause legitimate users to be blocked unless the limiter keys on something more specific than IP."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal on your computer",
+        "Run: curl -I shop.example/limit"
+      ],
+      "result": "You will see a response line that says HTTP/1.1 429 Too Many Requests if the endpoint enforces a limit"
+    },
+    {
+      "layout": "check",
+      "q": "What does a limiter return when the bucket is empty?",
+      "options": [
+        "429 Too Many Requests",
+        "404 Not Found",
+        "200 OK"
+      ],
+      "answer": 0,
+      "why": "When the bucket has no tokens, the limiter sends an HTTP 429 Too Many Requests response to tell the client to slow down."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Rate limiting is like a traffic light that only lets a set number of cars go each second."
+    }
+  ],
+  "guess": {
+    "q": "Your app suddenly returns a 429. What most likely happened?",
+    "options": [
+      "The server crashed",
+      "You exceeded the allowed request rate",
+      "Your network is slow"
+    ],
+    "answer": 1,
+    "why": "A 429 response means the service counted your calls and found they passed the limit you set."
+  },
+  "also": "rate limit 429 api throttle token bucket leaky bucket api gateway load balancer rate limiter throttling backoff",
+  "art": [
+    "clock",
+    "shield"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Rate limiting"
+  ],
+  "writer": "groq:openai/gpt-oss-120b",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T11:36:29.012Z"
+}

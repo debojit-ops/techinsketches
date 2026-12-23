@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-23T11:36:29.013Z",
+      "text": "New lesson: Rate limiting basics",
+      "ok": true
+    },
+    {
       "at": "2026-12-23T04:34:32.108Z",
       "text": "New lesson: Idempotency: safe to retry",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-20T22:33:59.209Z",
       "text": "New lesson: How a search engine finds pages so fast",
-      "ok": true
-    },
-    {
-      "at": "2026-12-20T19:37:14.405Z",
-      "text": "New lesson: What to write with no work experience",
       "ok": true
     }
   ]
