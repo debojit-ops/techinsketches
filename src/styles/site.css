@@ -273,7 +273,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none }
 .guess .opt { min-height: 64px; font-size: 1.2rem; padding-inline: 24px; border-color: transparent }
 .guess-why { margin-top: 26px; font-size: 1.2rem; min-height: 3.2em }
 .part { padding-block: clamp(70px, 10vh, 120px) clamp(110px, 16vh, 170px) }
-.open-short { margin-top: 10px }
 .more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(30px, 6vw, 90px); align-items: start }
 .more > div > p { margin-top: 16px; font-size: 1.2rem }
 .fold { border-bottom: 2.5px solid var(--ink) }
@@ -528,7 +527,6 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 }
 
 /* A lesson that is a roadmap step: where you are, and the steps around it */
-.open-map { margin-top: 12px; font-weight: 700 }
 .rm-here-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .9rem; color: var(--accent) }
 .rm-here h2 { margin-top: 6px }
 .rm-here-done { margin-top: 22px }

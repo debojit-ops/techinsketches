@@ -41,8 +41,6 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
           <h1 data-write>{t.title}</h1>
           <p class="open-hook">{plain(t.hook.title) !== t.title && t.hook.layout !== 'quiz' && <span set:html={rich(t.hook.title) + ' '} />}<span set:html={rich(t.hook.text ?? 'Read the code. What does it print?')} /></p>
           <p class="open-series">{t.minutes} minute read</p>
-          {place && <p class="open-map"><a class="link" href={`${base}/roadmaps/${place.slug}/`} data-title={`${place.name} roadmap`} data-theme-to={place.theme}>{place.name} roadmap · Step {place.n} of {place.total}</a></p>}
-          <p class="open-short"><a class="link" href="#short">In a hurry? Read the short version</a></p>
         </div>
         <div class="page open-page" data-plx="-0.5">
           {t.hook.layout === 'quiz' ? <pre class="codebox"><code>{t.hook.code}</code></pre>
