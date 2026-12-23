@@ -1,0 +1,354 @@
+{
+  "topic": "Background workers",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-23T03:34:32.759Z",
+  "title": "Background workers: doing work later",
+  "hook": {
+    "title": "You tap “Sign up” and it finishes before the welcome email is even sent.",
+    "text": "Let’s see who sends that email, and what happens if they crash halfway.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "done!"
+      },
+      {
+        "icon": "gear",
+        "label": "still working"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The customer is stuck at the counter",
+      "connected": true,
+      "text": [
+        "Picture a food stall. If the person at the counter also cooks each order, the whole line waits. A **web server**, the program that answers your app, has the same problem.",
+        "A **request** asks the server for something. If it also sends email and shrinks photos before replying, ==the user waits for all of it.== A slow or broken email service can even make signup fail."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "people waiting"
+        },
+        {
+          "icon": "server",
+          "label": "busy web server"
+        },
+        {
+          "icon": "envelope",
+          "label": "slow email"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A worker is the cook in the back",
+      "connected": true,
+      "text": [
+        "The counter takes your order, hands you a token, and passes a slip to the kitchen. In software, that slip is a **job**: a small note such as “send welcome email to user 42”.",
+        "A **background worker** is a separate running program that takes jobs from the queue and does them. ==No user is waiting on the line== while it works."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "counter: web server"
+        },
+        {
+          "icon": "queue",
+          "label": "order slips: queue"
+        },
+        {
+          "icon": "gear",
+          "label": "cook: worker"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path of one job",
+      "steps": [
+        {
+          "title": "The request arrives",
+          "text": "You upload a profile photo. The web server checks it and saves the original file.",
+          "icon": "browser"
+        },
+        {
+          "title": "The server adds a job",
+          "text": "It puts “make a thumbnail of photo 981” in the queue. The job holds an ID, not the whole photo.",
+          "icon": "queue"
+        },
+        {
+          "title": "The server replies at once",
+          "text": "It often sends status 202 Accepted, meaning “I took your request, but the work isn’t finished”.",
+          "icon": "swap"
+        },
+        {
+          "title": "A worker does the work",
+          "text": "A free worker takes the job, loads the photo, makes the small copy and saves it.",
+          "icon": "gear"
+        },
+        {
+          "title": "The worker says it’s done",
+          "text": "It sends an **acknowledgement**, or ack. Only then does the queue delete the job.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Inside, a worker is a patient loop",
+      "connected": true,
+      "text": [
+        "Its code repeats: take a job, run the matching function, report the result. When the queue is empty, it waits. It usually has no web page and serves no visitors.",
+        "One cook not enough? Run more workers on the same queue, and they share the jobs. You can scale them ==separately from the web servers.== Watch how long the oldest job has waited."
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "waiting jobs"
+        },
+        {
+          "icon": "gear",
+          "label": "worker 1"
+        },
+        {
+          "icon": "gear",
+          "label": "worker 2"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a worker crashes mid-job",
+      "steps": [
+        {
+          "title": "A worker takes a job",
+          "text": "The queue doesn’t delete it yet. It holds the job back from other workers for now.",
+          "icon": "queue"
+        },
+        {
+          "title": "The work half happens",
+          "text": "The worker sends the email. The email is now gone and can’t be pulled back.",
+          "icon": "envelope"
+        },
+        {
+          "title": "Crash before the ack",
+          "text": "The machine dies or the program is restarted. The queue never hears “done”.",
+          "icon": "warning"
+        },
+        {
+          "title": "The queue gives up waiting",
+          "text": "Amazon SQS uses a timer called the **visibility timeout**. RabbitMQ notices the lost connection.",
+          "icon": "clock"
+        },
+        {
+          "title": "Another worker gets the job",
+          "text": "It runs from the start. Without protection, the user gets the same email twice.",
+          "icon": "users"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Make each job safe to run twice",
+      "connected": true,
+      "text": [
+        "A job is **idempotent** if running it twice has the same effect as once. “Set order 7 to paid” is. “Add 100 rupees to the wallet” is not.",
+        "Give each action a unique ID and record it in the database. For wallet money, save the ID and the balance change ==together, in one transaction==, meaning both happen or neither does."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "unique ID"
+        },
+        {
+          "icon": "database",
+          "label": "already done?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Retry, but not forever",
+      "connected": true,
+      "text": [
+        "A failed job is often tried again. With **exponential backoff**, each wait grows, say 1, 2, then 4 seconds. A little randomness, called **jitter**, stops many retries hitting together.",
+        "Some jobs can never succeed, like one with broken data. After a set number of tries, move it to a **dead-letter queue**: ==a side shelf for failed jobs== that a person can inspect."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "wait, then retry"
+        },
+        {
+          "icon": "warning",
+          "label": "dead-letter queue"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "When to choose it",
+      "a": "Inside the request",
+      "b": "Background worker",
+      "rows": [
+        {
+          "name": "Good for",
+          "a": "Quick work the reply depends on",
+          "b": "Slow or flaky work that can finish later"
+        },
+        {
+          "name": "Example",
+          "a": "Checking a password",
+          "b": "Making video copies, sending email"
+        },
+        {
+          "name": "What the user learns",
+          "a": "The real result, right away",
+          "b": "“Accepted”, and the result later"
+        },
+        {
+          "name": "If it fails",
+          "a": "The user sees an error and can retry",
+          "b": "You need retries, logs and alerts"
+        },
+        {
+          "name": "What you run",
+          "a": "Just the web server",
+          "b": "Also a queue and worker programs"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Many queues can deliver the same job more than once",
+        "More workers can overload a slow database",
+        "A job can fail after the user was told “accepted”"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A queued job always runs exactly once",
+        "Adding workers always clears the backlog faster",
+        "Once it’s queued, the work is as good as done"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "When is the ack sent?",
+          "text": "Find the ack setting in the code and your library’s docs. If it acks before the work, a crash can lose the job. Test it: stop a worker mid-job on your own machine."
+        },
+        {
+          "title": "What if the job runs twice?",
+          "text": "Take the AI’s job function and run it twice with the same input. Count the rows, emails or charges, using test data. Two of anything means it isn’t idempotent."
+        },
+        {
+          "title": "Do retries ever stop?",
+          "text": "Look for a maximum try count, growing delays and a place for failed jobs. Check the defaults in the official docs of your version. Don’t trust remembered ones."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Job",
+          "means": "A small note that says what work to do, and with which data."
+        },
+        {
+          "word": "Background worker",
+          "means": "A program that does jobs behind the scenes, while no user waits on the line."
+        },
+        {
+          "word": "Acknowledgement",
+          "means": "The worker’s “done” message, also called an ack. The queue can then delete the job."
+        },
+        {
+          "word": "Idempotent",
+          "means": "Safe to repeat. Doing it twice leaves things the same as doing it once."
+        },
+        {
+          "word": "Dead-letter queue",
+          "means": "A separate place for jobs that keep failing, so someone can look at them."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How does the user find out the job finished?",
+          "a": "Store a status such as pending, done or failed. The app can ask again every few seconds, called polling. The server can also push an update, or send an email or notification."
+        },
+        {
+          "q": "What if the data is saved but adding the job fails?",
+          "a": "The work is silently lost. A common fix is the transactional outbox: save the data and a note of the job in one database transaction. A separate program then moves the note to the queue, possibly more than once."
+        },
+        {
+          "q": "Is this the same as a web worker?",
+          "a": "No. A web worker runs JavaScript in the background inside your browser, so the page stays responsive. The workers here usually run on servers and often take jobs from a queue."
+        },
+        {
+          "q": "Where do timed tasks, like a nightly report, fit?",
+          "a": "A scheduler, such as cron on Linux, starts them at set times. It can add a job to the queue and let a worker do it. With several schedulers, make sure the same report isn’t created twice."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open any website in your browser.",
+        "Open developer tools, choose the Network tab, then reload.",
+        "Click one row and find its status code and timing."
+      ],
+      "result": "You see each request, its status and how long it took. Work handed to a worker after the reply is not part of that time, and the browser can’t see it happen."
+    },
+    {
+      "layout": "check",
+      "q": "A payment job times out after charging. It is retried. What protects the customer?",
+      "options": [
+        "A unique payment ID the provider checks",
+        "Adding more workers",
+        "A longer queue"
+      ],
+      "answer": 0,
+      "why": "The retry carries the same ID, so a provider that supports this can recognise it and not charge again."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Move slow work that can wait to ==background workers==: reply fast, ack after the work, retry with limits, and make every job safe to run twice."
+    }
+  ],
+  "guess": {
+    "q": "Signup sends an email before replying. The email service is slow. What happens?",
+    "options": [
+      "Only the email is late",
+      "The server skips the email",
+      "The user waits too"
+    ],
+    "answer": 2,
+    "why": "Code inside a request runs before the reply goes out. A slow email service makes the whole signup slow."
+  },
+  "also": "worker workers job jobs async asynchronous queue celery sidekiq bullmq cron retry idempotency thumbnail email task",
+  "art": [
+    "gear",
+    "queue"
+  ],
+  "sources": [
+    "Web worker"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T03:34:32.759Z"
+}
