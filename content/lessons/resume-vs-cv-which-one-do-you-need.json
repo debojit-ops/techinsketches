@@ -1,0 +1,282 @@
+{
+  "topic": "Resume vs CV: which one do you need?",
+  "series": "career",
+  "posted": "2026-12-23T01:34:19.503Z",
+  "title": "Resume vs CV: which one do you need?",
+  "hook": {
+    "title": "One job post says “send your resume”. Another says “send your CV”.",
+    "text": "Do you need two different files? Let’s clear it up, and see what to put inside.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "resume?"
+      },
+      {
+        "icon": "folder",
+        "label": "CV?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Think of a shop and its storeroom",
+      "connected": true,
+      "text": [
+        "A shop keeps all its goods in a storeroom at the back. In the front window, it shows only a few, picked for the people walking past.",
+        "Your life is like that storeroom. When you apply for a job, you choose ==what goes in the window.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "all you’ve done"
+        },
+        {
+          "icon": "search",
+          "label": "you pick"
+        },
+        {
+          "icon": "page",
+          "label": "what they see"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A resume is the shop window",
+      "connected": true,
+      "text": [
+        "The person who reads applications and decides whom to call is often called a **recruiter**. They may have many to read, so they often look quickly.",
+        "A **resume** is a short summary of your skills, education and work, ==picked to fit one job.== For a student, one page is usually enough."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "short resume"
+        },
+        {
+          "icon": "person",
+          "label": "recruiter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A CV is closer to the storeroom list",
+      "text": [
+        "**CV** is short for curriculum vitae, Latin for “course of life”. In its long form, it is a detailed record of your studies and work.",
+        "This long CV is mostly used for university and research jobs. It can include teaching, awards and published research, and ==it grows over the years.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "full record"
+        },
+        {
+          "icon": "clock",
+          "label": "grows with time"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "The two, side by side",
+      "a": "Resume",
+      "b": "Long CV",
+      "rows": [
+        {
+          "name": "Length",
+          "a": "Short, often one or two pages",
+          "b": "As long as your record needs"
+        },
+        {
+          "name": "What goes in",
+          "a": "What matters for this job",
+          "b": "Your full study and research history"
+        },
+        {
+          "name": "Usually for",
+          "a": "Company jobs",
+          "b": "University and research roles"
+        },
+        {
+          "name": "Changes",
+          "a": "Adjusted for each job",
+          "b": "Added to over time, also adjusted"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "But people often mix up the names",
+      "connected": true,
+      "text": [
+        "Here is the confusing part. In British English, “CV” often means the short one. In India too, many companies say CV when they mean a resume.",
+        "So don’t judge by the word alone. Read ==who is asking and what they ask for.== For a first tech job at a company, a short resume is usually right."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "“send your CV”"
+        },
+        {
+          "icon": "page",
+          "label": "often a resume"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How to decide in a minute",
+      "steps": [
+        {
+          "title": "Read the whole job post",
+          "text": "Look for a page limit, a file type or a list of things to include. Follow those first.",
+          "icon": "search"
+        },
+        {
+          "title": "See what kind of role it is",
+          "text": "A company job usually needs a short resume. A research or teaching role may need a long CV.",
+          "icon": "house"
+        },
+        {
+          "title": "Still unsure? Ask",
+          "text": "Say: “Would you like a short resume, or a detailed CV with my full academic history?”",
+          "icon": "chat"
+        },
+        {
+          "title": "Adjust it for this job",
+          "text": "Move the skills and projects that match the post closer to the top. Keep every line true.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Make your window worth a look",
+      "items": [
+        {
+          "title": "Show what you did",
+          "text": "Weak: “Worked on a website.” Stronger: “Built the events page for my college coding club, so members can see dates in one place.”"
+        },
+        {
+          "title": "Back up your skills",
+          "text": "Weak: “Good at teamwork.” Stronger: “In a team of three, made a library app. I built the book search screen.”"
+        },
+        {
+          "title": "Check before you send",
+          "text": "Is your phone number and email correct? Is it easy to scan, with clear headings and some blank space? Can you explain every line?"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up some common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "A fresher’s resume can lead with projects",
+        "One base resume can be adjusted for each job",
+        "A short, relevant resume is easy to read"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "No job experience means nothing to show",
+        "The same file is best for every job",
+        "More pages always look more impressive"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Recruiter",
+          "means": "A person who looks for people to hire. They read applications and help decide whom to call."
+        },
+        {
+          "word": "Resume",
+          "means": "A short summary of what you know and have done, picked to fit the job you want."
+        },
+        {
+          "word": "CV",
+          "means": "Curriculum vitae. It can mean a long record of your studies and work, or simply another name for a resume."
+        },
+        {
+          "word": "Fresher",
+          "means": "Someone who is looking for their first full-time job."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do I need to make both right now?",
+          "a": "Usually not. For first tech jobs at companies, start with a good short resume. Make a long CV if you apply for research or academic roles that ask for one."
+        },
+        {
+          "q": "I have no work experience. What do I write?",
+          "a": "Write your education, skills and projects. A college assignment or a small app you built counts, if you say honestly what your part was."
+        },
+        {
+          "q": "Should I add my photo, age or home address?",
+          "a": "It varies by company and country. For many tech jobs they are not needed. Add them if the job post asks and you are comfortable sharing."
+        },
+        {
+          "q": "Can I list a skill I have only just started learning?",
+          "a": "Yes, if you say so honestly, for example “Python (learning, built a small quiz game)”. Don’t list it as a strength if you can’t answer basic questions on it."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open one job post you like on your phone or computer.",
+        "Find whether it says “resume” or “CV”, and note any page limit.",
+        "Pick three things it asks for that you can honestly show."
+      ],
+      "result": "You now have a short list of what to put near the top of your resume for that job."
+    },
+    {
+      "layout": "check",
+      "q": "Meena is applying for a research assistant role. The post asks for a “detailed academic CV”. What should she send?",
+      "options": [
+        "A fuller record of her studies and research",
+        "Her one-page company resume",
+        "A long CV with some made-up research"
+      ],
+      "answer": 0,
+      "why": "The post asks for detail about her academic work, so she should give it fully and truthfully."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A resume is your ==shop window==: short and picked for the job. A long CV is the fuller record. The names often get mixed, so read what the job post asks for."
+    }
+  ],
+  "guess": {
+    "q": "An Indian company asks a new graduate for a “CV”. What do they usually want?",
+    "options": [
+      "Your whole life story",
+      "A short summary, often one page",
+      "Only your marksheets"
+    ],
+    "answer": 1,
+    "why": "Many companies in India use “CV” and “resume” for the same short document. If the post asks for something else, follow the post."
+  },
+  "also": "resume cv biodata curriculum vitae fresher job placement internship application recruiter hr naukri linkedin",
+  "art": [
+    "page",
+    "folder"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Résumé",
+    "Curriculum vitae"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-23T01:34:19.503Z"
+}

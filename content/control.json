@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-23T01:34:19.504Z",
+      "text": "New lesson: Resume vs CV: which one do you need?",
+      "ok": true
+    },
+    {
       "at": "2026-12-23T00:34:34.808Z",
       "text": "New lesson: Message queues and pub/sub",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-20T17:34:16.724Z",
       "text": "New lesson: Authentication vs authorization",
-      "ok": true
-    },
-    {
-      "at": "2026-12-20T14:36:21.933Z",
-      "text": "New lesson: Python puzzle: functions in a loop",
       "ok": true
     }
   ]
