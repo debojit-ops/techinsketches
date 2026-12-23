@@ -194,30 +194,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "One server",
-      "b": "Balancer + servers",
-      "rows": [
+      "layout": "cards",
+      "title": "When do you need a load balancer?",
+      "items": [
         {
-          "name": "Good fit",
-          "a": "Small apps where some downtime is acceptable",
-          "b": "Traffic beyond one machine, or downtime that hurts"
+          "title": "Use one: downtime would hurt",
+          "text": "A food app gets a dinner rush. Several servers share the orders. If one breaks, the others carry on, as long as they have room."
         },
         {
-          "name": "If a server dies",
-          "a": "The app is down",
-          "b": "Others carry on, if they have spare room"
+          "title": "Skip it: one server is enough",
+          "text": "A small club website has few visitors, and an hour offline is no disaster. One server is cheaper and easier to look after."
         },
         {
-          "name": "Cost and effort",
-          "a": "Lower, with fewer things to run",
-          "b": "More machines and settings to manage"
-        },
-        {
-          "name": "What you must handle",
-          "a": "The limit of that one machine",
-          "b": "Shared sessions, and a spare balancer"
+          "title": "Not sure? Ask one question",
+          "text": "“If this one server stops, is it a real problem?” Yes: use several servers and a balancer. No: stay with one. The cost: more machines to pay for and manage."
         }
       ]
     },

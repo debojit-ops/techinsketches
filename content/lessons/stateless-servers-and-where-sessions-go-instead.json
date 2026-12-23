@@ -207,19 +207,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose it",
+      "title": "When to use which place for logins",
       "items": [
         {
-          "title": "One small server: memory can do",
-          "text": "A class project or small internal tool may not need more. You give up logins on restart, and you must change this before adding servers."
+          "title": "One small server: its own memory",
+          "text": "A class project has one server. Keep sessions in its memory. If it restarts, everyone logs in again, and that’s fine here."
         },
         {
-          "title": "Several servers: session store",
-          "text": "A sensible default for web apps, especially if you must log people out at once. You give up simplicity: one more system to run, protect and keep alive."
+          "title": "Several servers: a shared store",
+          "text": "A shop runs five servers. Keep sessions in one store they can all read, so any server knows you. You can also log someone out at once."
         },
         {
           "title": "Many services: short-lived tokens",
-          "text": "Useful when separate services must check identity on their own. You give up instant logout. Keep expiry short and plan how to renew tokens."
+          "text": "Separate services can each check your token on their own. The catch: you can’t easily cancel a token at once, so make it expire soon."
         }
       ]
     },

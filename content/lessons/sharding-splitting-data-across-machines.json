@@ -191,35 +191,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "One database",
-      "b": "Sharded",
-      "rows": [
+      "layout": "cards",
+      "title": "When should you shard?",
+      "items": [
         {
-          "name": "Choose it when",
-          "a": "Indexes, caching, replicas or a bigger machine still cope",
-          "b": "Writes or data size outgrow one main machine"
+          "title": "Wait: simpler fixes still work",
+          "text": "Your shop has 100,000 orders and a page feels slow. Try an index, a cache, copies for reading or a bigger machine first. Often that is enough."
         },
         {
-          "name": "Queries across all users",
-          "a": "One database can answer them",
-          "b": "Ask many shards, then combine the answers"
+          "title": "Shard: one machine can’t keep up",
+          "text": "You’ve tried all that, and one machine still can’t hold the data or save it fast enough. Now split the rows across several machines."
         },
         {
-          "name": "Transactions",
-          "a": "Local and well understood",
-          "b": "Easy within a shard, harder and slower across shards"
-        },
-        {
-          "name": "Running it",
-          "a": "Fewer parts to watch and back up",
-          "b": "More machines, routing and rebalancing"
-        },
-        {
-          "name": "Growth",
-          "a": "Limited by one machine for writes",
-          "b": "Can add machines, if the key spreads the load"
+          "title": "Know what gets harder",
+          "text": "Say you split by user. Finding one user’s orders stays easy. A question about all users must ask every machine. Changes across two machines are slower."
         }
       ]
     },

@@ -172,19 +172,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose which method",
+      "title": "When to use GET, POST, PUT or PATCH",
       "items": [
         {
-          "title": "GET for reading only",
-          "text": "Easy to cache, bookmark and retry. The catch: full addresses often land in logs, the server’s records, so never put passwords there. Don’t use GET to change data."
+          "title": "GET: you are only looking",
+          "text": "You open your order to see it. Nothing changes, so it’s safe to repeat. Never put a password in the address: servers often save addresses in their logs."
         },
         {
-          "title": "POST for creating or actions",
-          "text": "Good when the server picks the new ID, or for actions like “pay”. You give up safe retries: sending twice may do it twice, unless you add protection."
+          "title": "POST: make something new",
+          "text": "You place an order. The server creates it and gives it a number. Careful: send it twice and you may get two orders, unless you add protection."
         },
         {
-          "title": "PUT or PATCH for changes",
-          "text": "PUT sends the whole new version, so repeating it is harmless, but missing fields may be wiped. PATCH sends only the changes, but a repeat isn’t always harmless."
+          "title": "PUT or PATCH: change what’s there",
+          "text": "You fix your phone number. PATCH sends only the new number. PUT sends the whole profile again, so anything you leave out may be wiped."
         }
       ]
     },

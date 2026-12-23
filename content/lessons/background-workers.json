@@ -189,35 +189,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "Inside the request",
-      "b": "Background worker",
-      "rows": [
+      "layout": "cards",
+      "title": "When should you use a background worker?",
+      "items": [
         {
-          "name": "Good for",
-          "a": "Quick work the reply depends on",
-          "b": "Slow or flaky work that can finish later"
+          "title": "Use one: the work can wait",
+          "text": "Someone uploads a video. Making smaller copies takes minutes. Say “Got it!” right away and let a worker finish the job later."
         },
         {
-          "name": "Example",
-          "a": "Checking a password",
-          "b": "Making video copies, sending email"
+          "title": "Skip it: the user needs the answer",
+          "text": "Someone logs in. You can’t say “we’ll check your password later”. Do quick work like this straight away, while the user waits."
         },
         {
-          "name": "What the user learns",
-          "a": "The real result, right away",
-          "b": "“Accepted”, and the result later"
-        },
-        {
-          "name": "If it fails",
-          "a": "The user sees an error and can retry",
-          "b": "You need retries, logs and alerts"
-        },
-        {
-          "name": "What you run",
-          "a": "Just the web server",
-          "b": "Also a queue and worker programs"
+          "title": "Not sure? Ask one question",
+          "text": "“Can the user carry on without this result?” Yes: use a worker. No: do it now. The cost of a worker is more to run: a queue, retries and alerts."
         }
       ]
     },

@@ -164,30 +164,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it: which to fix",
-      "a": "Cut latency",
-      "b": "Add bandwidth",
-      "rows": [
+      "layout": "cards",
+      "title": "When to fix latency or add bandwidth",
+      "items": [
         {
-          "name": "Choose it for",
-          "a": "Many small calls, chat, games",
-          "b": "Video, backups, large downloads"
+          "title": "Fix latency: small things feel slow",
+          "text": "Each tap in a chat or game takes a moment to respond. The messages are tiny, so a wider pipe won’t help. Move the server closer, or make fewer trips."
         },
         {
-          "name": "Typical moves",
-          "a": "Nearer servers, caching, fewer round trips",
-          "b": "Bigger links, more servers sharing the load"
+          "title": "Add bandwidth: big things feel slow",
+          "text": "A large video or backup takes ages to download. The pipe is too thin. Get a wider pipe, or send a smaller file."
         },
         {
-          "name": "Won’t help much with",
-          "a": "One huge file on a narrow link",
-          "b": "A tiny request to a far server"
-        },
-        {
-          "name": "What you give up",
-          "a": "Money and effort; cached copies can be old",
-          "b": "Money; the travel time stays"
+          "title": "Not sure? Ask one question",
+          "text": "“Is the wait before it starts, or while it loads?” Before it starts: usually latency. While a big file loads: usually bandwidth."
         }
       ]
     },

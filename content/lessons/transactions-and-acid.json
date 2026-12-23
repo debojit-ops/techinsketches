@@ -203,19 +203,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose it",
+      "title": "When should you use a transaction?",
       "items": [
         {
-          "title": "Use one when changes belong together",
-          "text": "Payments, seat bookings, an order plus its stock count. Ask: if only half of this happens, is the data wrong? If yes, use a transaction."
+          "title": "Use one: changes belong together",
+          "text": "You book a cinema seat. The payment and the seat must both be saved, or neither. Half of that would be wrong."
         },
         {
-          "title": "Skip or relax when it can be rough",
-          "text": "A single update is already atomic in most databases. A view counter or activity feed can often accept slightly old data in return for speed or scale."
+          "title": "Skip it: one small change",
+          "text": "Adding 1 to a video’s view count is a single update. Most databases already do that fully or not at all."
         },
         {
-          "title": "Know what you pay",
-          "text": "Locks make others wait. Long transactions make it worse, so never wait for a user or a slow outside service inside one. Across many machines, it costs even more."
+          "title": "Not sure? Ask one question",
+          "text": "“If only half of this happens, is the data wrong?” Yes: use a transaction. No: skip it. Keep it short, because others may have to wait until it ends."
         }
       ]
     },

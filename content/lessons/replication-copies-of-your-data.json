@@ -180,19 +180,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose it",
+      "title": "When should you keep copies?",
       "items": [
         {
-          "title": "Use it to survive failures",
-          "text": "If downtime hurts, keep a follower ready to take over. You pay for extra machines and must test that failover really works."
+          "title": "Use it: the app must stay up",
+          "text": "The main database breaks at midnight. A follower, which already has a copy of the data, takes over. Test this switch before you need it."
         },
         {
-          "title": "Use it for heavy reading",
-          "text": "If reads far outnumber writes, spread reads across followers. You give up always-fresh answers, unless those reads go to the leader."
+          "title": "Use it: many readers, few writers",
+          "text": "Thousands read a news site, but only a few people write for it. Let followers answer the readers. Their copy may be a moment old."
         },
         {
-          "title": "Don’t use it for heavy writing",
-          "text": "Every replica must apply every write, so more followers don’t add write capacity. Splitting data across machines, called sharding, targets that."
+          "title": "Skip it: too much writing",
+          "text": "Every copy must repeat every write, so more copies don’t help here. The fix for that is splitting the data across machines, called sharding."
         }
       ]
     },

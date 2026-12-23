@@ -173,35 +173,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose which",
-      "a": "Scale up",
-      "b": "Scale out",
-      "rows": [
+      "layout": "cards",
+      "title": "When to scale up, when to scale out",
+      "items": [
         {
-          "name": "Choose it when",
-          "a": "One bigger machine can cover your expected load",
-          "b": "You need to outgrow one machine or survive failures"
+          "title": "Scale up: the quick fix",
+          "text": "Your dosa stall is a bit slow, so you give the cook a bigger stove. For an app, that’s a stronger machine. Usually your code stays the same."
         },
         {
-          "name": "Changes to your app",
-          "a": "Usually none",
-          "b": "Shared state, and a load balancer in front"
+          "title": "Scale out: one is not enough",
+          "text": "The queue is too long for any one cook, or you must stay open when a cook is ill. Open more counters. For an app, that’s more servers."
         },
         {
-          "name": "The ceiling",
-          "a": "The largest machine you can get",
-          "b": "Much higher, until a shared part becomes full"
-        },
-        {
-          "name": "If one machine dies",
-          "a": "The app goes down, unless there is a standby",
-          "b": "Others carry on, if they have room"
-        },
-        {
-          "name": "What you give up",
-          "a": "Room to grow and failure safety",
-          "b": "Simplicity: more parts to run and debug"
+          "title": "Not sure? Ask one question",
+          "text": "“Will one bigger machine cope, and is some downtime okay?” Yes to both: scale up. If not, scale out. The cost: more parts to run, and data they must share."
         }
       ]
     },

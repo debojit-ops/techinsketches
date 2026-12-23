@@ -192,35 +192,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "SQL",
-      "b": "Document NoSQL",
-      "rows": [
+      "layout": "cards",
+      "title": "When to pick SQL, when to pick NoSQL",
+      "items": [
         {
-          "name": "Pick it when",
-          "a": "Data is linked: orders, payments, bookings",
-          "b": "You usually read or write one whole item together"
+          "title": "SQL: your data is linked",
+          "text": "A shop has customers, orders and payments that point to each other. You want strict rules, and you’ll ask new questions later. SQL fits well."
         },
         {
-          "name": "Shape of data",
-          "a": "Schema is declared and enforced",
-          "b": "Flexible; rules are optional or live in your code"
+          "title": "Document NoSQL: one whole item",
+          "text": "A quiz app saves each quiz with its questions and always opens it whole. Each quiz can look different. One document per quiz fits well."
         },
         {
-          "name": "New kinds of questions",
-          "a": "Usually easy with joins",
-          "b": "Can be awkward if documents weren’t shaped for them"
-        },
-        {
-          "name": "Spreading over machines",
-          "a": "Possible, often takes more work",
-          "b": "Often built in, but the shard key must be chosen well"
-        },
-        {
-          "name": "What you give up",
-          "a": "Some freedom to change shape and spread out",
-          "b": "Often easy joins; copied data must be kept in step"
+          "title": "Not sure? Ask one question",
+          "text": "“Do I link many kinds of data, or open one item at a time?” Linking: SQL. One item: documents. The catch with documents: copied data must be kept in step."
         }
       ]
     },

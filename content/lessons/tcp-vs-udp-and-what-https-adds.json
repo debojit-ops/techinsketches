@@ -116,35 +116,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "TCP",
-      "b": "UDP",
-      "rows": [
+      "layout": "cards",
+      "title": "When to use TCP, when to use UDP",
+      "items": [
         {
-          "name": "Before sending",
-          "a": "Sets up a connection first",
-          "b": "Sends straight away"
+          "title": "TCP: every piece must arrive",
+          "text": "You download a bank statement. One missing piece ruins it, so waiting for a resend is fine. Files, email and database queries usually use TCP."
         },
         {
-          "name": "A lost piece",
-          "a": "Resent; later data waits",
-          "b": "Gone, unless your app handles it"
+          "title": "UDP: being on time matters more",
+          "text": "You’re on a video call. A lost bit of sound is better skipped than heard late. Live calls, fast games and most DNS lookups often use UDP."
         },
         {
-          "name": "Good for",
-          "a": "Web APIs, files, email, database queries",
-          "b": "Live calls, fast games, most DNS lookups"
-        },
-        {
-          "name": "What you give up",
-          "a": "Setup time, and waiting after a loss",
-          "b": "Delivery, order and built-in speed control"
-        },
-        {
-          "name": "Smallest header (label on the data)",
-          "a": "20 bytes",
-          "b": "8 bytes"
+          "title": "Not sure? Ask one question",
+          "text": "“Is late worse than lost?” Yes: UDP. No: TCP. With UDP, your app must handle missing or mixed-up pieces itself. With TCP, you may wait a little more."
         }
       ]
     },

@@ -169,35 +169,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it: short or long TTL",
-      "a": "Short TTL",
-      "b": "Long TTL",
-      "rows": [
+      "layout": "cards",
+      "title": "When to pick a short or a long TTL",
+      "items": [
         {
-          "name": "Choose it when",
-          "a": "A move or failover is likely",
-          "b": "The address rarely changes"
+          "title": "Short TTL: you’re about to move",
+          "text": "You’ll change servers next week. Set a short TTL, like 5 minutes, well before the move. Then most people reach the new server soon after you switch."
         },
         {
-          "name": "A change reaches users",
-          "a": "Sooner",
-          "b": "Later"
+          "title": "Long TTL: nothing is changing",
+          "text": "Your address has been the same for years. Set the TTL to a day. Saved answers get reused, so your DNS servers are asked less often."
         },
         {
-          "name": "Questions to your DNS servers",
-          "a": "More",
-          "b": "Fewer"
-        },
-        {
-          "name": "If your DNS servers go down",
-          "a": "Saved answers run out sooner",
-          "b": "Saved answers last longer"
-        },
-        {
-          "name": "What you give up",
-          "a": "Some speed from caching",
-          "b": "Quick control over traffic"
+          "title": "Not sure? Ask one question",
+          "text": "“Might this address change soon?” Yes: go short. No: go long. Short means more questions to your DNS servers. Long means a change reaches people later."
         }
       ]
     },

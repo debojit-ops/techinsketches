@@ -204,7 +204,7 @@ ${r.before.length ? `The reader has just read the earlier steps of this stage: $
 - Facts, never vibes: only numbers, limits and defaults that are standard and well documented. Otherwise say "often" or "it depends on".
 - Use 7 to 10 body sections, and include each of these as its own section:
   1. The first idea: the problem this solves, and what goes wrong without it.
-  2. A "compare" or "cards" section titled like "When to choose it": when to use it, when not to, and what you give up. Smart choices, not one right answer.
+  2. A "cards" section that helps a beginner decide. The title starts with "When" and names the thing, like "When should you use a cache?", never "it". Exactly 3 cards. Card 1, titled like "Use it: the work can wait": one real situation a phone user knows, what to do, and why. Card 2, titled like "Skip it: you need the answer now": one real situation where it is the wrong choice. Card 3, "Not sure? Ask one question": a yes or no question, what to do for each answer, and the main cost. For an "A vs B" topic, card 1 is when to pick A and card 2 when to pick B. Whole sentences, never a table of short phrases.
   3. A "dos" section with good_title "Fact" and bad_title "Myth": things people commonly believe that are wrong, next to what is true.
   4. A "cards" section titled "Check the AI's answer": 2-3 specific things to verify when an AI tool explains or writes this for you, and how to verify each one yourself.
   5. Two "flow" sections: what happens step by step, drawn. One for the normal path, and one for when something goes wrong (or a closer look inside one step). Give every step its own fitting drawing.

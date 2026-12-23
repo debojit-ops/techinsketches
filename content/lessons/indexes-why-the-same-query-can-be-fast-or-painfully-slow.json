@@ -189,35 +189,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "Index likely helps",
-      "b": "Think twice",
-      "rows": [
+      "layout": "cards",
+      "title": "When should you add an index?",
+      "items": [
         {
-          "name": "Table size",
-          "a": "Large and growing",
-          "b": "Tiny, a scan is already quick"
+          "title": "Add one: big table, few matches",
+          "text": "You have a million users and often search by email to find one person. With an index, the database gets to that row in a few steps."
         },
         {
-          "name": "Rows matched",
-          "a": "A small share",
-          "b": "Most of the table"
+          "title": "Skip it: small table, or most rows",
+          "text": "A table of 50 rows is quick to read in full. And if you want nearly every row anyway, an index rarely helps."
         },
         {
-          "name": "Column use",
-          "a": "Often in WHERE, JOIN or ORDER BY",
-          "b": "Rarely used to filter, join or sort"
-        },
-        {
-          "name": "Workload",
-          "a": "Read often",
-          "b": "Written very heavily"
-        },
-        {
-          "name": "What you give up",
-          "a": "Disk space and some write speed",
-          "b": "Without one, some reads stay slow"
+          "title": "Not sure? Ask one question",
+          "text": "“Do I often search this big table for a few rows?” Yes: add an index. No: skip it. The cost: it takes disk space, and saving gets a little slower."
         }
       ]
     },

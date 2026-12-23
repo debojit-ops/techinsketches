@@ -166,35 +166,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "Client–server",
-      "b": "Peer-to-peer",
-      "rows": [
+      "layout": "cards",
+      "title": "When should you use a central server?",
+      "items": [
         {
-          "name": "How it works",
-          "a": "Clients ask a central service",
-          "b": "Devices, called peers, ask and serve each other"
+          "title": "Use it: everyone needs one truth",
+          "text": "Two people try to book the last train seat. One central server decides who gets it. Banks, shops and logins work this way."
         },
         {
-          "name": "Choose it for",
-          "a": "Banking, shops, logins, shared records",
-          "b": "Sharing big files among many users"
+          "title": "Skip it: your device can do it alone",
+          "text": "A calculator or a torch app doesn’t need to ask anyone. It works on your phone, even with no internet."
         },
         {
-          "name": "What you gain",
-          "a": "One place to control data and rules",
-          "b": "Each new peer can add capacity"
-        },
-        {
-          "name": "What you give up",
-          "a": "You pay for servers, and if they fail, users are stuck",
-          "b": "Harder to control, trust and find data"
-        },
-        {
-          "name": "Skip it when",
-          "a": "The job can run fully on the device",
-          "b": "You need one trusted, up-to-date record"
+          "title": "Another way: peer-to-peer",
+          "text": "Devices share directly with each other. It’s good for passing big files among many people. But it’s harder to control, and harder to know what to trust."
         }
       ]
     },

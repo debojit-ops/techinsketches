@@ -183,30 +183,20 @@
       ]
     },
     {
-      "layout": "compare",
-      "title": "When to choose it",
-      "a": "Use a key",
-      "b": "No key needed",
-      "rows": [
+      "layout": "cards",
+      "title": "When do you need an idempotency key?",
+      "items": [
         {
-          "name": "Typical actions",
-          "a": "Payments, new orders, sending messages",
-          "b": "Reads, or setting a field to a value"
+          "title": "Use a key: a repeat does harm",
+          "text": "You tap Pay, the screen freezes, and you tap again. Without a key, you may pay twice. New orders and messages have the same risk."
         },
         {
-          "name": "If it runs twice",
-          "a": "Real harm: money, stock or spam",
-          "b": "Same end result"
+          "title": "Skip it: a repeat changes nothing",
+          "text": "Reading a page twice is harmless. So is setting your name to “Asha” twice. The result is the same, so no key is needed."
         },
         {
-          "name": "What you pay",
-          "a": "Extra storage, plus a check and a write",
-          "b": "Nothing extra"
-        },
-        {
-          "name": "What you must decide",
-          "a": "How long to keep old keys",
-          "b": "Whether repeating is truly harmless"
+          "title": "Not sure? Ask one question",
+          "text": "“If this runs twice, is anyone harmed?” Yes: use a key. No: skip it. The cost: you must store each key and check it on every request."
         }
       ]
     },

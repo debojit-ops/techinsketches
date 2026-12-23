@@ -198,19 +198,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose it",
+      "title": "When should you use a CDN?",
       "items": [
         {
-          "title": "Use it when",
-          "text": "Many people fetch the same files, or users are far from your origin. Images, video, scripts, styles and downloads fit well."
+          "title": "Use it: same files, users far away",
+          "text": "Your server is in Mumbai, and people in London and New York open the same photos and videos. A CDN gives each of them a copy from nearby."
         },
         {
-          "title": "Wait or be careful when",
-          "text": "A small app with users near the server may gain little. Private or per-user replies should not be shared from a cache unless designed very carefully."
+          "title": "Skip it: small app, users nearby",
+          "text": "A college website used only in your city may gain little. Be careful with private pages too: one person’s page must never be handed to another."
         },
         {
-          "title": "What you give up",
-          "text": "Updates can lag, debugging gets another layer, and you depend on another company. Cost depends on the provider and your traffic."
+          "title": "Not sure? Ask one question",
+          "text": "“Do many people, far away, need the same file?” Yes: use a CDN. No: you can wait. The cost: updates may show up late, and you depend on another company."
         }
       ]
     },

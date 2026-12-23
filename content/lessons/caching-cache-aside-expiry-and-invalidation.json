@@ -186,19 +186,19 @@
     },
     {
       "layout": "cards",
-      "title": "When to choose it",
+      "title": "When should you use a cache?",
       "items": [
         {
-          "title": "Good fit",
-          "text": "Data read far more often than it changes, and slow or costly to produce. Think product details or a popular profile. A little staleness should be acceptable."
+          "title": "Use it: read often, changed rarely",
+          "text": "Thousands of people open the same product page, but its details change once a week. Keep a copy ready instead of asking the database every time."
         },
         {
-          "title": "Poor fit",
-          "text": "Data that must be exact at that instant, like the balance used to approve a payment. Also data rarely asked for twice, because most reads will miss."
+          "title": "Skip it: it must be exact right now",
+          "text": "Before approving a payment, check the real bank balance. An old copy could say there is money when there isn’t."
         },
         {
-          "title": "What you give up",
-          "text": "One more system to run and watch, extra code on every change, and the chance of stale answers. Try simpler fixes too, such as a database index, which helps it find rows faster."
+          "title": "Not sure? Ask one question",
+          "text": "“Is it okay if this is a few minutes old?” Yes: a cache can help. No: read the database. A cache is one more system to run, so try simpler fixes first."
         }
       ]
     },
