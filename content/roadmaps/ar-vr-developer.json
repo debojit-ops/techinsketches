@@ -31,6 +31,7 @@
   "stages": [
     {
       "title": "3D basics",
+      "icon": "globe",
       "why": "Everything in AR and VR is a 3D scene. Get comfortable moving things around in space first.",
       "learn": [
         "Coordinates, vectors and rotations",
@@ -53,6 +54,7 @@
     },
     {
       "title": "Pick a game engine",
+      "icon": "gear",
       "why": "Engines handle drawing, physics and devices so you can focus on the experience.",
       "learn": [
         "Unity with C#, or Godot",
@@ -75,6 +77,7 @@
     },
     {
       "title": "How XR works",
+      "icon": "eye",
       "why": "Headsets track your head and hands many times a second. Knowing this explains most design rules.",
       "learn": [
         "Tracking: 3DoF vs 6DoF",
@@ -101,6 +104,7 @@
     },
     {
       "title": "AR on phones",
+      "icon": "phone",
       "why": "Most people already carry an AR device. Phone AR is the easiest way to reach real users.",
       "learn": [
         "Plane detection: finding floors and tables",
@@ -125,6 +129,7 @@
     },
     {
       "title": "XR in the browser",
+      "icon": "browser",
       "why": "WebXR runs on supported browsers and headsets without an app store. Great for demos and portfolios.",
       "learn": [
         "The WebXR Device API",
@@ -147,6 +152,7 @@
     },
     {
       "title": "Comfort, design and performance",
+      "icon": "bolt",
       "why": "A beautiful app that makes people dizzy gets deleted. Comfort and speed come first.",
       "learn": [
         "Motion sickness and how to avoid it",
@@ -169,6 +175,7 @@
     },
     {
       "title": "Portfolio",
+      "icon": "person",
       "why": "XR is hard to show on a resume. Short videos of real use say more than any description.",
       "learn": [
         "Two or three small, polished experiences",

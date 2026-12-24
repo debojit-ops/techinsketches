@@ -11,10 +11,12 @@ const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
 const locked = r.state === 'next' || r.state === 'later';
 // The next lesson to read is the only one shown opened up. The page script moves it along as steps are ticked.
 const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j) => x.lesson && id(i, j))).find(Boolean);
+const next = locked ? undefined : r.stages.flatMap(s => s.learn).find(x => x.lesson)?.lesson;
+const notes = r.look === 'notes';
 ---
 <Page title={`${r.name} roadmap | Tech in Sketches`} description={`${r.short} A step-by-step ${r.name} roadmap with free resources, made for learning with AI tools.`} theme={r.theme} preview={`roadmap-${r.slug}`}
   facts={{ '@type': 'Course', name: `${r.name} roadmap`, description: r.short, provider: { '@type': 'Organization', name: 'Tech in Sketches' }, isAccessibleForFree: true }}>
-  <section class="lib-head" data-theme={r.theme}>
+  <section class="lib-head rm-wide" data-theme={r.theme}>
     <div class="doodles" aria-hidden="true"><Ink name={r.icon} data-plx="1.4" /></div>
     <div class="wrap">
       <p class="map-kicker"><a href={`${base}/roadmaps/`} data-title="Roadmaps" data-theme-to="blue">Roadmaps</a></p>
@@ -42,7 +44,7 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
     </div>
   </section>
 
-  <section class="sheet" data-sheet="paper" data-theme={r.theme}>
+  <section class:list={["sheet rm-wide rm-look", `look-${r.look}`]} data-sheet="paper" data-theme={r.theme}>
     <Tear seed={3} />
     <div class="wrap">
       <h2 class="map-h">Learning it in the age of AI</h2>
@@ -54,9 +56,16 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
       </div>
 
       <h2 class="map-h">The steps</h2>
+      <div class="rm-steps">
+      {!notes && <nav class="rm-list" aria-label="Stages">
+        <p class="rm-list-h">Your route</p>
+        <ol>{r.stages.map((s, i) => <li class={i ? undefined : 'here'}><a href={`#stage-${i + 1}`}><span class="rm-list-art"><Ink name={s.icon ?? r.icon} /></span><span>{s.title}</span><span class="rm-list-n" data-list-n>{s.learn.length} {s.learn.length === 1 ? 'step' : 'steps'}</span></a></li>)}</ol>
+        {next && <a class="btn" data-list-next href={stepUrl(base, next.slug, r.slug)} data-title={next.title} data-theme-to={next.theme}>Next lesson</a>}
+      </nav>}
       <ol class="rm-stages">
         {r.stages.map((s, i) => (
-          <li class="rm-stage page" id={`stage-${i + 1}`}>
+          <li class="rm-row" id={`stage-${i + 1}`}>
+            <div class="rm-stage page">
             <p class="rm-stage-n">Stage {i + 1}</p>
             <h3>{s.title}</h3>
             <p class="rm-stage-why">{s.why}</p>
@@ -72,14 +81,26 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
                 <label class="rm-tick"><input type="checkbox" data-step={id(i, j)} disabled={locked} /><span class="sr-only">I have learned: {x.text}</span></label>
               </li>
             ); })}</ol>
-            <h4>Build</h4>
-            <p>{s.build}</p>
-            {s.ours.length > 0 && <><h4>Also on this site</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
-            <details class="rm-more"><summary>Go further, if you want (optional)</summary>
-            <ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul></details>
+            {!notes && <div class="rm-extra">
+              <h4>Build</h4>
+              <p>{s.build}</p>
+              {s.ours.length > 0 && <><h4>Also on this site</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
+              <details class="rm-more"><summary>Go further, if you want (optional)</summary>
+              <ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul></details>
+            </div>}
+            </div>
+            {notes && <div class="rm-side">
+              <div class="rm-side-art"><Ink name={s.icon ?? r.icon} /></div>
+              <div class="rm-note"><h4>Build this</h4><p>{s.build}</p></div>
+              <div class="rm-side-links">
+                {s.ours.length > 0 && <><h4>Also on this site</h4><ul class="rm-stage-links">{s.ours.map(t => <li><a href={`${base}/s/${t.slug}/`} data-title={t.title} data-theme-to={t.theme}>{t.title}</a></li>)}</ul></>}
+                <h4>Go further (optional)</h4><ul class="rm-stage-links">{s.free.map(f => <li><a href={f.url} rel="noopener" target="_blank">{f.name}</a></li>)}</ul>
+              </div>
+            </div>}
           </li>
         ))}
       </ol>
+      </div>
       <div class="map-end-box page"><h3>Found this useful?</h3><p>Send it to one friend who is learning too. Learning together is easier.</p><button type="button" class="btn map-share" data-share={`${r.name} roadmap: free, step by step, made for the AI era`}>Share this roadmap</button></div>
       <p class="map-end">Finished a stage? Tell us on <a href="https://www.instagram.com/techinsketches/" rel="noopener">Instagram @techinsketches</a>. More roadmaps are on the <a href={`${base}/roadmaps/`}>roadmaps page</a>.</p>
     </div>
@@ -90,6 +111,12 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
   // Ticks are kept in this browser only, like lesson progress.
   const KEY = 'roadmap';
   const init = () => {
+    // The list of stages marks the one being read. Locked roadmaps have the list too, so this comes before the ticks.
+    const rows = [...document.querySelectorAll('.rm-row')], items = [...document.querySelectorAll('.rm-list li')];
+    if (items.length) {
+      const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) items.forEach((x, i) => { const on = rows[i] === e.target; x.classList.toggle('here', on); x.querySelector('a')!.toggleAttribute('aria-current', on); }); }, { rootMargin: '-40% 0px -59% 0px' });
+      rows.forEach(r => seen.observe(r));
+    }
     const box = document.querySelector<HTMLElement>('[data-map]'); if (!box) return;
     let done: string[] = []; try { done = JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch {}
     const ticks = [...document.querySelectorAll<HTMLInputElement>('input[data-step]')], total = ticks.length, bar = document.querySelector<HTMLElement>('[data-bar]');
@@ -101,6 +128,9 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
       const steps = [...document.querySelectorAll<HTMLElement>('.rm-step')], learned = (s: HTMLElement) => s.querySelector<HTMLInputElement>('input[data-step]')!.checked;
       const now = steps.find(s => s.classList.contains('ready') && !learned(s));
       for (const s of steps) { s.classList.toggle('learned', learned(s)); s.classList.toggle('now', s === now); }
+      const go = document.querySelector<HTMLAnchorElement>('[data-list-next]'), to = now?.querySelector<HTMLAnchorElement>('.rm-title a');
+      if (go) { go.hidden = !to; if (to) { go.href = to.href; Object.assign(go.dataset, to.dataset); } }
+      document.querySelectorAll('[data-list-n]').forEach((c, i) => { const mine = [...rows[i].querySelectorAll<HTMLInputElement>('input[data-step]')], k = mine.filter(t => t.checked).length; c.textContent = k === mine.length ? 'Done ✓' : `${k}/${mine.length}`; });
       for (const st of document.querySelectorAll('.rm-stage')) { const mine = [...st.querySelectorAll<HTMLInputElement>('input[data-step]')]; st.classList.toggle('done', mine.every(t => t.checked)); const c = st.querySelector('[data-stage-count]'); if (c) c.textContent = `${mine.filter(t => t.checked).length} of ${mine.length} lessons done`; const b = st.querySelector<HTMLElement>('[data-stage-all]'); if (b) b.textContent = mine.every(t => t.checked) ? 'Untick this stage' : 'I already know this'; }
     };
     for (const t of ticks) { t.checked = done.includes(t.dataset.step!); t.addEventListener('change', () => { save(); show(); }); }

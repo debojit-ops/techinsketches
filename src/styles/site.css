@@ -452,7 +452,6 @@ svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: no
 .map-ai .page, .rm-stage { padding: 24px 26px 26px }
 .map-ai h3 { font-size: 1.25rem; font-weight: 800 } .map-ai ul { margin-top: 10px; padding-left: 1.1em; list-style: disc; line-height: 1.5 } .map-ai li + li { margin-top: 6px }
 .rm-stages { display: grid; gap: 26px; margin-top: 22px; counter-reset: none; list-style: none; padding: 0 }
-.rm-stage { position: relative; max-width: 860px } .rm-stage:nth-child(even) { margin-left: auto }
 .rm-stage-n { font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: .9rem }
 .rm-stage h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; line-height: 1.2; margin-top: 4px }
 .rm-stage-why { margin-top: 8px; line-height: 1.55 }
@@ -598,3 +597,42 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 .flow-pic { transition: transform .5s var(--out), box-shadow .5s var(--out) }
 .flow li.lit .flow-pic { transform: scale(1.06); box-shadow: 0 0 0 5px var(--accent) }
 @media (prefers-reduced-motion: reduce) { .flow-dot { display: none } }
+
+/* Roadmap pages: solid white cards with an ink outline on a tinted page. Two looks take turns (see lib/roadmaps.mjs) */
+.rm-wide .wrap { width: min(1360px, 100% - 2 * var(--edge)) }
+.sheet.rm-look { --note: #ffd445 } .sheet.rm-look[data-theme='yellow'] { --note: #86c0ff }
+.sheet.look-list { --bg: color-mix(in srgb, var(--sheet) 34%, #fff); background: var(--bg) }
+.sheet.look-notes { --bg: color-mix(in srgb, var(--sheet) 58%, #fff); background: var(--bg) var(--grain) 0 0 / 640px; background-blend-mode: multiply }
+.rm-look .page { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px 18px 13px 17px; box-shadow: 0 10px 0 -3px rgb(35 40 58 / .13) }
+.rm-look .map-end-box { background: var(--sheet) }
+.sheet.look-notes .page::before { background: var(--note) }
+.rm-steps { margin-top: 34px }
+.rm-look .rm-stages { gap: 56px; margin-top: 0 }
+.rm-row { scroll-margin-top: 40px }
+.rm-extra { margin-top: 22px; padding: 4px 22px 20px; background: var(--tint); border-radius: 10px 13px 9px 12px }
+.rm-list { display: none }
+.rm-side { display: grid; gap: 26px; align-content: center; margin-top: 28px }
+.rm-side h4 { font-weight: 800; font-size: 1.1rem } .rm-side p { margin-top: 6px; line-height: 1.5 }
+.rm-side-art { display: none; height: 150px } .rm-side-art .ink { display: block; width: 100%; height: 100% }
+.rm-note { padding: 22px 24px 26px; background: var(--note); border-radius: 3px 4px 26px 3px; box-shadow: 0 14px 20px -12px rgb(35 40 58 / .5); rotate: -1.4deg }
+.rm-row:nth-child(even) .rm-note { rotate: 1.2deg }
+.rm-side-links { padding-inline: 6px } .rm-side-links ul { margin-top: 6px; line-height: 1.45 } .rm-side-links ul + h4 { margin-top: 18px }
+@media (min-width: 700px) and (max-width: 999px) { .rm-side { grid-template-columns: 1fr 1fr; align-items: start } }
+@media (min-width: 1000px) {
+  .rm-look .rm-stage { padding: 30px 32px }
+  .look-list .rm-steps { display: grid; grid-template-columns: clamp(270px, 24vw, 330px) minmax(0, 1fr); gap: clamp(28px, 3vw, 44px); align-items: start }
+  .rm-list { display: block; position: sticky; top: 24px }
+  .rm-list-h { font-weight: 800; font-size: 1.35rem }
+  .rm-list ol { margin: 10px 0 16px -10px; padding: 0; list-style: none }
+  .rm-list li a { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: center; min-height: 58px; padding: 6px 12px 6px 10px; border-radius: 12px 15px 11px 14px; font-weight: 600; line-height: 1.2; text-decoration: none }
+  .rm-list li a:hover { background: rgb(255 255 255 / .55) }
+  .rm-list li.here a { background: var(--ink); color: var(--paper) }
+  .rm-list-art { display: grid; grid-template: 100% / 100%; width: 42px; height: 42px; padding: 5px; background: #fff; border-radius: 48% 52% 46% 54% } .rm-list-art .ink { width: 100%; height: 100% }
+  .rm-list-n { font-size: .92rem; font-weight: 700; white-space: nowrap }
+  .rm-list .btn[hidden] { display: none }
+  .look-notes { --side: clamp(270px, 27vw, 380px) }
+  .look-notes .rm-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); gap: clamp(32px, 4vw, 60px) }
+  .look-notes .rm-row:nth-child(even) { grid-template-columns: var(--side) minmax(0, 1fr) } .look-notes .rm-row:nth-child(even) .rm-side { order: -1 }
+  .rm-side { margin-top: 0 } .rm-side-art { display: block }
+}
+@media (min-width: 1000px) and (max-height: 720px) { .rm-list li a { min-height: 46px; padding-block: 2px } .rm-list-art { width: 36px; height: 36px } }

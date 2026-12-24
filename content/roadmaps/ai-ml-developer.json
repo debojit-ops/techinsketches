@@ -31,6 +31,7 @@
   "stages": [
     {
       "title": "Python and data tools",
+      "icon": "laptop",
       "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
       "learn": [
         "Python basics: lists, dicts, functions, classes",
@@ -60,6 +61,7 @@
     },
     {
       "title": "The maths you actually need",
+      "icon": "chart",
       "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
       "learn": [
         "Vectors, matrices and dot products",
@@ -82,6 +84,7 @@
     },
     {
       "title": "Classic machine learning",
+      "icon": "search",
       "why": "Many real problems are solved by simple models on good data. This is also where you learn to measure honestly.",
       "learn": [
         "Supervised vs unsupervised learning",
@@ -109,6 +112,7 @@
     },
     {
       "title": "Deep learning",
+      "icon": "bulb",
       "why": "Images, speech and language models are neural networks. Knowing the basics lets you train, fine-tune and debug them.",
       "learn": [
         "Neurons, layers and activations",
@@ -132,6 +136,7 @@
     },
     {
       "title": "LLMs and modern AI apps",
+      "icon": "robot",
       "why": "Most new AI features are built on large language models. The skill is using them reliably, not just calling an API.",
       "learn": [
         "Tokens, context windows and transformers, in plain words",
@@ -158,6 +163,7 @@
     },
     {
       "title": "Shipping and keeping models healthy",
+      "icon": "gear",
       "why": "A model in a notebook helps nobody. Real value comes when it runs reliably for users.",
       "learn": [
         "Serving a model behind an API",
@@ -181,6 +187,7 @@
     },
     {
       "title": "Portfolio and practice",
+      "icon": "person",
       "why": "Interviewers want proof you can take a problem from messy data to a working result.",
       "learn": [
         "Two or three projects with a clear problem and result",

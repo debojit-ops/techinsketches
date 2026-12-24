@@ -31,6 +31,7 @@
   "stages": [
     {
       "title": "How the web really works",
+      "icon": "globe",
       "why": "Every design starts with a request leaving a phone. If this part is fuzzy, everything above it is guesswork.",
       "learn": [
         "Client and server, request and response",
@@ -48,6 +49,7 @@
     },
     {
       "title": "Storing data well",
+      "icon": "database",
       "why": "Most systems are slow or wrong because of the database, not the code. Choosing and shaping data is half of system design.",
       "learn": [
         "SQL vs NoSQL, and when each fits",
@@ -65,6 +67,7 @@
     },
     {
       "title": "Handling more users",
+      "icon": "balancer",
       "why": "One server has a ceiling. This stage is how apps keep working when a thousand users become a million.",
       "learn": [
         "Vertical vs horizontal scaling",
@@ -83,6 +86,7 @@
     },
     {
       "title": "Doing work later, and talking between services",
+      "icon": "queue",
       "why": "Sending an email or making a thumbnail shouldn't make the user wait. Queues let a system breathe under load.",
       "learn": [
         "Message queues and pub/sub",
@@ -102,6 +106,7 @@
     },
     {
       "title": "When machines disagree",
+      "icon": "swap",
       "why": "With many servers, some will be slow, cut off or out of date. Knowing the limits stops you promising the impossible.",
       "learn": [
         "The CAP theorem in plain words",
@@ -117,6 +122,7 @@
     },
     {
       "title": "Keeping it running",
+      "icon": "chart",
       "why": "Real systems fail every day. Good design expects it, notices fast and recovers by itself.",
       "learn": [
         "Logs, metrics and traces",
@@ -135,6 +141,7 @@
     },
     {
       "title": "Putting it together: practice designs",
+      "icon": "chat",
       "why": "Interviews and real work both ask you to combine everything above, out loud, with trade-offs.",
       "learn": [
         "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",

@@ -23,6 +23,9 @@ export const roadmaps = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.
   }) }))
   .map(r => ({ ...r, ready: r.stages.reduce((n, s) => n + s.learn.filter(x => x.lesson).length, 0) }))
   .sort((a, b) => a.order - b.order)
+  // Two page looks take turns: "list" (stages listed beside the cards) and "notes" (a drawing and a sticky note beside each card).
+  // It follows the roadmap's own number, so a page keeps its look. "look" in a roadmap's file overrides it.
+  .map(r => ({ ...r, look: r.look ?? (r.order % 2 ? 'list' : 'notes') }))
   // One roadmap is written at a time, so each one is complete before the next opens: finished ones and the current one are open,
   // the rest show as "Coming soon" (the first of them as "Up next"). When the current one is finished, the next opens by itself.
   .map((r, i, all) => { const now = all.find(x => x.ready < x.steps); return { ...r, state: r.ready >= r.steps ? 'done' : r === now ? 'now' : all.indexOf(now) + 1 === i ? 'next' : 'later' }; });

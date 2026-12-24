@@ -31,6 +31,7 @@
   "stages": [
     {
       "title": "What vibe coding is, and where it breaks",
+      "icon": "robot",
       "why": "Describing software in plain words and letting AI write it is real and useful. Knowing its limits is what makes you good at it.",
       "learn": [
         "The idea: you describe, the AI writes, you steer",
@@ -49,6 +50,7 @@
     },
     {
       "title": "The basics you can't skip",
+      "icon": "browser",
       "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
       "learn": [
         "HTML for structure, CSS for looks",
@@ -74,6 +76,7 @@
     },
     {
       "title": "Working well with an AI coding tool",
+      "icon": "chat",
       "why": "The same tool gives great or terrible results depending on how you brief it.",
       "learn": [
         "Write a short spec before you start",
@@ -97,6 +100,7 @@
     },
     {
       "title": "Checking what the AI wrote",
+      "icon": "search",
       "why": "AI code often looks right and is subtly wrong. Testing and a security eye are your safety net.",
       "learn": [
         "Manual testing with a checklist",
@@ -123,6 +127,7 @@
     },
     {
       "title": "Real app pieces: data, logins and going live",
+      "icon": "database",
       "why": "Most apps need to save data, know who the user is, and live on the internet.",
       "learn": [
         "A database: tables, and SQL vs NoSQL",
@@ -149,6 +154,7 @@
     },
     {
       "title": "Keeping it alive",
+      "icon": "chart",
       "why": "Shipping is the start. Bugs, users and costs show up after launch.",
       "learn": [
         "Reading logs when something breaks",

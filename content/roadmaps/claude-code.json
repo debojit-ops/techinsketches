@@ -31,6 +31,7 @@
   "stages": [
     {
       "title": "Get started",
+      "icon": "laptop",
       "why": "A good first session shows how an agent differs from a chat window: it reads files, runs commands and edits code.",
       "learn": [
         "Install and start a session in a project",
@@ -53,6 +54,7 @@
     },
     {
       "title": "Give it good context",
+      "icon": "page",
       "why": "An agent is only as good as what it knows about your project and your rules.",
       "learn": [
         "A CLAUDE.md with how to build, test and style the project",
@@ -75,6 +77,7 @@
     },
     {
       "title": "Work in small, reviewable steps",
+      "icon": "queue",
       "why": "Big unreviewed changes are where agents hurt you. Small steps keep you in control.",
       "learn": [
         "One task per branch",
@@ -94,6 +97,7 @@
     },
     {
       "title": "Permissions and safety",
+      "icon": "shield",
       "why": "An agent that can run commands needs limits. Setting them is part of the job.",
       "learn": [
         "Permission modes and what each allows",
@@ -118,6 +122,7 @@
     },
     {
       "title": "Extend it",
+      "icon": "gear",
       "why": "Your own commands, tools and checks turn a general agent into one that fits your team.",
       "learn": [
         "Slash commands and skills for repeated tasks",
@@ -148,6 +153,7 @@
     },
     {
       "title": "Use it with a team",
+      "icon": "users",
       "why": "The biggest gains come when the agent is part of how the whole team ships.",
       "learn": [
         "Shared CLAUDE.md and settings in the repo",
