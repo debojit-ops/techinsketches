@@ -1,0 +1,337 @@
+{
+  "topic": "Logs, metrics and traces",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T07:34:41.086Z",
+  "title": "Logs, metrics and traces",
+  "hook": {
+    "title": "Your app is slow for some users, and your laptop says everything is fine.",
+    "text": "Three kinds of evidence show what is really happening. Let’s read them.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "some users wait"
+      },
+      {
+        "icon": "search",
+        "label": "where is the problem?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "When it breaks, you can’t look inside",
+      "connected": true,
+      "text": [
+        "On your laptop, you can print a value or pause the program. A live app runs on **servers**, computers that answer requests, often far away. Thousands of people may be using it at once.",
+        "If the program records nothing, a failure leaves you ==guessing==. You restart it, hope, and wait for the next complaint. The fix is to make it report what it is doing, before anything breaks."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many users"
+        },
+        {
+          "icon": "server",
+          "label": "a far-off server"
+        },
+        {
+          "icon": "warning",
+          "label": "something failed"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a courier company. Each desk writes notes in a register. A wall board shows how many parcels are late. Each parcel has a tracking number that shows every stop.",
+        "In software, the register is **logs**, the wall board is **metrics**, and the tracking history is **traces**. Together this evidence is called **telemetry**. ==Observability== means understanding what’s inside from it."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "register: logs"
+        },
+        {
+          "icon": "chart",
+          "label": "wall board: metrics"
+        },
+        {
+          "icon": "pin",
+          "label": "tracking: traces"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Logs: what exactly happened?",
+      "connected": true,
+      "text": [
+        "A **log** is one line written when something happens, like a register entry. It usually has a time and a **level**, such as INFO or ERROR, that says how serious it is.",
+        "A **structured log** uses named fields, such as order=812 and error=timeout (waited too long). Now a tool can ==search and filter== millions of lines. A shared request number links the lines of one request."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "one event, one line"
+        },
+        {
+          "icon": "search",
+          "label": "search by field"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Metrics: how much, and how often?",
+      "text": [
+        "A **metric** is a number measured over time. A **counter** only goes up, like total requests. A **gauge** goes up and down, like memory used. A **histogram** sorts values, like response times, into ranges.",
+        "From a histogram you can estimate **p95**: the time that 95% of requests finish within. It shows ==slow cases an average can hide.== Metrics are cheap to keep because many events become a few numbers."
+      ],
+      "icons": [
+        {
+          "icon": "chart",
+          "label": "numbers over time"
+        },
+        {
+          "icon": "clock",
+          "label": "p95 response time"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Traces: where did the time go?",
+      "connected": true,
+      "text": [
+        "Big apps split work among **services**, separate programs such as orders and payments. A **trace** is the story of one request across them. Each timed piece of work in it is a **span**.",
+        "All spans share a **trace ID** (identifier), like a tracking number. Each span also notes its parent, the span that caused it. That builds ==a tree== showing what called what, and for how long."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "your tap"
+        },
+        {
+          "icon": "server",
+          "label": "order service"
+        },
+        {
+          "icon": "card",
+          "label": "payment service"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A normal request leaves evidence",
+      "steps": [
+        {
+          "title": "The request arrives",
+          "text": "You tap Order. The first service creates a trace ID and starts a span, using a tracing library in the code.",
+          "icon": "phone"
+        },
+        {
+          "title": "The ID travels along",
+          "text": "Calls to other services carry it in a header, a small label on the request. A common standard name is traceparent.",
+          "icon": "swap"
+        },
+        {
+          "title": "Each service writes logs",
+          "text": "Lines like “order 812 created” include the trace ID, so you can match them to this request later.",
+          "icon": "page"
+        },
+        {
+          "title": "Counters and timings update",
+          "text": "The app adds one to the request count and records the duration. A tool such as Prometheus often collects these every few seconds.",
+          "icon": "chart"
+        },
+        {
+          "title": "Everything goes to storage",
+          "text": "Logs and finished spans are sent off in the background. Dashboards, which are screens of graphs, read the stored data.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Orders are slow: find the cause",
+      "steps": [
+        {
+          "title": "A metric raises an alert",
+          "text": "p95 order time stays above the limit your team chose. An alert messages the engineer on duty.",
+          "icon": "warning"
+        },
+        {
+          "title": "The dashboard narrows it down",
+          "text": "Graphs show when it began and which service or route got slower. You still don’t know why.",
+          "icon": "chart"
+        },
+        {
+          "title": "Open one slow trace",
+          "text": "The longest span stands out: the order service spends most of its time waiting for the payment service.",
+          "icon": "search"
+        },
+        {
+          "title": "Read the logs for that trace ID",
+          "text": "The payment service’s lines show repeated timeouts from the bank’s system, each followed by another try.",
+          "icon": "page"
+        },
+        {
+          "title": "Fix, then watch the metric",
+          "text": "You might limit the retries and the waiting time. The graph tells you whether users are really better off.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use distributed tracing?",
+      "items": [
+        {
+          "title": "Use it: one tap, many services",
+          "text": "A food order in an app hangs on “Placing order”. It may pass through cart, payment and restaurant services. Trace it, so you can see which one is making you wait."
+        },
+        {
+          "title": "Skip it: one small program",
+          "text": "A to-do app has one server and one database. Tracing every request adds setup and storage for little gain. Start with structured logs and a few metrics."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does one request cross several services? If yes, add tracing. If no, logs and metrics are often enough. The main cost is extra code, storage and tools to look after."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Each of the three answers a different kind of question",
+        "Tracing often keeps only a sample of requests",
+        "Logs need care: they can leak private data"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Enough logs make metrics and traces unnecessary",
+        "Every trace system stores every single request",
+        "Logs are private, so passwords in them are fine"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Labels on metrics",
+          "text": "A label splits a metric, say by route. Each new value creates another stored series. Reject user or order IDs as labels. Count how many values each label can have."
+        },
+        {
+          "title": "Secrets inside log lines",
+          "text": "AI code may log a whole request. Search every log call for passwords, one-time codes, tokens (login passes) and card numbers. Run it with fake data and read the output."
+        },
+        {
+          "title": "A trace that breaks halfway",
+          "text": "Check that every outgoing call passes the trace ID on, including queued background jobs. Send one test request and see that all services appear in one tree."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Log",
+          "means": "A written line saying that something happened, and when."
+        },
+        {
+          "word": "Metric",
+          "means": "A number measured again and again, such as requests per second."
+        },
+        {
+          "word": "Trace",
+          "means": "The full journey of one request through a system, with the time each part took."
+        },
+        {
+          "word": "Span",
+          "means": "One timed step inside a trace, such as a single call to a database."
+        },
+        {
+          "word": "Cardinality",
+          "means": "How many different values something can have. A user ID label has very high cardinality."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is monitoring different from observability?",
+          "a": "Monitoring watches for problems you expected, such as a full disk. Observability is being able to investigate problems you did not predict, using the data the system already sends out. The two overlap."
+        },
+        {
+          "q": "Why not put the user ID in a metric label?",
+          "a": "Each different label value creates a new time series, a separate line of numbers to store. Millions of users can mean millions of series. Put user IDs in logs or span details instead, with privacy in mind."
+        },
+        {
+          "q": "If traces are sampled, can you miss the bad one?",
+          "a": "Yes. Head sampling decides when a request starts, before anyone knows it will fail. Tail sampling decides after it finishes, so it can keep slow or failed traces, but it needs more memory and setup."
+        },
+        {
+          "q": "What is OpenTelemetry?",
+          "a": "An open standard with libraries and tools for creating and sending logs, metrics and traces. It lets you instrument code, meaning add the recording, without tying it to one company’s storage product."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools (often the F12 key).",
+        "Choose the Network tab, then visit example.com.",
+        "Click the first request in the list and open its Timing view."
+      ],
+      "result": "You see one request split into timed parts, such as waiting for the server. It resembles spans in a trace, but only from your browser’s side."
+    },
+    {
+      "layout": "check",
+      "q": "A graph shows errors jumped at 2 am. You need the exact error message. Where next?",
+      "options": [
+        "Logs from around 2 am",
+        "A longer-range error graph",
+        "The server’s memory gauge"
+      ],
+      "answer": 0,
+      "why": "Metrics tell you that something changed and when. Logs hold the details of each event, including the error message."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "==Metrics tell me something is wrong, traces show where, and logs help explain why.== A shared trace ID lets me move between traces and logs."
+    }
+  ],
+  "guess": {
+    "q": "One tap in an app is slow. What shows where the time went?",
+    "options": [
+      "A graph of server memory",
+      "A count of all requests",
+      "A trace of that request"
+    ],
+    "answer": 2,
+    "why": "A trace follows a single request and times each part of its work. Counts and memory graphs describe the system, not that one tap."
+  },
+  "also": "observability logging monitoring tracing telemetry opentelemetry prometheus grafana dashboard alert debugging span latency p95 jaeger devops",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "sources": [
+    "Observability (software)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T07:34:41.086Z"
+}
