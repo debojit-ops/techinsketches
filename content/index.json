@@ -1,5 +1,12 @@
 [
   {
+    "slug": "leader-and-followers",
+    "title": "Leader and followers: copying a database",
+    "topic": "Leader and followers",
+    "series": "how",
+    "posted": "2026-12-24T03:25:32.940Z"
+  },
+  {
     "slug": "strong-vs-eventual-consistency",
     "title": "Strong vs eventual consistency",
     "topic": "Strong vs eventual consistency",
