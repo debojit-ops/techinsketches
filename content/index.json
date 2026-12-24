@@ -1,5 +1,12 @@
 [
   {
+    "slug": "slis-and-slos-what-working-means",
+    "title": "SLIs and SLOs: what “working” means",
+    "topic": "SLIs and SLOs: what \"working\" means",
+    "series": "how",
+    "posted": "2026-12-24T09:34:37.637Z"
+  },
+  {
     "slug": "logs-metrics-and-traces",
     "title": "Logs, metrics and traces",
     "topic": "Logs, metrics and traces",

@@ -1,0 +1,341 @@
+{
+  "topic": "SLIs and SLOs: what \"working\" means",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T09:34:37.637Z",
+  "title": "SLIs and SLOs: what “working” means",
+  "hook": {
+    "title": "Your server is running. Your users say the app is broken. Who is right?",
+    "text": "Often the users. Here is how engineers turn “working” into a number everyone can check.",
+    "icons": [
+      {
+        "icon": "server",
+        "label": "“I’m up!”"
+      },
+      {
+        "icon": "users",
+        "label": "“It’s broken”"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "“It’s up” does not mean it works",
+      "text": [
+        "You already have logs, metrics and traces. They give you thousands of facts. But they don’t say ==how bad is too bad.== Are 50 errors an emergency, or a normal Tuesday?",
+        "Without an agreed line, teams panic over tiny blips, or notice real pain only when users complain. Developers want to ship, others want caution, and nobody can settle it."
+      ],
+      "icons": [
+        {
+          "icon": "chart",
+          "label": "lots of numbers"
+        },
+        {
+          "icon": "warning",
+          "label": "which matter?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a tiffin service that brings lunch to offices. “The scooter started” tells you little. The customer cares about one thing: did lunch arrive on time?",
+        "So the owner counts ==on-time boxes out of all boxes.== Then she picks a target, say 99 out of 100. Now “we are doing fine” can be checked, not argued."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "kitchen"
+        },
+        {
+          "icon": "clock",
+          "label": "on time?"
+        },
+        {
+          "icon": "person",
+          "label": "customer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "SLI: the number you measure",
+      "connected": true,
+      "text": [
+        "An **SLI**, or service level indicator, measures how well users are served. It is usually ==good events ÷ valid events.== Example: 9,990 successful requests out of 10,000 is 99.9%.",
+        "Speed works too. **Latency** is how long an answer takes. A latency SLI can be: the share of requests answered within 300 milliseconds. Slow boxes count as bad, even if they arrive."
+      ],
+      "icons": [
+        {
+          "icon": "swap",
+          "label": "each request"
+        },
+        {
+          "icon": "search",
+          "label": "good or bad?"
+        },
+        {
+          "icon": "chart",
+          "label": "% good"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "SLO: the target, and what it allows",
+      "text": [
+        "An **SLO**, or service level objective, is the target for an SLI over a period. Example: 99.9% of requests succeed over 30 days. The tiffin owner’s “99 out of 100” is an SLO.",
+        "The rest is your **error budget**: the failures you can afford. At 99.9%, that is ==1,000 bad requests in every million.== Spend it on releases and experiments. When it runs out, teams often pause risky changes."
+      ],
+      "icons": [
+        {
+          "icon": "shield",
+          "label": "99.9% good"
+        },
+        {
+          "icon": "coin",
+          "label": "0.1% budget"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "SLO vs SLA: target or promise?",
+      "a": "SLO",
+      "b": "SLA",
+      "rows": [
+        {
+          "name": "What it is",
+          "a": "A target the team sets",
+          "b": "A service level agreement with customers"
+        },
+        {
+          "name": "If you miss it",
+          "a": "The team changes its priorities",
+          "b": "Often a refund or credit, as the contract says"
+        },
+        {
+          "name": "How strict",
+          "a": "Usually stricter, to warn early",
+          "b": "Usually looser, to leave a safety gap"
+        },
+        {
+          "name": "Tiffin version",
+          "a": "Kitchen aims for 99 of 100 on time",
+          "b": "Money back if under 95 of 100 are on time"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How one SLI gets measured",
+      "steps": [
+        {
+          "title": "Pick a user action",
+          "text": "Choose something users truly care about, such as “pay” or “open the feed”. Not CPU use.",
+          "icon": "browser"
+        },
+        {
+          "title": "Define “good”",
+          "text": "For example: no server error (status code 500 to 599), and an answer within 300 milliseconds.",
+          "icon": "gear"
+        },
+        {
+          "title": "Record every request",
+          "text": "Often at the load balancer, the front door that shares requests among servers. It sees failures a dead server can’t log.",
+          "icon": "balancer"
+        },
+        {
+          "title": "Count over a window",
+          "text": "Add up good and valid requests over, say, the last 30 days. A rolling window moves forward each day.",
+          "icon": "database"
+        },
+        {
+          "title": "Compare with the SLO",
+          "text": "A dashboard shows the SLI, the target and how much error budget is left.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a bad release burns the budget",
+      "steps": [
+        {
+          "title": "Errors jump",
+          "text": "A new version goes out. Suddenly 2% of requests fail, while a 99.9% SLO allows only 0.1%.",
+          "icon": "warning"
+        },
+        {
+          "title": "Work out the burn rate",
+          "text": "Burn rate is actual bad share ÷ allowed share. 2% ÷ 0.1% = 20. A 30-day budget would vanish in 1.5 days.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Alert on fast burn",
+          "text": "A common rule checks a long and a short window, so brief blips are ignored and ended problems stop alerting.",
+          "icon": "clock"
+        },
+        {
+          "title": "Someone responds",
+          "text": "The on-call engineer uses metrics, traces and logs to find the cause, and often rolls the release back.",
+          "icon": "person"
+        },
+        {
+          "title": "Review what is left",
+          "text": "The team checks how much budget was spent. If little remains, reliability fixes come before new features.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you set an SLO?",
+      "items": [
+        {
+          "title": "Use it: users feel the failure",
+          "text": "Someone pays by phone in a shop. Set SLOs for payment success and speed, because every failure leaves a real person stuck at the counter."
+        },
+        {
+          "title": "Skip it: nobody depends on it yet",
+          "text": "Your weekend project has you as its only user. A strict target and alerts would cost effort and protect no one. Basic logs are enough for now."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would users notice and care if this failed for an hour? If yes, give it an SLO. If no, only watch it. The main cost is keeping measurements and alerts useful."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "100% is rarely a sensible or affordable target",
+        "A running server can still fail or crawl for users",
+        "An SLO is a target; an SLA is a promise with consequences"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A good team should always aim for 100%",
+        "If the server is up, the users are fine",
+        "SLO and SLA are two names for one thing"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Redo the downtime sum",
+          "text": "Multiply the window by the allowed share. 30 days is 43,200 minutes. At 99.9%, 0.1% of that is 43.2 minutes. Check any figure the AI gives this way."
+        },
+        {
+          "title": "Ask what counts as bad",
+          "text": "Read the formula. Are server errors and slow answers counted? Are users’ own mistakes, like a wrong password, kept from counting as failures? Test it on five made-up requests."
+        },
+        {
+          "title": "Question the target",
+          "text": "An AI may suggest 99.99% with no reason. Compare it with your past measurements and what users need. Also check the services you depend on can support it."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "SLI",
+          "means": "Service level indicator: a measured score of how well users are served, often the percent of good requests."
+        },
+        {
+          "word": "SLO",
+          "means": "Service level objective: the score you aim for over a period, such as 99.9% over 30 days."
+        },
+        {
+          "word": "SLA",
+          "means": "Service level agreement: a promise to customers, with something like a refund if it is broken."
+        },
+        {
+          "word": "Error budget",
+          "means": "How much failure the target allows. A 99.9% target leaves 0.1% for things to go wrong."
+        },
+        {
+          "word": "Burn rate",
+          "means": "How fast you are using up the error budget. Above 1 means it will run out before the period ends."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not use average latency?",
+          "a": "Averages hide slow requests. Use percentiles or a threshold share. A p99 of 2 seconds means 99% of requests took 2 seconds or less, and 1% took longer."
+        },
+        {
+          "q": "Why not aim for 100%?",
+          "a": "Each extra nine usually costs much more. A 100% target leaves no budget for releases or surprises, and users’ own networks fail anyway."
+        },
+        {
+          "q": "My service calls two others. Does that matter?",
+          "a": "Yes. If a request needs all three, each is 99.9% available and they fail independently, together they give about 99.7%. Retries and fallbacks can improve this."
+        },
+        {
+          "q": "Do all error responses count against the SLI?",
+          "a": "Not usually. A 404 for a mistyped address is often expected. But a 429, meaning too many requests, or a wrong answer sent as success may hurt users. Decide and write it down."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your browser’s developer tools, choose the Network tab, then visit example.com.",
+        "Reload a few times. Look at the Status and Time columns for each request.",
+        "Call a request good if its status is below 400 and it took under 500 milliseconds.",
+        "Divide the good requests by all the requests listed."
+      ],
+      "result": "You have calculated a tiny SLI by hand. Real systems do the same count over huge numbers of requests."
+    },
+    {
+      "layout": "check",
+      "q": "SLO: 99.9% success. This month had 200,000 requests and 150 failed. What is true?",
+      "options": [
+        "The target is missed, as some requests failed",
+        "The target is met, with 50 failures to spare",
+        "The target is met, with 850 failures to spare"
+      ],
+      "answer": 1,
+      "why": "0.1% of 200,000 is 200 allowed failures. With 150 used, 50 remain in the budget."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "An SLI measures what users experience, an SLO sets the target, and the ==error budget== is the failure that target allows. An SLA is the promise with consequences."
+    }
+  ],
+  "guess": {
+    "q": "A payment server ran all day, but 1 in 5 payments failed. Was it working?",
+    "options": [
+      "No, users could not reliably pay",
+      "Yes, the server never went down",
+      "Only if the logs show no crash"
+    ],
+    "answer": 0,
+    "why": "Users care whether their payment goes through. A running server that fails them is not doing its job."
+  },
+  "also": "sli slo sla uptime downtime availability reliability latency error budget sre monitoring alerts nines p99 percentile",
+  "art": [
+    "chart",
+    "shield"
+  ],
+  "sources": [],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T09:34:37.637Z"
+}
