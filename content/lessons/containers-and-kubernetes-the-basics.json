@@ -1,0 +1,323 @@
+{
+  "topic": "Containers and Kubernetes, the basics",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T12:34:37.947Z",
+  "title": "Containers and Kubernetes, the basics",
+  "hook": {
+    "title": "Your app works on your laptop. On the server, it crashes.",
+    "text": "See how to pack an app so it runs the same way, and who restarts it when it dies.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "works here"
+      },
+      {
+        "icon": "server",
+        "label": "fails here"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a tiffin service. If each cook uses whatever is in their own kitchen, the same dish tastes different everywhere. Apps suffer too: your laptop and the server may have ==different versions== of the tools your code needs.",
+        "So the service fixes one exact recipe and packs each meal in its own closed box. A supervisor checks that enough good boxes are always going out. Without that, one spoiled box or closed kitchen means hungry customers."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "your kitchen"
+        },
+        {
+          "icon": "folder",
+          "label": "packed box"
+        },
+        {
+          "icon": "server",
+          "label": "another kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A container is the packed box",
+      "connected": true,
+      "text": [
+        "An **image** is the fixed recipe with its ingredients: a read-only package holding your code, its libraries and settings. A **container** is one box made from it, a running copy of that image.",
+        "One image can start many containers. Each starts with the ==same files==, on your laptop or a server. You often describe how to build the image in a text file called a Dockerfile."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "Dockerfile"
+        },
+        {
+          "icon": "folder",
+          "label": "image"
+        },
+        {
+          "icon": "gear",
+          "label": "running container"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Inside the box: it's still a process",
+      "text": [
+        "A container is usually an ordinary running program with walls around it. It shares the **kernel**, the core of the operating system, with other containers. A virtual machine, a computer made in software, runs its own kernel.",
+        "On Linux, **namespaces** limit what the program can see, such as other programs and networks. **Cgroups** limit how much memory and processor time it can use. So containers are ==lighter and quicker to start== than virtual machines."
+      ],
+      "icons": [
+        {
+          "icon": "eye",
+          "label": "namespaces: see"
+        },
+        {
+          "icon": "battery",
+          "label": "cgroups: use"
+        },
+        {
+          "icon": "chip",
+          "label": "one shared kernel"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Kubernetes is the supervisor",
+      "connected": true,
+      "text": [
+        "**Kubernetes** runs containers across a group of machines, called a **cluster**. Each machine is a **node**. Containers run inside a **Pod**, the smallest unit Kubernetes manages. A Pod often holds just one container.",
+        "You state what you want, like “3 copies of my app”, in a **Deployment**. This wish is the **desired state**. A **Service** gives those changing Pods ==one stable address== and shares requests among the ready ones."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "requests"
+        },
+        {
+          "icon": "balancer",
+          "label": "Service"
+        },
+        {
+          "icon": "server",
+          "label": "Pods on nodes"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From your code to a running app",
+      "steps": [
+        {
+          "title": "Build the image",
+          "text": "You package your code and what it needs into an image, with a version tag such as v2.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Push it to a registry",
+          "text": "A registry is an online store for images. Your machines download the image from there.",
+          "icon": "cloud"
+        },
+        {
+          "title": "Declare what you want",
+          "text": "You send a Deployment to the API server, the cluster's front desk. It is saved in etcd, the cluster's database.",
+          "icon": "page"
+        },
+        {
+          "title": "The scheduler picks nodes",
+          "text": "The scheduler chooses a node for each new Pod, based on things like the free memory and processor it asks for.",
+          "icon": "search"
+        },
+        {
+          "title": "The kubelet starts it",
+          "text": "The kubelet, an agent on each node, gets the containers started. Once a Pod is ready, the Service sends it requests.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When things break",
+      "steps": [
+        {
+          "title": "A container crashes",
+          "text": "Say your code hits an error and exits. The kubelet on that node notices.",
+          "icon": "warning"
+        },
+        {
+          "title": "It is restarted",
+          "text": "For a Deployment, the kubelet starts the container again on the same node. Other copies can keep serving.",
+          "icon": "gear"
+        },
+        {
+          "title": "Repeated crashes slow down",
+          "text": "The wait between restarts grows, up to a cap. You see the status CrashLoopBackOff. Read the logs to find why.",
+          "icon": "clock"
+        },
+        {
+          "title": "A whole node goes silent",
+          "text": "The control plane, the cluster's managing part, stops hearing from it and marks it NotReady.",
+          "icon": "server"
+        },
+        {
+          "title": "Replacements start elsewhere",
+          "text": "After a wait, about five minutes by default, its Pods are removed and new ones are placed on healthy nodes.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use Kubernetes?",
+      "items": [
+        {
+          "title": "Use it: it must stay up and grow",
+          "text": "A food delivery app gets a dinner rush. Run several copies on several machines, so one failure doesn't stop orders, and add copies when demand rises."
+        },
+        {
+          "title": "Skip it: one small app is enough",
+          "text": "Your college club has a sign-up page with few visitors. Use a simple hosting service. Running a cluster would be more work than the app itself."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Do you run several services that must survive a machine failing? If yes, consider Kubernetes. If no, stay simpler. The main cost is learning and looking after it."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Containers usually share the host's kernel",
+        "Files written inside a container vanish when it is replaced",
+        "A restart does not remove the bug that caused a crash"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A container is just a small virtual machine",
+        "A container is a safe place to keep your database files",
+        "Kubernetes fixes broken code by itself"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Limits: killed or slowed?",
+          "text": "Over its memory limit, a container can be killed (OOMKilled). At its CPU limit, it is slowed. Check the resource management page in the official Kubernetes docs."
+        },
+        {
+          "title": "Which health check does what?",
+          "text": "A failing liveness probe restarts the container. A failing readiness probe stops Service traffic to the Pod. Check that the AI hasn't swapped them."
+        },
+        {
+          "title": "Is the config file current?",
+          "text": "A Deployment is described in a YAML text file. Its apiVersion should be apps/v1. AI may copy old versions, so compare with the official docs."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Image",
+          "means": "A sealed, read-only package with an app and everything it needs. Like a fixed recipe with its ingredients."
+        },
+        {
+          "word": "Container",
+          "means": "A running copy of an image, walled off from other programs on the same machine."
+        },
+        {
+          "word": "Pod",
+          "means": "The smallest thing Kubernetes runs. It holds one or more containers that share a network address."
+        },
+        {
+          "word": "Node",
+          "means": "One machine in the cluster that runs Pods."
+        },
+        {
+          "word": "Desired state",
+          "means": "What you asked for, such as 3 copies. Kubernetes keeps working to make reality match it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Are Docker and Kubernetes the same thing?",
+          "a": "No. Docker is a popular tool to build and run containers. Kubernetes manages containers across many machines. Images built with Docker usually run on Kubernetes."
+        },
+        {
+          "q": "How does Kubernetes know what to fix?",
+          "a": "Programs called controllers keep comparing the desired state with what is really running. If you want 3 Pods and see 2, one is created. This repeating check is called reconciliation."
+        },
+        {
+          "q": "Liveness or readiness: what is the difference?",
+          "a": "Liveness asks, “Is it stuck and in need of a restart?” Readiness asks, “Can it take requests right now?” An app still loading data may be alive but not ready."
+        },
+        {
+          "q": "Does Kubernetes replace retries and circuit breakers?",
+          "a": "No. Restarts bring copies back, but requests can still fail while that happens. Your code still needs timeouts and careful retries."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal or command prompt on your computer.",
+        "Type curl -I https://example.com and press Enter.",
+        "Run it once more and read the lines that come back."
+      ],
+      "result": "You see a status line and some headers. You asked one address, and nothing needs to tell you which machine or container answered. A Service hides copies in a similar way."
+    },
+    {
+      "layout": "check",
+      "q": "Your app saves user photos in a folder inside its container. The Pod is replaced. What happens?",
+      "options": [
+        "The new Pod gets the photos automatically",
+        "The photos in that folder are lost",
+        "The Service keeps a backup of them"
+      ],
+      "answer": 1,
+      "why": "A new container starts fresh from the image. Keep photos in outside storage or a volume built to outlive the Pod."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A container ==packages an app so it runs the same way==. Kubernetes keeps the desired number of copies running, restarting and replacing them when they fail."
+    }
+  ],
+  "guess": {
+    "q": "An app running on Kubernetes crashes at 3 a.m. What usually happens?",
+    "options": [
+      "It is restarted automatically",
+      "It stays down until an engineer wakes up",
+      "Kubernetes repairs the bug in the code"
+    ],
+    "answer": 0,
+    "why": "Kubernetes keeps trying to match what you asked for, so it restarts the app. The bug is still there for you to fix."
+  },
+  "also": "docker k8s kubernetes container pod cluster node image deployment devops orchestration dockerfile microservices kubectl crashloopbackoff",
+  "art": [
+    "server",
+    "gear"
+  ],
+  "sources": [
+    "List of Kotlin software and tools"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T12:34:37.947Z"
+}
