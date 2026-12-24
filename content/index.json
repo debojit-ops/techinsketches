@@ -1,5 +1,12 @@
 [
   {
+    "slug": "strong-vs-eventual-consistency",
+    "title": "Strong vs eventual consistency",
+    "topic": "Strong vs eventual consistency",
+    "series": "vs",
+    "posted": "2026-12-24T01:34:55.341Z"
+  },
+  {
     "slug": "the-cap-theorem-in-plain-words",
     "title": "The CAP theorem in plain words",
     "topic": "The CAP theorem in plain words",

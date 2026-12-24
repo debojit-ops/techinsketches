@@ -1,0 +1,342 @@
+{
+  "topic": "Strong vs eventual consistency",
+  "series": "vs",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T01:34:55.341Z",
+  "title": "Strong vs eventual consistency",
+  "hook": {
+    "title": "You changed your name. Your friend still sees the old one.",
+    "text": "Nothing has to be broken. The system’s builders may have chosen this. Here’s why.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "two people"
+      },
+      {
+        "icon": "database",
+        "label": "many copies"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": false,
+      "text": [
+        "Picture a college with a notice board on every floor. Students don’t crowd around one board. If one is damaged, the others still work. Apps also keep copies of data on several servers, called **replicas**.",
+        "Changing data is a **write**. Looking at it is a **read**. When the exam time changes, the boards can’t all change at once. Without a clear rule, ==two students may read two different times.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "new exam time"
+        },
+        {
+          "icon": "database",
+          "label": "board 1: updated"
+        },
+        {
+          "icon": "database",
+          "label": "board 2: still old"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Strong: reads see the latest write",
+      "connected": true,
+      "text": [
+        "**Strong consistency** means that once a write succeeds, every later read returns it, or something newer. The system behaves ==as if there were only one copy.==",
+        "The office says “changed” only when no student can be shown the old time anymore. The strictest form is called **linearizability**. The price is waiting while replicas coordinate."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "wait a little"
+        },
+        {
+          "icon": "shield",
+          "label": "no old reads"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A strong write, step by step",
+      "steps": [
+        {
+          "title": "The app sends a write",
+          "text": "It goes to the one replica in charge, called the **leader**. This is one common design.",
+          "icon": "phone"
+        },
+        {
+          "title": "The leader copies it",
+          "text": "It adds the change to its log, a running list, and sends it to the other replicas, called **followers**.",
+          "icon": "swap"
+        },
+        {
+          "title": "A majority stores it",
+          "text": "With 3 replicas, 2 must have it, counting the leader. The Raft algorithm works this way.",
+          "icon": "users"
+        },
+        {
+          "title": "The leader says “saved”",
+          "text": "The write is now **committed**, meaning it counts. The app gets a success reply.",
+          "icon": "shield"
+        },
+        {
+          "title": "Reads go through the leader",
+          "text": "It confirms it is still the leader, often by asking a majority. Then it answers.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Eventual: answer now, sync later",
+      "connected": true,
+      "text": [
+        "**Eventual consistency** promises less. If new writes stop, all replicas will ==end up with the same value.== Reaching that state is called **converging**.",
+        "A board can answer at once, even before the new notice reaches it. Replies are often faster, and cut off boards can keep answering. But this promise alone gives no deadline."
+      ],
+      "icons": [
+        {
+          "icon": "bolt",
+          "label": "quick answer"
+        },
+        {
+          "icon": "clock",
+          "label": "copies sync later"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a read comes back old",
+      "steps": [
+        {
+          "title": "You save a new name",
+          "text": "The write reaches replica A. A replies “saved” without waiting for the others.",
+          "icon": "phone"
+        },
+        {
+          "title": "The change is still travelling",
+          "text": "A sends it to replica B in the background. B’s delay is called **replication lag**.",
+          "icon": "clock"
+        },
+        {
+          "title": "You refresh the page",
+          "text": "Your read is sent to replica B, which hasn’t received the change yet.",
+          "icon": "browser"
+        },
+        {
+          "title": "You see the old name",
+          "text": "This is a **stale read**, meaning old data. You may think the save failed and try again.",
+          "icon": "warning"
+        },
+        {
+          "title": "A common fix",
+          "text": "Send your reads to A, or to a caught up replica. Seeing your own changes is called **read-your-writes**.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Quorums: a setting between the two",
+      "connected": false,
+      "text": [
+        "Some databases let you choose. With N replicas, a write waits for W of them to reply, and a read asks R of them. These minimum counts are called a **quorum**.",
+        "If W + R > N, both groups ==share at least one replica==, so a read can find the newest version. N = 3, W = 2, R = 2 works. Failed or simultaneous writes can still cause surprises."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "write waits for 2"
+        },
+        {
+          "icon": "search",
+          "label": "read asks 2"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Strong and eventual, side by side",
+      "a": "Strong",
+      "b": "Eventual",
+      "rows": [
+        {
+          "name": "Read after a write",
+          "a": "Returns the new value or newer",
+          "b": "May return an old value"
+        },
+        {
+          "name": "Speed",
+          "a": "Often slower, as replicas coordinate",
+          "b": "Often faster, as one replica can answer"
+        },
+        {
+          "name": "Network split",
+          "a": "Some requests fail or wait",
+          "b": "Replicas can keep answering"
+        },
+        {
+          "name": "Clashing writes",
+          "a": "Put into one agreed order",
+          "b": "Can happen, so a merge rule is needed"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you pick strong or eventual?",
+      "items": [
+        {
+          "title": "Pick strong: old data does harm",
+          "text": "You book the last seat on a bus. Pick strong, so buyers don’t act on an old “1 seat left”. Also make the check and the booking one single step."
+        },
+        {
+          "title": "Pick eventual: slightly old is fine",
+          "text": "You see the like count on a video. Pick eventual, because showing 100 instead of 102 harms nobody, and a nearby replica can answer quickly."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would an old value cause real harm? If yes, pick strong for that data. If no, pick eventual. Strong costs you waiting, and some failed requests during network trouble."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about consistency",
+      "good_title": "Fact",
+      "good": [
+        "Eventual consistency alone sets no time limit",
+        "ACID’s C means your data rules stay true",
+        "One app can use strong for some data, eventual for other"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Eventual means every copy updates within a second",
+        "ACID’s C means all replicas show the latest write",
+        "An app must pick one model for all its data"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "“W + R > N, so it’s strong”",
+          "text": "Overlap alone doesn’t prove it. Draw 3 replicas with R = 2. Let a write reach only one, then fail. Can one read see it and a later read miss it?"
+        },
+        {
+          "title": "“This database is consistent”",
+          "text": "Defaults differ, and some can be changed per request. Search the official docs for “read consistency”. Check the default for the exact kind of read you use."
+        },
+        {
+          "title": "Code that saves, then reads back",
+          "text": "AI code may write and then read at once. Trace which server each query goes to. If the read can reach a lagging replica, it may get old data."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Replica",
+          "means": "One copy of the data, kept on its own server."
+        },
+        {
+          "word": "Strong consistency",
+          "means": "After a change is saved, everyone who looks sees it, as if there were only one copy."
+        },
+        {
+          "word": "Eventual consistency",
+          "means": "Copies may differ for a while, but they end up the same once changes stop."
+        },
+        {
+          "word": "Replication lag",
+          "means": "How far a copy is running behind the newest change."
+        },
+        {
+          "word": "Quorum",
+          "means": "The smallest number of copies that must reply before a read or write counts."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Two replicas accept different writes. Which one wins?",
+          "a": "It depends. “Last write wins” uses timestamps, but silently drops a write, and server clocks can disagree. Other systems keep both for the app to merge, or use CRDTs: data types designed to merge automatically."
+        },
+        {
+          "q": "Is there anything between strong and eventual?",
+          "a": "Yes. Read-your-writes shows you your own changes. Monotonic reads stops you from going back to older data. Causal consistency keeps a cause before its effect, like a question before its reply."
+        },
+        {
+          "q": "Does this trade-off matter when the network is healthy?",
+          "a": "Yes. Waiting for other replicas adds delay, more so when they are far apart. PACELC names this: during a partition, choose availability or consistency; else, choose low delay or consistency."
+        },
+        {
+          "q": "How does a lagging replica catch up?",
+          "a": "Often it receives the missed changes from a log. Some databases also fix an old copy when a read notices it, or compare replicas in the background."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Command Prompt or Terminal on your computer.",
+        "Type nslookup -debug example.com and press Enter.",
+        "Find the number labelled ttl. It may appear more than once.",
+        "Run it again after a few seconds and compare the ttl."
+      ],
+      "result": "DNS, the internet’s address book, keeps saved copies. TTL is how many seconds a copy may be kept. It often counts down, and until then an old answer can be served."
+    },
+    {
+      "layout": "check",
+      "q": "You have 5 replicas and each write waits for 3. How many must a read ask so the two groups always overlap?",
+      "options": [
+        "1 replica",
+        "3 replicas",
+        "2 replicas"
+      ],
+      "answer": 1,
+      "why": "W + R must be more than N. 3 + 3 is more than 5, while 3 + 2 only equals 5 and could miss every updated replica."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Strong consistency: ==reads after a successful write see it==, but you pay in waiting. Eventual: reads may be old, but replicas agree once writes stop."
+    }
+  ],
+  "guess": {
+    "q": "You save a new photo. A friend sees the old one. Likely reason?",
+    "options": [
+      "Their copy of the data isn’t updated yet",
+      "The new photo was lost",
+      "Databases can only change once a day"
+    ],
+    "answer": 0,
+    "why": "Apps often keep several copies of data. A change can take a while to reach all of them."
+  },
+  "also": "consistency strong eventual replica replication database distributed quorum stale lag linearizability cap acid base raft dns",
+  "art": [
+    "database",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Eventual consistency"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T01:34:55.341Z"
+}
