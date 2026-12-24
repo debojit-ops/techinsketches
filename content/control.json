@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-24T16:35:03.914Z",
+      "text": "New lesson: Design a URL shortener",
+      "ok": true
+    },
+    {
       "at": "2026-12-24T15:34:59.155Z",
       "text": "New lesson: A routine for system design interviews",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-22T04:34:38.554Z",
       "text": "New lesson: SQL vs NoSQL: which one fits?",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T03:34:34.867Z",
-      "text": "New lesson: Latency vs bandwidth",
       "ok": true
     }
   ]

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "design-a-url-shortener",
+    "title": "Design a URL shortener",
+    "topic": "Design a URL shortener",
+    "series": "how",
+    "posted": "2026-12-24T16:35:03.914Z"
+  },
+  {
     "slug": "a-routine-requirements-numbers-api-data-diagram-deep-dive-tr",
     "title": "A routine for system design interviews",
     "topic": "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",

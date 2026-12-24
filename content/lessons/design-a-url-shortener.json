@@ -1,0 +1,340 @@
+{
+  "topic": "Design a URL shortener",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T16:35:03.914Z",
+  "title": "Design a URL shortener",
+  "hook": {
+    "title": "A very long link can shrink to 7 characters. Where did the rest go?",
+    "text": "Nothing gets squeezed. Let’s design the system that remembers it, the way you would in an interview.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "long link"
+      },
+      {
+        "icon": "key",
+        "label": "short code"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A **URL** is a web address. Some are so long that they break in messages, are painful to type and look messy on posters. One wrong character can open the wrong page or none.",
+        "Think of a cloakroom. You hand over a big bag and get a small token. ==Show the token, get the bag.== A URL shortener keeps your long link and hands you a short code."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "big bag: long URL"
+        },
+        {
+          "icon": "database",
+          "label": "cloakroom: shortener"
+        },
+        {
+          "icon": "key",
+          "label": "token: short code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Size the cloakroom first",
+      "text": [
+        "You need two actions: make a short link, and open it. Assume 100 million new links a month. A month has about 2.6 million seconds, so that’s about 40 new links a second.",
+        "Now assume 100 clicks for every new link. That’s about 4,000 clicks a second. ==Opening links is the heavy job==, so design for that first."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many clickers"
+        },
+        {
+          "icon": "chart",
+          "label": "reads far above writes"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The counter desk and the token book",
+      "text": [
+        "Your **API**, the set of requests your service accepts, needs two. `POST /links` takes a long URL and returns a code. `GET /{code}` sends the visitor to the long URL.",
+        "Each database row holds the code, long URL, creation time and expiry. The code is the **primary key**: unique and quick to look up. At an assumed 500 bytes a row, 5 years of links is about 3 terabytes."
+      ],
+      "icons": [
+        {
+          "icon": "swap",
+          "label": "two requests"
+        },
+        {
+          "icon": "database",
+          "label": "code → long URL"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What gets printed on the token",
+      "connected": true,
+      "text": [
+        "Use a to z, A to Z and 0 to 9. That’s 62 characters. Writing a number with these 62 symbols is called **Base62**, like counting with more digits than usual.",
+        "With 7 characters you get 62⁷, about ==3.5 trillion codes==. Our assumed 5 years needs 6 billion, so there is plenty of room."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "number: 125"
+        },
+        {
+          "icon": "key",
+          "label": "Base62 code: cb"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two ways to pick the next token",
+      "a": "Counter",
+      "b": "Random",
+      "rows": [
+        {
+          "name": "How it works",
+          "a": "Take the next number and write it in Base62",
+          "b": "Pick 7 characters by chance"
+        },
+        {
+          "name": "Can two links get one code?",
+          "a": "No, if each number is handed out once",
+          "b": "Rarely, so the database must reject repeats and you retry"
+        },
+        {
+          "name": "Can a stranger guess others?",
+          "a": "Easily, since codes follow an order",
+          "b": "Much harder, with a secure random generator"
+        },
+        {
+          "name": "Main trade-off",
+          "a": "Servers must share the counting safely",
+          "b": "Extra retries as more codes get used"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal path: someone clicks",
+      "steps": [
+        {
+          "title": "The browser asks",
+          "text": "It sends `GET /aZ3kP9q` to your site using HTTP, the request and reply language of the web.",
+          "icon": "browser"
+        },
+        {
+          "title": "A load balancer picks a server",
+          "text": "A **load balancer** spreads requests across many app servers, so one doesn’t get them all.",
+          "icon": "balancer"
+        },
+        {
+          "title": "The server checks the cache",
+          "text": "A **cache** is fast memory for popular answers. If the code is there, the database is skipped.",
+          "icon": "bolt"
+        },
+        {
+          "title": "On a miss, ask the database",
+          "text": "The server finds the row by its code, then saves a copy in the cache for next time.",
+          "icon": "database"
+        },
+        {
+          "title": "Send a redirect",
+          "text": "A **redirect** says “go there instead”: status 302, plus a `Location` header holding the long URL.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Trouble: a viral link leaves the cache",
+      "steps": [
+        {
+          "title": "One link gets very popular",
+          "text": "Thousands of people click it. The cache has been answering all of them.",
+          "icon": "users"
+        },
+        {
+          "title": "The cached copy expires",
+          "text": "Cache entries often have a time limit. This one runs out in the middle of the rush.",
+          "icon": "clock"
+        },
+        {
+          "title": "Everyone hits the database",
+          "text": "Many requests miss together and ask for the same row. This is called a **cache stampede**.",
+          "icon": "warning"
+        },
+        {
+          "title": "Let only one fetch it",
+          "text": "The first request takes a short lock and reads the database. The others wait briefly.",
+          "icon": "lock"
+        },
+        {
+          "title": "Refill and answer everyone",
+          "text": "The cache is filled again and the waiting requests use it. Across many servers, the lock must be shared.",
+          "icon": "bolt"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a short link?",
+      "items": [
+        {
+          "title": "Use it: the link gets printed",
+          "text": "Your college fest poster needs a sign-up link. Shorten it, because people can type a few characters from a wall, and you can count the clicks."
+        },
+        {
+          "title": "Skip it: trust matters most",
+          "text": "You are sending someone to a payment or bank login page. Share the real address, because a short code hides where the tap will take them."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must someone type it, or do you need click counts? If yes, shorten it. If no, send the full link. The main cost: if the shortener shuts down, your link can break."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Random codes can repeat, so the database must block copies",
+        "A hash cut to 7 characters can clash between two links",
+        "Anyone who has or guesses a short link can open it"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Random codes are always unique",
+        "Hashing the URL guarantees a unique short code",
+        "A short link keeps a page private"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Redo the arithmetic",
+          "text": "Calculate 62 to the power 7 yourself. Divide monthly links by about 2.6 million to get links per second. Check that every assumption is stated."
+        },
+        {
+          "title": "Look for the race",
+          "text": "If it says “check the code is free, then save”, ask what happens when two servers do that at once. The database itself must enforce a unique code."
+        },
+        {
+          "title": "Question the redirect",
+          "text": "If it picks 301 or 302, ask why. Read both in trusted web documentation such as MDN. A browser may remember a 301 and skip your server next time."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Redirect",
+          "means": "A reply that says: what you want is at this other address, go there."
+        },
+        {
+          "word": "Base62",
+          "means": "A way of writing numbers using 62 symbols: small letters, capital letters and digits."
+        },
+        {
+          "word": "Cache",
+          "means": "A small, fast store that keeps copies of answers people ask for often."
+        },
+        {
+          "word": "Load balancer",
+          "means": "A traffic guide that shares incoming requests among several servers."
+        },
+        {
+          "word": "Cache stampede",
+          "means": "Many requests missing the cache at once and all rushing to the database."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Would you return 301 or 302?",
+          "a": "301 means moved permanently, and browsers may cache it, which cuts your load. 302 means temporary, so clicks usually keep reaching you. I’d pick 302 if click counts or changing the destination matter."
+        },
+        {
+          "q": "How do many servers share one counter?",
+          "a": "Each server can reserve a block of numbers, say 1,000, and use them one by one. It visits the shared counter rarely. If a server crashes, some numbers are lost, which is usually fine with trillions of codes."
+        },
+        {
+          "q": "How do you count clicks without slowing redirects?",
+          "a": "Send the redirect right away and put a small click event in a queue, a waiting line for work. Another program counts events later. The trade-off: counts lag a little, and some designs can lose or double count events."
+        },
+        {
+          "q": "How do you stop harmful links?",
+          "a": "You can’t catch everything. Check new URLs against lists of known bad sites, limit how many links one user can make, let people report links, and disable bad ones. Recheck too, since a safe page can change later."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Terminal, or Command Prompt on Windows.",
+        "Type curl -I github.com and press Enter.",
+        "Find the status number on the first line, then the line starting with Location.",
+        "Now try curl -I example.com and compare the first line."
+      ],
+      "result": "The first reply is a redirect (301) with a Location line pointing to the secure address. The second is usually 200, meaning the page is served right there."
+    },
+    {
+      "layout": "check",
+      "q": "You change where a short link points. One user’s browser still opens the old page. Likely cause?",
+      "options": [
+        "The load balancer changed the code",
+        "The short code has too few characters",
+        "The browser cached a 301 redirect"
+      ],
+      "answer": 2,
+      "why": "A permanent redirect can be remembered by the browser. It then goes to the old address without asking your server."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A URL shortener is a ==read-heavy lookup from code to URL==: unique Base62 codes, a database for truth, a cache for speed, and a redirect chosen with click counting in mind."
+    }
+  ],
+  "guess": {
+    "q": "Which job will a URL shortener usually do far more often?",
+    "options": [
+      "Making new short links",
+      "Opening short links",
+      "Deleting old links"
+    ],
+    "answer": 1,
+    "why": "A link is made once but can be clicked again and again. So the design is built around opening links fast."
+  },
+  "also": "tinyurl bitly short link shortlink googl system design redirect base62 301 302 cache interview link shortener hld",
+  "art": [
+    "swap",
+    "database"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Google URL Shortener"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T16:35:03.914Z"
+}
