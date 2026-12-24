@@ -164,11 +164,12 @@ function tools() {
     cleanups.push(() => clearInterval(timer));
   }
   for (const d of $$('.fold')) d.addEventListener('toggle', () => ScrollTrigger.refresh());
-  for (const a of $$('[data-wa]')) a.href = `https://wa.me/?text=${a.dataset.wa}${encodeURIComponent(location.href)}`;
+  const link = location.origin + location.pathname; // shared without ?roadmap=, so a friend just sees the lesson
+  for (const a of $$('[data-wa]')) a.href = `https://wa.me/?text=${a.dataset.wa}${encodeURIComponent(link)}`;
   for (const b of $$('[data-share]')) b.addEventListener('click', async () => {
     try {
-      if (navigator.share) return void await navigator.share({ title: b.dataset.title, url: location.href });
-      await navigator.clipboard.writeText(location.href);
+      if (navigator.share) return void await navigator.share({ title: b.dataset.title, url: link });
+      await navigator.clipboard.writeText(link);
       b.textContent = 'Link copied';
     } catch (e) {
       if (e.name === 'AbortError') return;

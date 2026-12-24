@@ -31,14 +31,16 @@ export const current = roadmaps.find(r => r.state === 'now');
 // Locked: roadmaps already planned in full but not yet open, then ideas with no plan yet.
 export const soon = [...roadmaps.filter(r => r.state === 'next' || r.state === 'later'), ...SOON.filter(s => !roadmaps.some(r => r.slug === s.slug))];
 
-/** Where a lesson sits in a roadmap: step n of total (id is the roadmap page's tick key), with the steps before and after it. Null if it is in none. */
-export function placeOf(slug) {
-  for (const r of open) {
+/** Where a lesson sits in each open roadmap that has it: step n of total (id is the roadmap page's tick key), with the steps before and after it. */
+export function placesOf(slug) {
+  return open.flatMap(r => {
     const all = r.stages.flatMap((s, i) => s.learn.map((x, j) => ({ ...x, id: `${r.slug}:${i}:${j}`, stage: i + 1, stage_title: s.title })));
     const at = all.findIndex(x => x.lesson?.slug === slug);
-    if (at < 0) continue;
+    if (at < 0) return [];
     const step = x => x && { text: x.text, slug: x.lesson?.slug };
-    return { slug: r.slug, name: r.name, theme: r.theme, id: all[at].id, n: at + 1, total: all.length, stage: all[at].stage, stage_title: all[at].stage_title, prev: step(all[at - 1]), next: step(all[at + 1]) };
-  }
-  return null;
+    return [{ slug: r.slug, name: r.name, theme: r.theme, id: all[at].id, n: at + 1, total: all.length, stage: all[at].stage, stage_title: all[at].stage_title, prev: step(all[at - 1]), next: step(all[at + 1]) }];
+  });
 }
+
+/** A lesson opened from a roadmap. Only this address shows the roadmap parts of the lesson page; everyone else just sees the lesson. */
+export const stepUrl = (base, lesson, roadmap) => `${base}/s/${lesson}/?roadmap=${roadmap}`;

@@ -4,16 +4,16 @@ import Page from '../../layouts/Page.astro';
 import Ink from '../../components/Ink.astro';
 import Tear from '../../components/Tear.astro';
 import { topics, rich, plain, FOLDED } from '../../lib/topics.mjs';
-import { placeOf } from '../../lib/roadmaps.mjs';
+import { placesOf, stepUrl } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => {
   // The next sketch is the following one in another colour, so the page change is easy to see.
   const after = (i: number) => { const o = topics.slice(i + 1).concat(topics.slice(0, i)); return o.find(x => x.theme !== topics[i].theme) ?? o[0] ?? topics[i]; };
   return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: after(i) } }));
 };
 const { t } = Astro.props;
-// A lesson that is a roadmap step leads on to the next step when that lesson is ready; otherwise to the next sketch.
-const place = placeOf(t.slug), stepNext = place?.next?.slug && topics.find(x => x.slug === place.next.slug);
-const next = stepNext ?? Astro.props.next;
+// Someone exploring gets the next sketch. Someone who came from a roadmap (?roadmap=...) also sees which step this is, and goes on to the next step when that lesson is ready.
+const { next } = Astro.props, places = placesOf(t.slug);
+const ends = [{ to: next, road: undefined as string | undefined }, ...places.flatMap(p => { const to = p.next?.slug && topics.find(x => x.slug === p.next.slug); return to ? [{ to, road: p.slug }] : []; })];
 const wiki = (a: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(a.replace(/ /g, '_'))}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Word list, questions and "try it" are folded into one sheet, just before the quick check.
@@ -137,27 +137,37 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
         </div>
       </section>
     ))}
-    {place && (
-      <section class="sheet rm-here" data-sheet={tone(rest.length)} aria-labelledby="rm-here">
+    {places.map(place => (
+      <section class="sheet rm-here" data-sheet={tone(rest.length)} aria-labelledby={`rm-${place.slug}`} data-roadmap={place.slug} hidden>
         <Tear seed={9} />
         <div class="wrap">
           <p class="rm-here-kicker">{place.name} roadmap · Stage {place.stage}: {place.stage_title}</p>
-          <h2 id="rm-here">Step {place.n} of {place.total}</h2>
+          <h2 id={`rm-${place.slug}`}>Step {place.n} of {place.total}</h2>
           <div class="map-bar" aria-hidden="true"><i style={`width:${Math.round(place.n / place.total * 100)}%`}></i></div>
           <button type="button" class="btn rm-here-done" data-step-done={place.id} aria-pressed="false">Mark this step as learned</button>
           <div class="rm-here-nav">
             {[['prev', place.prev, place.n - 1], ['next', place.next, place.n + 1]].map(([k, x, n]: any) => x && (
-              x.slug ? <a class={`page rm-here-${k}`} href={`${base}/s/${x.slug}/`}><span class="rm-here-label">{k === 'prev' ? '← Previous' : 'Next step →'} · Step {n}</span><span class="rm-here-title">{x.text}</span></a>
+              x.slug ? <a class={`page rm-here-${k}`} href={stepUrl(base, x.slug, place.slug)}><span class="rm-here-label">{k === 'prev' ? '← Previous' : 'Next step →'} · Step {n}</span><span class="rm-here-title">{x.text}</span></a>
                 : <a class={`page rm-here-${k} rm-here-soon`} href={`${base}/roadmaps/${place.slug}/`}><span class="rm-here-label">{k === 'prev' ? 'Before this' : 'After this'} · Step {n}</span><span class="rm-here-title">{x.text}</span><span class="rm-here-note">Lesson coming soon. See the whole roadmap</span></a>
             ))}
           </div>
         </div>
       </section>
-    )}
-    <a class="sheet next" data-sheet="next" data-theme={next.theme} data-theme-to={next.theme} data-title={next.title} href={`${base}/s/${next.slug}/`}>
+    ))}
+    {ends.map(({ to, road }) => (
+    <a class="sheet next" data-sheet="next" data-theme={to.theme} data-theme-to={to.theme} data-title={to.title} href={road ? stepUrl(base, to.slug, road) : `${base}/s/${to.slug}/`} data-roadmap={road} hidden={Boolean(road)}>
       <Tear seed={8} />
-      <span class="wrap next-in"><span class="next-copy"><span class="next-label">{stepNext ? 'Next step on the roadmap' : 'Next sketch'}</span><span class="next-title">{next.title}</span></span><span class="next-art" data-plx="-1">{next.icons.slice(0, 1).map((n: string) => <Ink name={n} data-draw />)}</span></span>
+      <span class="wrap next-in"><span class="next-copy"><span class="next-label">{road ? 'Next step on the roadmap' : 'Next sketch'}</span><span class="next-title">{to.title}</span></span><span class="next-art" data-plx="-1">{to.icons.slice(0, 1).map((n: string) => <Ink name={n} data-draw />)}</span></span>
     </a>
+    ))}
+    <script is:inline data-astro-rerun>
+      // Runs before the page is drawn, so nothing jumps: keep the parts of the roadmap they came from, drop the rest.
+      (() => {
+        const from = new URLSearchParams(location.search).get('roadmap');
+        for (const el of document.querySelectorAll('.topic [data-roadmap]')) if (el.dataset.roadmap === from) el.hidden = false; else el.remove();
+        if (document.querySelector('.topic .next[data-roadmap]')) document.querySelector('.topic .next:not([data-roadmap])')?.remove();
+      })();
+    </script>
   </article>
 </Page>
 <script>

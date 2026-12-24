@@ -2,7 +2,7 @@
 import Page from '../../layouts/Page.astro';
 import Tear from '../../components/Tear.astro';
 import Ink from '../../components/Ink.astro';
-import { roadmaps, current } from '../../lib/roadmaps.mjs';
+import { roadmaps, current, stepUrl } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => roadmaps.map(r => ({ params: { slug: r.slug }, props: { r } }));
 const { r } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -65,7 +65,7 @@ const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j)
               <li class:list={['rm-step', open ? 'ready' : 'soon', id(i, j) === first && 'now']}>
                 <span class="rm-num" aria-hidden="true">{j + 1}</span>
                 <div class="rm-copy">
-                  <p class="rm-title">{open ? <a href={`${base}/s/${x.lesson.slug}/`} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>{x.text}</a> : x.text}</p>
+                  <p class="rm-title">{open ? <a href={stepUrl(base, x.lesson.slug, r.slug)} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>{x.text}</a> : x.text}</p>
                   {open && <><p class="rm-about">{x.lesson.about}</p><span class="rm-go" aria-hidden="true">Read the lesson</span></>}
                 </div>
                 <span class="rm-min">{open ? `${x.lesson.minutes} min` : locked ? 'Coming soon' : 'Being drawn'}</span>
