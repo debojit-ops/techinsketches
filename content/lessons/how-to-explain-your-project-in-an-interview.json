@@ -1,0 +1,277 @@
+{
+  "topic": "How to explain your project in an interview",
+  "series": "career",
+  "posted": "2026-12-24T06:36:32.021Z",
+  "title": "How to explain your project in an interview",
+  "hook": {
+    "title": "“Tell me about your project.” And suddenly your mind goes blank.",
+    "text": "You built it, so you know it. You only need an order to tell it in.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "interviewer"
+      },
+      {
+        "icon": "laptop",
+        "label": "your project"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Say you cooked a new dish and a friend asks about it. You don’t start by listing every spice. You say what it is and ==why you made it.==",
+        "A **project** is your dish: something you built, like an app or a website. In an interview, you’re telling someone how you cooked it."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you, the cook"
+        },
+        {
+          "icon": "laptop",
+          "label": "your dish"
+        },
+        {
+          "icon": "users",
+          "label": "who it’s for"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Start with who was hungry",
+      "connected": true,
+      "text": [
+        "A dish is made for someone who is hungry. A project is usually made for someone with a problem. ==Begin with that person and that problem.==",
+        "Say: “In my hostel, food was often wasted. So I made a website where students mark the meals they’ll skip.”"
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "food wasted"
+        },
+        {
+          "icon": "bulb",
+          "label": "your idea"
+        },
+        {
+          "icon": "browser",
+          "label": "your website"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Tell it in five steps",
+      "steps": [
+        {
+          "title": "The problem",
+          "text": "“Our mess cook didn’t know how many students would eat.”",
+          "icon": "warning"
+        },
+        {
+          "title": "What you made",
+          "text": "“I made a website where students mark skipped meals. The cook sees the total.”",
+          "icon": "browser"
+        },
+        {
+          "title": "Your part",
+          "text": "“We were two people. I built the form and the daily count. My friend did the design.”",
+          "icon": "person"
+        },
+        {
+          "title": "One difficulty",
+          "text": "“Some students got counted twice. I fixed it by allowing one entry per student per meal.”",
+          "icon": "gear"
+        },
+        {
+          "title": "Result and next step",
+          "text": "“The count works in our tests. Next, I’d add a reminder for students who forget.”",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Weak line, stronger line",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "What is it?",
+          "a": "“It’s a mess management system.”",
+          "b": "“It tells our cook how many students will eat.”"
+        },
+        {
+          "name": "What did you do?",
+          "a": "“We did everything together.”",
+          "b": "“I built the form and the daily count.”"
+        },
+        {
+          "name": "Any difficulty?",
+          "a": "“No, it went smoothly.”",
+          "b": "“Students got counted twice. Here’s how I fixed it.”"
+        },
+        {
+          "name": "Did it work?",
+          "a": "“It’s very successful.”",
+          "b": "“It works in tests. The mess isn’t using it yet.”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Know your own ingredients",
+      "connected": true,
+      "text": [
+        "Your friend may ask, “Why did you add that?” Interviewers often do the same with your **tech stack**, the set of tools used to build your project.",
+        "For each tool, have one honest reason. “I used it because I had learnt it in class” is fine. ==Name only what you can explain.=="
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "tool"
+        },
+        {
+          "icon": "chat",
+          "label": "“why this one?”"
+        },
+        {
+          "icon": "bulb",
+          "label": "your reason"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Get ready for the next questions",
+      "items": [
+        {
+          "title": "Keep a short version",
+          "text": "Practise telling the five steps in about a minute or two. Then stop, and let the interviewer choose what to ask more about."
+        },
+        {
+          "title": "Draw how it works",
+          "text": "Practise a small drawing: what the user does, where the details are saved, and what comes out. You may be asked to explain this."
+        },
+        {
+          "title": "If you don’t know",
+          "text": "Say: “I’m not sure. My guess is this, and here’s how I’d check.” That is better than making up an answer."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A small project you understand can be a good one",
+        "Saying what went wrong shows how you solve problems",
+        "In team work, say clearly which part was yours"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Only a big, fancy project is worth talking about",
+        "You must say the project had no problems",
+        "Claiming the whole team’s work makes you look better"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Project",
+          "means": "Something you built yourself or with a team, such as an app or a website."
+        },
+        {
+          "word": "Tech stack",
+          "means": "The set of tools used to build something, like the ingredients and pans used for a dish."
+        },
+        {
+          "word": "Interviewer",
+          "means": "The person from the company who asks you questions to learn if you suit the job."
+        },
+        {
+          "word": "Follow-up question",
+          "means": "A next question about something you just said, such as “Why did you do it that way?”"
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "My project is a common one, like a to-do list. Is that okay?",
+          "a": "It can be. Explain what you understood, one difficulty you faced and one change you made or would make. Don’t pretend the idea is new."
+        },
+        {
+          "q": "I followed a tutorial to build it. What do I say?",
+          "a": "Say so honestly. Then explain what each main part does and what you changed yourself. If you haven’t changed anything yet, try adding one small thing before the interview."
+        },
+        {
+          "q": "I used an AI tool for some of it. Should I hide that?",
+          "a": "No. If asked, say where you used it and how you checked its work. Make sure you can explain every part you present. Rules about AI vary by company."
+        },
+        {
+          "q": "Should I memorise my answer word for word?",
+          "a": "Better not. If you forget one line, you may get stuck. Remember the five steps in order and say them in your own words."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Pick one project, or anything you have made.",
+        "Open a voice recorder on your phone or computer.",
+        "Talk through the five steps as if to a friend.",
+        "Play it back and note any step you missed or rushed."
+      ],
+      "result": "You’ll hear your answer the way a listener does, and know which step to practise next."
+    },
+    {
+      "layout": "check",
+      "q": "An interviewer asks about a part your teammate built. What do you say?",
+      "options": [
+        "Explain it as if you had built it",
+        "“My teammate built it. As I understand it, it works like this.”",
+        "“That wasn’t my project,” and stop there"
+      ],
+      "answer": 1,
+      "why": "It is honest about who did the work, and still shows that you understand how your project fits together."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Tell it like a dish you cooked: ==who it was for, what you made, your part, what went wrong, and what’s next.== Say only what is true and what you can explain."
+    }
+  ],
+  "guess": {
+    "q": "You’re asked about your project. What should you say first?",
+    "options": [
+      "The names of all the tools you used",
+      "The problem it solves, and for whom",
+      "A tour of every screen, one by one"
+    ],
+    "answer": 1,
+    "why": "Once the listener knows the problem, everything else you say has a reason. Tools and screens make more sense after that."
+  },
+  "also": "project interview fresher placement resume job college final year explain introduce viva hr technical campus internship",
+  "art": [
+    "laptop",
+    "chat"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Job interview"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "gemini:gemini-3.6-flash",
+  "written": "2026-12-24T06:36:32.021Z"
+}

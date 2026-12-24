@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-24T06:36:32.021Z",
+      "text": "New lesson: How to explain your project in an interview",
+      "ok": true
+    },
+    {
       "at": "2026-12-24T04:35:01.718Z",
       "text": "New lesson: Consensus: how servers agree",
       "ok": true
@@ -148,11 +153,6 @@
     },
     {
       "at": "2026-12-21T13:17:04.455Z",
-      "text": "New lesson: What Big O really measures",
-      "ok": true
-    },
-    {
-      "at": "2026-12-21T12:34:34.050Z",
       "text": "New lesson: What Big O really measures",
       "ok": true
     }
