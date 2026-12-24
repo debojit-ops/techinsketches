@@ -1,5 +1,19 @@
 [
   {
+    "slug": "design-a-news-feed",
+    "title": "Design a news feed",
+    "topic": "Design a news feed",
+    "series": "how",
+    "posted": "2026-12-24T23:34:48.652Z"
+  },
+  {
+    "slug": "design-a-chat-app",
+    "title": "Design a chat app",
+    "topic": "Design a chat app",
+    "series": "how",
+    "posted": "2026-12-24T23:33:43.355Z"
+  },
+  {
     "slug": "design-a-url-shortener",
     "title": "Design a URL shortener",
     "topic": "Design a URL shortener",

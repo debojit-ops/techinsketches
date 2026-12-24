@@ -1,0 +1,340 @@
+{
+  "topic": "Design a news feed",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T23:34:48.652Z",
+  "title": "Design a news feed",
+  "hook": {
+    "title": "You follow hundreds of people, yet your feed opens almost at once.",
+    "text": "The trick is doing much of the work before you even open the app. Let’s design it.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "people you follow"
+      },
+      {
+        "icon": "phone",
+        "label": "your feed"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Imagine 200 neighbours who write notes. To read the latest, you knock on all 200 doors, collect the notes and sort them by time. ==Every single morning.==",
+        "A **news feed** is that pile: recent posts from people you follow. Built the slow way, every app open searches many people’s posts. With millions of readers, the database struggles. A letterbox would help."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "house",
+          "label": "200 doors"
+        },
+        {
+          "icon": "envelope",
+          "label": "notes to sort"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Size it before you design it",
+      "text": [
+        "Keep two features: publish a post, and read your feed. As an **API** (the requests your app may send), that is POST /posts and GET /feed. Store each post once, plus a list of who follows whom.",
+        "Assume 10 million daily users, each opening the feed 10 times. That is about 1,200 reads a second on average. Assume 1 million posts a day: about 12 a second. ==Reads far outnumber posts==, so make reading cheap."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "posts and follows"
+        },
+        {
+          "icon": "chart",
+          "label": "mostly reads"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Fill the letterbox early",
+      "connected": true,
+      "text": [
+        "Give every reader a letterbox. When a neighbour writes, a copy of the note’s number goes into each follower’s box. This is **fan-out on write**, or push. Fan-out means one post spreading to many places.",
+        "The box is a **feed cache**: a ready list of post IDs per user, kept in fast memory. Reading becomes ==one quick lookup==. The price is extra writing and memory. Searching at opening time instead is called **fan-out on read**, or pull."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "one new note"
+        },
+        {
+          "icon": "users",
+          "label": "many followers"
+        },
+        {
+          "icon": "bolt",
+          "label": "feed cache"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From one post to your screen",
+      "steps": [
+        {
+          "title": "A friend taps Post",
+          "text": "The app sends POST /posts to a server, with the text and a link to the uploaded photo.",
+          "icon": "phone"
+        },
+        {
+          "title": "Save the post once",
+          "text": "The server stores it in the database. This is the true copy. The photo itself usually lives in separate file storage.",
+          "icon": "database"
+        },
+        {
+          "title": "Add a job to the queue",
+          "text": "A queue is a waiting line for work. The server adds “deliver this post” and replies without waiting.",
+          "icon": "queue"
+        },
+        {
+          "title": "Workers fill the letterboxes",
+          "text": "Background programs look up the followers and add the post ID to each one’s feed cache.",
+          "icon": "gear"
+        },
+        {
+          "title": "You open the feed",
+          "text": "GET /feed reads your list of IDs, fetches those posts and authors, and sends back the first screenful.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The neighbour with millions of readers",
+      "connected": true,
+      "text": [
+        "Now one writer has 10 million followers. One note means 10 million letterbox writes. Even at an assumed 100,000 writes a second, that takes 100 seconds. This is the **celebrity problem**.",
+        "The usual fix is a **hybrid**, a mix of both. Push posts from ordinary accounts. For huge accounts, don’t copy. When you open the feed, ==pull their recent posts== and merge them with your letterbox."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "huge account"
+        },
+        {
+          "icon": "swap",
+          "label": "merge at read"
+        },
+        {
+          "icon": "phone",
+          "label": "your feed"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a worker crashes halfway",
+      "steps": [
+        {
+          "title": "A worker takes the job",
+          "text": "The queue hides the job from others for a while. It does not delete it yet.",
+          "icon": "queue"
+        },
+        {
+          "title": "It crashes midway",
+          "text": "Some letterboxes have the post ID. Others don’t. The worker never reports “done”.",
+          "icon": "warning"
+        },
+        {
+          "title": "The queue offers the job again",
+          "text": "With no confirmation in time, another worker receives it. Many queues work this way.",
+          "icon": "clock"
+        },
+        {
+          "title": "Repeating it does no harm",
+          "text": "Use a list that holds each ID once, such as a Redis sorted set. Adding it again creates no duplicate.",
+          "icon": "shield"
+        },
+        {
+          "title": "The job is confirmed",
+          "text": "The new worker finishes and reports “done”. Only then does the queue remove the job.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Scroll with a bookmark, not page numbers",
+      "connected": true,
+      "text": [
+        "Suppose page 1 is your newest 20 notes. Then 3 new notes land on top. Ask for “page 2” and everything has shifted down, so you ==see 3 notes again==.",
+        "A **cursor** is a bookmark: “give me posts older than this one.” The server returns it with each batch, and your app sends it back. In a newest-first feed, new arrivals on top no longer shift your place."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "first batch"
+        },
+        {
+          "icon": "pin",
+          "label": "bookmark"
+        },
+        {
+          "icon": "page",
+          "label": "next batch"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you fill feeds in advance?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "A friend with 300 followers posts a holiday photo. Push it through the queue. A few seconds’ delay is usually fine, and every follower’s feed then opens fast."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "You post a photo and expect to see it at once. Don’t wait for the workers. Show your own new post straight from the app or the saved copy."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is this author’s follower count small enough to copy to quickly? Yes: push. No: pull at read time. Pushing costs writes and memory, even for people who never return."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong about feeds",
+      "good_title": "Fact",
+      "good": [
+        "A feed cache usually holds post IDs, not whole posts",
+        "Some followers may get a new post later than others",
+        "Many apps rank posts, so order isn’t only by time"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Every follower gets a full copy of each photo",
+        "All followers must see a post at the same instant",
+        "A feed is always the newest post first"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Did it handle huge accounts?",
+          "text": "If it says “push to all followers”, try 10 million followers yourself. Count the writes, divide by a write speed you assume, and see how long one post takes."
+        },
+        {
+          "title": "Redo the arithmetic",
+          "text": "Multiply users by opens per day, then divide by 86,400, the seconds in a day. That is only the average. Busy hours are higher, so check it planned for peaks."
+        },
+        {
+          "title": "Delete and block a post",
+          "text": "Trace what happens to an ID already sitting in feed caches. The read step should check that the post still exists and that you are still allowed to see it."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Fan-out",
+          "means": "Spreading one new post to many places, like copying one note into many letterboxes."
+        },
+        {
+          "word": "Feed cache",
+          "means": "A ready-made list of post numbers for each reader, kept in fast memory."
+        },
+        {
+          "word": "Hybrid feed",
+          "means": "A mix: most posts are delivered early, and posts from huge accounts are collected when you look."
+        },
+        {
+          "word": "Cursor",
+          "means": "A bookmark that tells the server where your last batch of posts ended."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What if the feed cache is lost?",
+          "a": "The posts and follow lists are still in the database. You can rebuild a feed by pulling recent posts from followed accounts. It is slower, and many rebuilds at once can overload the database."
+        },
+        {
+          "q": "Do you push to users who haven’t opened the app in months?",
+          "a": "Often not. You can skip inactive users to save writes and memory, then build their feed by pulling when they return. The cost is a slower first load for them."
+        },
+        {
+          "q": "Where does ranking fit in?",
+          "a": "Usually at read time. First collect a set of candidate posts. Then score them using signals such as how recent they are and how you react to that author. Then return the top ones."
+        },
+        {
+          "q": "What exactly counts as a huge account?",
+          "a": "There is no standard number. It depends on your write capacity and how late a post may arrive. Make the limit a setting, measure, and adjust it."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open a website with an endless scrolling feed.",
+        "Press F12 (on a Mac, Option + Command + I) and open the Network tab.",
+        "Choose the Fetch/XHR filter, then scroll down the feed slowly.",
+        "Click a new request and look for words like cursor, after or max."
+      ],
+      "result": "You will usually see new requests as you scroll, as the page asks for the next batch. Names differ between sites, and some hide the bookmark inside coded text."
+    },
+    {
+      "layout": "check",
+      "q": "Your app pushes every post. A star with 20 million followers posts. What is the likely trouble?",
+      "options": [
+        "The post cannot be saved",
+        "Every follower sees it twice",
+        "A flood of writes delays feed updates"
+      ],
+      "answer": 2,
+      "why": "Saving the post is one write, but delivering it takes millions. Other delivery jobs can get stuck behind them."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "“I’d ==push posts into feed caches for most accounts, pull for huge ones==, and page with a cursor, trading extra writes and memory for fast reads.”"
+    }
+  ],
+  "guess": {
+    "q": "Someone you follow posts a photo. When is it added to your feed?",
+    "options": [
+      "Only when you open the app",
+      "It depends on who posted",
+      "Always the moment they post"
+    ],
+    "answer": 1,
+    "why": "Large feeds often mix both. Most posts are added early. Posts from accounts with huge followings are fetched when you open the app."
+  },
+  "also": "newsfeed timeline instagram facebook twitter linkedin social media fanout push pull feed cache celebrity problem pagination cursor system design interview",
+  "art": [
+    "users",
+    "queue"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Web feed"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T23:34:48.652Z"
+}

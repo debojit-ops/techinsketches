@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-24T23:34:48.653Z",
+      "text": "New lesson: Design a news feed",
+      "ok": true
+    },
+    {
+      "at": "2026-12-24T23:33:43.355Z",
+      "text": "New lesson: Design a chat app",
+      "ok": true
+    },
+    {
       "at": "2026-12-24T16:35:03.914Z",
       "text": "New lesson: Design a URL shortener",
       "ok": true
@@ -144,16 +154,6 @@
     {
       "at": "2026-12-22T07:34:51.887Z",
       "text": "New lesson: How to make your GitHub profile help you",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T06:34:36.763Z",
-      "text": "New lesson: Indexes: why one query is fast or slow",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T04:34:38.554Z",
-      "text": "New lesson: SQL vs NoSQL: which one fits?",
       "ok": true
     }
   ]

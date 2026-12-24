@@ -1,0 +1,353 @@
+{
+  "topic": "Design a chat app",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T23:33:43.355Z",
+  "title": "Design a chat app",
+  "hook": {
+    "title": "You hit send, and your friend’s phone buzzes moments later.",
+    "text": "Let’s design what happens in between, even when the network drops halfway.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "you"
+      },
+      {
+        "icon": "chat",
+        "label": "your friend"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a hotel where guests can’t knock on each other’s doors. You give your note to the **reception desk**. It calls your friend’s room, or ==keeps the note until they return.==",
+        "Phones are similar. Their network address changes and apps get put to sleep, so one phone usually can’t reach another reliably. A **server**, an always-on computer, is the desk."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "your room"
+        },
+        {
+          "icon": "server",
+          "label": "reception desk"
+        },
+        {
+          "icon": "phone",
+          "label": "friend’s room"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Keep the line to the desk open",
+      "connected": true,
+      "text": [
+        "With ordinary **HTTP**, the web’s request and reply system, your app asks and the server answers. The server can’t start talking. Asking “anything new?” every few seconds is called **polling**, and it wastes work.",
+        "A **WebSocket** is one connection that ==stays open both ways==. It starts as an HTTP request, then upgrades. Now the desk can speak to your room the moment a note arrives."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "app"
+        },
+        {
+          "icon": "swap",
+          "label": "open both ways"
+        },
+        {
+          "icon": "server",
+          "label": "chat server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many desks need a room list",
+      "connected": true,
+      "text": [
+        "One server can hold only so many open connections. So you run many **chat servers**, and a **load balancer**, a traffic splitter, spreads new connections across them.",
+        "Asha may be on server 1 and Ravi on server 7. A **session registry** records ==who is connected where==. It changes often, so it usually lives in fast memory, such as Redis."
+      ],
+      "icons": [
+        {
+          "icon": "balancer",
+          "label": "spreads phones"
+        },
+        {
+          "icon": "server",
+          "label": "many chat servers"
+        },
+        {
+          "icon": "bolt",
+          "label": "who is where"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal path: Asha messages Ravi",
+      "steps": [
+        {
+          "title": "Asha’s phone sends",
+          "text": "It creates a unique message ID, then sends the ID and text down the open WebSocket.",
+          "icon": "phone"
+        },
+        {
+          "title": "The server saves it",
+          "text": "Her chat server gives it the next number in this chat and writes it to the database.",
+          "icon": "database"
+        },
+        {
+          "title": "The server says “got it”",
+          "text": "This reply is an **acknowledgement**, or ack. Asha’s app can now show one tick.",
+          "icon": "swap"
+        },
+        {
+          "title": "Find Ravi and forward",
+          "text": "The registry says Ravi is on server 7. The message is passed there and pushed down his connection.",
+          "icon": "search"
+        },
+        {
+          "title": "Ravi’s phone confirms",
+          "text": "His phone sends its own ack. The server records it and tells Asha: delivered, two ticks.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Bad path: networks drop",
+      "steps": [
+        {
+          "title": "The ack gets lost",
+          "text": "The server saved Asha’s message, but her signal dropped before “got it” arrived.",
+          "icon": "warning"
+        },
+        {
+          "title": "Her phone retries",
+          "text": "It sends the message again with the same ID. It can’t know whether the first try worked.",
+          "icon": "clock"
+        },
+        {
+          "title": "The server spots the copy",
+          "text": "That ID is already saved. It sends the ack again and does not store a second message.",
+          "icon": "shield"
+        },
+        {
+          "title": "Ravi is offline",
+          "text": "The message stays stored. The server asks Apple’s or Google’s push service to notify his phone.",
+          "icon": "satellite"
+        },
+        {
+          "title": "Ravi reconnects",
+          "text": "His app asks for everything after the last number it has, such as “after 41”. Nothing gets skipped.",
+          "icon": "queue"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Number the messages, size the store",
+      "text": [
+        "Phone clocks can be wrong. So the server gives each message a **sequence number** inside its chat: 1, 2, 3. Store and fetch by chat ID plus that number, and everyone sees ==the same order==.",
+        "Suppose 10 million users send 40 messages a day. That is 400 million, about 4,600 a second on average. At 100 bytes each, that’s 40 GB a day, before extra copies. Choose a database you can split by chat ID."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "don’t trust clocks"
+        },
+        {
+          "icon": "database",
+          "label": "chat ID + number"
+        },
+        {
+          "icon": "chart",
+          "label": "grows daily"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Groups: two ways to fan out",
+      "a": "Copy on send",
+      "b": "Read from the chat",
+      "rows": [
+        {
+          "name": "What gets stored",
+          "a": "One entry in every member’s inbox",
+          "b": "One message in the group’s history"
+        },
+        {
+          "name": "Cost of sending",
+          "a": "Grows with the number of members",
+          "b": "One write, plus notifying whoever is online"
+        },
+        {
+          "name": "Cost of catching up",
+          "a": "Read your own inbox",
+          "b": "Check each of your chats for newer numbers"
+        },
+        {
+          "name": "Often suits",
+          "a": "Small groups",
+          "b": "Very large groups and channels"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a WebSocket?",
+      "items": [
+        {
+          "title": "Use it: both sides talk any time",
+          "text": "You are chatting with a friend and replies can arrive at any second. Use a WebSocket, because the server can push each one at once without your app asking again and again."
+        },
+        {
+          "title": "Skip it: you only ask once",
+          "text": "You open your profile page to read your own details. Use a normal HTTP request. You ask, you get an answer, and holding a connection open would add nothing."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must the server often send news before you ask? If yes, consider a WebSocket. If no, use plain HTTP. The main cost is managing many open connections and reconnecting the ones that drop."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Chat design myths",
+      "good_title": "Fact",
+      "good": [
+        "Retries can create copies unless the server checks IDs",
+        "A push notification is a nudge that may not arrive",
+        "With end-to-end encryption, the server relays scrambled text"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "An open WebSocket guarantees every message arrives",
+        "A push notification is a safe place to keep the message",
+        "HTTPS alone stops the chat company reading messages"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Is it saved before the ack?",
+          "text": "Trace the steps. If “sent” appears before the message is safely stored, ask: what if the server crashes right now? The message must not vanish."
+        },
+        {
+          "title": "Does it promise exactly once?",
+          "text": "Networks can lose an ack, so senders retry. Look for a unique message ID and a duplicate check. Then walk through a lost ack on paper."
+        },
+        {
+          "title": "Are the numbers consistent?",
+          "text": "Redo the arithmetic yourself: messages per day divided by 86,400 seconds. Treat any “one server handles N users” claim as something to measure."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "WebSocket",
+          "means": "A connection that stays open, so the app and the server can each send messages at any time."
+        },
+        {
+          "word": "Acknowledgement",
+          "means": "A short reply that says “I got it”. Often shortened to ack."
+        },
+        {
+          "word": "Session registry",
+          "means": "A list of which server each online user is connected to right now."
+        },
+        {
+          "word": "Fan-out",
+          "means": "Getting one message to many people, such as everyone in a group."
+        },
+        {
+          "word": "Push notification",
+          "means": "An alert sent through the phone maker’s service, even when the app isn’t open."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What happens if a chat server crashes?",
+          "a": "Its connections drop. Phones reconnect to another server after a short, random wait, so they don’t all rush at once. The registry is updated, and each app fetches what it missed from the database."
+        },
+        {
+          "q": "How do you show “online” or “last seen”?",
+          "a": "The app sends a small regular signal called a heartbeat. If none arrives for a while, mark the user offline. The waiting time avoids flickering when a signal drops briefly."
+        },
+        {
+          "q": "How does end-to-end encryption change the design?",
+          "a": "Only the users’ devices hold the keys to read messages. The server still routes and stores them, but can’t search their text. Group keys and adding a new device become harder."
+        },
+        {
+          "q": "Must the server keep messages forever?",
+          "a": "No, it’s a product choice. Keeping history helps new devices catch up. SimpleX Chat, for example, holds messages on relay servers temporarily and deletes them after delivery."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open a web chat app you already use.",
+        "Press F12, open the Network tab, choose the WS or Socket filter, then reload.",
+        "Click a connection and open its Messages or Response tab.",
+        "Send a message and watch the list."
+      ],
+      "result": "If the app uses WebSockets, you’ll see status 101 and new entries on the same connection. Their contents may look unreadable."
+    },
+    {
+      "layout": "check",
+      "q": "Ravi’s app has messages up to number 41. Then 43 arrives live. What should it do?",
+      "options": [
+        "Show 43 and forget about 42",
+        "Ask the server for messages after 41",
+        "Rename message 43 to 42"
+      ],
+      "answer": 1,
+      "why": "A gap means something may have been missed. The server has the saved history, so the app can fill the hole."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "==Save first, then ack, then deliver.== Retry with the same message ID, and let phones catch up by sequence number."
+    }
+  ],
+  "guess": {
+    "q": "Your friend’s phone is off. Where should your message wait?",
+    "options": [
+      "On the company’s servers",
+      "On your phone until theirs is on",
+      "It is lost, so you must resend it"
+    ],
+    "answer": 0,
+    "why": "A server saves it first. Your phone can then go offline, and your friend still gets it later."
+  },
+  "also": "chat messaging messenger whatsapp telegram signal websocket realtime message group ticks notification system design interview",
+  "art": [
+    "chat",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "SimpleX Chat"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T23:33:43.355Z"
+}
