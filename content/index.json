@@ -1,5 +1,12 @@
 [
   {
+    "slug": "what-is-a-deadlock",
+    "title": "What is a deadlock?",
+    "topic": "What is a deadlock",
+    "series": "interview",
+    "posted": "2026-12-24T13:34:23.236Z"
+  },
+  {
     "slug": "containers-and-kubernetes-the-basics",
     "title": "Containers and Kubernetes, the basics",
     "topic": "Containers and Kubernetes, the basics",

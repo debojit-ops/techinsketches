@@ -1,0 +1,269 @@
+{
+  "topic": "What is a deadlock",
+  "series": "interview",
+  "posted": "2026-12-24T13:34:23.236Z",
+  "title": "What is a deadlock?",
+  "hook": {
+    "title": "Two programs can wait for each other forever.",
+    "text": "Neither one is broken, yet neither can move. Let’s see how that happens.",
+    "icons": [
+      {
+        "icon": "clock",
+        "label": "waiting"
+      },
+      {
+        "icon": "clock",
+        "label": "also waiting"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a small kitchen with two cooks, Asha and Ravi. It has only one knife and one chopping board.",
+        "To cut vegetables, a cook needs ==both together.== If Asha has them, Ravi waits. When she finishes, she puts them down and Ravi gets his turn."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha"
+        },
+        {
+          "icon": "gear",
+          "label": "knife and board"
+        },
+        {
+          "icon": "person",
+          "label": "Ravi"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Then both cooks get stuck",
+      "text": [
+        "One day, Asha picks up the knife. At the same moment, Ravi picks up the board.",
+        "Asha waits for the board. Ravi waits for the knife. Neither will put anything down, so ==both wait forever.== This is a **deadlock**: a circle of waiting that cannot end by itself."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha has knife"
+        },
+        {
+          "icon": "clock",
+          "label": "both waiting"
+        },
+        {
+          "icon": "person",
+          "label": "Ravi has board"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Your computer is a busy kitchen too",
+      "connected": true,
+      "text": [
+        "Your phone or computer does many jobs at once. Let’s call each job a **task**. Tasks are like our cooks.",
+        "Some things should be used by one task at a time, like changing a file. So a task puts a **lock** on it, which means “mine until I’m done”. Others must wait."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "a task"
+        },
+        {
+          "icon": "lock",
+          "label": "locks"
+        },
+        {
+          "icon": "page",
+          "label": "a file"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How two tasks freeze each other",
+      "steps": [
+        {
+          "title": "Task 1 locks the contacts",
+          "text": "Imagine it is copying your contacts into your notes. It takes the contacts first.",
+          "icon": "users"
+        },
+        {
+          "title": "Task 2 locks the notes",
+          "text": "It is doing the opposite job, adding a note to a contact. It takes the notes first.",
+          "icon": "page"
+        },
+        {
+          "title": "Task 1 asks for the notes",
+          "text": "Task 2 is holding them. So Task 1 waits.",
+          "icon": "clock"
+        },
+        {
+          "title": "Task 2 asks for the contacts",
+          "text": "Task 1 is holding them. So Task 2 waits too. Now it is a deadlock.",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Four things that must all be true",
+      "a": "In the kitchen",
+      "b": "In a computer",
+      "rows": [
+        {
+          "name": "One user at a time",
+          "a": "Only one cook can hold the knife",
+          "b": "Only one task can hold the lock"
+        },
+        {
+          "name": "Hold and wait",
+          "a": "Asha keeps the knife while waiting",
+          "b": "A task keeps one lock and asks for another"
+        },
+        {
+          "name": "No snatching",
+          "a": "Nobody can pull it from her hand",
+          "b": "A lock is not taken away by force"
+        },
+        {
+          "name": "Circle of waiting",
+          "a": "Asha waits for Ravi, Ravi for Asha",
+          "b": "Task 1 waits for 2, and 2 waits for 1"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "How can it be stopped?",
+      "items": [
+        {
+          "title": "Same order for everyone",
+          "text": "The rule: take the knife first, then the board. Whoever misses the knife waits with empty hands. ==No circle can form.=="
+        },
+        {
+          "title": "Take both, or take nothing",
+          "text": "A cook picks up the knife and board only if both are free. Nobody holds one thing while waiting for the other."
+        },
+        {
+          "title": "Spot it and break it",
+          "text": "A head chef notices the stuck pair and makes one give up. In a computer, one task may be stopped or restarted. Its unfinished work can be lost."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clearing up common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "A deadlock is tasks waiting on each other in a circle",
+        "Each task can be correct alone and still get stuck together",
+        "It may happen only when the timing is unlucky"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Every frozen phone is a deadlock",
+        "Waiting long enough will always clear it",
+        "A faster computer removes deadlocks"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Deadlock",
+          "means": "When tasks each wait for something another one holds, so none of them can move."
+        },
+        {
+          "word": "Task",
+          "means": "One job your computer or phone is doing, like saving a file."
+        },
+        {
+          "word": "Lock",
+          "means": "A “do not touch, I’m using this” sign that makes other tasks wait."
+        },
+        {
+          "word": "Resource",
+          "means": "Anything a task needs to do its job, like a file or a printer. In our kitchen, the knife."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does the computer fix a deadlock by itself?",
+          "a": "Not always. Some systems, such as many databases, can spot one and cancel a task. Many operating systems, the main software running a device, cannot prevent them. You may have to close the app or restart."
+        },
+        {
+          "q": "Is a slow app the same as a deadlock?",
+          "a": "No. A slow app is still making progress. In a deadlock, the stuck tasks make no progress at all. From outside they can look alike, and a freeze can have many other causes."
+        },
+        {
+          "q": "What is a livelock?",
+          "a": "Tasks keep changing what they do but still get nowhere. Think of two people in a narrow passage, both stepping left, then both stepping right, again and again."
+        },
+        {
+          "q": "How do I explain this in an interview?",
+          "a": "Say it is a circle of waiting. Give a two-task example. Then name the four conditions: mutual exclusion (one user at a time), hold and wait, no preemption (no snatching) and circular wait."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your notes app. Write: “Asha takes knife. Ravi takes board.”",
+        "Under it, write what each one needs next. See who can move.",
+        "Now rewrite it with one rule: both must take the knife first."
+      ],
+      "result": "In the first version, nobody can move. In the second, one cook waits, the other finishes, and then both get a turn."
+    },
+    {
+      "layout": "check",
+      "q": "Two tasks both need the printer and a file. Which rule prevents a deadlock?",
+      "options": [
+        "Each locks whichever it sees first",
+        "Both always lock the file first, then the printer",
+        "Each keeps its lock until the other gives up"
+      ],
+      "answer": 1,
+      "why": "With one shared order, a task can’t hold the printer while waiting for the file. So no circle of waiting can form."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A deadlock is a ==circle of waiting==: each task holds something another needs, and none lets go. Break the circle, or never let it form."
+    }
+  ],
+  "guess": {
+    "q": "Asha waits for Ravi’s pen. Ravi waits for Asha’s paper. What happens?",
+    "options": [
+      "One of them finishes first",
+      "The faster one gets both",
+      "Both stay stuck"
+    ],
+    "answer": 2,
+    "why": "Each needs what the other is holding. If neither lets go, waiting longer changes nothing."
+  },
+  "also": "stuck freeze frozen hang hanging lock waiting os operating system thread process interview livelock coffman database",
+  "art": [
+    "lock",
+    "clock"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Deadlock (computer science)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T13:34:23.236Z"
+}
