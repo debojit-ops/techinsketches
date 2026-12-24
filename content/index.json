@@ -1,5 +1,12 @@
 [
   {
+    "slug": "the-cap-theorem-in-plain-words",
+    "title": "The CAP theorem in plain words",
+    "topic": "The CAP theorem in plain words",
+    "series": "how",
+    "posted": "2026-12-24T00:35:32.687Z"
+  },
+  {
     "slug": "why-a-recursive-fibonacci-is-slow-and-how-memory-fixes-it",
     "title": "Why recursive Fibonacci is slow",
     "topic": "Why a recursive Fibonacci is slow and how memory fixes it",

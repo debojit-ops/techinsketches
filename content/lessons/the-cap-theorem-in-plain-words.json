@@ -1,0 +1,325 @@
+{
+  "topic": "The CAP theorem in plain words",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T00:35:32.687Z",
+  "title": "The CAP theorem in plain words",
+  "hook": {
+    "title": "Two servers stop hearing each other. A customer is waiting. Now what?",
+    "text": "You can risk a wrong answer, or give no answer. CAP explains why you must choose.",
+    "icons": [
+      {
+        "icon": "server",
+        "label": "copy A"
+      },
+      {
+        "icon": "server",
+        "label": "copy B"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A train has seats sold at two ticket counters in different towns. Each keeps its own notebook of sold seats. After a sale, one clerk phones the other, so ==both notebooks match.==",
+        "If the phone dies and both keep selling, the last seat can be sold twice."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "counter A"
+        },
+        {
+          "icon": "phone",
+          "label": "phone line"
+        },
+        {
+          "icon": "person",
+          "label": "counter B"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Three letters: C, A and P",
+      "text": [
+        "Servers keep copies of data, called **replicas**, like those notebooks. **Consistency** (C) means every read shows the latest finished write, whichever copy you ask. **Availability** (A) means every working server gives a real answer, not an error.",
+        "A **network partition** (P) is the dead phone line: servers are running but can't reach each other. Partition tolerance means the system has rules for carrying on. The **CAP theorem** says: during a partition, ==you can't guarantee both C and A.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "C: same data"
+        },
+        {
+          "icon": "chat",
+          "label": "A: always answers"
+        },
+        {
+          "icon": "warning",
+          "label": "P: link broken"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A normal day: the line works",
+      "steps": [
+        {
+          "title": "A customer buys seat 12",
+          "text": "Your app sends a write, meaning a change to data, to server A.",
+          "icon": "phone"
+        },
+        {
+          "title": "Server A records it",
+          "text": "A notes that seat 12 is taken. It does not say “booked” yet.",
+          "icon": "database"
+        },
+        {
+          "title": "A tells server B",
+          "text": "A sends the change over the network. This copying is called replication.",
+          "icon": "swap"
+        },
+        {
+          "title": "B confirms",
+          "text": "B saves the change and replies. This wait adds a little delay, but the copies now agree.",
+          "icon": "server"
+        },
+        {
+          "title": "The customer hears “booked”",
+          "text": "A read from either server now shows seat 12 as taken. You have both C and A.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The bad day: the line is cut",
+      "steps": [
+        {
+          "title": "The link breaks",
+          "text": "A and B are both running, but messages between them are lost or badly delayed.",
+          "icon": "warning"
+        },
+        {
+          "title": "A customer asks A for seat 14",
+          "text": "A can't tell whether B is dead, slow, or busy selling that same seat.",
+          "icon": "person"
+        },
+        {
+          "title": "Choice 1: refuse (CP)",
+          "text": "A returns an error or makes the customer wait. No double sale, but A is not available.",
+          "icon": "shield"
+        },
+        {
+          "title": "Choice 2: accept (AP)",
+          "text": "A books the seat in its own notebook. The customer is served, but B may sell seat 14 too.",
+          "icon": "bolt"
+        },
+        {
+          "title": "The link returns",
+          "text": "The copies compare notes. After choice 2, clashes need a rule, such as cancelling and refunding one ticket.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "CP or AP during a partition",
+      "a": "CP",
+      "b": "AP",
+      "rows": [
+        {
+          "name": "Cut-off server",
+          "a": "May reject or stall requests",
+          "b": "Keeps answering"
+        },
+        {
+          "name": "Data you read",
+          "a": "Latest, if you get an answer",
+          "b": "May be old"
+        },
+        {
+          "name": "After healing",
+          "a": "Lagging copies catch up",
+          "b": "Copies merge, clashes get resolved"
+        },
+        {
+          "name": "Known example",
+          "a": "etcd, a store for system settings",
+          "b": "Cassandra, a database, in its usual default setup"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Inside CP: let the majority decide",
+      "text": [
+        "Many CP systems use three or five copies. A write counts only when more than half save it. That minimum group is a **quorum**: 2 out of 3, or 3 out of 5.",
+        "If one of three is cut off, the other two carry on. The lonely one can't reach a quorum, so it refuses writes. ==Two separate majorities can't exist.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "2 copies: carry on"
+        },
+        {
+          "icon": "server",
+          "label": "1 copy: refuses"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to pick consistency or availability",
+      "items": [
+        {
+          "title": "Pick consistency: mistakes cost you",
+          "text": "You are booking the last train seat on your phone. Choose CP for the booking. An error and a retry is annoying, but two people holding one seat is worse."
+        },
+        {
+          "title": "Pick availability: old data is OK",
+          "text": "You are checking the likes on a video. Choose AP. A count that is a little old hurts nobody, while an error screen would spoil the app for no good reason."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would a stale or clashing answer cause real harm? Yes: pick consistency and accept some errors during a partition. No: pick availability and plan how to merge copies."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "CAP myths",
+      "good_title": "Fact",
+      "good": [
+        "The forced choice between C and A arises during a partition",
+        "One app can choose differently for different features",
+        "Some databases let you tune this for each request"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You pick any two of three and never think about P",
+        "A CP system goes fully down when one link breaks",
+        "AP means the data stays wrong forever"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is it saying “just pick CA”?",
+          "text": "Ask what happens when the network splits. If servers talk over a network, a split can happen. A design that ignores it has no promise of both C and A then."
+        },
+        {
+          "title": "Is a database given one fixed label?",
+          "text": "Open that database's official documentation. Search for “consistency” and check the default setting and the options. Labels like AP or CP often hide these."
+        },
+        {
+          "title": "Which “consistency” does it mean?",
+          "text": "In CAP it means reads see the latest write. In ACID, a set of promises about grouped database changes, it means data obeys rules. Check the answer doesn't mix them."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Replica",
+          "means": "One copy of the data, kept on its own server."
+        },
+        {
+          "word": "Network partition",
+          "means": "Servers are running but some can't reach each other, like two counters with a dead phone."
+        },
+        {
+          "word": "Consistency",
+          "means": "Whichever copy you ask, you see the latest finished change."
+        },
+        {
+          "word": "Availability",
+          "means": "Every working server that gets your request gives a real answer, not an error."
+        },
+        {
+          "word": "Quorum",
+          "means": "The minimum number of copies that must agree, often more than half."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why can't we just drop partition tolerance?",
+          "a": "You don't get to decide whether networks fail. Cables break, switches fail and long pauses make a server look gone. A single server avoids this split between copies, but if it fails, everything stops."
+        },
+        {
+          "q": "What happens when there is no partition?",
+          "a": "You can have both C and A. There is still a trade-off: waiting for other copies adds delay, called latency. The idea named PACELC says: if partitioned, choose A or C; else, choose latency or consistency."
+        },
+        {
+          "q": "What is eventual consistency?",
+          "a": "Copies may differ for a while. If new writes stop and the copies can talk again, they end up the same. It does not say how long that takes, or which clashing write should win."
+        },
+        {
+          "q": "Is a slow server the same as a partition?",
+          "a": "From the outside they can look the same. A server usually waits for a set time, called a timeout, then has to act without knowing whether the other one is dead or only slow."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In your computer's browser, open a news website and let it load.",
+        "Turn off Wi-Fi and unplug any network cable. Your computer is now cut off.",
+        "Without reloading, read the page. This copy still answers, but it can't learn of changes.",
+        "Open a new tab and visit example.com/?test=1. Then reconnect."
+      ],
+      "result": "Usually the old page stays readable, while the new tab shows an error. That is the choice during a cut: answer with possibly old data, or refuse. Here it is your computer and a website, not two database copies, so treat it as a small model."
+    },
+    {
+      "layout": "check",
+      "q": "A database has 3 copies and needs 2 to accept a write. One copy gets cut off. What happens?",
+      "options": [
+        "All writes stop on all three copies",
+        "All three accept writes on their own",
+        "The two can accept writes, the lone one can't"
+      ],
+      "answer": 2,
+      "why": "The connected pair still forms a majority. The lone copy can't, so it refuses writes and can't create a clash."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "CAP: when a ==network partition== happens, a distributed system can't guarantee both consistency and availability, so choose per feature which one to give up."
+    }
+  ],
+  "guess": {
+    "q": "The link between two copies of your data breaks. What can you keep?",
+    "options": [
+      "Fresh data and an answer from both copies, always",
+      "Fresh data or answers from both, not always both",
+      "Neither, the whole system must shut down"
+    ],
+    "answer": 1,
+    "why": "A cut-off copy can't know what changed elsewhere. It must either refuse, or answer and risk being out of date."
+  },
+  "also": "cap theorem consistency availability partition distributed database replication quorum cassandra etcd pacelc eventual system design interview",
+  "art": [
+    "server",
+    "database"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "India"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T00:35:32.687Z"
+}

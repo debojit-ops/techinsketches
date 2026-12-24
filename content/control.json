@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-24T00:35:32.688Z",
+      "text": "New lesson: The CAP theorem in plain words",
+      "ok": true
+    },
+    {
       "at": "2026-12-23T23:35:37.613Z",
       "text": "New lesson: Why recursive Fibonacci is slow",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-21T05:35:02.402Z",
       "text": "New lesson: How to answer “Tell me about yourself”",
-      "ok": true
-    },
-    {
-      "at": "2026-12-21T02:34:59.855Z",
-      "text": "New lesson: How to reverse a linked list",
       "ok": true
     }
   ]
