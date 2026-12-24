@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-24T15:34:59.155Z",
+      "text": "New lesson: A routine for system design interviews",
+      "ok": true
+    },
+    {
       "at": "2026-12-24T13:34:23.237Z",
       "text": "New lesson: What is a deadlock?",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-22T03:34:34.867Z",
       "text": "New lesson: Latency vs bandwidth",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T01:34:04.894Z",
-      "text": "New lesson: TCP vs UDP, and what HTTPS adds",
       "ok": true
     }
   ]

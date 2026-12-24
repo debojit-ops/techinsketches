@@ -1,0 +1,348 @@
+{
+  "topic": "A routine: requirements, numbers, API, data, diagram, deep dive, trade-offs",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T15:34:59.154Z",
+  "title": "A routine for system design interviews",
+  "hook": {
+    "title": "“Design a link shortener.” You have under an hour. What do you say first?",
+    "text": "Seven steps, in order, so you never stare at a blank board.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "you"
+      },
+      {
+        "icon": "clock",
+        "label": "time is ticking"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A good architect doesn’t start with bricks. They ask who will live in the house, sketch a plan, then discuss what the money can buy.",
+        "**System design** is planning the parts of a software product. Start by drawing boxes, and you may ==build the wrong house.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "who lives here?"
+        },
+        {
+          "icon": "page",
+          "label": "the plan"
+        },
+        {
+          "icon": "house",
+          "label": "the house"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From question to drawing in five steps",
+      "steps": [
+        {
+          "title": "1. Requirements",
+          "text": "**Requirements** are what it must do. Here: make a short link, and send visitors to the long one. Ask how fast and reliable.",
+          "icon": "chat"
+        },
+        {
+          "title": "2. Numbers",
+          "text": "Estimate the traffic and storage, like counting family members before choosing the size of the kitchen.",
+          "icon": "chart"
+        },
+        {
+          "title": "3. API",
+          "text": "The **API** is the set of requests others may send, like the doors of a house. Here: create a link, open a link.",
+          "icon": "swap"
+        },
+        {
+          "title": "4. Data",
+          "text": "Decide what to remember in the **database**, a program that stores and finds records: code, long link, date.",
+          "icon": "database"
+        },
+        {
+          "title": "5. Diagram",
+          "text": "Draw the floor plan: boxes for the parts, arrows for how one request travels between them.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Rough numbers guide the design",
+      "text": [
+        "Say 1 million new links a day. A day has 86,400 seconds, so that is about 12 writes (saves) a second. If each link is opened 100 times, that is about ==1,200 reads (lookups) a second.==",
+        "At an assumed 500 bytes per link, you add 500 MB a day, about 180 GB a year."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "visitors"
+        },
+        {
+          "icon": "chart",
+          "label": "reads beat writes"
+        },
+        {
+          "icon": "database",
+          "label": "about 180 GB a year"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The diagram: follow one click",
+      "connected": true,
+      "text": [
+        "A **load balancer** shares requests among several app **servers**, computers that answer requests. A server first checks the **cache**, a small, fast memory holding popular links.",
+        "If the code isn’t there, it asks the database, saves a copy in the cache, and replies with a **redirect**: “go to this other address”."
+      ],
+      "icons": [
+        {
+          "icon": "balancer",
+          "label": "load balancer"
+        },
+        {
+          "icon": "server",
+          "label": "app servers"
+        },
+        {
+          "icon": "bolt",
+          "label": "cache, then database"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Step 6, deep dive: the short code",
+      "connected": true,
+      "text": [
+        "A **deep dive** means opening one hard part, like checking the plumbing. Here: how do two links never get the same code?",
+        "One way: give each link a new number and write it using 62 letters and digits. Seven characters allow about 3.5 trillion codes. But ==counting in order is easy to guess.=="
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "next number"
+        },
+        {
+          "icon": "key",
+          "label": "short code"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A closer look: the cache goes down",
+      "steps": [
+        {
+          "title": "The cache stops answering",
+          "text": "The interviewer asks, “What if this box dies?” Trace one click again, without it.",
+          "icon": "warning"
+        },
+        {
+          "title": "The server stops waiting",
+          "text": "It uses a **timeout**, a short limit on waiting, then goes to the database instead.",
+          "icon": "clock"
+        },
+        {
+          "title": "The database takes every read",
+          "text": "All 1,200 reads a second now land on it. Busy moments can be much higher than this average.",
+          "icon": "database"
+        },
+        {
+          "title": "It may slow down",
+          "text": "If it can’t keep up, requests pile up in a line and users see slow pages or errors.",
+          "icon": "queue"
+        },
+        {
+          "title": "You add protection",
+          "text": "Offer spare cache servers, or database copies that share the reads. Say that both cost more to run.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Step 7, trade-offs: which redirect?",
+      "a": "301: permanent",
+      "b": "302: temporary",
+      "rows": [
+        {
+          "name": "What it tells the browser",
+          "a": "The link has moved for good",
+          "b": "Go there this time"
+        },
+        {
+          "name": "Next click",
+          "a": "Browser may skip your server",
+          "b": "Browser usually asks your server again"
+        },
+        {
+          "name": "Server load",
+          "a": "Usually lower",
+          "b": "Usually higher"
+        },
+        {
+          "name": "Counting clicks",
+          "a": "Can miss repeat clicks",
+          "b": "Easier to count"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use the full routine?",
+      "items": [
+        {
+          "title": "Use it: the design is open",
+          "text": "You’re asked to design a chat app like WhatsApp. Go through all seven steps, because many designs could work and you must show why yours fits."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "The pay button in a shopping app is broken today. Don’t plan a new system. Read the error messages, find the fault, fix it and test it."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "“Would a wrong choice be expensive to undo?” If yes, run the routine. If no, build the simple version and learn from it. The main cost of the routine is time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Many designs can be right if you explain your reasons",
+        "Rough, rounded numbers are usually enough",
+        "A simple design that meets the needs is a strong start"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "There is one correct diagram to memorise",
+        "You need exact traffic numbers before you start",
+        "More boxes show more skill"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Redo the arithmetic",
+          "text": "Divide the daily count by 86,400 yourself. Check the units too: thousands, millions, MB and GB are easy to mix up."
+        },
+        {
+          "title": "Question every box",
+          "text": "For each part, ask “Which requirement or number needs this?” If there’s no answer, remove it and see if the design still works."
+        },
+        {
+          "title": "Verify limits and behaviour",
+          "text": "If it claims a database handles some number of requests, look for official documents or a test. It depends on hardware, data and the kind of request."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Requirements",
+          "means": "The list of what a system must do, and how well, such as how fast it should answer."
+        },
+        {
+          "word": "API",
+          "means": "Application programming interface: the set of requests one program allows other programs to send it."
+        },
+        {
+          "word": "Load balancer",
+          "means": "A helper that shares incoming requests among several computers, so one doesn’t get them all."
+        },
+        {
+          "word": "Cache",
+          "means": "A small, fast store that keeps copies of things asked for often."
+        },
+        {
+          "word": "Trade-off",
+          "means": "Getting more of one good thing by giving up some of another."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How should I split my time in the interview?",
+          "a": "It depends on the interviewer. Keep requirements, numbers, API and data brief, so there is good time left for the diagram and deep dive. Ask which part they want to explore."
+        },
+        {
+          "q": "What if my estimate is wrong?",
+          "a": "State your assumptions aloud, such as 100 reads for every write. The interviewer can correct them. What matters is showing how the number changes your design."
+        },
+        {
+          "q": "Would you use SQL or NoSQL here?",
+          "a": "SQL (Structured Query Language) databases use tables. NoSQL covers other styles. Either can work here, since you mostly look up one code. Pick one and give your reason."
+        },
+        {
+          "q": "Why not use random codes?",
+          "a": "You can. They are harder to guess than counting in order. But two may match, so the database must reject duplicates and you try again. Random codes alone don’t make private links safe."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the terminal, a window for typed commands (Command Prompt on Windows).",
+        "Type curl -I github.com and press Enter.",
+        "Read the first line, then find the line starting with Location."
+      ],
+      "result": "You’ll usually see a 301 status and a new address starting with https. That is a redirect, the same tool a link shortener uses."
+    },
+    {
+      "layout": "check",
+      "q": "Your shortener must count every click. Which choice fits better?",
+      "options": [
+        "A 302, so clicks usually come back to your server",
+        "A 301, so browsers can remember the link",
+        "A bigger database, with either redirect"
+      ],
+      "answer": 0,
+      "why": "You can only count the clicks that reach you. A temporary redirect usually keeps them coming, at the price of more server work."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Requirements, numbers, API, data, diagram, deep dive, trade-offs: ==first learn the job and its size,== then justify every box."
+    }
+  ],
+  "guess": {
+    "q": "An interviewer says “Design a link shortener.” What should you do first?",
+    "options": [
+      "Draw the servers and the database",
+      "Ask what it must do, and for how many people",
+      "Pick the fastest database you know"
+    ],
+    "answer": 1,
+    "why": "You can’t judge a design until you know its job and its size. Questions come before boxes."
+  },
+  "also": "system design interview architecture hld url shortener tinyurl bitly estimation scaling cache api framework tradeoffs",
+  "art": [
+    "page",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Deepwater Horizon oil spill"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T15:34:59.154Z"
+}
