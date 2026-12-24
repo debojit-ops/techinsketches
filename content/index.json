@@ -1,5 +1,12 @@
 [
   {
+    "slug": "consensus-at-the-level-of-the-idea",
+    "title": "Consensus: how servers agree",
+    "topic": "Consensus, at the level of the idea",
+    "series": "how",
+    "posted": "2026-12-24T04:35:01.717Z"
+  },
+  {
     "slug": "leader-and-followers",
     "title": "Leader and followers: copying a database",
     "topic": "Leader and followers",

@@ -1,0 +1,312 @@
+{
+  "topic": "Consensus, at the level of the idea",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T04:35:01.717Z",
+  "title": "Consensus: how servers agree",
+  "hook": {
+    "title": "The leader server goes silent. Who takes over?",
+    "text": "The rest must agree on one answer, even when some can’t hear each other. Here’s how.",
+    "icons": [
+      {
+        "icon": "warning",
+        "label": "silent leader"
+      },
+      {
+        "icon": "users",
+        "label": "who’s next?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a club of five friends. Each keeps a notebook of club decisions. The secretary announces every new decision, and the others copy it. They talk only by phone, and calls can fail.",
+        "One day the secretary goes silent. Two friends each think, “I’m in charge now.” One books the hall for Friday, the other for Sunday. ==Now the notebooks disagree.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "five friends"
+        },
+        {
+          "icon": "page",
+          "label": "notebooks"
+        },
+        {
+          "icon": "phone",
+          "label": "calls can fail"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Servers have the same problem",
+      "text": [
+        "With leader and followers, one server takes the writes. But a silent leader may be dead, slow or only cut off. The others can’t tell which.",
+        "If a follower takes over while the old leader still runs, you get two leaders, called **split brain**. **Consensus** prevents this: ==a group agrees on one answer== and never takes it back."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "old leader"
+        },
+        {
+          "icon": "warning",
+          "label": "split brain"
+        },
+        {
+          "icon": "server",
+          "label": "new leader"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The rule: more than half must agree",
+      "text": [
+        "The club adds a rule: nothing counts until three of five say yes. This is a **majority**, often called a **quorum**. Any two groups of three share at least one friend.",
+        "That shared friend stops two clashing decisions. So ==5 servers survive 2 failures==, and 3 survive 1. In general, you need 2f + 1 servers to survive f failures."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "3 say yes"
+        },
+        {
+          "icon": "shield",
+          "label": "one answer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A normal write, step by step",
+      "steps": [
+        {
+          "title": "Your program asks the leader",
+          "text": "**Raft** is a popular consensus method. In it, changes like “seat 12 is Asha’s” go through one leader.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The leader notes it in its log",
+          "text": "A **log** is a numbered list of changes, in order. The new entry is not final yet.",
+          "icon": "page"
+        },
+        {
+          "title": "It sends copies to followers",
+          "text": "Each follower checks that its log matches so far, saves the entry, and replies “saved”.",
+          "icon": "envelope"
+        },
+        {
+          "title": "A majority has it: committed",
+          "text": "With 5 servers, the leader plus 2 followers is enough. The entry is now **committed**, meaning final.",
+          "icon": "shield"
+        },
+        {
+          "title": "Apply it and answer",
+          "text": "The leader carries out the change and replies to you. Followers soon learn it’s committed and apply it too.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the leader dies: an election",
+      "steps": [
+        {
+          "title": "The heartbeats stop",
+          "text": "A leader sends regular “I’m alive” messages called **heartbeats**. It crashes, so they stop arriving.",
+          "icon": "warning"
+        },
+        {
+          "title": "One follower runs out of patience",
+          "text": "Each waits a random time. The Raft paper suggests 150 to 300 milliseconds. The first to time out stands for leader.",
+          "icon": "clock"
+        },
+        {
+          "title": "It starts a new term",
+          "text": "A **term** is a numbered election round. The **candidate** raises the number, votes for itself and asks for votes.",
+          "icon": "person"
+        },
+        {
+          "title": "Others vote once per term",
+          "text": "A server refuses a candidate whose log is behind its own. So the winner has every committed entry.",
+          "icon": "users"
+        },
+        {
+          "title": "A majority picks the leader",
+          "text": "With 3 of 5 votes, it leads and sends heartbeats. If votes split, servers time out again and retry.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A cut-off minority must wait",
+      "text": [
+        "Say failed phone lines split the club into three and two. The three can still decide. The two can’t, however long they try. In CAP terms, ==they give up availability to stay consistent.==",
+        "An old secretary stuck with the two may still feel in charge. When lines return, they hear of a higher term and step down. Their unconfirmed notes get replaced by the group’s."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "3: can decide"
+        },
+        {
+          "icon": "clock",
+          "label": "2: must wait"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use consensus?",
+      "items": [
+        {
+          "title": "Use it: only one may be in charge",
+          "text": "A seat booking app’s main database crashes. Use a consensus-based tool to pick the new one, because two active leaders could sell the same seat twice."
+        },
+        {
+          "title": "Skip it: slightly old data is fine",
+          "text": "A video’s like count can lag for a few seconds. Use ordinary copying between servers, because making every like wait for a vote adds delay for little benefit."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would two different answers cause real harm? If yes, use a proven tool like etcd or ZooKeeper. If no, skip it. The main cost is waiting for a majority."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about consensus",
+      "good_title": "Fact",
+      "good": [
+        "More voting servers often make writes slower",
+        "3 and 4 servers both survive only 1 failure",
+        "A cut-off minority can’t commit new writes"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "More voting servers always make writes faster",
+        "4 servers survive more failures than 3",
+        "Consensus gets around the limits of CAP"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Redo the majority maths",
+          "text": "Halve the server count, round down, add 1. You should get 2 for 3 servers, 3 for 4, and 3 for 5. Check every example the AI gives against this."
+        },
+        {
+          "title": "Ask when a write is final",
+          "text": "“The leader received it” is not enough. Trace a leader crash right after receiving. In Raft, check the paper’s commit rule: a majority must store it."
+        },
+        {
+          "title": "Watch for lying servers",
+          "text": "Standard Raft handles crashes and lost messages, not servers that lie. If an AI says it stops hacked nodes, look up “Byzantine fault tolerance” and compare."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Consensus",
+          "means": "A group of machines agreeing on one answer and sticking to it, even if some of them fail."
+        },
+        {
+          "word": "Quorum",
+          "means": "The number that must say yes before something counts. In Raft, it is more than half."
+        },
+        {
+          "word": "Log",
+          "means": "A numbered list of changes, kept in order, like pages in the club notebook."
+        },
+        {
+          "word": "Term",
+          "means": "A number for each election round. A higher number means newer news."
+        },
+        {
+          "word": "Split brain",
+          "means": "Two machines both acting as leader, so the data goes two different ways."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why do clusters usually have 3 or 5 servers?",
+          "a": "An extra even server adds cost without surviving more failures. Four need 3 votes, so only 1 can fail, same as with three. Five survive 2 failures."
+        },
+        {
+          "q": "Can reading from the leader give old data?",
+          "a": "Yes, if a cut-off old leader answers without checking. Safe systems confirm leadership with a majority before reading, or use time-limited leases that depend on well-behaved clocks."
+        },
+        {
+          "q": "Is this the same as two-phase commit?",
+          "a": "No. Two-phase commit needs every participant to agree on a transaction, and can get stuck if the coordinator fails. Consensus needs only a majority and can replace a failed leader."
+        },
+        {
+          "q": "Is consensus always guaranteed to finish?",
+          "a": "No. A result called FLP shows that with unlimited delays and even one possible crash, no deterministic method can promise to finish. Raft stays safe, and progresses when the network behaves well enough."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Terminal, or Command Prompt on Windows.",
+        "Type nslookup -type=ns example.com and press Enter.",
+        "Count the name servers listed, the machines that answer for this name."
+      ],
+      "result": "You’ll usually see more than one. DNS, the internet’s address book, lets copies lag for a while instead of voting on each lookup. Compare that with seat booking."
+    },
+    {
+      "layout": "check",
+      "q": "A network cut splits 5 servers into groups of 2 and 3. What happens?",
+      "options": [
+        "Both groups accept new writes",
+        "Only the group of 3 can commit writes",
+        "The group with the old leader wins"
+      ],
+      "answer": 1,
+      "why": "Committing needs 3 of the 5. Even if the old leader is in the group of 2, it cannot collect enough copies."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Consensus keeps servers agreed on one ordered log. ==A majority decides==, so 2f + 1 servers survive f crashes, and a cut-off minority must wait."
+    }
+  ],
+  "guess": {
+    "q": "Five servers decide things by voting. How many can crash safely?",
+    "options": [
+      "Up to 2",
+      "Only 1",
+      "Up to 4"
+    ],
+    "answer": 0,
+    "why": "Three out of five is still more than half, so the group can keep deciding. With only two left, it must wait."
+  },
+  "also": "raft paxos quorum majority leader election etcd zookeeper consul split brain distributed kubernetes failover replication agreement",
+  "art": [
+    "users",
+    "server"
+  ],
+  "sources": [
+    "Jumanji: The Next Level"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T04:35:01.717Z"
+}
