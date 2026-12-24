@@ -1,0 +1,323 @@
+{
+  "topic": "Timeouts, retries with backoff, circuit breakers",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-24T10:34:45.780Z",
+  "title": "Timeouts, retries and circuit breakers",
+  "hook": {
+    "title": "One slow service can freeze an app, even when everything else is healthy.",
+    "text": "Three habits stop this: give up in time, try again politely, and know when to stop calling.",
+    "icons": [
+      {
+        "icon": "clock",
+        "label": "still waiting..."
+      },
+      {
+        "icon": "server",
+        "label": "slow service"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "You phone a shop to place an order. It keeps ringing. You don’t hold forever: you hang up, wait a bit, and call again. If it never answers, you ==stop calling for a while.==",
+        "Programs need the same three habits when they call each other."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "you call"
+        },
+        {
+          "icon": "clock",
+          "label": "no answer"
+        },
+        {
+          "icon": "house",
+          "label": "busy shop"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Waiting is not free",
+      "connected": true,
+      "text": [
+        "Your server sends a **request** (a message asking for work) to a payment service. While it waits, that request often holds a **thread** (a worker inside your program) or a connection. You have a limited number.",
+        "If the payment service hangs, waiting requests pile up until ==none are free.== Now pages that never touch payments fail too. This spreading breakdown is a **cascading failure**."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "users"
+        },
+        {
+          "icon": "queue",
+          "label": "stuck waiting"
+        },
+        {
+          "icon": "server",
+          "label": "slow payments"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A healthy call with a safety net",
+      "steps": [
+        {
+          "title": "Send with a timeout",
+          "text": "A **timeout** is the longest you will wait. There is often one for connecting and another for reading the reply.",
+          "icon": "clock"
+        },
+        {
+          "title": "Give up on time",
+          "text": "No reply in time? Stop waiting and free the worker. The server may still have done the work. You can’t tell.",
+          "icon": "warning"
+        },
+        {
+          "title": "Pause before trying again",
+          "text": "A **retry** is another attempt. **Backoff** means each pause grows, such as 1, then 2, then 4 seconds.",
+          "icon": "battery"
+        },
+        {
+          "title": "Try again, a limited number",
+          "text": "Set a maximum, often a few attempts. A brief network glitch is usually gone by the next one.",
+          "icon": "swap"
+        },
+        {
+          "title": "Answer or fail clearly",
+          "text": "Return the result. If all attempts fail, show an honest error or a fallback, such as saved data.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Add randomness to the pauses",
+      "connected": true,
+      "text": [
+        "Suppose a server blinks and 1,000 apps fail together. If all wait exactly 1 second, all 1,000 return together. This rush is called a **thundering herd**.",
+        "**Jitter** fixes it: each caller waits a random time, for example anywhere from zero up to the backoff pause. The retries ==spread out,== so the server gets room to recover."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many callers"
+        },
+        {
+          "icon": "clock",
+          "label": "random pauses"
+        },
+        {
+          "icon": "server",
+          "label": "can breathe"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Is it safe to ask twice?",
+      "connected": true,
+      "text": [
+        "You ask to pay, and the reply is lost. The money may already have moved. A blind retry could charge twice. An action is **idempotent** if doing it many times has the same effect as doing it once.",
+        "For payments, send an **idempotency key**: one unique ID per purchase, reused on every retry. A server built for this sees the repeated ID and ==returns the first result== without charging again."
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "pay"
+        },
+        {
+          "icon": "key",
+          "label": "same ID"
+        },
+        {
+          "icon": "database",
+          "label": "seen before?"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When failures continue: the breaker",
+      "steps": [
+        {
+          "title": "Closed: calls go through",
+          "text": "A **circuit breaker** is code that watches calls to one service. Closed is normal. It counts failures and slow calls.",
+          "icon": "swap"
+        },
+        {
+          "title": "Too many failures: it trips",
+          "text": "When failures cross a limit you choose, such as a percentage of recent calls, the breaker opens.",
+          "icon": "warning"
+        },
+        {
+          "title": "Open: fail at once",
+          "text": "Calls are not sent. Your code gets an instant error or fallback, so workers stay free and the service gets a rest.",
+          "icon": "shield"
+        },
+        {
+          "title": "Half-open: send a test",
+          "text": "After a cooling period, it lets a few trial calls through to see if the service is back.",
+          "icon": "search"
+        },
+        {
+          "title": "Close or open again",
+          "text": "If the trials succeed, it closes and traffic resumes. If they fail, it opens and waits again.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you retry a failed request?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "Your photo backup fails on weak mobile data. Retry with growing, random pauses. Nobody is staring at the screen, and the network often comes back."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "Search suggestions appear as you type. By the time a slow retry returns, you have typed more letters. Drop the old request and send the new one."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is it safe to do this twice? Yes: retry temporary errors, with a limit. No: don’t retry until you add an idempotency key. The main cost is extra load and waiting."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A timeout means the result is unknown",
+        "Retries at several layers multiply the load",
+        "Some libraries wait with no timeout unless you set one"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A timeout means the server did nothing",
+        "More retries always make a system more reliable",
+        "Every error deserves a retry"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is there a real timeout?",
+          "text": "Find every network call in the code. Look up your library’s documentation for its default. Python’s requests library, for one, has no timeout unless you pass it."
+        },
+        {
+          "title": "Which errors are retried?",
+          "text": "Read the retry condition. A 400 (bad request) or 401 (not logged in) will usually fail again. A 503 (service unavailable) or 429 (too many requests) may work after a wait."
+        },
+        {
+          "title": "Count the worst case",
+          "text": "Multiply attempts across layers: 3 layers with 3 attempts each can mean 27 calls at the bottom. Also add up timeouts and pauses. Would a user wait that long?"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Timeout",
+          "means": "The longest you agree to wait for a reply before giving up."
+        },
+        {
+          "word": "Backoff",
+          "means": "Waiting longer after each failed try, before you try again."
+        },
+        {
+          "word": "Jitter",
+          "means": "A bit of randomness in the waiting, so callers don’t all return at once."
+        },
+        {
+          "word": "Idempotent",
+          "means": "Safe to repeat: doing it twice has the same effect as doing it once."
+        },
+        {
+          "word": "Circuit breaker",
+          "means": "A guard in the code that stops calls to a failing service for a while."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How do you choose a timeout value?",
+          "a": "Look at how long successful calls really take, using your metrics. Set it above the slow but normal ones, often guided by a high percentile such as the 99th, and within what your user can wait."
+        },
+        {
+          "q": "How is a circuit breaker different from retries?",
+          "a": "A retry hopes the next attempt will work, which suits brief glitches. A breaker assumes it probably won’t, which suits longer outages. They are often used together."
+        },
+        {
+          "q": "Which HTTP methods are safe to retry?",
+          "a": "By the HTTP standard, GET, PUT and DELETE are idempotent, while POST is not guaranteed to be. Your server code must actually honour this, so check what it does."
+        },
+        {
+          "q": "Do you have to write all this yourself?",
+          "a": "Usually not. Libraries such as Resilience4j for Java and Polly for .NET provide these, and some infrastructure tools do too. You still choose the limits."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal. On Windows, type curl.exe instead of curl.",
+        "Run: curl -I --max-time 5 https://example.com",
+        "Run: curl -I --max-time 0.001 https://example.com",
+        "Run: curl -I --max-time 0.001 --retry 3 https://example.com"
+      ],
+      "result": "With 5 seconds you normally get the reply headers. With one millisecond it usually times out. With retries, curl announces each new try, and its pauses double: 1, 2, then 4 seconds."
+    },
+    {
+      "layout": "check",
+      "q": "A payment request times out. What is the safest next step?",
+      "options": [
+        "Retry with the same idempotency key",
+        "Retry at once with a new ID",
+        "Tell the user no money was taken"
+      ],
+      "answer": 0,
+      "why": "You don’t know if the payment happened. Reusing the key lets a server that supports it avoid charging twice."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "==Set a timeout on every network call, retry only safe actions with backoff and jitter,== and use a circuit breaker when a service keeps failing."
+    }
+  ],
+  "guess": {
+    "q": "A service is struggling. Every caller instantly retries. What happens?",
+    "options": [
+      "It recovers faster",
+      "It gets even more load",
+      "Nothing changes"
+    ],
+    "answer": 1,
+    "why": "Each failure creates another request. The service gets the most traffic exactly when it can handle the least."
+  },
+  "also": "timeout retry backoff exponential jitter circuit breaker idempotency resilience failure outage 503 429 microservices hang loading",
+  "art": [
+    "clock",
+    "shield"
+  ],
+  "sources": [],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-24T10:34:45.780Z"
+}

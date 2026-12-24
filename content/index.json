@@ -1,5 +1,12 @@
 [
   {
+    "slug": "timeouts-retries-with-backoff-circuit-breakers",
+    "title": "Timeouts, retries and circuit breakers",
+    "topic": "Timeouts, retries with backoff, circuit breakers",
+    "series": "how",
+    "posted": "2026-12-24T10:34:45.780Z"
+  },
+  {
     "slug": "slis-and-slos-what-working-means",
     "title": "SLIs and SLOs: what “working” means",
     "topic": "SLIs and SLOs: what \"working\" means",
