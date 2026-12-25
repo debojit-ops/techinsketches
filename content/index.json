@@ -1,5 +1,12 @@
 [
   {
+    "slug": "pandas-load-clean-group-and-join-data",
+    "title": "pandas: load, clean, group and join",
+    "topic": "pandas: load, clean, group and join data",
+    "series": "how",
+    "posted": "2026-12-25T06:19:58.229Z"
+  },
+  {
     "slug": "numpy-arrays-and-vector-maths",
     "title": "NumPy arrays and vector maths",
     "topic": "NumPy arrays and vector maths",
