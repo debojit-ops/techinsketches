@@ -1,5 +1,12 @@
 [
   {
+    "slug": "vectors-matrices-and-dot-products",
+    "title": "Vectors, matrices and dot products",
+    "topic": "Vectors, matrices and dot products",
+    "series": "how",
+    "posted": "2026-12-25T12:34:51.857Z"
+  },
+  {
     "slug": "jupyter-notebooks-and-virtual-environments",
     "title": "Jupyter notebooks and virtual environments",
     "topic": "Jupyter notebooks and virtual environments",

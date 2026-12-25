@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T12:34:51.857Z",
+      "text": "New lesson: Vectors, matrices and dot products",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T10:34:40.441Z",
       "text": "New lesson: Jupyter notebooks and virtual environments",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-23T00:34:34.808Z",
       "text": "New lesson: Message queues and pub/sub",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T23:35:39.092Z",
-      "text": "New lesson: How a CDN serves files from nearby",
       "ok": true
     }
   ]

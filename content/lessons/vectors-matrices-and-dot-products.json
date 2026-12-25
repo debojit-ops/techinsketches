@@ -1,0 +1,346 @@
+{
+  "topic": "Vectors, matrices and dot products",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T12:34:51.857Z",
+  "title": "Vectors, matrices and dot products",
+  "hook": {
+    "title": "A huge part of an AI model’s work is multiplying numbers and adding them up.",
+    "text": "Learn that one move, and shapes, layers and similarity scores start to make sense.",
+    "icons": [
+      {
+        "icon": "chip",
+        "label": "multiply, add"
+      },
+      {
+        "icon": "robot",
+        "label": "model"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A model only sees numbers",
+      "connected": true,
+      "text": [
+        "A photo, a song or a customer must become numbers before a model can use it. One thing often needs hundreds or thousands of them.",
+        "With loose variables, your code gets long and slow. You need ==a way to handle many numbers as one object==, in a fixed order."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "real thing"
+        },
+        {
+          "icon": "database",
+          "label": "many numbers"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a shop. You buy 2 milk, 1 bread and 3 eggs. Write it as [2, 1, 3]. An ordered list of numbers like this is a **vector**.",
+        "Made-up prices are another vector: [10, 40, 5]. Position matters. The first number in both lists must mean milk."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "quantities"
+        },
+        {
+          "icon": "coin",
+          "label": "prices"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A dot product, step by step",
+      "steps": [
+        {
+          "title": "Line up the two vectors",
+          "text": "Put quantities [2, 1, 3] above prices [10, 40, 5]. Each position is one item.",
+          "icon": "page"
+        },
+        {
+          "title": "Check the lengths",
+          "text": "Both have 3 numbers. A dot product needs equal lengths, so every number has a partner.",
+          "icon": "search"
+        },
+        {
+          "title": "Multiply each pair",
+          "text": "2 × 10 = 20, then 1 × 40 = 40, then 3 × 5 = 15.",
+          "icon": "gear"
+        },
+        {
+          "title": "Add the results",
+          "text": "20 + 40 + 15 = 75. This single number is the **dot product**, here your total bill.",
+          "icon": "coin"
+        },
+        {
+          "title": "A model does the same",
+          "text": "Inputs are the quantities and learned **weights** are the prices. A neuron takes their dot product, then usually adds a bias number.",
+          "icon": "robot"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "It also measures direction",
+      "text": [
+        "A vector can be drawn as an arrow. The dot product equals both lengths times the **cosine** of the angle between them. Cosine is 1 for the same direction, 0 at a right angle, -1 for opposite.",
+        "So [3, 4] · [4, 3] = 24, a close match. [3, 4] · [-4, 3] = 0, a ==right angle=="
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "arrow 1"
+        },
+        {
+          "icon": "swap",
+          "label": "angle between"
+        },
+        {
+          "icon": "pin",
+          "label": "arrow 2"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Dot product or cosine similarity?",
+      "a": "Dot product",
+      "b": "Cosine similarity",
+      "rows": [
+        {
+          "name": "How you get it",
+          "a": "Multiply pairs, then add",
+          "b": "Dot product divided by both lengths"
+        },
+        {
+          "name": "Does length matter?",
+          "a": "Yes, longer arrows can score higher",
+          "b": "No, only direction counts"
+        },
+        {
+          "name": "Possible values",
+          "a": "Any real number",
+          "b": "From -1 to 1"
+        },
+        {
+          "name": "[1, 0] with [10, 0]",
+          "a": "10",
+          "b": "1"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A matrix is many vectors stacked",
+      "connected": true,
+      "text": [
+        "Now compare two shops. Stack their prices: [10, 40, 5] and [12, 30, 5]. This grid is a **matrix**. Its **shape** is 2 × 3: 2 rows, 3 columns.",
+        "Multiply it by [2, 1, 3]. Each row does one dot product, giving [75, 69]: ==one bill per shop=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "2 × 3 prices"
+        },
+        {
+          "icon": "folder",
+          "label": "3 quantities"
+        },
+        {
+          "icon": "coin",
+          "label": "2 bills"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the shapes don’t fit",
+      "steps": [
+        {
+          "title": "You send the wrong input",
+          "text": "The price matrix is 2 × 3, but your quantity vector is [2, 1]. Eggs are missing.",
+          "icon": "warning"
+        },
+        {
+          "title": "The library compares sizes",
+          "text": "For matrix multiplication, columns on the left must equal rows on the right. A vector on the right counts its numbers.",
+          "icon": "search"
+        },
+        {
+          "title": "It stops with an error",
+          "text": "3 does not equal 2. NumPy, a popular Python maths library, raises a ValueError for this.",
+          "icon": "shield"
+        },
+        {
+          "title": "You print both shapes",
+          "text": "In NumPy, check .shape on each side. You will see (2, 3) and (2,).",
+          "icon": "laptop"
+        },
+        {
+          "title": "You fix the meaning",
+          "text": "Find the missing value. Don’t flip or reshape data only to silence the error. The result may run and mean nothing.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a dot product?",
+      "items": [
+        {
+          "title": "Use it: a weighted total",
+          "text": "A shopping app ranks phones for you. Multiply each phone’s feature scores by how much you care, then add. The dot product gives one score to sort by."
+        },
+        {
+          "title": "Skip it: you need an exact match",
+          "text": "Your phone checks a one-time password. Compare the values for equality instead. A high dot product does not mean two lists are the same."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Should a bigger vector get a bigger score? If yes, use the dot product. If no, use cosine similarity. The cost is extra work to find lengths, unless they are already scaled to 1."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "In NumPy, * multiplies matching entries and @ does matrix maths",
+        "In general, A times B differs from B times A",
+        "A dot product of two vectors is one number"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "In NumPy, * between two arrays is matrix multiplication",
+        "Like ordinary numbers, matrices can be swapped around",
+        "A dot product gives back a list of the products"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Shapes at every step",
+          "text": "AI code can claim shapes it never ran. Print .shape before and after each multiplication. (m × n) @ (n × p) must give (m × p)."
+        },
+        {
+          "title": "* used where @ was meant",
+          "text": "NumPy may stretch arrays to fit, called broadcasting, so * can run without error. Test [2, 1, 3] and [10, 40, 5]: you need 75, not [20, 40, 15]."
+        },
+        {
+          "title": "Similarity that ignores length",
+          "text": "If it says “cosine similarity”, look for division by both lengths. Multiply one input by 10. A true cosine score stays the same, apart from tiny rounding."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Vector",
+          "means": "A list of numbers in a fixed order. Each position has its own meaning, like milk, bread and eggs."
+        },
+        {
+          "word": "Matrix",
+          "means": "A grid of numbers with rows and columns, like several price lists stacked together."
+        },
+        {
+          "word": "Dot product",
+          "means": "Multiply two equal-length lists pair by pair, then add everything into one number."
+        },
+        {
+          "word": "Shape",
+          "means": "The size of a grid, written as rows × columns."
+        },
+        {
+          "word": "Weights",
+          "means": "Numbers a model learns that say how much each input counts, and in which direction."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How does matrix times matrix work?",
+          "a": "Each output cell is one dot product: a row from the left matrix with a column from the right. Row 2 and column 3 give the cell at row 2, column 3."
+        },
+        {
+          "q": "Why are GPUs used for this?",
+          "a": "A GPU, or graphics processing unit, can do many multiply-and-add operations at the same time. Many cells of a matrix product don’t depend on each other, so they can be computed in parallel."
+        },
+        {
+          "q": "Is a neural network only matrix multiplication?",
+          "a": "No. Between layers it usually applies a non-linear function, such as ReLU, which turns negatives into zero. Without one, stacked layers collapse into a single matrix step plus a bias."
+        },
+        {
+          "q": "What does a negative dot product tell you?",
+          "a": "The angle between the two vectors is more than 90 degrees, so they point in broadly opposing directions. What that means for your data depends on how the vectors were made."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and click the Console tab.",
+        "Type [2,1,3].reduce((s,x,i) => s + x*[10,40,5][i], 0) and press Enter.",
+        "Now remove the last price: [2,1,3].reduce((s,x,i) => s + x*[10,40][i], 0) and press Enter."
+      ],
+      "result": "First you see 75. Then you see NaN, meaning “not a number”. Plain JavaScript raises no error for the missing price, so check lengths yourself."
+    },
+    {
+      "layout": "check",
+      "q": "You multiply a 4 × 3 matrix by a 3 × 2 matrix. What shape comes out?",
+      "options": [
+        "It fails",
+        "3 × 3",
+        "4 × 2"
+      ],
+      "answer": 2,
+      "why": "The inner sizes are both 3, so it works. The outer sizes remain: 4 rows and 2 columns, each cell a dot product of length 3."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A dot product ==multiplies matching entries and adds them==. Matrix multiplication is many dot products, rows with columns, so the inner sizes must match."
+    }
+  ],
+  "guess": {
+    "q": "You buy [2, 3] items priced [10, 5] each. What is the total bill?",
+    "options": [
+      "35",
+      "[20, 15]",
+      "20"
+    ],
+    "answer": 0,
+    "why": "Multiply each quantity by its price, then add: 20 + 15 = 35. Two lists go in and one number comes out. That is a dot product."
+  },
+  "also": "vector matrix matrices dot product linear algebra cosine similarity numpy shape multiplication embeddings maths weights neuron",
+  "art": [
+    "chip",
+    "chart"
+  ],
+  "sources": [
+    "Dot product"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T12:34:51.857Z"
+}
