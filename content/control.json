@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T16:35:04.593Z",
+      "text": "New lesson: Probability and conditional probability",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T15:34:27.651Z",
       "text": "New lesson: What an AI or machine learning engineer does",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-23T04:34:32.108Z",
       "text": "New lesson: Idempotency: safe to retry",
-      "ok": true
-    },
-    {
-      "at": "2026-12-23T03:34:32.759Z",
-      "text": "New lesson: Background workers: doing work later",
       "ok": true
     }
   ]

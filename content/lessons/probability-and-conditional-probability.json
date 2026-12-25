@@ -1,0 +1,321 @@
+{
+  "topic": "Probability and conditional probability",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T16:35:04.593Z",
+  "title": "Probability and conditional probability",
+  "hook": {
+    "title": "A check that catches 90% of cases can be wrong most times it says yes.",
+    "text": "One small word, “given”, explains why. You’ll count it out yourself.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "says yes"
+      },
+      {
+        "icon": "warning",
+        "label": "but is it true?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Software often has to judge from clues",
+      "connected": true,
+      "text": [
+        "A spam filter can’t know what a sender meant. It sees clues, like the word “prize”. But a friend’s real email can say “prize” too. So the rule “if prize, then spam” ==throws away some good mail.==",
+        "**Probability** is a number from 0 (never) to 1 (certain). It lets a program say how strong a clue is."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "says “prize”"
+        },
+        {
+          "icon": "search",
+          "label": "a clue, not proof"
+        },
+        {
+          "icon": "chart",
+          "label": "how likely?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a class of 100 students. You pull one name from a hat, and every name is equally likely. 30 students wear glasses.",
+        "An **event** is the thing you ask about, like “glasses”. Its probability here is ==matching names divided by all names==: P(glasses) = 30/100 = 0.3."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "100 students"
+        },
+        {
+          "icon": "folder",
+          "label": "names in a hat"
+        },
+        {
+          "icon": "person",
+          "label": "one picked"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "“Given” shrinks the crowd",
+      "connected": true,
+      "text": [
+        "Now you learn a clue: the picked student came by bus. 40 students take the bus, and 20 of those wear glasses.",
+        "This is **conditional probability**, written P(glasses | bus). The bar means “given”. ==Ignore everyone outside the bus group==: 20/40 = 0.5."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "all 100"
+        },
+        {
+          "icon": "search",
+          "label": "keep bus: 40"
+        },
+        {
+          "icon": "eye",
+          "label": "glasses: 20"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Work out P(A | B), step by step",
+      "steps": [
+        {
+          "title": "Name both events",
+          "text": "A is what you ask about: glasses. B is what you already know: came by bus.",
+          "icon": "page"
+        },
+        {
+          "title": "Keep only B",
+          "text": "Filter to the 40 bus students. This group is your new total. B must be possible, so it can’t be zero.",
+          "icon": "search"
+        },
+        {
+          "title": "Count A inside B",
+          "text": "20 bus students wear glasses. In the whole class, P(A and B) = 20/100 = 0.2. This is the joint probability.",
+          "icon": "users"
+        },
+        {
+          "title": "Divide",
+          "text": "P(A | B) = P(A and B) / P(B) = 0.2 / 0.4 = 0.5. Same answer as 20/40.",
+          "icon": "chart"
+        },
+        {
+          "title": "Compare with P(A)",
+          "text": "Glasses rose from 0.3 to 0.5, so the clue matters. If it stayed 0.3, the two events would be **independent**.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Models answer “given” questions",
+      "connected": true,
+      "text": [
+        "A spam **classifier**, a program that sorts emails, often estimates P(spam | this email). A language model estimates P(next **token** | text so far). A token is a word or a piece of one.",
+        "They ==learn these estimates from many examples==, so poor examples give poor estimates."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "examples"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        },
+        {
+          "icon": "chart",
+          "label": "P(answer | input)"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When it goes wrong: the rare case",
+      "steps": [
+        {
+          "title": "Start with a rare group",
+          "text": "Made-up school: 1,000 students, only 10 play chess. That 1% is the **base rate**, how common it is before any clue.",
+          "icon": "users"
+        },
+        {
+          "title": "The clue catches most",
+          "text": "You guess “chess” from a notebook. 90% of the 10 players carry one, so that is 9 right guesses.",
+          "icon": "search"
+        },
+        {
+          "title": "False alarms pile up",
+          "text": "10% of the other 990 carry one too. That is 99 **false positives**: a yes that is really a no.",
+          "icon": "warning"
+        },
+        {
+          "title": "Look only at notebooks",
+          "text": "9 + 99 = 108 students carry one. Only 9 play chess, so P(chess | notebook) is about 8%, not 90%.",
+          "icon": "eye"
+        },
+        {
+          "title": "This flip has a name",
+          "text": "**Bayes’ theorem**: P(A | B) = P(B | A) × P(A) / P(B). Here 0.9 × 0.01 / 0.108, about 0.083.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Count it in Python",
+      "text": "This repeats the chess example with counts. hit is the players with notebooks. wrong is everyone else with one. The last line divides the right guesses by all the yes guesses. Change 10 and 990 to 500 and 500, and watch the answer jump.",
+      "code": "chess, others = 10, 990\nhit = chess * 90 // 100\nwrong = others * 10 // 100\nprint(hit, wrong)\nprint(round(hit / (hit + wrong), 3))",
+      "output": "9 99\n0.083"
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use conditional probability?",
+      "items": [
+        {
+          "title": "Use it: you already have a clue",
+          "text": "Your email app has to judge a new message that mentions a prize. Ask how often messages with that clue are spam, because the clue can change the odds a lot."
+        },
+        {
+          "title": "Skip it: the clue changes nothing",
+          "text": "Your game app flips a fair coin after five heads. Don’t raise the chance of tails. Separate fair flips are independent, so the next one is still 0.5."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does knowing B change how likely A is? If yes, use P(A | B). If no, P(A) is enough. The main cost: you need enough real examples of B to trust the estimate."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "P(A | B) and P(B | A) are usually different",
+        "“Given B” means B is known. B need not cause A",
+        "Independent means knowing one tells nothing about the other"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "90% catch rate means a yes is 90% right",
+        "A conditional probability proves cause and effect",
+        "Events that can’t happen together are independent"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is the “given” the right way round?",
+          "text": "Say the answer aloud: “Out of all the ___, how many are ___?” The first blank must be the thing after the bar. Then recount with a tiny table of made-up people."
+        },
+        {
+          "title": "Did it forget the base rate?",
+          "text": "For any test or detector, redo it with 1,000 cases. Count the true yes and the false yes separately, then divide the true yes by all yes."
+        },
+        {
+          "title": "Did it assume independence?",
+          "text": "P(A and B) = P(A) × P(B) only for independent events. Check your data: is P(A | B) close to P(A)? If not, use P(B) × P(A | B)."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Probability",
+          "means": "A number from 0 to 1 that says how likely something is."
+        },
+        {
+          "word": "Conditional probability",
+          "means": "How likely something is once you already know something else. You only look at cases where that is true."
+        },
+        {
+          "word": "Independent",
+          "means": "Two events where knowing about one doesn’t change the chance of the other."
+        },
+        {
+          "word": "Base rate",
+          "means": "How common something is to begin with, before you see any clue."
+        },
+        {
+          "word": "False positive",
+          "means": "A check says yes, but the true answer is no."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between joint and conditional probability?",
+          "a": "Joint, P(A and B), is the share of all cases where both happen: 20 of 100. Conditional, P(A | B), is the share of B cases where A happens: 20 of 40."
+        },
+        {
+          "q": "Why does Naive Bayes have “naive” in its name?",
+          "a": "It is a simple method, often used for spam, that assumes clues such as words are independent once you know if it is spam. That is often untrue, yet it can still sort well."
+        },
+        {
+          "q": "If a model says 0.9, is it right 90% of the time?",
+          "a": "Not necessarily. That holds only if it is well calibrated, meaning its scores match real results. Collect many predictions near 0.9 on new data and count how many were correct."
+        },
+        {
+          "q": "Your classifier is 99% accurate on fraud. Is it good?",
+          "a": "You can’t tell yet. If only 1% of cases are fraud, always saying “no fraud” also scores 99%. Check how many frauds it catches and how many of its alarms are real."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "50 of 200 emails are spam. “Win” appears in 40 spam emails and 60 normal ones. What is P(spam | “win”)?",
+      "options": [
+        "80%",
+        "20%",
+        "40%"
+      ],
+      "answer": 2,
+      "why": "“Win” appears in 100 emails, and 40 of them are spam. 80% answers the reverse question: how many spam emails say “win”."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "P(A | B) means ==keep only the cases where B happened, then count A.== It is not P(B | A), and the base rate can push the two far apart."
+    }
+  ],
+  "guess": {
+    "q": "9 in 10 chess players carry a notebook. Asha has one. Chance she plays chess?",
+    "options": [
+      "90%",
+      "It depends on how many others play chess or carry one",
+      "10%"
+    ],
+    "answer": 1,
+    "why": "90% describes chess players, not notebook carriers. If chess players are rare, most notebooks may belong to other people."
+  },
+  "also": "probability conditional bayes theorem chance odds independence spam classifier statistics maths likelihood baserate ml ai",
+  "art": [
+    "chart",
+    "users"
+  ],
+  "sources": [
+    "Conditional probability"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T16:35:04.593Z"
+}
