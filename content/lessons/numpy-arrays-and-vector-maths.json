@@ -1,0 +1,310 @@
+{
+  "topic": "NumPy arrays and vector maths",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T04:34:44.894Z",
+  "title": "NumPy arrays and vector maths",
+  "hook": {
+    "layout": "quiz",
+    "title": "Multiply a Python list by 2, and no price gets doubled.",
+    "text": "You get the list twice. NumPy does the maths you meant, and usually far faster on big data.",
+    "code": "prices = [10, 20, 30]\nprint(prices * 2)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Same sum, a million times",
+      "connected": true,
+      "text": [
+        "ML work is full of repeated maths. Brighten a photo, and you add something to every pixel value. A photo has millions of them.",
+        "With a list you write a loop. Python handles one item per turn, and ==checks its type every time==. That overhead makes big jobs crawl."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many numbers"
+        },
+        {
+          "icon": "queue",
+          "label": "one at a time"
+        },
+        {
+          "icon": "clock",
+          "label": "slow"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "A Python list is like a page of notes saying where each egg is kept around the house. To use an egg, you read the note, walk there, and check what you found.",
+        "A NumPy **array** is an egg tray. Same-size slots, side by side, ==one kind of thing==. You move along without searching."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "list: notes"
+        },
+        {
+          "icon": "search",
+          "label": "go and find"
+        },
+        {
+          "icon": "database",
+          "label": "array: the tray"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What the tray really stores",
+      "text": [
+        "NumPy calls its array an **ndarray**, short for n-dimensional array. All values share one **dtype**, or data type. For example, float64 is a decimal number in 8 bytes. A byte is a small unit of memory.",
+        "Its **shape** gives the size in each direction, like (2, 3) for 2 rows and 3 columns. **Strides** say how many bytes to jump to reach the next item. The numbers usually sit in ==one unbroken block==."
+      ],
+      "icons": [
+        {
+          "icon": "chip",
+          "label": "one memory block"
+        },
+        {
+          "icon": "gear",
+          "label": "dtype and shape"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you run a * 2",
+      "steps": [
+        {
+          "title": "Python hands over",
+          "text": "a is an array, so Python lets NumPy decide what * means.",
+          "icon": "swap"
+        },
+        {
+          "title": "NumPy reads the labels",
+          "text": "It checks the dtype and shape once for the whole array, not once per number.",
+          "icon": "search"
+        },
+        {
+          "title": "It gets a new tray",
+          "text": "It reserves a fresh block of memory for the answers. The array a stays unchanged.",
+          "icon": "database"
+        },
+        {
+          "title": "A compiled loop runs",
+          "text": "A loop in C, already turned into machine instructions, multiplies the values. This is **vectorisation**.",
+          "icon": "bolt"
+        },
+        {
+          "title": "You get an array back",
+          "text": "You wrote no Python loop. Some processors also handle several neighbouring values in one instruction.",
+          "icon": "chip"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When two shapes don't fit",
+      "steps": [
+        {
+          "title": "You add two arrays",
+          "text": "a has shape (3,), meaning 3 items in a row. b has shape (4,). You run a + b.",
+          "icon": "page"
+        },
+        {
+          "title": "NumPy lines up the shapes",
+          "text": "It compares sizes from the right. This matching rule is called **broadcasting**.",
+          "icon": "search"
+        },
+        {
+          "title": "It tests each pair",
+          "text": "Sizes must be equal, or one must be 1. A size of 1 is reused to match the other.",
+          "icon": "gear"
+        },
+        {
+          "title": "3 and 4 fail",
+          "text": "You get ValueError: operands could not be broadcast together. Operands are the things being added.",
+          "icon": "warning"
+        },
+        {
+          "title": "You check the shapes",
+          "text": "Print a.shape and b.shape. Then find out why the data has a different size than you expected.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A slice is a window, not a copy",
+      "text": [
+        "With a list, a slice like x[0:3] makes a new list. With an array, it usually gives a **view**: a second way of looking at the ==same memory==.",
+        "So if part = a[0:3], then part[0] = 99 also changes a. It saves memory, but can surprise you. Write a[0:3].copy() when you need your own tray."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "same data"
+        },
+        {
+          "icon": "eye",
+          "label": "a sees it"
+        },
+        {
+          "icon": "eye",
+          "label": "part sees it"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a NumPy array?",
+      "items": [
+        {
+          "title": "Use it: same maths on many numbers",
+          "text": "A photo app brightening a picture is a good case. Store the pixels in an array and change them all at once, because every value needs the same sum."
+        },
+        {
+          "title": "Skip it: mixed, growing data",
+          "text": "A chat where messages keep arriving, each with a name, text and time, is a poor fit. Use lists and dicts, because adding to an array builds a new one."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Are you doing the same maths on lots of same-type values? If yes, use an array. If no, stay with a list. The main cost of arrays is less flexibility."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "a * b multiplies matching items; a @ b is matrix multiplication",
+        "np.vectorize is for convenience and still loops in Python",
+        "An integer array cuts 2.7 down to 2 when you store it"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "* between two 2D arrays does matrix multiplication",
+        "np.vectorize makes any Python function fast",
+        "An array changes its type to fit whatever you put in"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Shapes that silently stretch",
+          "text": "Shapes (3,) and (3, 1) combine into (3, 3) with no error. Print the result's shape and compare it with what you expected."
+        },
+        {
+          "title": "Numbers that wrap around",
+          "text": "uint8 holds only 0 to 255, so in array maths 200 + 100 can become 44. Print the dtype, and test with large values before trusting photo code."
+        },
+        {
+          "title": "Copy or view?",
+          "text": "AI may call every selection a copy, or every one a view. Run np.shares_memory(a, part). True means they share data. False means they don't."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Array",
+          "means": "A grid of values of one type, usually packed side by side, like eggs in a tray."
+        },
+        {
+          "word": "dtype",
+          "means": "The kind of value in every slot, and how much room each one takes."
+        },
+        {
+          "word": "Vectorisation",
+          "means": "Asking for maths on a whole array at once, so the looping happens in fast compiled code."
+        },
+        {
+          "word": "Broadcasting",
+          "means": "The rule that lets arrays of different shapes work together, by reusing sizes of 1."
+        },
+        {
+          "word": "View",
+          "means": "A second window onto the same data. Change it through one and the other sees it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why is NumPy faster than a list loop?",
+          "a": "Values of one type sit in a block, and compiled code loops over them. A list holds references to separate objects, and Python checks each one. For tiny arrays, NumPy's setup cost can erase the gain."
+        },
+        {
+          "q": "Does vectorised code have any downside?",
+          "a": "Yes, memory. Steps like a * 2 + b can create temporary arrays as large as the inputs. With huge data, that may not fit. In-place operations such as a *= 2 can help, if the dtype allows."
+        },
+        {
+          "q": "What is the difference between shapes (3,) and (3, 1)?",
+          "a": "(3,) has one dimension: three items. (3, 1) has two: three rows and one column. They behave differently in broadcasting and matrix work."
+        },
+        {
+          "q": "What if my maths can't be written as array operations?",
+          "a": "A plain Python loop works but may be slow. First look for a built-in NumPy function. If none fits, tools such as Numba or Cython can compile your loop."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal and start Python by typing python or python3.",
+        "Type [1, 2, 3] * 2 and press Enter.",
+        "Type from array import array, then array('i', [1, 2.5]).",
+        "If NumPy is already installed, type import numpy as np, then np.array([1, 2, 3]) * 2."
+      ],
+      "result": "The list repeats. Python's own integer array rejects 2.5 with a TypeError. NumPy, if present, shows array([2, 4, 6])."
+    },
+    {
+      "layout": "check",
+      "q": "a has shape (3, 1) and b has shape (3,). What is the shape of a + b?",
+      "options": [
+        "(3,)",
+        "It raises an error",
+        "(3, 3)"
+      ],
+      "answer": 2,
+      "why": "From the right, 1 stretches to 3. b's missing dimension counts as 1 and stretches too, giving 3 by 3."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "NumPy is fast because ==same-type values sit together== and compiled code loops over them. Always watch the shape, the dtype, and whether you have a view."
+    }
+  ],
+  "guess": {
+    "q": "What does [10, 20, 30] * 2 give for a plain Python list?",
+    "options": [
+      "[20, 40, 60]",
+      "[10, 20, 30, 10, 20, 30]",
+      "An error"
+    ],
+    "answer": 1,
+    "why": "For a list, * means repeat. For a NumPy array, it means multiply each number."
+  },
+  "also": "numpy np ndarray array vector vectorization vectorisation broadcasting matrix dtype shape slicing python data",
+  "art": [
+    "chip",
+    "bolt"
+  ],
+  "sources": [
+    "NumPy"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T04:34:44.894Z"
+}
