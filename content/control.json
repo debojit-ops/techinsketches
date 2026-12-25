@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T09:35:28.974Z",
+      "text": "New lesson: Plot your data before you model it",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T07:35:07.716Z",
       "text": "New lesson: Python puzzle: tuples that can change",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-22T23:34:34.271Z",
       "text": "New lesson: Caching: cache-aside, expiry, invalidation",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T16:35:00.014Z",
-      "text": "New lesson: Stateless servers and where sessions go",
       "ok": true
     }
   ]

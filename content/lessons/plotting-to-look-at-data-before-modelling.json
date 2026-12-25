@@ -1,0 +1,314 @@
+{
+  "topic": "Plotting to look at data before modelling",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T09:35:28.973Z",
+  "title": "Plot your data before you model it",
+  "hook": {
+    "layout": "quiz",
+    "title": "Two lists have the same average. Are they alike?",
+    "text": "One picture can show what a summary number hides, before your model learns the wrong thing.",
+    "code": "a = [48, 49, 50, 50, 51, 52]\nb = [20, 21, 20, 80, 79, 80]\nprint(sum(a) / 6, sum(b) / 6)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A good doctor examines you before writing medicine. A temperature reading helps, but it is one number. An X-ray can show a crack that the number never will.",
+        "A **model** is a program that learns patterns from data. Train it ==without looking first==, and it learns typing mistakes and fake values as if they were real."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "patient: data"
+        },
+        {
+          "icon": "search",
+          "label": "exam: plots"
+        },
+        {
+          "icon": "robot",
+          "label": "medicine: model"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One number can hide the whole shape",
+      "connected": true,
+      "text": [
+        "The **mean** (average) and **correlation** (how closely points follow a straight line) are the doctor’s single readings. Each squeezes a whole column or two into one number.",
+        "**Anscombe’s quartet** is four small datasets with nearly identical values for both. Plotted, one is a noisy line, one a curve, and two are bent by ==a single unusual point.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "four datasets"
+        },
+        {
+          "icon": "chart",
+          "label": "four shapes"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Draw a shape with plain Python",
+      "text": "A **histogram** cuts the number line into ranges called **bins**, then counts the values in each. Rows start at 10, 40 and 70. Each # is one value, from list a (left) or b (right). Same average, ==different shapes.==",
+      "code": "a = [48, 49, 50, 50, 51, 52]\nb = [20, 21, 20, 80, 79, 80]\nprint(\"means:\", sum(a) / 6, sum(b) / 6)\nfor lo in (10, 40, 70):\n    x = sum(lo <= v < lo+30 for v in a)\n    y = sum(lo <= v < lo+30 for v in b)\n    left = (\"#\" * x).ljust(6, \".\")\n    right = (\"#\" * y).ljust(6, \".\")\n    print(lo, left, right)",
+      "output": "means: 50.0 50.0\n10 ...... ###...\n40 ###### ......\n70 ...... ###..."
+    },
+    {
+      "layout": "flow",
+      "title": "The examination, step by step",
+      "steps": [
+        {
+          "title": "Set test data aside",
+          "text": "Keep some rows unseen for the final exam of your model. Explore only the rest, called the training data.",
+          "icon": "lock"
+        },
+        {
+          "title": "Read the chart notes",
+          "text": "df.info() shows types and missing values. df.describe() shows count, mean, min, max and more.",
+          "icon": "page"
+        },
+        {
+          "title": "Look at one column at a time",
+          "text": "df.hist() draws a histogram for each numeric column, using a library called Matplotlib.",
+          "icon": "chart"
+        },
+        {
+          "title": "Look at pairs",
+          "text": "A **scatter plot** draws one dot per row. df.plot.scatter(x=\"size\", y=\"price\") shows how two columns move together.",
+          "icon": "search"
+        },
+        {
+          "title": "Write down what to fix",
+          "text": "Note odd values, gaps and rare classes (categories). Decide how to treat each one before training.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Which picture answers which question?",
+      "a": "Plot to draw",
+      "b": "What to look for",
+      "rows": [
+        {
+          "name": "How is one number spread?",
+          "a": "Histogram",
+          "b": "Two peaks, a long tail, odd spikes"
+        },
+        {
+          "name": "Do two numbers move together?",
+          "a": "Scatter plot",
+          "b": "Lines, curves, clusters, lone dots"
+        },
+        {
+          "name": "Do groups differ?",
+          "a": "Box plot per group",
+          "b": "Different middles or spreads"
+        },
+        {
+          "name": "How common is each category?",
+          "a": "Bar chart of value_counts()",
+          "b": "Rare classes, spelling variants"
+        },
+        {
+          "name": "Does it change over time?",
+          "a": "Line plot",
+          "b": "Trends, gaps, sudden jumps"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Zoom changes what you see",
+      "text": [
+        "Like an X-ray, a plot depends on its settings. Matplotlib’s histogram uses 10 bins by default. Too few can merge two peaks. Too many turn the shape into noise. Try several, such as bins=30.",
+        "In a crowded scatter plot, dots cover each other. Set alpha=0.2 to make them see-through, so ==dense areas look darker.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "change bins"
+        },
+        {
+          "icon": "eye",
+          "label": "see the crowd"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the X-ray shows something odd",
+      "steps": [
+        {
+          "title": "Spot the strange bar",
+          "text": "A histogram of age has a tall, lonely bar at 999. No patient is that old.",
+          "icon": "warning"
+        },
+        {
+          "title": "Count the rows",
+          "text": "Filter with df[df[\"age\"] == 999] and see how many there are, and what else they share.",
+          "icon": "search"
+        },
+        {
+          "title": "Find where it came from",
+          "text": "Ask the data owner or read the column notes. Often 999 is a code meaning “unknown”.",
+          "icon": "chat"
+        },
+        {
+          "title": "Fix it in code",
+          "text": "If it means unknown, replace it with a missing value. Don’t edit the original file by hand.",
+          "icon": "gear"
+        },
+        {
+          "title": "Plot again",
+          "text": "Check that the bar has gone and the rest of the shape makes sense.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you plot before modelling?",
+      "items": [
+        {
+          "title": "Use it: the data is new to you",
+          "text": "You want to predict food delivery time from past orders. Plot distance against time first. You may find negative times or a curve that a straight-line model would miss."
+        },
+        {
+          "title": "Skip it: a live prediction",
+          "text": "Your phone’s keyboard suggests the next word as you type. Drawing plots for each request is wrong there. Explore while building, and monitor with automated checks."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would a surprise in this data change what you do? If yes, plot it. If no, rely on automated checks. The main cost is your time, especially with many columns."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about looking at data",
+      "good_title": "Fact",
+      "good": [
+        "An outlier, a far-off value, may be real and important",
+        "Zero correlation can still hide a strong curve",
+        "A plot can suggest a cause but cannot prove it"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Every outlier should be deleted",
+        "Zero correlation means the columns are unrelated",
+        "If two columns rise together, one causes the other"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Did it delete outliers?",
+          "text": "AI code may drop far-off values automatically. Print the removed rows and len(df) before and after. Ask whether each could really happen."
+        },
+        {
+          "title": "Did it peek at test data?",
+          "text": "Read the order of the code. The train and test split should come before exploring and before calculating fill values. Fill values should come from training rows only."
+        },
+        {
+          "title": "Does the plot support the claim?",
+          "text": "Run it yourself. Check axis labels and ranges, try other bin counts, and count missing values with df.isna().sum(). Plots often leave them out silently."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Model",
+          "means": "A program that learns patterns from examples, then uses them to make a guess about new ones."
+        },
+        {
+          "word": "Histogram",
+          "means": "Bars that show how many values fall into each range."
+        },
+        {
+          "word": "Scatter plot",
+          "means": "A picture with one dot per row, placed using two of its numbers."
+        },
+        {
+          "word": "Outlier",
+          "means": "A value far away from most of the others. It may be a mistake, or something rare and real."
+        },
+        {
+          "word": "EDA",
+          "means": "Exploratory data analysis: getting to know your data with summaries and plots before modelling."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "You have 200 columns. Do you plot them all?",
+          "a": "Not every pair, since that is 19,900 pairs. Start with the target (the value you predict), missing values and columns you expect to matter. Scan the other histograms in batches."
+        },
+        {
+          "q": "How do you read a box plot?",
+          "a": "The box holds the middle half of the values. Its inner line is the median (middle value). In Matplotlib, the whiskers (side lines) by default reach the furthest points within 1.5 box lengths. Points beyond are drawn separately."
+        },
+        {
+          "q": "What is data leakage, and can a plot reveal it?",
+          "a": "Leakage means the model sees information it won’t have at prediction time. A column that matches the target almost perfectly is a warning sign. Check when and how that column gets filled."
+        },
+        {
+          "q": "Why care if one class is rare?",
+          "a": "If 99 in 100 payments are genuine, a model that always says “genuine” is 99% accurate and catches no fraud. A bar chart of the target shows this early."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Correlation between hour of day and app traffic is near zero. What next?",
+      "options": [
+        "Drop the hour column",
+        "Plot traffic against hour",
+        "Conclude hour has no effect"
+      ],
+      "answer": 1,
+      "why": "Traffic could rise and fall through the day. Correlation measures straight-line patterns, so a plot may reveal a strong one it misses."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I plot the training data before modelling, because ==summary numbers can hide shape==, outliers, fake values and leakage that change how I clean the data and choose a model."
+    }
+  ],
+  "guess": {
+    "q": "Two datasets share the same mean, spread and correlation. Their plots will...",
+    "options": [
+      "Look almost identical",
+      "Can look completely different",
+      "Differ only in colour and scale"
+    ],
+    "answer": 1,
+    "why": "A few summary numbers squeeze many points into very little. Very different shapes can produce the same values."
+  },
+  "also": "eda matplotlib seaborn histogram scatter boxplot graph chart visualisation visualization outlier pandas correlation anscombe",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "sources": [
+    "Plotting board"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T09:35:28.973Z"
+}
