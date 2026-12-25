@@ -1,0 +1,302 @@
+{
+  "topic": "Python basics: lists, dicts, functions, classes",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T03:34:58.448Z",
+  "title": "Python lists, dicts, functions and classes",
+  "hook": {
+    "layout": "quiz",
+    "title": "Why does the second order still remember the first?",
+    "text": "Four building blocks explain it: lists, dicts, functions and classes. See how each works underneath.",
+    "code": "def add(item, box=[]):\n    box.append(item)\n    return box\n\nprint(add(\"tea\"))\nprint(add(\"rice\"))"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Why programs need structure",
+      "text": [
+        "Think of a food ordering app on your phone. It holds many dishes, their prices, and the steps to total your bill. A program must keep all of this somewhere.",
+        "Without structure, you write dish1, dish2, dish3 and repeat the same sum everywhere. One new dish means many edits. ==Python gives you ways to group data and steps.=="
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "your order"
+        },
+        {
+          "icon": "warning",
+          "label": "loose values"
+        },
+        {
+          "icon": "folder",
+          "label": "grouped values"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a kitchen. A **list** is a row of jars in numbered positions. A **dict**, short for dictionary, is a spice box with a name on each cup. A **function** is a recipe card.",
+        "A **class** is a tiffin box design: what it holds and what you can do with it. Each real box made from it is an **object**. ==One design, many boxes,== each with its own food."
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "list: jar row"
+        },
+        {
+          "icon": "folder",
+          "label": "dict: named cups"
+        },
+        {
+          "icon": "page",
+          "label": "function: recipe"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A list is a numbered row",
+      "text": [
+        "In cart = [\"tea\", \"rice\"], each item has a position called an **index**, starting at 0. So cart[1] is \"rice\". Inside, a list is a row of **references**: notes saying where each object sits in memory.",
+        "Jumping to an index takes the same time at any size. **append** adds at the end, usually into spare room kept ready. But \"rice\" in cart ==checks items one by one.=="
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "slots 0, 1, 2"
+        },
+        {
+          "icon": "search",
+          "label": "in: scans along"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How a dict finds your key",
+      "steps": [
+        {
+          "title": "You ask for a key",
+          "text": "In prices = {\"tea\": 10}, \"tea\" is the **key** and 10 is its **value**. You write prices[\"tea\"].",
+          "icon": "swap"
+        },
+        {
+          "title": "Python hashes the key",
+          "text": "A **hash function** turns \"tea\" into a whole number, called its **hash**.",
+          "icon": "gear"
+        },
+        {
+          "title": "The hash picks a slot",
+          "text": "The dict keeps a **hash table**: a row of slots. Part of the hash chooses where to look first.",
+          "icon": "pin"
+        },
+        {
+          "title": "It checks the key",
+          "text": "If another key sits there, called a **collision**, Python tries other slots in a set pattern.",
+          "icon": "search"
+        },
+        {
+          "title": "You get the value",
+          "text": "This usually takes very few checks, even in a huge dict. A missing key raises an error called KeyError.",
+          "icon": "bolt"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A function is a reusable recipe",
+      "connected": true,
+      "text": [
+        "A **function** is a named set of steps, written once with def. The inputs you pass in are **arguments**. return hands a result back. Without it you get None, Python's word for “nothing”.",
+        "Passing a list does not copy it. The function receives ==a reference to the same object.== If the function appends to that list, the code that called it sees the change."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "arguments in"
+        },
+        {
+          "icon": "gear",
+          "label": "steps run"
+        },
+        {
+          "icon": "page",
+          "label": "result out"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a default list remembers",
+      "steps": [
+        {
+          "title": "Python reads the def line",
+          "text": "box=[] is a **default**: the value used if you pass none. Python creates this list once, right now.",
+          "icon": "page"
+        },
+        {
+          "title": "First call: add(\"tea\")",
+          "text": "No box was passed, so the function uses the stored list and appends \"tea\".",
+          "icon": "folder"
+        },
+        {
+          "title": "Second call: add(\"rice\")",
+          "text": "It gets the very same list. \"tea\" is still inside, so you see both items.",
+          "icon": "warning"
+        },
+        {
+          "title": "The fix",
+          "text": "Write box=None. Inside, use: if box is None: box = []. Now each such call makes a fresh list.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "A class bundles data and actions",
+      "text": "Cart is a class, and Cart() builds an object from it. __init__ runs as each object is set up. self means “this object”. A function inside a class is a **method**. get(name, 0) reads a key, or gives 0 if it is missing. Watch: each cart has its own dict.",
+      "code": "class Cart:\n    def __init__(self):\n        self.items = {}\n    def add(self, name):\n        n = self.items.get(name, 0)\n        self.items[name] = n + 1\na, b = Cart(), Cart()\na.add(\"tea\"); a.add(\"tea\")\nprint(a.items, b.items)",
+      "output": "{'tea': 2} {}"
+    },
+    {
+      "layout": "cards",
+      "title": "When should you write a class?",
+      "items": [
+        {
+          "title": "Use it: actions share the same data",
+          "text": "A food app cart holds items and can add, remove and total them. Write a class, so each cart keeps its own data and its rules live in one place."
+        },
+        {
+          "title": "Skip it: one calculation is enough",
+          "text": "Splitting a dinner bill among friends needs nothing remembered afterwards. Write one function. A class here adds code and gives you no benefit."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must several actions share and change the same data? If yes, write a class. If no, use functions with lists or dicts. A class costs more code to follow."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that cause real bugs",
+      "good_title": "Fact",
+      "good": [
+        "b = a gives the same list a second name.",
+        "x in a list usually checks items one by one.",
+        "Dicts keep insertion order (Python 3.7 and later)."
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "b = a makes a new copy of the list.",
+        "Searching a list is as quick as finding a dict key.",
+        "A dict never has an order you can rely on."
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is it really a separate copy?",
+          "text": "copy() is shallow: inner lists stay shared. Test it: copy [[1]], append to the inner list through the copy, then print the original."
+        },
+        {
+          "title": "Any [] or {} in a def line?",
+          "text": "AI code can carry the shared default bug. Read each def line. Then call the function twice without that argument and compare the results."
+        },
+        {
+          "title": "Is the speed claim true?",
+          "text": "Check whether the code searches a list or looks up a dict key. Time both with Python's built-in timeit module, using small and large sizes."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "List",
+          "means": "An ordered row of values that you can change, found by position."
+        },
+        {
+          "word": "Dict",
+          "means": "A set of pairs. You give a name, called a key, and get back its value."
+        },
+        {
+          "word": "Function",
+          "means": "A named recipe of steps that you can run again and again."
+        },
+        {
+          "word": "Class",
+          "means": "A design for making objects that hold data and can do things."
+        },
+        {
+          "word": "Object",
+          "means": "One real thing in the computer's memory, like one tiffin box."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How fast is a dict lookup, really?",
+          "a": "Constant time on average: it does not grow with the dict's size. In the worst case, with many collisions, it can grow in step with the number of keys."
+        },
+        {
+          "q": "Why can't a list be a dict key?",
+          "a": "A key's hash must stay the same while it is in the dict. A list can change, so Python refuses to hash it. A tuple, a fixed row of values, works if everything inside it can be hashed."
+        },
+        {
+          "q": "Does Python pass arguments by value or by reference?",
+          "a": "Neither label fits well. The function's name is bound to the same object you passed. Changing that object is visible outside. Giving the name a new object is not."
+        },
+        {
+          "q": "What is self?",
+          "a": "It is the object the method was called on. a.add(\"tea\") works like Cart.add(a, \"tea\"). The name self is a strong habit, not a reserved word."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "a = {\"tea\": 10}, b = a, then b[\"tea\"] = 20. What is a[\"tea\"]?",
+      "options": [
+        "20",
+        "10",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "b = a does not copy the dict. Both names point to one object, so a change through b shows through a."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "“Lists find by position, dicts find by key using a hash table, functions reuse steps, and classes keep data with its actions. Names point to objects, so assigning does not copy.”"
+    }
+  ],
+  "guess": {
+    "q": "What does the last line, print(add(\"rice\")), show?",
+    "options": [
+      "['rice']",
+      "An error",
+      "['tea', 'rice']"
+    ],
+    "answer": 2,
+    "why": "The empty list in the def line is created only once. Both calls add to that same list."
+  },
+  "also": "python coding programming list dictionary dict function class object oop hashmap array interview machine learning",
+  "art": [
+    "laptop",
+    "folder"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "List of Latin phrases (full)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T03:34:58.448Z"
+}

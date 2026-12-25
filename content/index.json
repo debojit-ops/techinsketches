@@ -1,5 +1,12 @@
 [
   {
+    "slug": "python-basics-lists-dicts-functions-classes",
+    "title": "Python lists, dicts, functions and classes",
+    "topic": "Python basics: lists, dicts, functions, classes",
+    "series": "how",
+    "posted": "2026-12-25T03:34:58.448Z"
+  },
+  {
     "slug": "design-a-rate-limiter",
     "title": "Design a rate limiter",
     "topic": "Design a rate limiter",
