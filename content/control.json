@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T00:34:19.301Z",
+      "text": "New lesson: What a full stack developer really does",
+      "ok": true
+    },
+    {
       "at": "2026-12-24T23:34:48.653Z",
       "text": "New lesson: Design a news feed",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-22T09:07:00.412Z",
       "text": "New lesson: Transactions and ACID: all or nothing",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T07:34:51.887Z",
-      "text": "New lesson: How to make your GitHub profile help you",
       "ok": true
     }
   ]

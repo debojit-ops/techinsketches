@@ -1,0 +1,272 @@
+{
+  "topic": "What a full stack developer really does",
+  "series": "career",
+  "posted": "2026-12-25T00:34:19.300Z",
+  "title": "What a full stack developer really does",
+  "hook": {
+    "title": "You tap “Order” and food shows up. Who built everything in between?",
+    "text": "A full stack developer can work on all of it. Let’s see what that means.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your tap"
+      },
+      {
+        "icon": "gear",
+        "label": "what happens?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a restaurant. You sit at a table, read the menu and order. Behind a door, a kitchen cooks your food. A storeroom keeps the supplies.",
+        "An app works like this too. A **developer**, a person who builds apps, can work ==at the table side, in the kitchen, or both.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "table"
+        },
+        {
+          "icon": "gear",
+          "label": "kitchen"
+        },
+        {
+          "icon": "folder",
+          "label": "storeroom"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Three parts of an app",
+      "connected": true,
+      "text": [
+        "The **front end** is the table and menu: everything you see and tap. The **back end** is the kitchen: it checks your password, works out your bill and follows the rules.",
+        "The **database** is the storeroom. It keeps information, like your orders. A **full stack developer** ==works across all three.=="
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "front end"
+        },
+        {
+          "icon": "server",
+          "label": "back end"
+        },
+        {
+          "icon": "database",
+          "label": "database"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one food order",
+      "steps": [
+        {
+          "title": "You tap “Order”",
+          "text": "The developer built this button and the screen around it. This is front end work.",
+          "icon": "phone"
+        },
+        {
+          "title": "The order goes to the kitchen",
+          "text": "It travels through an **API**, a fixed way for the two sides to talk. Think of a waiter.",
+          "icon": "swap"
+        },
+        {
+          "title": "The back end checks it",
+          "text": "Is the dish available? Is the total correct? The developer writes these rules.",
+          "icon": "server"
+        },
+        {
+          "title": "The database saves it",
+          "text": "The order is written down, so it is still there if you close the app.",
+          "icon": "database"
+        },
+        {
+          "title": "You see “Order placed”",
+          "text": "The answer comes back to your screen. If something fails, the screen should say so clearly.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What the job is really like",
+      "good_title": "Fact",
+      "good": [
+        "Much of the day can go in fixing and improving old code",
+        "You are often stronger on one side than the other",
+        "You keep looking things up and learning"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You build new apps from nothing every day",
+        "You must master every tool before applying",
+        "Good developers never need to search"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Show it with one small project",
+      "items": [
+        {
+          "title": "Build one complete thing",
+          "text": "Example: a book list for a made-up college library. A screen to add books, a back end to check them, a database to save them."
+        },
+        {
+          "title": "Check it before you share it",
+          "text": "Does it save after a refresh? Does an empty form show a helpful message? Are passwords and secret keys kept out of your shared code?"
+        },
+        {
+          "title": "Explain it in a short note",
+          "text": "Write what it does, which tools you used, how to run it, and what you would improve next."
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Write what you actually built",
+      "a": "Weak line",
+      "b": "Stronger line",
+      "rows": [
+        {
+          "name": "Project",
+          "a": "Made a library website",
+          "b": "Built a library app to add, search and remove books"
+        },
+        {
+          "name": "Skills",
+          "a": "Expert in full stack",
+          "b": "Used React for screens, Node.js for back end"
+        },
+        {
+          "name": "Your part",
+          "a": "Worked on a team project",
+          "b": "In a team of 3, I built the login page and its checks"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Say it simply in an interview",
+      "text": [
+        "The **stack** is the set of tools an app is built with. It varies by company, so read the job post. React and Node.js above are only examples.",
+        "Try: “I have built one small app from screen to database. I’m stronger in the front end, and I’m improving my back end.” ==Say only what is true for you.=="
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your answer"
+        },
+        {
+          "icon": "laptop",
+          "label": "your project"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Front end",
+          "means": "The part of an app you see and touch, like screens and buttons."
+        },
+        {
+          "word": "Back end",
+          "means": "The part behind the screen that checks things and follows the rules."
+        },
+        {
+          "word": "Database",
+          "means": "An organised store where an app keeps information so it can find it later."
+        },
+        {
+          "word": "API",
+          "means": "A fixed way for two programs to ask and answer each other. Short for application programming interface."
+        },
+        {
+          "word": "Stack",
+          "means": "The set of tools used together to build an app."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Which tools should I learn first?",
+          "a": "A common start is HTML, CSS and JavaScript, which build web pages. Then learn one back end tool and one database. Check job posts you like, as needs differ."
+        },
+        {
+          "q": "Can a fresher apply for full stack jobs?",
+          "a": "Yes, if the post is open to freshers. Read what it asks for. A small project you can explain helps show your skills, though it can’t promise a job."
+        },
+        {
+          "q": "Do I need to be good at design?",
+          "a": "Usually you don’t need to be a designer. You should be able to make screens that are clear, easy to use and work on a phone."
+        },
+        {
+          "q": "Can I use AI tools to write code?",
+          "a": "Many developers do. Check what it gives you, and make sure you can explain every part of your project. Follow the rules of any test or interview."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open an app you use and pick one button, such as search.",
+        "Say what you see on the screen. That is the front end.",
+        "Guess what must be checked or fetched behind it.",
+        "Guess what information the app had to keep."
+      ],
+      "result": "You have split one feature into front end, back end and database, the way a developer plans it."
+    },
+    {
+      "layout": "check",
+      "q": "An app’s button looks fine, but your order vanishes after you reopen the app. What would you check?",
+      "options": [
+        "Only the colour of the button",
+        "The size of the menu text",
+        "Whether the order was really saved"
+      ],
+      "answer": 2,
+      "why": "A nice screen is not enough. Follow the order through the back end to the database."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A full stack developer works on ==the screen, the logic behind it and the stored data.== To show you can, build one small complete project and explain it honestly."
+    }
+  ],
+  "guess": {
+    "q": "What does a full stack developer usually do?",
+    "options": [
+      "Only designs how screens look",
+      "Knows every coding tool there is",
+      "Works on screens and behind them"
+    ],
+    "answer": 2,
+    "why": "They work on what you see and on what runs behind it. Nobody knows every tool."
+  },
+  "also": "fullstack developer frontend backend database api web app coding fresher resume react nodejs javascript mern job",
+  "art": [
+    "laptop",
+    "database"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Solution stack",
+    "Web development"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T00:34:19.300Z"
+}
