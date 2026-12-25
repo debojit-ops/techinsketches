@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T15:34:27.651Z",
+      "text": "New lesson: What an AI or machine learning engineer does",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T13:35:21.174Z",
       "text": "New lesson: Mean, variance and distributions",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-23T03:34:32.759Z",
       "text": "New lesson: Background workers: doing work later",
-      "ok": true
-    },
-    {
-      "at": "2026-12-23T01:34:19.504Z",
-      "text": "New lesson: Resume vs CV: which one do you need?",
       "ok": true
     }
   ]

@@ -1,0 +1,281 @@
+{
+  "topic": "What an AI or machine learning engineer does",
+  "series": "career",
+  "posted": "2026-12-25T15:34:27.650Z",
+  "title": "What an AI or machine learning engineer does",
+  "hook": {
+    "title": "An app can learn to spot a junk message. Who teaches it?",
+    "text": "Let’s see what AI and machine learning engineers do, and how you can start.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "the learner"
+      },
+      {
+        "icon": "person",
+        "label": "the teacher"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Imagine a new helper at a mango stall. You want him to pick out the ripe mangoes. A long list of rules is hard to write, because every mango looks a bit different.",
+        "So you show him many mangoes and say “ripe” or “not ripe”. Slowly, ==he learns the pattern.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "new helper"
+        },
+        {
+          "icon": "eye",
+          "label": "sees many mangoes"
+        },
+        {
+          "icon": "bulb",
+          "label": "spots the pattern"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A computer can learn from examples too",
+      "connected": true,
+      "text": [
+        "**Artificial intelligence**, or **AI**, means computers doing tasks that seem to need human thinking. One main way is **machine learning**: the computer learns patterns from examples.",
+        "The examples are called **data**. What the computer learns from them is a **model**. It is like the helper’s sense of ripeness. An engineer ==builds it and keeps it useful.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "data (mangoes)"
+        },
+        {
+          "icon": "gear",
+          "label": "learning"
+        },
+        {
+          "icon": "robot",
+          "label": "model (helper)"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The job, step by step",
+      "steps": [
+        {
+          "title": "Understand the problem",
+          "text": "Ripe or not? Junk message or not? The engineer first asks what needs to be decided, and why.",
+          "icon": "search"
+        },
+        {
+          "title": "Collect and clean the data",
+          "text": "Gather examples and fix the wrong ones. A mango marked “ripe” by mistake teaches the wrong lesson.",
+          "icon": "folder"
+        },
+        {
+          "title": "Train the model",
+          "text": "**Training** means letting the computer practise on the examples, usually by writing code.",
+          "icon": "gear"
+        },
+        {
+          "title": "Test it on new examples",
+          "text": "Give the helper mangoes he has never seen. This shows if he learned the pattern or only memorised.",
+          "icon": "chart"
+        },
+        {
+          "title": "Put it to work and keep watching",
+          "text": "To **deploy** is to put the model into a real app. A new season brings new mangoes, so keep checking.",
+          "icon": "cloud"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "AI engineer or ML engineer?",
+      "a": "ML engineer",
+      "b": "AI engineer",
+      "rows": [
+        {
+          "name": "ML is short for",
+          "a": "Machine learning",
+          "b": "AI means artificial intelligence"
+        },
+        {
+          "name": "At the mango stall",
+          "a": "Trains your own helper",
+          "b": "Often guides an already trained helper"
+        },
+        {
+          "name": "Usual starting point",
+          "a": "Your data, to build a model",
+          "b": "Often a ready-made model, to build a product"
+        },
+        {
+          "name": "Both need",
+          "a": "Coding and careful testing",
+          "b": "Coding and careful testing"
+        },
+        {
+          "name": "In job adverts",
+          "a": "The two titles often overlap",
+          "b": "So read the list of tasks"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up three common myths",
+      "good_title": "Fact",
+      "good": [
+        "Preparing and checking data is a big part of the work",
+        "You can learn the needed maths step by step",
+        "A working model still needs regular checks"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "The whole job is inventing clever models",
+        "Only maths geniuses can begin",
+        "Once built, a model is finished forever"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Start small, in this order",
+      "items": [
+        {
+          "title": "Learn basic coding",
+          "text": "Python is a common choice. Practise reading a file, going through a list and writing small functions."
+        },
+        {
+          "title": "Add data and maths basics",
+          "text": "Learn averages, percentages, probability (how likely something is) and simple charts. These help you judge if a model is any good."
+        },
+        {
+          "title": "Finish one small project",
+          "text": "Try sorting messages into “junk” and “not junk”. Use messages with no private details. Test on ones the model never saw."
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Show your work honestly",
+      "items": [
+        {
+          "title": "Weak resume line",
+          "text": "“Worked on an AI project.” A recruiter can’t tell what you built, what you did yourself, or whether you tested it."
+        },
+        {
+          "title": "Stronger resume line",
+          "text": "“Built a junk message sorter in Python. Tested it on unseen messages and noted its mistakes.” Write this only if you did it."
+        },
+        {
+          "title": "Words for an interview",
+          "text": "“It did well on clear junk, but missed some polite-looking ones. Next, I would add more examples like those.” Say what really happened."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Machine learning",
+          "means": "A way for a computer to learn patterns from examples, instead of being told every rule."
+        },
+        {
+          "word": "Data",
+          "means": "The examples or facts the computer learns from, like a big pile of labelled mangoes."
+        },
+        {
+          "word": "Model",
+          "means": "What the computer has learned from the data. You give it something new, and it makes a guess."
+        },
+        {
+          "word": "Training",
+          "means": "The practice time, when the computer goes through examples and gets better at guessing."
+        },
+        {
+          "word": "Deploy",
+          "means": "To put something to work where real people can use it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can this be my first job?",
+          "a": "It can, but many of these roles ask for more experience or study. It varies by company. Jobs in software or data can also be a way in. Read each advert carefully."
+        },
+        {
+          "q": "Do I need a special AI degree?",
+          "a": "Not always. Some colleges offer AI courses, and many people come from computer science or related fields. Requirements differ, so check the job advert. Projects help you show what you can do."
+        },
+        {
+          "q": "Do I need a costly computer to start?",
+          "a": "Usually not. Small practice projects can run on an ordinary laptop. Large models need much more computing power, but you don’t need to begin there."
+        },
+        {
+          "q": "Is using a chatbot the same as AI engineering?",
+          "a": "No. Using a chatbot is like buying mangoes. Engineering means building something with a model, testing it, and fixing what goes wrong."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a notes app and make up three junk messages and three normal ones.",
+        "Write one rule that seems to catch the junk, such as “it mentions a prize”.",
+        "Now make up new messages of both kinds and test your rule on them."
+      ],
+      "result": "You will likely find a message that fools your rule. Finding such mistakes and fixing them is a real part of the job."
+    },
+    {
+      "layout": "check",
+      "q": "A model gets all its practice examples right. What should you do next?",
+      "options": [
+        "Test it on examples it never saw",
+        "Put it in the app right away",
+        "Show it the same examples again"
+      ],
+      "answer": 0,
+      "why": "It may have only memorised the practice examples. New ones show whether it really learned the pattern."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "An AI or ML engineer helps computers do useful tasks, then ==tests and watches them.== Start with coding, data basics and one small honest project."
+    }
+  ],
+  "guess": {
+    "q": "What can take up a lot of an AI engineer’s time?",
+    "options": [
+      "Building robots that look human",
+      "Collecting and fixing examples",
+      "Typing every answer by hand"
+    ],
+    "answer": 1,
+    "why": "A computer learns from examples. If they are messy or wrong, it learns the wrong things, so preparing them matters a lot."
+  },
+  "also": "ai ml artificial intelligence machine learning engineer career job fresher python data model chatbot resume skills",
+  "art": [
+    "robot",
+    "chart"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Machine learning",
+    "Artificial intelligence engineering"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T15:34:27.650Z"
+}
