@@ -1,0 +1,224 @@
+{
+  "topic": "Python puzzle: tuples that can change",
+  "series": "interview",
+  "posted": "2026-12-25T07:35:07.715Z",
+  "title": "Python puzzle: tuples that can change",
+  "hook": {
+    "layout": "quiz",
+    "title": "A locked box that still changes?",
+    "text": "Python says a tuple can’t be changed. Then this code seems to change one. Why?",
+    "code": "t = (1, [2, 3])\nt[1].append(4)\n\nprint(t)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "First, keeping values together",
+      "text": [
+        "**Python** is a language for giving a computer instructions. Often you want to keep a few values together, like marks or names.",
+        "A **list** is a row of values in square brackets. You can ==add, remove or swap them== later. [2, 3] is a list."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "runs your code"
+        },
+        {
+          "icon": "page",
+          "label": "a list: 2, 3"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "You write your friends’ home addresses on a card, in permanent ink. You can’t erase one or write a new one over it.",
+        "But can a friend put a new chair in their house? Of course. ==The address on your card stays the same. What’s inside the house changes.=="
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "addresses in ink"
+        },
+        {
+          "icon": "house",
+          "label": "friend’s house"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Meet the tuple",
+      "a": "List",
+      "b": "Tuple",
+      "rows": [
+        {
+          "name": "Written with",
+          "a": "Square brackets: [2, 3]",
+          "b": "Usually round brackets: (2, 3)"
+        },
+        {
+          "name": "Add more items?",
+          "a": "Yes",
+          "b": "No"
+        },
+        {
+          "name": "Swap an item?",
+          "a": "Yes",
+          "b": "No"
+        },
+        {
+          "name": "Like",
+          "a": "A house you can rearrange",
+          "b": "The card written in ink"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What a tuple really holds",
+      "connected": true,
+      "text": [
+        "A **tuple** is that card. For each item, it keeps a **reference**, which is like an address. It says ==which thing==, and that can’t be changed.",
+        "In t = (1, [2, 3]), the second address leads to a list. The list is a house of its own, and it can still change."
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "tuple t"
+        },
+        {
+          "icon": "house",
+          "label": "the list"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Let’s prove it",
+      "text": "We give the list a second name, inner. Then we add 4 to it. The word **append** means add to the end. The word is asks, “Are these the very same thing?”",
+      "code": "t = (1, [2, 3])\ninner = t[1]\n\ninner.append(4)\nprint(t)\nprint(inner is t[1])",
+      "output": "(1, [2, 3, 4])\nTrue"
+    },
+    {
+      "layout": "code",
+      "title": "Now try to swap the list",
+      "text": "t[1] means the second item, because Python counts from 0. Here we try to put a new list there. Python refuses with an **error**, its way of saying “I can’t do that”. The try and except lines catch it.",
+      "code": "t = (1, [2, 3])\n\ntry:\n    t[1] = [9]\nexcept TypeError:\n    print(\"Not allowed\")\n\nprint(t)",
+      "output": "Not allowed\n(1, [2, 3])"
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up the confusion",
+      "good_title": "Fact",
+      "good": [
+        "A tuple’s items can’t be swapped for others",
+        "A list inside a tuple can still change",
+        "Changing that list keeps the same list there"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Everything inside a tuple is frozen",
+        "A tuple turns its lists into tuples",
+        "append puts a new list into the tuple"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "What should you do with this?",
+      "items": [
+        {
+          "title": "Want it all fixed?",
+          "text": "Put a tuple inside instead of a list: (1, (2, 3)). Numbers can’t change, and neither can that inner tuple."
+        },
+        {
+          "title": "Say it in an interview",
+          "text": "“A tuple is **immutable**, meaning its own items can’t be replaced. But an item can be **mutable**, meaning it can change, like a list.”"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Tuple",
+          "means": "A group of values whose places can’t be swapped, added to or removed."
+        },
+        {
+          "word": "List",
+          "means": "A row of values that you can change whenever you like."
+        },
+        {
+          "word": "Reference",
+          "means": "Like an address. It tells Python where to find a thing."
+        },
+        {
+          "word": "Immutable",
+          "means": "Can’t be changed after it is made."
+        },
+        {
+          "word": "Mutable",
+          "means": "Can be changed after it is made."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What happens with t[1] += [4]?",
+          "a": "A surprise: you get an error, yet the list still gets the 4. Here += first adds 4 to the list. Then it tries to store that list back into t[1]. A tuple refuses any storing, even of the same list."
+        },
+        {
+          "q": "Why use a tuple at all?",
+          "a": "It suits values that belong together and should keep their places, like the two numbers for a point on a map. It also tells readers you don’t plan to swap them."
+        },
+        {
+          "q": "Can a tuple be a key in a dictionary?",
+          "a": "A dictionary is Python’s way to look up a value using a key. A tuple of numbers or words works as a key. A tuple with a list inside does not, and Python gives an error."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "t = ([], 5). You run t[0].append(\"a\"). What is t now?",
+      "options": [
+        "([], 5)",
+        "An error stops it",
+        "(['a'], 5)"
+      ],
+      "answer": 2,
+      "why": "The first item is an empty list. The tuple keeps that same list, and the list can take new items."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A tuple fixes ==which things it holds==, not what happens inside them. A list inside a tuple can still change."
+    }
+  ],
+  "guess": {
+    "q": "A tuple holds 1 and a list. You add 4 to that list. What happens?",
+    "options": [
+      "It prints (1, [2, 3, 4])",
+      "You get an error",
+      "It prints (1, [2, 3])"
+    ],
+    "answer": 0,
+    "why": "The tuple still holds the very same list. Only what is inside that list has grown."
+  },
+  "also": "tuple tuples list lists python coding programming immutable mutable append interview puzzle",
+  "art": [
+    "lock",
+    "house"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Immutable object"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T07:35:07.715Z"
+}
