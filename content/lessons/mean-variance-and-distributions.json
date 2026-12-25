@@ -1,0 +1,347 @@
+{
+  "topic": "Mean, variance and distributions",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T13:35:21.173Z",
+  "title": "Mean, variance and distributions",
+  "hook": {
+    "title": "Two batters both average 50 runs. Only one of them is steady.",
+    "text": "The average can’t tell them apart. Let’s see what can.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "two batters"
+      },
+      {
+        "icon": "chart",
+        "label": "their scores"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "You’re picking a cricket batter. Asha scored 48, 50, 52, 49, 51. Ravi scored 0, 100, 10, 90, 50. Add each list and divide by 5. Both give 50.",
+        "That number is the **mean**, or average. Judge by the mean alone and they look identical. ==They clearly aren’t.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha: steady"
+        },
+        {
+          "icon": "person",
+          "label": "Ravi: up and down"
+        },
+        {
+          "icon": "warning",
+          "label": "same mean: 50"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A distribution shows the whole story",
+      "connected": true,
+      "text": [
+        "A **distribution** tells you which values occur, and how often. Draw score ranges along a line and stack a block for every match. That picture is a **histogram**.",
+        "Asha makes one tall, narrow pile near 50. Ravi’s blocks are scattered from 0 to 100. The mean is the ==balance point== of the blocks, so both balance at 50."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "match scores"
+        },
+        {
+          "icon": "chart",
+          "label": "histogram"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Measure Ravi’s spread, step by step",
+      "steps": [
+        {
+          "title": "Find the mean",
+          "text": "(0 + 100 + 10 + 90 + 50) ÷ 5 = 50.",
+          "icon": "pin"
+        },
+        {
+          "title": "Subtract it from every score",
+          "text": "You get −50, 50, −40, 40, 0. These are deviations. They always add up to zero.",
+          "icon": "swap"
+        },
+        {
+          "title": "Square each deviation",
+          "text": "2500, 2500, 1600, 1600, 0. Negatives turn positive, and big misses count much more.",
+          "icon": "gear"
+        },
+        {
+          "title": "Average the squares",
+          "text": "8200 ÷ 5 = 1640. This is the variance. Asha’s is only 2.",
+          "icon": "database"
+        },
+        {
+          "title": "Take the square root",
+          "text": "About 40.5 runs. This is the standard deviation. It’s back in runs. Asha’s is about 1.4.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Divide by n, or by n − 1?",
+      "text": [
+        "If your scores are all you care about, divide by n, the number of scores. That’s the **population variance**. For a **sample**, a few matches used to judge a career, divide by n − 1.",
+        "Why? The sample’s own mean sits too close to its values, so ==dividing by n tends to guess low.== By default, NumPy’s var divides by n. pandas and PyTorch usually use n − 1."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "all matches: n"
+        },
+        {
+          "icon": "search",
+          "label": "a sample: n − 1"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Not every distribution is a neat hill",
+      "a": "Normal (bell)",
+      "b": "Long right tail",
+      "rows": [
+        {
+          "name": "Shape",
+          "a": "One hill, same on both sides",
+          "b": "Most values low, a few very high"
+        },
+        {
+          "name": "Everyday example",
+          "a": "Adult heights within one group, roughly",
+          "b": "Views per online video"
+        },
+        {
+          "name": "Median (middle value, sorted)",
+          "a": "Equal to the mean",
+          "b": "Usually below the mean"
+        },
+        {
+          "name": "Within 1 standard deviation",
+          "a": "About 68% of values",
+          "b": "Depends on the shape"
+        },
+        {
+          "name": "Within 2 standard deviations",
+          "a": "About 95% of values",
+          "b": "Depends on the shape"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why your model cares about spread",
+      "connected": true,
+      "text": [
+        "A dot product multiplies numbers and adds them. So a **feature**, one input column such as salary, can dominate just because its numbers are large.",
+        "The common fix is **standardising**: (value − mean) ÷ standard deviation, giving mean 0 and standard deviation 1. Ravi’s 90 becomes about 0.99, or ==about one standard deviation above his mean.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "raw features"
+        },
+        {
+          "icon": "gear",
+          "label": "standardise"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When one typo wrecks the numbers",
+      "steps": [
+        {
+          "title": "A typo slips in",
+          "text": "Asha’s 51 is saved as 510. A value far from the rest is called an outlier.",
+          "icon": "warning"
+        },
+        {
+          "title": "The mean jumps",
+          "text": "It moves from 50 to 141.8, a score she never came near in the other four matches.",
+          "icon": "pin"
+        },
+        {
+          "title": "The spread explodes",
+          "text": "Dividing by n, the standard deviation goes from about 1.4 to about 184.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Real differences get squashed",
+          "text": "After standardising, 48 and 52 are only about 0.02 apart. The model can barely tell them apart.",
+          "icon": "robot"
+        },
+        {
+          "title": "You catch it",
+          "text": "Plot a histogram and check the minimum and maximum. The median is still 50. Fix the typo, then recompute.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use mean and spread?",
+      "items": [
+        {
+          "title": "Use it: values stay close together",
+          "text": "Your daily screen time is similar most days. Report the mean and standard deviation. Together they tell you a usual day and how far days tend to stray."
+        },
+        {
+          "title": "Skip it: a few values are huge",
+          "text": "You check a typical video’s views on a channel with one viral hit. The mean is pulled far up by that hit. Use the median instead."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does the histogram look like one balanced hill? Yes: use mean and standard deviation. No: use median and percentiles (cut-offs in sorted data). The cost: sorting, and harder maths."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about spread",
+      "good_title": "Fact",
+      "good": [
+        "Variance is in squared units, like runs squared",
+        "Standardising shifts and rescales. The shape stays",
+        "Outliers can be real. Investigate before removing"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Variance is in the same units as your data",
+        "Standardising turns any data into a bell curve",
+        "Every outlier is a mistake, so delete it"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Which divisor did it use?",
+          "text": "Run its code on 2, 4, 6. Dividing by n gives a variance of about 2.67. Dividing by n − 1 gives 4. Check that this matches what you need."
+        },
+        {
+          "title": "Where did mean and spread come from?",
+          "text": "They should be computed from training data only, then reused on test data. Look for any step that uses the full dataset before the split. That leaks test information."
+        },
+        {
+          "title": "Did it assume a bell curve?",
+          "text": "If it quotes the 68% or 95% rule, plot your own histogram. Then count how many values really fall within one or two standard deviations."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Mean",
+          "means": "Add all the values and divide by how many there are. It’s the balance point."
+        },
+        {
+          "word": "Variance",
+          "means": "The average of the squared distances from the mean. Bigger means more spread out."
+        },
+        {
+          "word": "Standard deviation",
+          "means": "The square root of variance. It shows spread in the same units as your data."
+        },
+        {
+          "word": "Distribution",
+          "means": "The picture of which values show up, and how often."
+        },
+        {
+          "word": "Outlier",
+          "means": "A value that sits far away from most of the others."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why square the deviations instead of dropping the minus sign?",
+          "a": "Dropping the sign is valid and gives the mean absolute deviation. Squaring is easier to do algebra and calculus with, and variances of uncorrelated variables add. The price is more sensitivity to outliers."
+        },
+        {
+          "q": "Is standardising the same as normalising?",
+          "a": "Not always, and people use the words loosely. Standardising gives mean 0 and standard deviation 1. Normalising often means min-max scaling into 0 to 1. Ask which formula is meant."
+        },
+        {
+          "q": "Is this the variance in the bias–variance trade-off?",
+          "a": "It’s the same idea applied to a model. There, variance is how much its predictions change when you train it on different samples of data. High variance often goes with overfitting."
+        },
+        {
+          "q": "Does every distribution have a mean and variance?",
+          "a": "No. Some theoretical ones, such as the Cauchy distribution, have neither. Some have a mean but no finite variance. A list of real numbers you collected always gives you a value, though it may be unstable."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open Command Prompt on Windows, or Terminal on Mac or Linux.",
+        "Windows: run ping -n 10 example.com. Mac or Linux: run ping -c 10 example.com.",
+        "Read the time on each reply. Each one is a value in a small distribution.",
+        "Read the summary. Compare the average with the minimum and maximum."
+      ],
+      "result": "Reply times usually vary. Mac shows stddev and Linux usually shows mdev, both measuring spread. Windows shows no spread figure. Some networks block ping."
+    },
+    {
+      "layout": "check",
+      "q": "A bonus adds 10 runs to every one of Ravi’s scores. What happens to the variance?",
+      "options": [
+        "It stays the same",
+        "It goes up by 10",
+        "It goes up by 100"
+      ],
+      "answer": 0,
+      "why": "The mean also rises by 10, so every distance from the mean is unchanged. The whole pile slides along without getting wider."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "The mean says where data is centred, and standard deviation, the ==square root of variance,== says how spread out it is. I plot the distribution too, because outliers and skew can mislead both."
+    }
+  ],
+  "guess": {
+    "q": "Two batters average 50 runs over five matches. What must be true?",
+    "options": [
+      "Both scored the same total runs",
+      "Both score close to 50 each match",
+      "Both are equally reliable"
+    ],
+    "answer": 0,
+    "why": "Average times matches gives the total, so both made 250. It says nothing about how those runs were spread across matches."
+  },
+  "also": "average statistics stats standard deviation histogram bell curve normal gaussian median outlier spread standardisation zscore scaling",
+  "art": [
+    "chart"
+  ],
+  "sources": [
+    "Variance"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T13:35:21.173Z"
+}
