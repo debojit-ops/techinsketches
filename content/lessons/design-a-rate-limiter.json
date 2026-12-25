@@ -1,0 +1,327 @@
+{
+  "topic": "Design a rate limiter",
+  "series": "how",
+  "roadmap": "system-design",
+  "posted": "2026-12-25T01:34:58.118Z",
+  "title": "Design a rate limiter",
+  "hook": {
+    "title": "One buggy loop can keep a whole server too busy for everyone else.",
+    "text": "Let’s design the guard that says “not so fast”, and see where it gets tricky.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "many callers"
+      },
+      {
+        "icon": "shield",
+        "label": "the guard"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A server can only do so much",
+      "connected": true,
+      "text": [
+        "Every tap that loads or sends something makes your app send a **request**, a message asking a server to do some work. A server can handle only so many at once.",
+        "A buggy loop or a password guesser can send thousands. ==Everyone else then waits, or gets errors.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "many requests"
+        },
+        {
+          "icon": "server",
+          "label": "one busy server"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a canteen. You have a jar that holds 5 tokens. Each plate of food costs one. The canteen drops one new token into your jar every second, until it is full.",
+        "A **rate limiter** is this rule in code: it ==caps how many requests each caller can make== over time. This token method is called a **token bucket**."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "coin",
+          "label": "your tokens"
+        },
+        {
+          "icon": "house",
+          "label": "the canteen"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One request, step by step",
+      "steps": [
+        {
+          "title": "A request arrives",
+          "text": "It often reaches an API gateway first: the front door for your API, the set of requests your server accepts.",
+          "icon": "browser"
+        },
+        {
+          "title": "Pick whose jar to use",
+          "text": "The limiter builds a key, a name for the jar, from a user ID, an API key (a caller’s secret ID) or an IP (internet) address.",
+          "icon": "key"
+        },
+        {
+          "title": "Refill by looking at the clock",
+          "text": "No timer is needed. tokens = min(capacity, tokens + seconds passed × refill rate). Capacity is the jar’s size.",
+          "icon": "clock"
+        },
+        {
+          "title": "A token is there: allow",
+          "text": "If there is at least 1 token, subtract 1, save the time, and pass the request to your server.",
+          "icon": "coin"
+        },
+        {
+          "title": "The jar is empty: refuse",
+          "text": "Reply with status 429, “Too Many Requests”. A Retry-After header, an extra line in the reply, can say how long to wait.",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Another way: count per time window",
+      "a": "Fixed window",
+      "b": "Token bucket",
+      "rows": [
+        {
+          "name": "The rule",
+          "a": "Count requests in each block of time, such as a minute",
+          "b": "Spend a token per request; tokens refill steadily"
+        },
+        {
+          "name": "What you store per caller",
+          "a": "One count for the current window",
+          "b": "Tokens left and last refill time"
+        },
+        {
+          "name": "Short bursts",
+          "a": "Up to double the limit can slip through at a window edge",
+          "b": "Allowed, but only up to the jar’s size"
+        },
+        {
+          "name": "Good fit",
+          "a": "Rough limits where simple code matters",
+          "b": "APIs where short, honest bursts are normal"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many servers must share one jar",
+      "connected": true,
+      "text": [
+        "Big apps run many copies of a server. If each keeps its own jars in memory, a caller gets a fresh jar at every copy. With 4 servers, up to 4 times the limit may pass.",
+        "So the jars often live in **Redis**, a fast shared store that keeps data in memory. ==Every server checks the same jar.== Old, unused jars can be set to expire."
+      ],
+      "icons": [
+        {
+          "icon": "balancer",
+          "label": "spreads requests"
+        },
+        {
+          "icon": "server",
+          "label": "server copies"
+        },
+        {
+          "icon": "bolt",
+          "label": "Redis: the jars"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What goes wrong: two grab one token",
+      "steps": [
+        {
+          "title": "Two requests arrive together",
+          "text": "Server A and server B each receive one from the same user. The jar has only 1 token.",
+          "icon": "users"
+        },
+        {
+          "title": "Both read the jar",
+          "text": "A reads “1 token”. Before A saves anything, B also reads “1 token”.",
+          "icon": "search"
+        },
+        {
+          "title": "Both say yes",
+          "text": "Two requests pass on one token. This timing bug is called a race condition.",
+          "icon": "warning"
+        },
+        {
+          "title": "Make it one unbroken step",
+          "text": "Make refill, check and subtract atomic: nothing can cut in halfway. In Redis, a small Lua script (code run inside Redis) does this.",
+          "icon": "lock"
+        },
+        {
+          "title": "Now only one wins",
+          "text": "Redis runs A’s script fully, then B’s. B finds less than 1 token and is refused.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a rate limiter?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "Someone keeps tapping “Resend OTP”, the one-time login code. Allow a few, then show a wait timer. Each SMS can cost money, and a short wait does little harm."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "A person in danger presses the SOS button in a safety app again and again. Do not refuse those presses. Accept them, and merge repeats into one alert."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can one caller’s extra requests hurt others or cost you money? Yes: limit it. No: just watch the traffic. The cost is an extra check, and some honest users blocked."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Rate limiter myths",
+      "good_title": "Fact",
+      "good": [
+        "Many people can share one public IP address",
+        "Huge attack floods also need blocking earlier in the network",
+        "A refused request still costs a little work"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "One IP address always means one person",
+        "A rate limiter in your app stops every flood attack",
+        "Refusing a request is completely free"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is the update really atomic?",
+          "text": "Look for a read, then an “if”, then a separate write. Trace two requests on paper with 1 token left. If both can pass, the code has a race."
+        },
+        {
+          "title": "Test the window edge",
+          "text": "If it counts per minute, imagine a full limit sent at 12:00:59 and again at 12:01:00. Add up what passes. Check that the AI’s claim about bursts matches."
+        },
+        {
+          "title": "What if Redis is down?",
+          "text": "Find the error path. “Fail open” lets requests through; “fail closed” refuses them. Check that the choice is deliberate, and that a short time limit stops long waits."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Rate limiter",
+          "means": "A guard that allows each caller only so many requests in a period of time."
+        },
+        {
+          "word": "Token bucket",
+          "means": "A jar of tokens that refills steadily. Each request takes one. No token, no entry."
+        },
+        {
+          "word": "429",
+          "means": "The web’s status number for “you sent too many requests, slow down”."
+        },
+        {
+          "word": "Redis",
+          "means": "A very fast store that keeps data in memory and can be shared by many servers."
+        },
+        {
+          "word": "Atomic",
+          "means": "Happens as one whole step, so nobody else can squeeze into the middle."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Fail open or fail closed if the limiter’s store dies?",
+          "a": "It depends on the risk. A news feed often fails open, so users aren’t blocked. Login or OTP sending may fail closed or use a stricter local limit, because abuse there is costly."
+        },
+        {
+          "q": "How do you fix the window edge burst without storing every request?",
+          "a": "Use a sliding window counter. Add the current window’s count to a share of the previous one, based on how much it still overlaps. It is an estimate, but uses very little memory."
+        },
+        {
+          "q": "How much memory would the jars need?",
+          "a": "Estimate it aloud. Assume 1 million active users and about 100 bytes per jar, including overhead. That is about 100 MB. Real overhead varies, so measure it."
+        },
+        {
+          "q": "Isn’t calling Redis on every request slow?",
+          "a": "It adds a network round trip, often small inside one data centre. At very high traffic, servers may take tokens in small batches or count locally, trading some accuracy for speed."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal. On Windows, type curl.exe wherever you see curl.",
+        "Run: curl -I --proto-default https api.github.com",
+        "Find x-ratelimit-limit and x-ratelimit-remaining. Capitals may differ.",
+        "Wait a few seconds, run it once more, and compare."
+      ],
+      "result": "GitHub shows your limit and what is left. The remaining number usually drops. Others on your network may share the same count."
+    },
+    {
+      "layout": "check",
+      "q": "Jar holds 5, refills 1 per second. After a quiet minute, 8 requests hit at once. Result?",
+      "options": [
+        "All 8 pass",
+        "5 pass, 3 are refused",
+        "1 passes, 7 are refused"
+      ],
+      "answer": 1,
+      "why": "Waiting a minute does not store 60 tokens. The jar stops filling at 5, so only 5 can be spent at once."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I’d use a ==token bucket per caller==, kept in a shared store, updated atomically, returning 429, and decide up front whether to fail open or closed."
+    }
+  ],
+  "guess": {
+    "q": "Limit: 100 per minute, count resets each new minute. Most allowed in 2 seconds?",
+    "options": [
+      "About 2",
+      "Exactly 100",
+      "As many as 200"
+    ],
+    "answer": 2,
+    "why": "Send 100 just before the minute ends and 100 just after. Each minute’s count looks fine on its own."
+  },
+  "also": "throttle throttling api 429 too many requests token bucket leaky bucket sliding window fixed window redis otp system design interview quota",
+  "art": [
+    "shield",
+    "clock"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Flow limiter"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T01:34:58.118Z"
+}
