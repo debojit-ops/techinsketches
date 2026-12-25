@@ -1,0 +1,317 @@
+{
+  "topic": "Derivatives and the idea of gradient descent",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T23:34:35.490Z",
+  "title": "How gradient descent teaches a model",
+  "hook": {
+    "title": "A model can have millions of numbers inside. Nobody types them in by hand.",
+    "text": "They are found by repeating one small move: check the slope, then step downhill.",
+    "icons": [
+      {
+        "icon": "gear",
+        "label": "the numbers"
+      },
+      {
+        "icon": "chart",
+        "label": "the slope"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The problem: too many numbers to guess",
+      "connected": true,
+      "text": [
+        "A model predicts using numbers called **weights**, often in a dot product with the input. Bad weights give bad predictions. The **loss** is one number that says ==how wrong the model is.==",
+        "Guessing fails fast. With just 10 weights and 10 choices each, there are 10 billion combinations. Real models can have millions of weights or more. You need a way to know which direction is better."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "weights"
+        },
+        {
+          "icon": "robot",
+          "label": "predictions"
+        },
+        {
+          "icon": "warning",
+          "label": "loss: how wrong"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "You are on a hill in thick fog and want to reach the bottom. You can’t see the valley. But your feet can ==feel which way the ground slopes.==",
+        "So you take a step downhill, feel again, and step again. Your position is the weights. Your height is the loss. Each step changes the weights a little."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you: the weights"
+        },
+        {
+          "icon": "chart",
+          "label": "height: the loss"
+        },
+        {
+          "icon": "pin",
+          "label": "goal: low ground"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A derivative is the slope under your feet",
+      "connected": true,
+      "text": [
+        "The **derivative** says how fast the loss changes when you nudge one weight. For (w − 3)², at w = 1 the loss is 4. At w = 1.001 it is about 3.996. Change in loss ÷ nudge is ==about −4.==",
+        "The exact formula is 2(w − 3). Minus means increasing w lowers the loss. So you move against the slope: new w = w − rate × slope. The **learning rate** is a small number you choose that sets the step size."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "nudge w a little"
+        },
+        {
+          "icon": "chart",
+          "label": "watch the loss"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Many weights give you a gradient",
+      "connected": true,
+      "text": [
+        "With many weights, you ask the same question for each one, holding the others still. Each answer is a **partial derivative**: the slope in one direction on the hill.",
+        "Put them in a list, a vector, and you have the **gradient**. It points the steepest way uphill. So you ==step the opposite way==, updating every weight together. That is **gradient descent**."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "each weight"
+        },
+        {
+          "icon": "page",
+          "label": "list of slopes"
+        },
+        {
+          "icon": "swap",
+          "label": "step opposite"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One training step, start to finish",
+      "steps": [
+        {
+          "title": "Pick a small batch",
+          "text": "Take a few examples, called a mini-batch. Using all the data for every step is often too slow.",
+          "icon": "database"
+        },
+        {
+          "title": "Predict",
+          "text": "The model runs these inputs through its current weights and produces guesses.",
+          "icon": "robot"
+        },
+        {
+          "title": "Measure the loss",
+          "text": "Compare guesses with true answers. For numbers, a common loss is the mean of the squared errors.",
+          "icon": "chart"
+        },
+        {
+          "title": "Find the gradient",
+          "text": "Backpropagation works backwards, using the chain rule from calculus, to get each weight’s slope.",
+          "icon": "search"
+        },
+        {
+          "title": "Update and repeat",
+          "text": "Each weight becomes weight − learning rate × its slope. Then the next batch starts.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Run it: walk down to w = 3",
+      "text": "Here there is one weight and the best value is 3. Each line printed shows the step number, the new w and the loss. Watch the steps shrink on their own: as the ground gets flatter, the slope gets smaller.",
+      "code": "def loss(w):\n    return (w - 3) ** 2\n\nw = 0.0\nfor step in range(1, 5):\n    slope = 2 * (w - 3)\n    w = w - 0.25 * slope\n    print(step, w, loss(w))",
+      "output": "1 1.5 2.25\n2 2.25 0.5625\n3 2.625 0.140625\n4 2.8125 0.03515625"
+    },
+    {
+      "layout": "flow",
+      "title": "What goes wrong: a step too big",
+      "steps": [
+        {
+          "title": "Start at w = 0",
+          "text": "Same hill, but the learning rate is now 1.1. The loss is 9 and the slope is −6.",
+          "icon": "pin"
+        },
+        {
+          "title": "Jump past the bottom",
+          "text": "The new w is 6.6. You flew over 3 and landed higher up the other side. The loss is now 12.96.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Jump back, even further",
+          "text": "The slope is 7.2, so w becomes −1.32. The loss is now about 18.7.",
+          "icon": "swap"
+        },
+        {
+          "title": "The loss blows up",
+          "text": "This is called diverging. In real training, the loss may end up as infinity or NaN, meaning “not a number”.",
+          "icon": "warning"
+        },
+        {
+          "title": "Lower the learning rate",
+          "text": "Restart with a smaller rate, for example ten times smaller. Then check that the loss trends down.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use gradient descent?",
+      "items": [
+        {
+          "title": "Use it: training a spam filter",
+          "text": "Your email app sorts out junk. To build such a model, use gradient descent: it has many weights, and a small change in them changes the loss smoothly, so slopes can guide you."
+        },
+        {
+          "title": "Skip it: finding a route on a map",
+          "text": "Choosing which roads to take is a set of yes or no choices. There is no smooth slope to follow. Use a route-finding method such as Dijkstra’s algorithm instead."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does a tiny change in your settings change the error smoothly? Yes: try gradient descent. No: use a search or another method. The main cost is many repeated steps, plus tuning the rate."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about gradient descent",
+      "good_title": "Fact",
+      "good": [
+        "It can stop in a dip that isn’t the lowest one",
+        "Too large a learning rate can make the loss grow",
+        "A step often uses only a small batch of the data"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "It always finds the best possible weights",
+        "A bigger learning rate always trains faster",
+        "Every step must look at all the training data"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Check the minus sign",
+          "text": "The update must subtract rate × gradient when you are lowering a loss. Run one small step and print the loss before and after. It should usually go down."
+        },
+        {
+          "title": "Test the derivative with numbers",
+          "text": "Take a tiny h, such as 0.00001. Compute (loss(w + h) − loss(w − h)) ÷ (2h). It should be very close to the AI’s formula at that w. Try a few values of w."
+        },
+        {
+          "title": "Look for gradient reset",
+          "text": "In PyTorch, a popular library, gradients add up by default. In a normal training loop, check for optimizer.zero_grad() each step. Print a gradient with and without it to see."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Loss",
+          "means": "One number that says how wrong the model is. Lower is better."
+        },
+        {
+          "word": "Derivative",
+          "means": "The slope at one spot: how much the result changes when you nudge the input a tiny bit."
+        },
+        {
+          "word": "Gradient",
+          "means": "The list of slopes, one for each weight. It points the steepest way uphill."
+        },
+        {
+          "word": "Learning rate",
+          "means": "A number you choose that sets how big each downhill step is."
+        },
+        {
+          "word": "Mini-batch",
+          "means": "A small group of training examples used for one step."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between batch, stochastic and mini-batch descent?",
+          "a": "Batch uses all the data for each step. Stochastic, in the strict sense, uses one example. Mini-batch uses a small group. In practice, people often say SGD for the mini-batch kind too."
+        },
+        {
+          "q": "Why not set the derivative to zero and solve directly?",
+          "a": "For some models, such as plain linear regression, you can. For neural networks there is usually no neat formula for the answer, and there are very many weights. So you move towards it step by step."
+        },
+        {
+          "q": "Is a zero gradient always the minimum?",
+          "a": "No. The ground is also flat at a peak, on a flat stretch, or at a saddle point. A saddle curves up in one direction and down in another."
+        },
+        {
+          "q": "What do momentum and Adam add?",
+          "a": "Momentum keeps part of the previous step, so movement is often smoother. Adam combines that idea with a separate step size for each weight. Both still rely on the gradient."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Your training loss reads 9, 13, 19, 27. What should you try first?",
+      "options": [
+        "A smaller learning rate",
+        "A bigger learning rate",
+        "Many more steps"
+      ],
+      "answer": 0,
+      "why": "A loss that keeps climbing often means the steps overshoot. Smaller steps help. More of the same steps would likely make it worse."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Gradient descent ==moves each weight against its slope to lower the loss.== The learning rate sets the step size: too small is slow, too big can diverge."
+    }
+  ],
+  "guess": {
+    "q": "Error is (w − 3)². You are at w = 1. Which way should w move?",
+    "options": [
+      "Up, to a bigger number",
+      "Down, to a smaller number",
+      "Stay at 1"
+    ],
+    "answer": 0,
+    "why": "The best value is w = 3, where the error is zero. From 1, you must increase w. The slope will tell you this."
+  },
+  "also": "derivative gradient descent sgd calculus slope loss learning rate backpropagation training weights optimizer adam pytorch maths",
+  "art": [
+    "chart",
+    "gear"
+  ],
+  "sources": [
+    "Stochastic gradient descent"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T23:34:35.490Z"
+}

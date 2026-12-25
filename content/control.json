@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T23:35:20.396Z",
+      "text": "New lesson: Supervised vs unsupervised learning",
+      "ok": true
+    },
+    {
+      "at": "2026-12-25T23:34:35.491Z",
+      "text": "New lesson: How gradient descent teaches a model",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T16:35:04.593Z",
       "text": "New lesson: Probability and conditional probability",
       "ok": true
@@ -144,16 +154,6 @@
     {
       "at": "2026-12-23T23:34:33.582Z",
       "text": "New lesson: REST vs gRPC, and when to use microservices",
-      "ok": true
-    },
-    {
-      "at": "2026-12-23T11:36:29.013Z",
-      "text": "New lesson: Rate limiting basics",
-      "ok": true
-    },
-    {
-      "at": "2026-12-23T04:34:32.108Z",
-      "text": "New lesson: Idempotency: safe to retry",
       "ok": true
     }
   ]

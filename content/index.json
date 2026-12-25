@@ -1,5 +1,19 @@
 [
   {
+    "slug": "supervised-vs-unsupervised-learning",
+    "title": "Supervised vs unsupervised learning",
+    "topic": "Supervised vs unsupervised learning",
+    "series": "vs",
+    "posted": "2026-12-25T23:35:20.396Z"
+  },
+  {
+    "slug": "derivatives-and-the-idea-of-gradient-descent",
+    "title": "How gradient descent teaches a model",
+    "topic": "Derivatives and the idea of gradient descent",
+    "series": "how",
+    "posted": "2026-12-25T23:34:35.490Z"
+  },
+  {
     "slug": "probability-and-conditional-probability",
     "title": "Probability and conditional probability",
     "topic": "Probability and conditional probability",

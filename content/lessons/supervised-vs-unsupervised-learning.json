@@ -1,0 +1,330 @@
+{
+  "topic": "Supervised vs unsupervised learning",
+  "series": "vs",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T23:35:20.396Z",
+  "title": "Supervised vs unsupervised learning",
+  "hook": {
+    "title": "One program learns from an answer key. Another gets no answers at all.",
+    "text": "Both find patterns. Here’s what each can do, and how to tell which one you need.",
+    "icons": [
+      {
+        "icon": "folder",
+        "label": "data"
+      },
+      {
+        "icon": "search",
+        "label": "find a pattern"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The problem: rules you can’t write",
+      "connected": true,
+      "text": [
+        "You can write `if total > 500` for free delivery. Now try writing rules that spot spam. Spammers change words, and your if statements ==keep falling behind.==",
+        "**Machine learning** flips this. You give examples, and the computer builds the rule. That built rule is called a **model**."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "new spam"
+        },
+        {
+          "icon": "warning",
+          "label": "old rules miss it"
+        },
+        {
+          "icon": "gear",
+          "label": "learn from examples"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "A new helper joins a fruit shop. On day one, the owner sticks a name tag on each fruit. The helper studies them, then names untagged fruit. That is **supervised learning**: ==examples come with answers.==",
+        "Another day, a crate arrives with no tags and no owner. The helper puts similar fruits in piles, without knowing their names. That is **unsupervised learning**."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "helper"
+        },
+        {
+          "icon": "card",
+          "label": "with name tags"
+        },
+        {
+          "icon": "folder",
+          "label": "piles, no tags"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What the computer actually sees",
+      "text": [
+        "It sees no fruit, only a table. Each row is one example. Columns such as weight and colour score are **features**: the inputs, written as numbers.",
+        "The answer column, such as “mango”, is the **label**. Supervised learning gets features and labels. Unsupervised learning ==gets features only.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "rows of examples"
+        },
+        {
+          "icon": "chart",
+          "label": "features"
+        },
+        {
+          "icon": "key",
+          "label": "label (answer)"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Supervised learning, step by step",
+      "steps": [
+        {
+          "title": "Collect labelled examples",
+          "text": "Gather rows with correct answers, like emails marked spam or not spam. Wrong labels teach wrong lessons.",
+          "icon": "folder"
+        },
+        {
+          "title": "Hide a test set",
+          "text": "Keep some rows aside as the **test set**. The model must not learn from them.",
+          "icon": "lock"
+        },
+        {
+          "title": "Train",
+          "text": "On the other rows, the algorithm adjusts the model to reduce its mistakes. This is called **training**.",
+          "icon": "gear"
+        },
+        {
+          "title": "Measure honestly",
+          "text": "Predict the hidden rows and compare with their labels. This estimates how it will do on new data.",
+          "icon": "chart"
+        },
+        {
+          "title": "Predict",
+          "text": "Give it a new row with no label. It returns a category (**classification**) or a number (**regression**).",
+          "icon": "bolt"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Inside unsupervised: k-means",
+      "steps": [
+        {
+          "title": "Choose k",
+          "text": "**Clustering** means grouping similar rows. In the **k-means** method, you first pick k, the number of groups.",
+          "icon": "pin"
+        },
+        {
+          "title": "Place k centres",
+          "text": "A centre is a point that stands for a group. The starting centres are often picked from the data with some randomness.",
+          "icon": "satellite"
+        },
+        {
+          "title": "Assign each row",
+          "text": "Every row joins its nearest centre, usually measured by straight line distance between the numbers.",
+          "icon": "users"
+        },
+        {
+          "title": "Move the centres",
+          "text": "Each centre moves to the average of its rows. Assign and move repeat until things stop changing much.",
+          "icon": "swap"
+        },
+        {
+          "title": "You name the groups",
+          "text": "You get group numbers, not names. A person inspects them and decides what they mean, if anything.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Both ideas in 9 lines",
+      "text": "The list holds fruit weights in grams. First, a supervised guess: a 290 g fruit copies the label of the closest known weight (L is lemon, M is mango). This is **nearest neighbour**. Then k-means, with k = 2, groups the same weights ==without any labels.==",
+      "code": "w = [110, 120, 130, 300, 310, 320]\nprint(min(zip(w, \"LLLMMM\"),\n  key=lambda p: abs(p[0]-290))[1])\na, b = 110, 120\nfor _ in range(3):\n A = [x for x in w if abs(x-a)<abs(x-b)]\n B = [x for x in w if x not in A]\n a, b = sum(A)/len(A), sum(B)/len(B)\nprint(A, B)",
+      "output": "M\n[110, 120, 130] [300, 310, 320]"
+    },
+    {
+      "layout": "compare",
+      "title": "Side by side",
+      "a": "Supervised",
+      "b": "Unsupervised",
+      "rows": [
+        {
+          "name": "Training data",
+          "a": "Features and labels",
+          "b": "Features only"
+        },
+        {
+          "name": "Question it answers",
+          "a": "What is the answer for this new row?",
+          "b": "What structure is in this data?"
+        },
+        {
+          "name": "Common tasks",
+          "a": "Classification, regression",
+          "b": "Clustering, shrinking many columns into few"
+        },
+        {
+          "name": "Example methods",
+          "a": "Linear regression, decision trees",
+          "b": "k-means, principal component analysis"
+        },
+        {
+          "name": "How you check it",
+          "a": "Compare predictions with held-back labels",
+          "b": "Harder: group scores, human review, usefulness"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When to pick supervised or unsupervised?",
+      "items": [
+        {
+          "title": "Use supervised: you know the answer",
+          "text": "Your mail app should catch spam. Train on emails marked spam or not spam, because you know exactly which answer you want and have examples of it."
+        },
+        {
+          "title": "Use unsupervised: no answers yet",
+          "text": "A shopping app wants to discover kinds of shoppers nobody has defined. Cluster their buying habits, because there are no correct labels to learn from."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Do you have trustworthy answers for past examples? If yes, go supervised. If no, explore with unsupervised or label some. The main cost of labels is human time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths worth dropping",
+      "good_title": "Fact",
+      "good": [
+        "People still choose features and settings, and judge results",
+        "Clusters depend on the features, their scale and k",
+        "Unseen data shows how well a model really works"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Unsupervised learning needs no human work",
+        "Clustering reveals the one true set of categories",
+        "A high score on training data proves the model is good"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Was test data kept separate?",
+          "text": "In AI written code, find the split into training and test rows. Scaling and other data preparation should learn from training rows only, after that split."
+        },
+        {
+          "title": "Is the accuracy meaningful?",
+          "text": "Count each label. If 95 of 100 emails are not spam, always saying “not spam” scores 95%. Check how many real spam emails were caught."
+        },
+        {
+          "title": "Are the clusters stable?",
+          "text": "Check that one large-numbered column, like salary, doesn’t swamp age. Scale the features, rerun with another random seed, and see if groups stay similar."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Model",
+          "means": "The rule the computer builds from examples, then uses on new data."
+        },
+        {
+          "word": "Feature",
+          "means": "One input fact about an example, such as the weight of a fruit."
+        },
+        {
+          "word": "Label",
+          "means": "The correct answer attached to an example, such as “mango”."
+        },
+        {
+          "word": "Clustering",
+          "means": "Putting similar examples into groups when nobody has named the groups."
+        },
+        {
+          "word": "Test set",
+          "means": "Examples hidden during learning, used later to check the model fairly."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is overfitting?",
+          "a": "The model learns the training rows too closely, noise included. It scores well on them but poorly on new data. A simpler model, more data or early stopping can help."
+        },
+        {
+          "q": "Classification vs clustering: what’s the difference?",
+          "a": "Both put things into groups. Classification learns groups that were named in the labels. Clustering has no labels, so it forms groups from similarity, and you interpret them."
+        },
+        {
+          "q": "How do you choose k in k-means?",
+          "a": "There is no single right way. People often try several values and compare them with the elbow method or silhouette score, then check whether the groups are useful."
+        },
+        {
+          "q": "What sits between the two?",
+          "a": "Semi-supervised learning uses a few labelled rows with many unlabelled ones. Self-supervised learning makes its own labels from the data, such as hiding a word and predicting it."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You have thousands of untagged support messages and want to find common themes. What first?",
+      "options": [
+        "Train a classifier on them as they are",
+        "Cluster them, then read samples from each group",
+        "Use regression to predict each theme"
+      ],
+      "answer": 1,
+      "why": "There are no labels yet, so a classifier has nothing to copy. Clustering suggests themes, and reading samples tells you if they make sense."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Supervised learning learns from features ==with labels== to predict answers. Unsupervised learning gets ==features only== and looks for structure, which a person must interpret."
+    }
+  ],
+  "guess": {
+    "q": "A spam filter flags a new email. What did it most likely learn from?",
+    "options": [
+      "Unmarked emails it grouped by itself",
+      "Emails already marked spam or not spam",
+      "Only rules a person typed one by one"
+    ],
+    "answer": 1,
+    "why": "Spam filters usually learn from emails people have marked. Those marks are the answers the program learns to copy."
+  },
+  "also": "machine learning ml ai classification regression clustering kmeans labels labelled features training spam overfitting model data",
+  "art": [
+    "chart",
+    "users"
+  ],
+  "sources": [
+    "Supervised learning",
+    "Unsupervised learning"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T23:35:20.396Z"
+}
