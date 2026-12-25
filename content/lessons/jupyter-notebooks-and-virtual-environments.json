@@ -1,0 +1,350 @@
+{
+  "topic": "Jupyter notebooks and virtual environments",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-25T10:34:40.440Z",
+  "title": "Jupyter notebooks and virtual environments",
+  "hook": {
+    "title": "Your notebook ran fine yesterday. Today it says pandas is missing.",
+    "text": "The cause is usually which Python is running your code. Let’s see how to control it.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "your notebook"
+      },
+      {
+        "icon": "warning",
+        "label": "module not found"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Two projects, one Python",
+      "text": [
+        "You install a package with pip, Python’s package installer. It usually lands in a folder called **site-packages**, where that Python looks when you write import.",
+        "Project A needs an old version of a library. Project B needs a new one. One site-packages usually holds only one version, so ==upgrading for B can break A.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "project A: old version"
+        },
+        {
+          "icon": "warning",
+          "label": "clash"
+        },
+        {
+          "icon": "folder",
+          "label": "project B: new version"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a kitchen. Each dish gets its own spice box, so changing one dish’s masala can’t spoil another. That box is a **virtual environment**: a private set of packages for one project.",
+        "A **notebook** is your recipe diary, written in small blocks called **cells**. The **kernel** is the cook: a running program that executes your code and ==remembers what is in the pot.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "spice box: environment"
+        },
+        {
+          "icon": "page",
+          "label": "diary: notebook"
+        },
+        {
+          "icon": "chip",
+          "label": "cook: kernel"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What a virtual environment really is",
+      "connected": true,
+      "text": [
+        "It is a folder, often named .venv. Inside are a small config file, pyvenv.cfg, its own site-packages, and a python that links to or copies your installed one.",
+        "When that python starts, it finds the config file and ==uses the folder’s own site-packages.== The standard library still comes from the original Python. By default, globally installed packages stay hidden."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "base Python"
+        },
+        {
+          "icon": "folder",
+          "label": ".venv folder"
+        },
+        {
+          "icon": "database",
+          "label": "own packages"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A notebook is three parts talking",
+      "connected": true,
+      "text": [
+        "The page in your **browser** shows cells. A local program, the **Jupyter server**, passes your code to the kernel, a separate process. Results travel back the same way.",
+        "A Python kernel is tied to one Python. If that isn’t your project’s .venv, ==import can fail== even though you installed the package. The .ipynb file itself is JSON text holding cells and saved outputs."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "page with cells"
+        },
+        {
+          "icon": "server",
+          "label": "Jupyter server"
+        },
+        {
+          "icon": "chip",
+          "label": "kernel"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From empty folder to first result",
+      "steps": [
+        {
+          "title": "Create the environment",
+          "text": "In your project folder, run python -m venv .venv. On some systems the command is python3.",
+          "icon": "folder"
+        },
+        {
+          "title": "Activate it",
+          "text": "source .venv/bin/activate, or .venv\\Scripts\\activate on Windows. This puts its python first on your PATH, the command search list.",
+          "icon": "key"
+        },
+        {
+          "title": "Install what you need",
+          "text": "Run python -m pip install jupyterlab pandas. The packages go into .venv, not the shared Python.",
+          "icon": "database"
+        },
+        {
+          "title": "Start Jupyter",
+          "text": "Run jupyter lab. A server starts on your computer and your browser usually opens. Create a notebook there.",
+          "icon": "browser"
+        },
+        {
+          "title": "Run a cell",
+          "text": "Press Shift and Enter. The kernel runs the code, keeps the variables in memory, and sends the output back.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How hidden state fools you",
+      "steps": [
+        {
+          "title": "You load the data",
+          "text": "Cell 1 creates a table called df. It now lives in the kernel’s memory.",
+          "icon": "database"
+        },
+        {
+          "title": "You change it in place",
+          "text": "Cell 2 does df['price'] = df['price'] * 2. It works.",
+          "icon": "gear"
+        },
+        {
+          "title": "You run cell 2 again",
+          "text": "The prices double a second time. The code on the page looks exactly the same.",
+          "icon": "warning"
+        },
+        {
+          "title": "The numbers look strange",
+          "text": "The run counter beside each cell shows the order. Gaps or jumps are a clue that history differs from the page.",
+          "icon": "search"
+        },
+        {
+          "title": "Restart and run all",
+          "text": "This empties the memory and runs cells top to bottom. If it works now, your page tells the true story.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Shared Python or one environment each?",
+      "a": "Shared Python",
+      "b": "One venv each",
+      "rows": [
+        {
+          "name": "Where packages go",
+          "a": "One common site-packages",
+          "b": "The project’s own site-packages"
+        },
+        {
+          "name": "Two versions of a library",
+          "a": "They usually collide",
+          "b": "Each project keeps its own"
+        },
+        {
+          "name": "Starting over",
+          "a": "Risky, other projects depend on it",
+          "b": "Delete the folder and rebuild it"
+        },
+        {
+          "name": "Sharing with a teammate",
+          "a": "Hard to tell which packages matter",
+          "b": "List them in requirements.txt"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a notebook?",
+      "items": [
+        {
+          "title": "Use it: you are still exploring",
+          "text": "You exported your payment history and wonder where the money goes. Use a notebook, because you can load it once, then try charts and groupings cell by cell."
+        },
+        {
+          "title": "Skip it: it must run by itself",
+          "text": "A food app has to confirm every order, day and night. A notebook is the wrong choice, because this needs tested code that runs without someone pressing cells."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will you look at each result before choosing the next step? If yes, use a notebook. If no, write a .py script. The main cost of notebooks is hidden state."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Cells run in the order you run them",
+        "A venv is a folder you can delete and rebuild",
+        "A saved notebook keeps outputs, not live variables"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Cells always run from top to bottom",
+        "A venv is a separate virtual computer",
+        "Reopening a notebook brings back its variables"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Where does the install go?",
+          "text": "If it says !pip install, prefer %pip install, which targets the kernel’s environment. Verify by running import sys, then print(sys.executable)."
+        },
+        {
+          "title": "Is the package name right?",
+          "text": "The install name can differ from the import name: you install scikit-learn but import sklearn. Check the library’s official documentation before installing."
+        },
+        {
+          "title": "Does it run from a clean start?",
+          "text": "AI code may rely on a variable it never defined, which your old memory happens to hold. Restart the kernel and run all cells to find out."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Virtual environment",
+          "means": "A project’s private folder of Python packages, so projects don’t disturb each other."
+        },
+        {
+          "word": "site-packages",
+          "means": "The folder where installed Python packages are usually kept, and where import looks for them."
+        },
+        {
+          "word": "Notebook",
+          "means": "A document that mixes code, results, charts and notes, split into blocks you can run one at a time."
+        },
+        {
+          "word": "Kernel",
+          "means": "The running program behind a notebook. It runs your code and remembers your variables."
+        },
+        {
+          "word": "requirements.txt",
+          "means": "A text list of packages a project needs, like a shopping list. pip can install everything on it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do I have to activate a virtual environment to use it?",
+          "a": "No. Activation is a convenience that changes your PATH. You can run the environment’s Python directly, such as .venv/bin/python, and it uses that environment’s packages."
+        },
+        {
+          "q": "How would you make this project reproducible?",
+          "a": "Record package versions, for example with python -m pip freeze > requirements.txt, and note the Python version separately. Check that the notebook passes restart and run all. Data and random seeds matter too."
+        },
+        {
+          "q": "Should .venv go into Git?",
+          "a": "No. It can be large and holds paths and files specific to one computer. Commit requirements.txt and let each person rebuild the environment."
+        },
+        {
+          "q": "Is conda the same as venv?",
+          "a": "Not quite. venv comes with Python and builds on a Python you already have. conda is a separate tool that can also install Python itself and many non-Python libraries."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal and run: python -c \"import sys; print(sys.executable)\" (use python3 if needed).",
+        "Now run: python -c \"import sys; print(sys.prefix); print(sys.base_prefix)\"",
+        "Run: python -m pip --version and read the folder it mentions."
+      ],
+      "result": "You see which Python runs and where its pip lives. In an active venv, the two prefix lines differ. Outside a venv, they usually match."
+    },
+    {
+      "layout": "check",
+      "q": "Your terminal shows .venv is active, but a notebook can’t import pandas. What do you check first?",
+      "options": [
+        "Whether the cell is near the top of the page",
+        "Which Python the notebook’s kernel is using",
+        "Whether the notebook file was saved"
+      ],
+      "answer": 1,
+      "why": "The terminal and the kernel can use different Pythons. Printing sys.executable inside the notebook shows which one is really running your code."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A virtual environment ==isolates a project’s packages==; a notebook kernel keeps state in memory, so I restart and run all before trusting results."
+    }
+  ],
+  "guess": {
+    "q": "You run a cell that sets x = 5, then delete that cell. Is x still there?",
+    "options": [
+      "No, it vanishes with the cell",
+      "Only if you saved the file first",
+      "Yes, until the kernel restarts"
+    ],
+    "answer": 2,
+    "why": "The variable lives in the memory of a running program, not in the cell. Deleting text on the page does not clear that memory."
+  },
+  "also": "jupyter notebook jupyterlab ipynb venv virtualenv environment kernel pip conda python colab requirements modulenotfounderror packages ipython",
+  "art": [
+    "page",
+    "folder"
+  ],
+  "sources": [
+    "Notebook interface"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-25T10:34:40.440Z"
+}

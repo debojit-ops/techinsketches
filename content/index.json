@@ -1,5 +1,12 @@
 [
   {
+    "slug": "jupyter-notebooks-and-virtual-environments",
+    "title": "Jupyter notebooks and virtual environments",
+    "topic": "Jupyter notebooks and virtual environments",
+    "series": "how",
+    "posted": "2026-12-25T10:34:40.440Z"
+  },
+  {
     "slug": "plotting-to-look-at-data-before-modelling",
     "title": "Plot your data before you model it",
     "topic": "Plotting to look at data before modelling",

@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-25T10:34:40.441Z",
+      "text": "New lesson: Jupyter notebooks and virtual environments",
+      "ok": true
+    },
+    {
       "at": "2026-12-25T09:35:28.974Z",
       "text": "New lesson: Plot your data before you model it",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-22T23:35:39.092Z",
       "text": "New lesson: How a CDN serves files from nearby",
-      "ok": true
-    },
-    {
-      "at": "2026-12-22T23:34:34.271Z",
-      "text": "New lesson: Caching: cache-aside, expiry, invalidation",
       "ok": true
     }
   ]
