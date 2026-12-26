@@ -1,0 +1,274 @@
+{
+  "topic": "How a hash table finds things instantly",
+  "series": "interview",
+  "posted": "2026-12-26T01:34:27.152Z",
+  "title": "How a hash table finds things instantly",
+  "hook": {
+    "title": "Some programs can find one name among thousands almost at once.",
+    "text": "They don’t read the whole list. They already know where to look.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "find Asha"
+      },
+      {
+        "icon": "folder",
+        "label": "right spot"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Imagine a cupboard where you keep things for your friends. It has 10 drawers, numbered 0 to 9.",
+        "If you put things in any drawer, finding Asha’s keys means ==opening drawers one by one.== With thousands of drawers, that could take all day."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "your friend"
+        },
+        {
+          "icon": "key",
+          "label": "Asha’s keys"
+        },
+        {
+          "icon": "folder",
+          "label": "which drawer?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Let the name pick the drawer",
+      "connected": true,
+      "text": [
+        "Now make a rule: count the letters in the name. That number is the drawer. “Asha” has 4 letters, so her keys go in drawer 4.",
+        "A rule that turns a name into a number is a **hash function**. The drawers, used with this rule, make a **hash table**. ==No searching around.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha"
+        },
+        {
+          "icon": "gear",
+          "label": "count letters: 4"
+        },
+        {
+          "icon": "folder",
+          "label": "drawer 4"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Put it in, then find it again",
+      "steps": [
+        {
+          "title": "Start with the name",
+          "text": "The name you search by is called the **key**. Here it is “Asha”.",
+          "icon": "person"
+        },
+        {
+          "title": "Store the thing with its name",
+          "text": "What you keep is the **value**. Asha’s keys go in drawer 4, with a tag saying “Asha”.",
+          "icon": "key"
+        },
+        {
+          "title": "Later, run the same rule",
+          "text": "You want them back. Count the letters in “Asha” again. You get 4 again.",
+          "icon": "gear"
+        },
+        {
+          "title": "Open only that drawer",
+          "text": "Go to drawer 4 and check the tag. The other nine drawers stay shut.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Two names, one drawer",
+      "text": [
+        "“Ravi” also has 4 letters. So the rule sends him to drawer 4 too. This clash is called a **collision**.",
+        "One common fix is to keep both in drawer 4, each with a name tag. You open one drawer and ==check the tags.== Another fix is to use a different empty drawer."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "Asha: 4"
+        },
+        {
+          "icon": "person",
+          "label": "Ravi: 4"
+        },
+        {
+          "icon": "warning",
+          "label": "same drawer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Keep the drawers from getting crowded",
+      "connected": true,
+      "text": [
+        "If every drawer holds hundreds of things, you’re back to searching. So a hash table usually ==adds more drawers== as it fills up, and moves things to their new places.",
+        "The rule must also spread names out well. Counting letters is only for learning. Real rules mix things up far better."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "too crowded"
+        },
+        {
+          "icon": "folder",
+          "label": "more drawers"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "One by one, or straight there?",
+      "a": "One by one",
+      "b": "Hash table",
+      "rows": [
+        {
+          "name": "Where you look first",
+          "a": "The first drawer",
+          "b": "The drawer the rule gives"
+        },
+        {
+          "name": "With many more things",
+          "a": "The search usually gets longer",
+          "b": "Usually about as quick, if drawers are added"
+        },
+        {
+          "name": "Extra work needed",
+          "a": "No rule to run",
+          "b": "Run the rule and keep spare drawers"
+        },
+        {
+          "name": "Bad case",
+          "a": "The thing is in the last drawer",
+          "b": "Too many things share one drawer"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "It is usually very quick, but not always",
+        "Two keys can land in the same place",
+        "It is made for finding, not for sorting"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Every search takes exactly one step",
+        "Every key always gets its own place",
+        "It keeps names in A to Z order"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Hash table",
+          "means": "A way of storing things so that a rule tells you where each one should be."
+        },
+        {
+          "word": "Hash function",
+          "means": "The rule that turns a key, like a name, into a number that picks the place."
+        },
+        {
+          "word": "Key",
+          "means": "What you search by, such as a friend’s name."
+        },
+        {
+          "word": "Value",
+          "means": "What you get back, such as the thing you kept for that friend."
+        },
+        {
+          "word": "Collision",
+          "means": "When the rule sends two different keys to the same place."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Where is this used in real life?",
+          "a": "In lots of software. For example, programs use it to keep recently used things handy, and databases use it to find records. Python calls its built-in version a dictionary. Java has one called HashMap."
+        },
+        {
+          "q": "Why is it called “hash”?",
+          "a": "To hash means to chop and mix. The rule takes the key, mixes up its parts, and gets a number from it."
+        },
+        {
+          "q": "Can two people have the same key?",
+          "a": "In the usual kind, no. Each key appears once. If you store something new under “Asha”, it replaces the old value. Two friends named Asha would need different keys, like a full name."
+        },
+        {
+          "q": "What should I say about speed in an interview?",
+          "a": "Say that finding, adding and removing take about the same time on average, however many items there are. Then add that many collisions can make it slow."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a notes app and write the numbers 0 to 9 on separate lines. These are your drawers.",
+        "Put Asha, Ravi, Meena and Imran on the line matching their letter count.",
+        "Now find Meena. Count her letters first, then look only at that line."
+      ],
+      "result": "You go straight to line 5. Meena shares it with Imran, and Asha shares line 4 with Ravi. Those are collisions."
+    },
+    {
+      "layout": "check",
+      "q": "With the letter-counting rule, all your friends have 4-letter names. What happens?",
+      "options": [
+        "Finding stays just as quick",
+        "Drawer 4 gets crowded and finding slows down",
+        "Each friend gets a separate drawer"
+      ],
+      "answer": 1,
+      "why": "The rule sends everyone to the same place, so you must check many tags. A good rule spreads keys out."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A hash table uses a rule to turn a key into a place, so it can ==go straight there.== It stays quick when keys are spread out and there is enough room."
+    }
+  ],
+  "guess": {
+    "q": "10,000 names are in a good hash table. How many get checked?",
+    "options": [
+      "About half of them",
+      "Usually only a few",
+      "All 10,000"
+    ],
+    "answer": 1,
+    "why": "A hash table works out where a name should be, and looks there. It usually skips all the others."
+  },
+  "also": "hashmap hash map dictionary dict python java key value collision lookup search dsa interview coding data",
+  "art": [
+    "folder",
+    "key"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Hash table"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T01:34:27.152Z"
+}

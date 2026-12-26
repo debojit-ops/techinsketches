@@ -1,5 +1,12 @@
 [
   {
+    "slug": "how-a-hash-table-finds-things-instantly",
+    "title": "How a hash table finds things instantly",
+    "topic": "How a hash table finds things instantly",
+    "series": "interview",
+    "posted": "2026-12-26T01:34:27.152Z"
+  },
+  {
     "slug": "train-validation-and-test-splits",
     "title": "Train, validation and test splits",
     "topic": "Train, validation and test splits",
