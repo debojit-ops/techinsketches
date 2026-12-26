@@ -1,5 +1,12 @@
 [
   {
+    "slug": "training-loops-in-pytorch",
+    "title": "Training loops in PyTorch",
+    "topic": "Training loops in PyTorch",
+    "series": "how",
+    "posted": "2026-12-26T12:35:14.134Z"
+  },
+  {
     "slug": "backpropagation-at-the-level-of-the-idea",
     "title": "How backpropagation teaches a network",
     "topic": "Backpropagation, at the level of the idea",

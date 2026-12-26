@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T12:35:14.135Z",
+      "text": "New lesson: Training loops in PyTorch",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T10:34:35.172Z",
       "text": "New lesson: How backpropagation teaches a network",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T10:34:45.780Z",
       "text": "New lesson: Timeouts, retries and circuit breakers",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T09:34:37.637Z",
-      "text": "New lesson: SLIs and SLOs: what “working” means",
       "ok": true
     }
   ]
