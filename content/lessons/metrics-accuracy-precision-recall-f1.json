@@ -1,0 +1,307 @@
+{
+  "topic": "Metrics: accuracy, precision, recall, F1",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T06:07:16.832Z",
+  "title": "Accuracy, precision, recall and F1",
+  "hook": {
+    "title": "A spam filter that catches no spam can still score 95% accuracy.",
+    "text": "See how one number hides failure, and which three numbers expose it.",
+    "icons": [
+      {
+        "icon": "envelope",
+        "label": "all spam gets in"
+      },
+      {
+        "icon": "chart",
+        "label": "score: 95%"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a pond with 50 fish and 950 old boots. You drop a net to catch fish and leave boots. A **classifier**, a model that sorts things into groups, does the same job with data.",
+        "**Accuracy** is the share of all decisions that were right. Leave the net dry and you score 95%, because ==ignoring every boot counts as success==, even with zero fish."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "your net"
+        },
+        {
+          "icon": "database",
+          "label": "the pond"
+        },
+        {
+          "icon": "warning",
+          "label": "95%, no fish"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Four boxes: the confusion matrix",
+      "text": [
+        "Fish are what you’re looking for, so they are the **positive class**. In a spam filter, spam is positive. Your net brings up 60 things: 40 fish and 20 boots.",
+        "So: 40 **true positives** (fish caught), 20 **false positives** (boots caught), 10 **false negatives** (fish missed), 930 **true negatives** (boots left). This table is the ==**confusion matrix**==."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "caught: 40 + 20"
+        },
+        {
+          "icon": "database",
+          "label": "left: 10 + 930"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Normal path: from model to metrics",
+      "steps": [
+        {
+          "title": "Take the test data",
+          "text": "Use examples the model never trained on. Each has a true label: fish or boot.",
+          "icon": "folder"
+        },
+        {
+          "title": "The model gives a score",
+          "text": "Many models, like logistic regression, output a number from 0 to 1 for “how likely is this a fish?”",
+          "icon": "robot"
+        },
+        {
+          "title": "Apply a threshold",
+          "text": "A **threshold** is the cut-off. Often 0.5 by default: at or above it you say fish, below it boot.",
+          "icon": "gear"
+        },
+        {
+          "title": "Count the four boxes",
+          "text": "Compare each prediction with the true label. Add one to TP, FP, FN or TN (true or false, positive or negative).",
+          "icon": "queue"
+        },
+        {
+          "title": "Divide",
+          "text": "Every metric here is a small fraction built from those four counts.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Precision and recall ask different things",
+      "text": [
+        "**Precision**: of what’s in your net, how much is fish? TP / (TP + FP) = 40 / 60, about 67%. False alarms pull it down.",
+        "**Recall**: of all fish in the pond, how many did you catch? TP / (TP + FN) = 40 / 50 = 80%. ==Misses pull it down.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "precision: the net"
+        },
+        {
+          "icon": "database",
+          "label": "recall: the pond"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A closer look: moving the threshold",
+      "steps": [
+        {
+          "title": "Start at 0.5",
+          "text": "Your net catches the things the model is fairly sure about.",
+          "icon": "gear"
+        },
+        {
+          "title": "Lower it for a wider net",
+          "text": "You catch the same fish and maybe more. Recall stays equal or rises.",
+          "icon": "search"
+        },
+        {
+          "title": "More boots slip in",
+          "text": "Doubtful items now count as fish. Precision usually falls.",
+          "icon": "warning"
+        },
+        {
+          "title": "Raise it for a picky net",
+          "text": "False alarms usually drop, but more fish get away. Precision often rises and recall can fall.",
+          "icon": "shield"
+        },
+        {
+          "title": "Choose on validation data",
+          "text": "Pick the threshold using the validation set. Keep the test set for the final, honest score.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "F1 joins the two into one number",
+      "connected": false,
+      "text": [
+        "**F1** is 2 × precision × recall / (precision + recall). This is a **harmonic mean**, an average that leans toward the smaller value. For your net it is about 73%.",
+        "With 100% precision and 2% recall, a plain average says 51%. F1 says about 4%. ==Both must be good== for F1 to be good."
+      ],
+      "icons": [
+        {
+          "icon": "swap",
+          "label": "balance both"
+        },
+        {
+          "icon": "chart",
+          "label": "one score"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Compute all four yourself",
+      "text": "These are the counts from your net. Change them and watch the scores. Try 0, 0, 50, 950 for the dry net, and you’ll hit a divide by zero: with nothing caught, precision is undefined.",
+      "code": "tp, fp, fn, tn = 40, 20, 10, 930\ntotal = tp + fp + fn + tn\nacc = (tp + tn) / total\np = tp / (tp + fp)\nr = tp / (tp + fn)\nf1 = 2 * p * r / (p + r)\nprint(\"acc\", round(acc, 2))\nprint(\"P R\", round(p, 2), round(r, 2))\nprint(\"F1\", round(f1, 2))",
+      "output": "acc 0.97\nP R 0.67 0.8\nF1 0.73"
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use precision and recall?",
+      "items": [
+        {
+          "title": "Use them: rare things matter",
+          "text": "Your email app hunts for spam among many normal emails. Check precision and recall, because accuracy can look high while real mail is lost or spam gets through."
+        },
+        {
+          "title": "Skip them: the answer is a number",
+          "text": "A food app predicts delivery time in minutes. There are no positive and negative boxes to count. Measure how far off it is, for example with mean absolute error."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does a miss hurt more than a false alarm? If yes, as in disease screening, favour recall. If no, as in hiding emails as spam, favour precision. The cost is more of the other mistake."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "High accuracy can hide a model that misses every rare case",
+        "F1 ignores true negatives completely",
+        "The best threshold depends on what each mistake costs"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "95% accuracy always means a good model",
+        "F1 is the plain average of precision and recall",
+        "0.5 is always the right threshold"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Which class is positive?",
+          "text": "Swap the positive class and precision, recall and F1 usually change. Print the label counts and check pos_label in scikit-learn, which is 1 by default for two classes."
+        },
+        {
+          "title": "Are the matrix boxes in order?",
+          "text": "For labels 0 and 1, scikit-learn’s confusion_matrix gives [[TN, FP], [FN, TP]]. Test it on four hand-made examples and count the boxes yourself."
+        },
+        {
+          "title": "Was the test set kept clean?",
+          "text": "Read the code and find where the threshold or settings were chosen. If test data was used for that, the final score is likely too hopeful. Use validation data."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Positive class",
+          "means": "The thing you are trying to find, like spam or fraud. It doesn’t mean “good”."
+        },
+        {
+          "word": "Confusion matrix",
+          "means": "A small table that counts right and wrong answers for each class."
+        },
+        {
+          "word": "Precision",
+          "means": "When the model says “found one”, how often it is right."
+        },
+        {
+          "word": "Recall",
+          "means": "Out of all the real ones, how many the model found."
+        },
+        {
+          "word": "Threshold",
+          "means": "The score a prediction must reach before the model calls it positive."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does F1 use a harmonic mean?",
+          "a": "It stays close to the weaker of the two values. A model can’t get a high F1 by catching everything with poor precision, or by catching one sure case with poor recall."
+        },
+        {
+          "q": "What if one mistake matters more than the other?",
+          "a": "Use the F-beta score. Beta above 1, such as F2, gives recall more weight. Beta below 1, such as F0.5, favours precision. You can also set a minimum for one and maximise the other."
+        },
+        {
+          "q": "How does this work with three or more classes?",
+          "a": "Compute each class against the rest. Macro average treats every class equally. Weighted average counts bigger classes more. Micro average pools all counts, and equals accuracy when each item has exactly one label."
+        },
+        {
+          "q": "How do you compare models without fixing a threshold?",
+          "a": "Plot a precision-recall curve, which shows both values across thresholds. It is often more informative than accuracy when positives are rare."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A fraud model has 99% precision and 10% recall. What does that mean?",
+      "options": [
+        "Its alarms are nearly always right, but it misses most fraud",
+        "It catches most fraud but raises many false alarms",
+        "It is correct on 99% of all payments"
+      ],
+      "answer": 0,
+      "why": "Precision describes the alarms it raises. Recall shows it finds only 10 of every 100 real frauds."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Precision asks ==how many alarms were real==, recall asks how many real cases were caught, and F1 balances them. Accuracy alone misleads when classes are imbalanced."
+    }
+  ],
+  "guess": {
+    "q": "Only 5 of 100 emails are spam. A model says “not spam” every time. Its accuracy?",
+    "options": [
+      "0%",
+      "50%",
+      "95%"
+    ],
+    "answer": 2,
+    "why": "It is right on all 95 normal emails and wrong on all 5 spam ones. So 95 of 100 answers are correct, yet it is useless."
+  },
+  "also": "accuracy precision recall f1 score confusion matrix classification metrics sensitivity threshold imbalanced spam fraud sklearn evaluation",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Precision and recall"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T06:07:16.832Z"
+}

@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T06:07:16.833Z",
+      "text": "New lesson: Accuracy, precision, recall and F1",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T04:34:36.943Z",
       "text": "New lesson: Overfitting and regularisation",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T04:35:01.718Z",
       "text": "New lesson: Consensus: how servers agree",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T03:25:32.941Z",
-      "text": "New lesson: Leader and followers: copying a database",
       "ok": true
     }
   ]

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "metrics-accuracy-precision-recall-f1",
+    "title": "Accuracy, precision, recall and F1",
+    "topic": "Metrics: accuracy, precision, recall, F1",
+    "series": "how",
+    "posted": "2026-12-26T06:07:16.832Z"
+  },
+  {
     "slug": "overfitting-and-regularisation",
     "title": "Overfitting and regularisation",
     "topic": "Overfitting and regularisation",
