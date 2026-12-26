@@ -1,0 +1,334 @@
+{
+  "topic": "Overfitting and regularisation",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T04:34:36.942Z",
+  "title": "Overfitting and regularisation",
+  "hook": {
+    "title": "A model can ace its practice data and still fail in real use.",
+    "text": "See why memorising fools you, and how a small penalty pushes a model to learn.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "practice data"
+      },
+      {
+        "icon": "warning",
+        "label": "new data"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a student preparing for an exam with last year’s papers. One way is to memorise every answer. Another is to understand the method behind them.",
+        "The memoriser scores full marks on old papers, then ==fails on new questions.== A model can do exactly this."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "old papers"
+        },
+        {
+          "icon": "person",
+          "label": "memorises"
+        },
+        {
+          "icon": "warning",
+          "label": "new exam"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Overfitting is learning the noise",
+      "text": [
+        "Real data has a pattern plus **noise**: random quirks and mistakes. A student might notice that option C was often right last year. That is luck, not the subject.",
+        "**Overfitting** means a model learns ==the quirks along with the pattern.== It happens more when the model is very flexible and the data is small."
+      ],
+      "icons": [
+        {
+          "icon": "chart",
+          "label": "real pattern"
+        },
+        {
+          "icon": "ghost",
+          "label": "random quirks"
+        },
+        {
+          "icon": "robot",
+          "label": "learns both"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Read the two scores together",
+      "a": "Underfitting",
+      "b": "Overfitting",
+      "rows": [
+        {
+          "name": "The student",
+          "a": "Barely studied",
+          "b": "Memorised the old papers"
+        },
+        {
+          "name": "The model",
+          "a": "Too simple to catch the pattern",
+          "b": "So flexible it catches the noise"
+        },
+        {
+          "name": "Training score",
+          "a": "Poor",
+          "b": "Very good"
+        },
+        {
+          "name": "Validation score",
+          "a": "Poor",
+          "b": "Clearly worse than training"
+        },
+        {
+          "name": "Usual fix",
+          "a": "Better inputs or a richer model",
+          "b": "More data or a simpler model"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Regularisation: a one-page note sheet",
+      "connected": true,
+      "text": [
+        "Allow the student only one page of notes. Copying every answer won’t fit, so they write the main rules. **Regularisation** limits a model in a similar way.",
+        "A linear model multiplies each input by a number called a **weight**. Training now lowers ==error plus a penalty for large weights.== A setting often called **lambda** sets how strict it is."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "one page only"
+        },
+        {
+          "icon": "gear",
+          "label": "penalty strength"
+        },
+        {
+          "icon": "shield",
+          "label": "less memorising"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path: pick the penalty",
+      "steps": [
+        {
+          "title": "Split the data",
+          "text": "Keep training, validation and test sets apart: textbook questions, mock tests and the final exam.",
+          "icon": "folder"
+        },
+        {
+          "title": "Scale the inputs",
+          "text": "Put inputs on similar scales, using training data only, so the penalty treats their weights fairly.",
+          "icon": "balancer"
+        },
+        {
+          "title": "Train with several strengths",
+          "text": "Train one model per lambda, such as 0.01, 0.1, 1 and 10. Each balances error against weight size.",
+          "icon": "gear"
+        },
+        {
+          "title": "Compare on validation data",
+          "text": "Pick the strength with the best validation score. Training score alone would favour too little penalty.",
+          "icon": "chart"
+        },
+        {
+          "title": "Test once at the end",
+          "text": "Score the chosen model on the test set. This is your honest estimate for new data.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Closer look: a tree that memorises",
+      "steps": [
+        {
+          "title": "The tree asks broad questions",
+          "text": "Early splits usually capture strong patterns that hold for many rows of data.",
+          "icon": "search"
+        },
+        {
+          "title": "It keeps splitting",
+          "text": "With no limit, it can go on until a leaf, an end point, holds only one or a few examples.",
+          "icon": "users"
+        },
+        {
+          "title": "It writes rules for flukes",
+          "text": "A wrong label or odd row gets its own branch. Training score looks superb.",
+          "icon": "ghost"
+        },
+        {
+          "title": "New data exposes it",
+          "text": "Fresh rows follow those fluke branches and get wrong answers. Validation score suffers.",
+          "icon": "warning"
+        },
+        {
+          "title": "You rein it in",
+          "text": "Limit the depth, require more examples per leaf, or cut weak branches, which is called **pruning**.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use regularisation?",
+      "items": [
+        {
+          "title": "Use it: great in training only",
+          "text": "Your spam filter catches old junk mail well but misjudges new mail. Add or strengthen the penalty, so it leans less on odd words seen in a few old messages."
+        },
+        {
+          "title": "Skip adding more: it underfits",
+          "text": "A food app guesses delivery time from distance alone and is poor even on training data. A stronger penalty won’t help. Add useful inputs, such as traffic."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is training much better than validation? If yes, try more penalty or more data. If no, and both are poor, improve the model. The cost is tuning the strength."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about overfitting",
+      "good_title": "Fact",
+      "good": [
+        "Only unseen data shows how well a model will do",
+        "Too strong a penalty can cause underfitting",
+        "Extra training can start fitting the noise"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A near-perfect training score means a great model",
+        "A stronger penalty is always safer",
+        "More training rounds always make a model better"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Which data chose the strength?",
+          "text": "Read the code and follow the test set. It should not be used to pick lambda or any setting. Look for validation data or cross-validation on the training data."
+        },
+        {
+          "title": "Which way does the setting turn?",
+          "text": "In scikit-learn, a bigger alpha in Ridge means a stronger penalty. A bigger C in LogisticRegression means a weaker one. Confirm in the official docs."
+        },
+        {
+          "title": "Was scaling done safely?",
+          "text": "Check that the scaler learns from training data only. Find where fit is called. If it sees all the data before the split, information has leaked."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Overfitting",
+          "means": "When a model learns its practice data too closely, quirks included, and does worse on new data."
+        },
+        {
+          "word": "Noise",
+          "means": "Random quirks and mistakes in data that won’t repeat in a useful way."
+        },
+        {
+          "word": "Generalise",
+          "means": "To do well on data the model has never seen before."
+        },
+        {
+          "word": "Weight",
+          "means": "A number that says how strongly one input pushes the model’s answer."
+        },
+        {
+          "word": "Regularisation",
+          "means": "Holding a model back, for example with a penalty, so it is less likely to memorise."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between L1 and L2 regularisation?",
+          "a": "L2, used in ridge regression, penalises squared weights and shrinks them smoothly. L1, used in lasso, penalises absolute values and can make some weights exactly zero, dropping those inputs."
+        },
+        {
+          "q": "How else can you reduce overfitting?",
+          "a": "Get more representative data, use a simpler model, or remove unhelpful inputs. For neural networks, dropout randomly switches off some units in training. Early stopping halts when validation error stops improving."
+        },
+        {
+          "q": "What is the bias-variance tradeoff?",
+          "a": "Bias is error from a model too simple for the pattern. Variance is how much the model changes with different training data. Regularisation usually adds some bias to cut variance."
+        },
+        {
+          "q": "What is cross-validation, and why use it?",
+          "a": "You cut the training data into parts. Each part takes a turn as validation while the rest train the model. Averaging the scores depends less on one lucky split, but costs more time."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer browser, open a blank tab, then developer tools, then Console.",
+        "Type const memory = {1: 2, 2: 4, 3: 6} and press Enter. Then try memory[2] and memory[5].",
+        "Type const rule = x => 2 * x and press Enter. Then try rule(2) and rule(5)."
+      ],
+      "result": "memory[2] gives 4, but memory[5] gives undefined. The rule gives 4 and 10. This is a toy picture of memorising against learning a pattern."
+    },
+    {
+      "layout": "check",
+      "q": "You raise the penalty a lot. Now training and validation scores are both poor. What next?",
+      "options": [
+        "Raise the penalty further",
+        "Lower the penalty",
+        "Tune using the test set"
+      ],
+      "answer": 1,
+      "why": "Poor scores on both suggest underfitting. The model is held back too much, so loosen it and check validation again."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Overfitting is ==great on training data, worse on new data.== Regularisation limits the model, and validation data tells you how strong the limit should be."
+    }
+  ],
+  "guess": {
+    "q": "A model scores 100% on its training data. What does that tell you?",
+    "options": [
+      "Very little about new data",
+      "It will do great on new data",
+      "The code is surely broken"
+    ],
+    "answer": 0,
+    "why": "A model can get a perfect score by memorising. Only data it has never seen shows whether it learned a pattern."
+  },
+  "also": "overfit underfitting regularization ridge lasso L1 L2 lambda dropout pruning variance bias generalisation memorising sklearn",
+  "art": [
+    "chart",
+    "robot"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Overfitting"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T04:34:36.942Z"
+}

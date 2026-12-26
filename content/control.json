@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T04:34:36.943Z",
+      "text": "New lesson: Overfitting and regularisation",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T03:35:43.611Z",
       "text": "New lesson: Linear, logistic regression and trees",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T03:25:32.941Z",
       "text": "New lesson: Leader and followers: copying a database",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T01:34:55.341Z",
-      "text": "New lesson: Strong vs eventual consistency",
       "ok": true
     }
   ]
