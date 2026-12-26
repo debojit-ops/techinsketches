@@ -1,5 +1,12 @@
 [
   {
+    "slug": "gpus-batches-and-why-training-is-slow",
+    "title": "GPUs, batches and why training is slow",
+    "topic": "GPUs, batches and why training is slow",
+    "series": "how",
+    "posted": "2026-12-26T15:36:24.138Z"
+  },
+  {
     "slug": "cnns-for-images-and-transfer-learning",
     "title": "CNNs and transfer learning for images",
     "topic": "CNNs for images, and transfer learning",

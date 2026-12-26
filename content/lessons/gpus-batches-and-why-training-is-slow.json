@@ -1,0 +1,315 @@
+{
+  "topic": "GPUs, batches and why training is slow",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T15:36:24.138Z",
+  "title": "GPUs, batches and why training is slow",
+  "hook": {
+    "title": "Your training loop is correct, yet one run can take hours or even days.",
+    "text": "Let’s see where the time goes, and why a graphics chip changes so much.",
+    "icons": [
+      {
+        "icon": "chip",
+        "label": "GPU"
+      },
+      {
+        "icon": "clock",
+        "label": "still training"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Training is a mountain of small sums",
+      "connected": true,
+      "text": [
+        "Every layer you built mostly does **matrix multiplication**: grids of numbers multiplied and added. One image can need millions or billions of these small sums.",
+        "Training repeats this for every image, forward and backward, many times over. ==Done a few at a time, the wait becomes huge.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "many images"
+        },
+        {
+          "icon": "gear",
+          "label": "sums, repeated"
+        },
+        {
+          "icon": "clock",
+          "label": "long wait"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a big kitchen. A **CPU**, your computer’s main processor, is a few expert chefs. They can cook anything, one tricky step after another.",
+        "A **GPU**, or graphics processing unit, is a hall of thousands of junior helpers. Each does simple chopping, but ==all at the same time.== Matrix sums are that kind of chopping."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "CPU: few chefs"
+        },
+        {
+          "icon": "users",
+          "label": "GPU: many helpers"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A batch is one tray of vegetables",
+      "connected": true,
+      "text": [
+        "Handing helpers one onion at a time leaves most of them idle. So you send a tray. A **batch** is a group of examples processed together, such as 64 images.",
+        "One batch gives one weight update, called a **step**. One full pass through all your data is an **epoch**. ==Bigger trays mean fewer trips per epoch.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "one batch"
+        },
+        {
+          "icon": "users",
+          "label": "shared work"
+        },
+        {
+          "icon": "swap",
+          "label": "one update"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Count the steps yourself",
+      "text": "Say you have 50,000 images and a batch size of 64. Round up, because the leftover images form a smaller last batch. PyTorch’s data loader keeps it unless you set drop_last=True.",
+      "code": "import math\nimages = 50000\nbatch = 64\nsteps = math.ceil(images / batch)\nlast = images - (steps - 1) * batch\nprint(\"steps per epoch:\", steps)\nprint(\"last batch:\", last)\nprint(\"steps in 10 epochs:\", steps * 10)",
+      "output": "steps per epoch: 782\nlast batch: 16\nsteps in 10 epochs: 7820"
+    },
+    {
+      "layout": "flow",
+      "title": "One training step, start to finish",
+      "steps": [
+        {
+          "title": "Load the batch",
+          "text": "The CPU reads files from disk, decodes and augments them. PyTorch’s **DataLoader** does this job.",
+          "icon": "folder"
+        },
+        {
+          "title": "Copy it to the GPU",
+          "text": "x.to(device) moves the tray into **GPU memory**, the counter beside the helpers. The model must be there too.",
+          "icon": "swap"
+        },
+        {
+          "title": "Forward pass",
+          "text": "The GPU runs the batch through every layer and computes the loss, a score of how wrong the guesses are.",
+          "icon": "chip"
+        },
+        {
+          "title": "Backward pass",
+          "text": "loss.backward() works out a gradient for each weight. It often takes longer than the forward pass.",
+          "icon": "search"
+        },
+        {
+          "title": "Update the weights",
+          "text": "optimizer.step() nudges every weight. Then you clear the old gradients and take the next batch.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The counter has limited space",
+      "text": [
+        "GPU memory, often called **VRAM**, holds the weights, gradients and optimizer’s notes. It also holds **activations**, the layer outputs saved for the backward pass.",
+        "Activations grow with batch size and image size. When they don’t fit, you get **CUDA out of memory**. CUDA is Nvidia’s software for running work on its GPUs."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "weights"
+        },
+        {
+          "icon": "folder",
+          "label": "activations"
+        },
+        {
+          "icon": "warning",
+          "label": "out of memory"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the helpers stand waiting",
+      "steps": [
+        {
+          "title": "Training crawls",
+          "text": "The GPU is fast, but each step still takes long. Don’t guess the cause. Measure it.",
+          "icon": "clock"
+        },
+        {
+          "title": "Watch the GPU",
+          "text": "On Nvidia cards, run nvidia-smi repeatedly. Usage that keeps dropping low often means the GPU is waiting.",
+          "icon": "eye"
+        },
+        {
+          "title": "Time the data wait",
+          "text": "Measure how long the loop waits for each batch, separately from the model’s work.",
+          "icon": "search"
+        },
+        {
+          "title": "Send more runners",
+          "text": "DataLoader’s num_workers is 0 by default. Try more, so other processes prepare batches in advance.",
+          "icon": "users"
+        },
+        {
+          "title": "Measure again",
+          "text": "pin_memory=True can also speed up copying to the GPU. Keep a change only if steps really get faster.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a bigger batch?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "You’re training a photo sorter for a gallery app overnight. If GPU memory has room, try a larger batch, because the helpers can often finish more images per second."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "Your phone camera is translating a sign. Don’t wait to collect many frames into a batch. Process the current one, because the person is waiting for that answer."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is there spare GPU memory while training? If yes, try doubling the batch and compare accuracy. If no, keep it. The main cost is that you may need to retune the learning rate."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Speed myths to drop",
+      "good_title": "Fact",
+      "good": [
+        "Large batches often need the learning rate retuned",
+        "GPU-Util shows time busy, not how much of the chip is used",
+        "Slow data loading can leave even a fast GPU waiting"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A bigger batch always gives a better model",
+        "100% GPU-Util means the GPU is used to its limit",
+        "A faster GPU always fixes slow training"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Its memory fix",
+          "text": "It may suggest **gradient accumulation**: add up gradients over small batches, then update. Check that the loss is divided by that count and zero_grad() runs only after the update."
+        },
+        {
+          "title": "Its timing code",
+          "text": "GPU work runs in the background, so a plain timer can mislead. Check that torch.cuda.synchronize() is called before the timer is read, both at start and end."
+        },
+        {
+          "title": "Its speed promise",
+          "text": "It may say **mixed precision**, using 16-bit numbers for some sums, doubles speed. Gains vary. Time the same steps with and without it, and compare accuracy too."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "GPU",
+          "means": "A chip with thousands of small workers that do simple sums at the same time."
+        },
+        {
+          "word": "Batch",
+          "means": "A group of examples the model learns from together, like one tray of vegetables."
+        },
+        {
+          "word": "Epoch",
+          "means": "One full round through all your training examples."
+        },
+        {
+          "word": "GPU memory (VRAM)",
+          "means": "The GPU’s own workspace. Everything it is working on has to fit here."
+        },
+        {
+          "word": "DataLoader",
+          "means": "The PyTorch helper that fetches your data and packs it into batches."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "You hit CUDA out of memory. What do you try?",
+          "a": "Lower the batch size first. Then consider mixed precision, smaller inputs or a smaller model. Gradient accumulation keeps a larger effective batch, though batch normalisation still sees only the small one."
+        },
+        {
+          "q": "Why does a larger batch not always speed things up?",
+          "a": "Once the GPU is fully busy, each larger batch takes proportionally longer. If data loading is the slow part, the GPU still waits. Measure examples per second."
+        },
+        {
+          "q": "Why can printing the loss every step slow training?",
+          "a": "Reading it with loss.item() makes the CPU wait for the GPU to finish. Doing that often breaks the overlap between them. Log every so many steps instead."
+        },
+        {
+          "q": "Does a batch of one still work?",
+          "a": "Yes for many models, but updates are noisy and the GPU is often underused. Layers such as batch normalisation also struggle to train with tiny batches."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "GPU usage keeps falling to near zero between steps. What do you suspect first?",
+      "options": [
+        "The model has too few layers",
+        "Batches are not arriving fast enough",
+        "The GPU memory is completely full"
+      ],
+      "answer": 1,
+      "why": "Gaps between steps suggest the GPU has nothing to do. Time the data loading to confirm it before changing anything."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Training speed depends on the slowest part, ==data loading, copying or computing==, so I measure before I change the batch size or the hardware."
+    }
+  ],
+  "guess": {
+    "q": "You double the batch size. What surely changes in one epoch?",
+    "options": [
+      "There are about half as many updates",
+      "Training takes half the time",
+      "The model becomes more accurate"
+    ],
+    "answer": 0,
+    "why": "Each update now uses twice the examples, so one pass needs about half as many. Speed and accuracy depend on other things."
+  },
+  "also": "gpu cpu batch batchsize epoch cuda nvidia vram memory dataloader pytorch slow training speed",
+  "art": [
+    "chip",
+    "queue"
+  ],
+  "sources": [
+    "Nvidia"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T15:36:24.138Z"
+}
