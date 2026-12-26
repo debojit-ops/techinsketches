@@ -1,5 +1,12 @@
 [
   {
+    "slug": "neurons-layers-and-activations",
+    "title": "Neurons, layers and activations",
+    "topic": "Neurons, layers and activations",
+    "series": "how",
+    "posted": "2026-12-26T07:35:31.851Z"
+  },
+  {
     "slug": "metrics-accuracy-precision-recall-f1",
     "title": "Accuracy, precision, recall and F1",
     "topic": "Metrics: accuracy, precision, recall, F1",

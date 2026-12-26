@@ -1,0 +1,353 @@
+{
+  "topic": "Neurons, layers and activations",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T07:35:31.851Z",
+  "title": "Neurons, layers and activations",
+  "hook": {
+    "title": "An AI neuron only multiplies, adds and then bends the result.",
+    "text": "Stack many of them and they can read handwriting. Let’s open one up.",
+    "icons": [
+      {
+        "icon": "chip",
+        "label": "one neuron"
+      },
+      {
+        "icon": "users",
+        "label": "many, in layers"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Some rules are too messy to write",
+      "connected": true,
+      "text": [
+        "You can write `if marks >= 40` to check a pass. Now try writing `if` rules to spot a handwritten 7. People write it tall, slanted, crossed or shaky.",
+        "A **neural network** is a program that ==learns the rule from examples==, instead of you typing every case."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "messy handwriting"
+        },
+        {
+          "icon": "warning",
+          "label": "if rules break"
+        },
+        {
+          "icon": "bulb",
+          "label": "learn from examples"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture judges at a talent show. One judge hears the scores for singing and dancing. She cares more about some scores than others, then announces her own score.",
+        "A **neuron** is one such judge. It takes numbers in and gives ==one number out==. Judges in the next row listen to her."
+      ],
+      "icons": [
+        {
+          "icon": "chart",
+          "label": "scores come in"
+        },
+        {
+          "icon": "person",
+          "label": "one judge"
+        },
+        {
+          "icon": "chat",
+          "label": "one score out"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Inside one neuron, step by step",
+      "steps": [
+        {
+          "title": "Numbers arrive",
+          "text": "Say the inputs are 3 and 4. They could be pixel values, or outputs from earlier neurons.",
+          "icon": "envelope"
+        },
+        {
+          "title": "Multiply by weights",
+          "text": "A **weight** says how much an input matters. With weights 2 and -1, you get 6 and -4.",
+          "icon": "gear"
+        },
+        {
+          "title": "Add them, plus a bias",
+          "text": "A **bias** is the judge’s own head start. With bias 1, the total is 6 - 4 + 1 = 3.",
+          "icon": "coin"
+        },
+        {
+          "title": "Apply the activation",
+          "text": "An **activation function** reshapes the total. **ReLU** turns negatives into 0 and keeps positives, so 3 stays 3.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Pass it on",
+          "text": "The 3 goes to neurons in the next layer. Training is what slowly changes the weights and biases.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Rows of judges are layers",
+      "connected": true,
+      "text": [
+        "A **layer** is a row of neurons. The **input layer** holds your raw numbers. **Hidden layers** work in the middle. The **output layer** gives the answer, like 10 scores for digits 0 to 9.",
+        "In a **fully connected** layer, each neuron hears every output before it. Code does a whole layer at once as `activation(W x + b)`, where W is a grid of weights, x the inputs and b the biases."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "input layer"
+        },
+        {
+          "icon": "users",
+          "label": "hidden layers"
+        },
+        {
+          "icon": "chart",
+          "label": "output layer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the bend matters",
+      "connected": true,
+      "text": [
+        "**Linear** means only multiplying by fixed numbers and adding. Put `y = 3x + 1` into `2y + 4` and you get `6x + 6`. Two steps became one.",
+        "Layers without activations collapse the same way. A bend like ReLU stops this, so the network can ==learn curved, complex patterns==."
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "many linear layers"
+        },
+        {
+          "icon": "swap",
+          "label": "equal to one"
+        },
+        {
+          "icon": "bolt",
+          "label": "add a bend"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two activations you will meet",
+      "a": "ReLU",
+      "b": "Sigmoid",
+      "rows": [
+        {
+          "name": "What it does",
+          "a": "max(0, z), where z is the neuron’s total",
+          "b": "1 / (1 + e^-z), an S-shaped curve"
+        },
+        {
+          "name": "Output",
+          "a": "0 or any positive number",
+          "b": "Between 0 and 1"
+        },
+        {
+          "name": "Slope (how fast output changes)",
+          "a": "1 for positive z, 0 for negative z",
+          "b": "At most 0.25, near 0 when z is far from 0"
+        },
+        {
+          "name": "Usual place",
+          "a": "Hidden layers",
+          "b": "Output for a yes or no answer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When learning fades away",
+      "steps": [
+        {
+          "title": "The network guesses wrong",
+          "text": "A number called the **loss** measures how wrong the guess was. Training tries to make it smaller.",
+          "icon": "warning"
+        },
+        {
+          "title": "Blame travels backwards",
+          "text": "**Backpropagation** works out each weight’s **gradient**: which way, and how strongly, it affects the loss.",
+          "icon": "swap"
+        },
+        {
+          "title": "Each layer multiplies the signal",
+          "text": "On the way back, the signal is multiplied by weights and activation slopes. A sigmoid slope is at most 0.25.",
+          "icon": "gear"
+        },
+        {
+          "title": "Small numbers pile up",
+          "text": "Over 10 sigmoid layers, the slopes alone give at most 0.25 to the power 10. That is under 0.000001.",
+          "icon": "battery-low"
+        },
+        {
+          "title": "Early layers barely learn",
+          "text": "This is the **vanishing gradient** problem. ReLU helps, because its slope is 1 for positive totals.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a neural network?",
+      "items": [
+        {
+          "title": "Use it: the input is messy",
+          "text": "You type “dog” in your phone’s photo search. Use a neural network here, because no one can write pixel rules for every dog, and many example photos exist."
+        },
+        {
+          "title": "Skip it: a clear rule exists",
+          "text": "An app checks that a mobile number has 10 digits. Write one line of code instead. It is exact, fast and easy to fix, while a network could get it wrong."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you write the rule yourself? If yes, write code. If no, and you have examples, try a small model. The main cost is collecting data and explaining mistakes."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about neural networks",
+      "good_title": "Fact",
+      "good": [
+        "An AI neuron is a small maths formula, loosely brain-inspired",
+        "Extra layers can help, but may make training harder",
+        "Softmax scores add to 1, yet can be confidently wrong"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "It works just like a real brain cell",
+        "More layers always give a better model",
+        "A 0.99 score means a 99% chance of being right"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Count the parameters",
+          "text": "**Parameters** are weights plus biases. From 784 inputs to 128 neurons: 784 × 128 + 128 = 100,480. Redo this sum for each layer the AI describes."
+        },
+        {
+          "title": "Look between the layers",
+          "text": "In AI-written code, check that hidden layers have an activation between them. Two linear layers back to back act like one. Read the model line by line."
+        },
+        {
+          "title": "Watch for a double softmax",
+          "text": "**Softmax** turns scores into shares that add to 1. PyTorch’s CrossEntropyLoss expects raw scores. Check its documentation, and that no softmax comes before it."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Neuron",
+          "means": "A tiny calculator. It multiplies, adds, bends the total and gives out one number."
+        },
+        {
+          "word": "Weight",
+          "means": "A number that says how much one input matters, and in which direction."
+        },
+        {
+          "word": "Bias",
+          "means": "An extra number added to the total, so a neuron can fire more easily or less easily."
+        },
+        {
+          "word": "Activation function",
+          "means": "The bend applied to a neuron’s total, such as turning negatives into 0."
+        },
+        {
+          "word": "Layer",
+          "means": "A row of neurons that work at the same stage and pass results onward."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not use a straight line as the activation?",
+          "a": "Stacked linear layers reduce to one linear layer. You would pay for depth and gain no extra kinds of patterns. Hidden layers need a nonlinear function."
+        },
+        {
+          "q": "What is a dying ReLU?",
+          "a": "A neuron whose total is negative for every input. It outputs 0 and gets no gradient, so it may stop learning. A lower learning rate (step size) or Leaky ReLU, which keeps a small negative slope, often helps."
+        },
+        {
+          "q": "How many layers and neurons should I pick?",
+          "a": "There is no fixed formula. Start small, then compare results on data kept aside from training. Grow the network only if that score improves."
+        },
+        {
+          "q": "What is a multilayer perceptron (MLP)?",
+          "a": "A network of fully connected layers with at least one hidden layer and nonlinear activations. Data flows from input to output. Image and language models often contain such blocks inside them."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In Chrome, Edge or Firefox on a computer, press F12 (on a Mac, Option + Command + I). In the panel that opens, click the Console tab.",
+        "In the Console, type relu = z => Math.max(0, z) and press Enter.",
+        "Run relu(3*2 + 4*(-1) + 1). Then change -1 to -3 and run it again.",
+        "Run sigmoid = z => 1 / (1 + Math.exp(-z)), then try sigmoid(0) and sigmoid(10)."
+      ],
+      "result": "The neuron gives 3, then 0 after you change the weight. Sigmoid gives 0.5, then a number very close to 1."
+    },
+    {
+      "layout": "check",
+      "q": "Inputs are 1 and 2, weights 3 and -2, bias -1. What does ReLU output?",
+      "options": [
+        "0",
+        "-2",
+        "2"
+      ],
+      "answer": 0,
+      "why": "The total is 3 - 4 - 1, which is -2. ReLU turns any negative total into 0."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A neuron is a ==weighted sum plus bias, then an activation==. Without nonlinear activations, stacked layers act like a single linear layer."
+    }
+  ],
+  "guess": {
+    "q": "You stack 10 layers with no activation function. What can it learn?",
+    "options": [
+      "Very complex curved patterns",
+      "Nothing at all",
+      "Only what one linear layer can"
+    ],
+    "answer": 2,
+    "why": "Without a bend between them, the layers collapse into one. It can still learn, but only linear patterns."
+  },
+  "also": "neuron neural network deep learning relu sigmoid softmax activation perceptron mlp weights bias gradient pytorch ai",
+  "art": [
+    "chip",
+    "users"
+  ],
+  "sources": [
+    "Multilayer perceptron"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T07:35:31.851Z"
+}
