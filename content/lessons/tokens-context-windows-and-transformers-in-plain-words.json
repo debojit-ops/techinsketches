@@ -1,0 +1,324 @@
+{
+  "topic": "Tokens, context windows and transformers, in plain words",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T18:13:20.508Z",
+  "title": "Tokens, context windows and transformers",
+  "hook": {
+    "title": "A long AI chat can lose track of what you said at the start.",
+    "text": "Three ideas explain why: tokens, context windows and transformers.",
+    "icons": [
+      {
+        "icon": "chat",
+        "label": "a long chat"
+      },
+      {
+        "icon": "warning",
+        "label": "what did I say?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The problem: models only do maths",
+      "connected": true,
+      "text": [
+        "A **large language model (LLM)** is a program that learned patterns from lots of text. Inside, it can only do maths. It can’t read “hello” the way you do, so text must first ==become numbers.==",
+        "One number per word breaks on new names, typos and code. One per letter makes very long inputs. So text is cut into common chunks called **tokens**. “playing” might become “play” + “ing”."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your text"
+        },
+        {
+          "icon": "gear",
+          "label": "cut into tokens"
+        },
+        {
+          "icon": "chip",
+          "label": "maths on numbers"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a helper at a desk. Your message arrives cut into paper slips, one token per slip. The helper reads the slips on the desk, writes one new slip, adds it, and reads again.",
+        "The desk has a fixed size. That limit, counted in tokens, is the **context window**. Your instructions, the chat so far and the reply ==usually all share it.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "slips = tokens"
+        },
+        {
+          "icon": "folder",
+          "label": "desk = window"
+        },
+        {
+          "icon": "robot",
+          "label": "helper = model"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From your message to a reply",
+      "steps": [
+        {
+          "title": "Tokenise",
+          "text": "A tokeniser cuts your text into tokens and swaps each for its ID, a number from a fixed list called the vocabulary.",
+          "icon": "page"
+        },
+        {
+          "title": "Embed",
+          "text": "Each ID is looked up to get an embedding: a long list of numbers the model learned for that token. Word order is marked too.",
+          "icon": "database"
+        },
+        {
+          "title": "Run the transformer",
+          "text": "A **transformer** is the network design used here. Its stacked layers update each token’s numbers using the tokens before it.",
+          "icon": "chip"
+        },
+        {
+          "title": "Pick the next token",
+          "text": "The model gives every token in the vocabulary a probability. One is picked, often with a little randomness.",
+          "icon": "search"
+        },
+        {
+          "title": "Repeat",
+          "text": "The new token joins the input and the model predicts again, until it produces a stop signal or hits a length limit.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Inside the transformer: attention",
+      "connected": true,
+      "text": [
+        "In “The bag didn’t fit in the box because it was too big”, what is “it”? To work that out, the helper must look back at other slips. This looking back is called **attention**.",
+        "Each token makes a query (what I need), a key (what I offer) and a value (what I pass on). Query and key matches give weights. ==The token blends the values using those weights.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "query: what I need"
+        },
+        {
+          "icon": "key",
+          "label": "key: what I offer"
+        },
+        {
+          "icon": "envelope",
+          "label": "value: what I pass"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the desk can’t be endless",
+      "text": [
+        "In standard attention, tokens are compared with each other in pairs. Double the tokens and that work becomes ==about four times as much.== Memory use grows too.",
+        "The helper also keeps no notes between requests. A chat app usually puts the earlier messages back on the desk each time. So long chats cost more and fill the window."
+      ],
+      "icons": [
+        {
+          "icon": "chart",
+          "label": "work grows fast"
+        },
+        {
+          "icon": "swap",
+          "label": "history sent again"
+        },
+        {
+          "icon": "coin",
+          "label": "tokens cost money"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the chat outgrows the window",
+      "steps": [
+        {
+          "title": "The chat keeps growing",
+          "text": "Every question and answer adds slips. Pasted files and long code can add thousands at once.",
+          "icon": "chat"
+        },
+        {
+          "title": "The limit is reached",
+          "text": "Instructions, history and the space needed for the reply no longer fit in the context window.",
+          "icon": "warning"
+        },
+        {
+          "title": "Something has to give",
+          "text": "An API (the doorway your code uses to call a model) often returns an error. Some apps drop or summarise old messages.",
+          "icon": "gear"
+        },
+        {
+          "title": "A detail goes missing",
+          "text": "If your early rule was dropped, the model can’t see it. It may answer confidently anyway.",
+          "icon": "ghost"
+        },
+        {
+          "title": "You repair it",
+          "text": "Count tokens before sending, keep key rules in every request, and trim or summarise old history.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you fill the context window?",
+      "items": [
+        {
+          "title": "Use it: the answer is in the file",
+          "text": "Your phone bill has a charge you don’t understand. Paste that bill and ask about it. The model can then work from your real lines instead of guessing from general patterns."
+        },
+        {
+          "title": "Skip it: you need one small fact",
+          "text": "You want one store’s hours from a huge list of stores. Don’t send the whole list. Search for that store in your code first, which is cheaper, faster and less likely to go wrong."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does the model need all of this text to answer? If yes, send it, leaving room for the reply. If no, send only the relevant parts. The main cost of extra text is money and waiting time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A token can be a word, part of a word or a symbol",
+        "Earlier chat must be in the window for the model to use it",
+        "A big window can still miss details in long input"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "One token is always one word",
+        "The model learns permanently from each message you send",
+        "If it fits, every line gets equal care"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Token counts",
+          "text": "An AI may guess how many tokens your text has. Verify with the official tokeniser or token counter for your exact model, because different models cut text differently."
+        },
+        {
+          "title": "Window and output limits",
+          "text": "It may quote old or wrong limits. Open the provider’s current model documentation. Check both the context window and the maximum reply length, which is often a separate, smaller limit."
+        },
+        {
+          "title": "Claims about your document",
+          "text": "It may state something your file never said. Ask for the exact line it used, then search the file for that line yourself. If it isn’t there, don’t trust the claim."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Token",
+          "means": "A small chunk of text, like a paper slip. The model sees it as a number."
+        },
+        {
+          "word": "Context window",
+          "means": "The most tokens a model can work with at once. It is the size of the desk."
+        },
+        {
+          "word": "Embedding",
+          "means": "A list of numbers that stands for a token, so the model can do maths with it."
+        },
+        {
+          "word": "Attention",
+          "means": "How each token looks at other tokens to work out what it means here."
+        },
+        {
+          "word": "Transformer",
+          "means": "A model design that stacks layers of attention and small neural networks, again and again."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How many words is one token?",
+          "a": "It depends on the tokeniser. For English, a common rough guide is about three quarters of a word. Hindi and many other languages often need more tokens for the same meaning. Count with the real tokeniser when it matters."
+        },
+        {
+          "q": "Why did transformers replace older designs like RNNs?",
+          "a": "A recurrent neural network (RNN) reads one step after another, so distant links can fade. Attention links far-apart tokens directly, and training can process many positions in parallel. The price is work that grows quickly with length."
+        },
+        {
+          "q": "Do all transformers only look backwards?",
+          "a": "No. Text-generating models usually look only at the current and earlier tokens. BERT, from Google in 2018, looks both left and right. That helps with understanding text, but it isn’t built to write a reply token by token."
+        },
+        {
+          "q": "Does the model redo all the work for every new token?",
+          "a": "Usually not all of it. Many systems save the keys and values of earlier tokens, called a key-value cache. It saves computing but uses memory, which grows with the length of the input."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and choose the Console tab.",
+        "Type new TextEncoder().encode(\"hello\") and press Enter.",
+        "Now type new TextEncoder().encode(\"नमस्ते\") and press Enter.",
+        "Compare how many numbers each word produced."
+      ],
+      "result": "“hello” gives 5 numbers and “नमस्ते” gives 18. These are bytes, not tokens. Many tokenisers start from bytes and merge common groups into tokens."
+    },
+    {
+      "layout": "check",
+      "q": "Your chatbot gets costlier with each turn, though questions stay short. Why?",
+      "options": [
+        "The earlier chat is sent again each time",
+        "The model is getting tired",
+        "Short questions use bigger tokens"
+      ],
+      "answer": 0,
+      "why": "Each request usually carries the history too, so the input token count keeps growing even when your new question is tiny."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Text becomes ==tokens==, a transformer uses attention to predict the next token, and the context window limits how many tokens it can work with at once."
+    }
+  ],
+  "guess": {
+    "q": "What does a language model actually work on?",
+    "options": [
+      "Whole words, like a dictionary",
+      "One letter at a time",
+      "Chunks of text turned into numbers"
+    ],
+    "answer": 2,
+    "why": "Text is cut into pieces that can be a word, part of a word or a symbol. Each piece becomes a number."
+  },
+  "also": "token tokenizer context window transformer attention llm gpt chatgpt gemini claude bert embedding ai chatbot prompt",
+  "art": [
+    "chip",
+    "chat"
+  ],
+  "sources": [
+    "BERT (language model)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T18:13:20.508Z"
+}
