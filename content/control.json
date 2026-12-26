@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T13:34:40.412Z",
+      "text": "New lesson: CNNs and transfer learning for images",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T12:35:14.135Z",
       "text": "New lesson: Training loops in PyTorch",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T12:34:37.947Z",
       "text": "New lesson: Containers and Kubernetes, the basics",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T10:34:45.780Z",
-      "text": "New lesson: Timeouts, retries and circuit breakers",
       "ok": true
     }
   ]

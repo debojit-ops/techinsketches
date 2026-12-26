@@ -1,0 +1,327 @@
+{
+  "topic": "CNNs for images, and transfer learning",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T13:34:40.411Z",
+  "title": "CNNs and transfer learning for images",
+  "hook": {
+    "title": "You have 200 photos. Can you still train a good image model?",
+    "text": "Often, yes. You borrow a network that has already learned to see. Here’s how it works.",
+    "icons": [
+      {
+        "icon": "folder",
+        "label": "your few photos"
+      },
+      {
+        "icon": "chip",
+        "label": "trained network"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The problem: a photo is a lot of numbers",
+      "connected": true,
+      "text": [
+        "A photo is a grid of dots called **pixels**. Each colour pixel is three numbers: red, green and blue. A small 224 × 224 photo is already 150,528 numbers.",
+        "Connect them all to 1,000 neurons and you get over 150 million weights. ==It also learns each position separately==, so a shifted cat looks new."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "one photo"
+        },
+        {
+          "icon": "warning",
+          "label": "too many weights"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture inspectors with tiny magnifying glasses. Each hunts for one clue, like an upright edge, and ==checks every spot== of the photo for it.",
+        "A **CNN**, or convolutional neural network, works this way. Each inspector is a **filter**: a small grid of weights, often 3 × 3, reused everywhere. Training decides what it hunts for."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "one inspector"
+        },
+        {
+          "icon": "page",
+          "label": "every spot"
+        },
+        {
+          "icon": "pin",
+          "label": "clue map"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From pixels to an answer",
+      "steps": [
+        {
+          "title": "A filter slides over the photo",
+          "text": "At each spot it multiplies pixels by its weights and adds them up. This is **convolution**.",
+          "icon": "search"
+        },
+        {
+          "title": "Each filter draws a clue map",
+          "text": "The scores form a grid called a **feature map**. A high score usually means the pattern is there.",
+          "icon": "page"
+        },
+        {
+          "title": "ReLU and pooling tidy up",
+          "text": "ReLU turns negatives into zero. **Pooling** shrinks the map, for example by keeping the largest of each 2 × 2 block.",
+          "icon": "gear"
+        },
+        {
+          "title": "Layers stack up",
+          "text": "Later filters read earlier maps. Edges usually build into textures, then parts like eyes or wheels.",
+          "icon": "chip"
+        },
+        {
+          "title": "The head decides",
+          "text": "The last layers, called the **head**, turn these clues into a score for each label, such as cat or dog.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Watch one inspector find an edge",
+      "text": "This image is dark on the left (0) and bright on the right (9). The 2 × 2 filter subtracts left pixels from right pixels. ==A big score marks the edge==, and flat areas give 0.",
+      "code": "img = [[0, 0, 9, 9]] * 3\nk = [[-1, 1], [-1, 1]]\nfor r in range(2):\n    row = []\n    for c in range(3):\n        s = sum(k[i][j] * img[r+i][c+j]\n        for i in (0, 1) for j in (0, 1))\n        row.append(s)\n    print(row)",
+      "output": "[0, 18, 0]\n[0, 18, 0]"
+    },
+    {
+      "layout": "idea",
+      "title": "Transfer learning: hire trained inspectors",
+      "connected": true,
+      "text": [
+        "Training inspectors from nothing usually needs lots of labelled photos. **Transfer learning** reuses a network already trained on another task, often on ImageNet, with over a million photos.",
+        "You keep its filter layers, the **backbone**, and ==swap in a new head== for your labels. In PyTorch’s ResNet models, that head is called model.fc."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "big photo set"
+        },
+        {
+          "icon": "chip",
+          "label": "keep backbone"
+        },
+        {
+          "icon": "swap",
+          "label": "new head"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two ways to reuse the backbone",
+      "a": "Feature extraction",
+      "b": "Fine-tuning",
+      "rows": [
+        {
+          "name": "What learns",
+          "a": "Only the new head",
+          "b": "The head and some or all of the backbone"
+        },
+        {
+          "name": "In PyTorch",
+          "a": "Backbone has requires_grad = False",
+          "b": "Chosen layers have requires_grad = True"
+        },
+        {
+          "name": "Learning rate",
+          "a": "A usual rate for a new layer",
+          "b": "Smaller, so useful weights change gently"
+        },
+        {
+          "name": "Training cost",
+          "a": "Lower",
+          "b": "Higher"
+        },
+        {
+          "name": "Good when",
+          "a": "Data is small and similar to the original",
+          "b": "You have more data, or photos that differ more"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When your model fails on real photos",
+      "steps": [
+        {
+          "title": "Check how photos are prepared",
+          "text": "Use the size, colour order and normalisation (number rescaling) that the pretrained weights expect.",
+          "icon": "gear"
+        },
+        {
+          "title": "Switch to evaluation mode",
+          "text": "Call model.eval() before testing. Otherwise dropout and batch normalisation still behave as in training.",
+          "icon": "swap"
+        },
+        {
+          "title": "Compare two scores",
+          "text": "High on training photos but low on unseen ones suggests **overfitting**: memorising instead of learning.",
+          "icon": "chart"
+        },
+        {
+          "title": "Look at the wrong photos",
+          "text": "You may find wrong labels, or phone photos that are darker or blurrier than your training ones.",
+          "icon": "eye"
+        },
+        {
+          "title": "Fix one thing, then retest",
+          "text": "Add varied photos, flip or crop them at random, or freeze more layers. Keep a final test set untouched.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use transfer learning?",
+      "items": [
+        {
+          "title": "Use it: you have few photos",
+          "text": "You want an app to spot leaf disease, with a few hundred labelled photos. Start from a pretrained CNN, because it already detects edges and textures."
+        },
+        {
+          "title": "Skip it: a simple rule works",
+          "text": "Your camera app must warn that a photo is too dark. Average the pixel brightness and compare it with a limit. A neural network adds size and work for little gain."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Do your photos resemble the original ones? Yes: train the head first. No, like X-rays: unfreeze more and compare. The main cost is extra training time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Filter weights are usually learned during training",
+        "Pretraining can help a lot, but can sometimes hurt",
+        "A CNN handles small shifts better than big turns or zooms"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A programmer draws every filter by hand",
+        "Transfer learning always improves accuracy",
+        "A CNN recognises objects at any angle or size"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is the backbone really frozen?",
+          "text": "Print each name and requires_grad from model.named_parameters(). For feature extraction, only the new head should say True."
+        },
+        {
+          "title": "Does preparation match the weights?",
+          "text": "Open the official documentation for those exact weights. Compare the resize, crop, mean and standard deviation with the code you were given."
+        },
+        {
+          "title": "Do the shapes and labels fit?",
+          "text": "Pass one batch through and print the output shape. It should be batch size by your number of classes. Check the label order too."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Filter",
+          "means": "A small grid of weights that slides over an image looking for one pattern. Also called a kernel."
+        },
+        {
+          "word": "Feature map",
+          "means": "The grid of scores a filter produces. It shows where its pattern was found."
+        },
+        {
+          "word": "Pooling",
+          "means": "Shrinking a feature map by summing up each small block with one number."
+        },
+        {
+          "word": "Backbone",
+          "means": "The main stack of layers that pulls useful clues out of an image."
+        },
+        {
+          "word": "Fine-tuning",
+          "means": "Continuing to train a pretrained model, gently, on your own data."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does a CNN need far fewer weights than a fully connected layer?",
+          "a": "Each filter looks at a small patch and reuses its weights everywhere. A 3 × 3 filter on a colour image has 27 weights and usually one bias, whatever the photo’s size."
+        },
+        {
+          "q": "Why train the head first, then unfreeze?",
+          "a": "The new head starts with random weights, so its early errors are large. They could disturb good backbone weights. Training the head first reduces that risk."
+        },
+        {
+          "q": "Is freezing with requires_grad enough for batch normalisation?",
+          "a": "No. Batch normalisation layers also keep running averages, which still update in training mode. To keep them fixed, put those layers in eval mode after calling model.train()."
+        },
+        {
+          "q": "Is the operation really a mathematical convolution?",
+          "a": "Strictly, PyTorch’s convolution layers compute cross-correlation: the filter is not flipped. Since the weights are learned, this usually makes no practical difference."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "You have 300 X-ray images. Training only the new head gives weak results. What next?",
+      "options": [
+        "Keep changing things until the final test score rises",
+        "Train longer and judge using the training score",
+        "Unfreeze some later layers with a small learning rate"
+      ],
+      "answer": 2,
+      "why": "X-rays differ from everyday photos, so later features may need to adapt. Judge the change on validation images, and keep the test set for the end."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A CNN ==slides small learned filters== over an image, reusing weights. Transfer learning keeps a pretrained backbone, replaces the head, and fine-tunes if the data calls for it."
+    }
+  ],
+  "guess": {
+    "q": "A network learned from everyday photos. What can you reuse for leaf photos?",
+    "options": [
+      "Nothing, leaves were not its task",
+      "Much of what it learned about edges and textures",
+      "Only its list of output labels"
+    ],
+    "answer": 1,
+    "why": "Edges, colours and textures appear in almost every photo. The old labels are the part you usually throw away."
+  },
+  "also": "cnn convolution neural network image classification transfer learning finetuning resnet imagenet pytorch filter kernel pooling vision",
+  "art": [
+    "search",
+    "chip"
+  ],
+  "sources": [
+    "Transfer learning"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T13:34:40.411Z"
+}

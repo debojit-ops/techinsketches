@@ -1,5 +1,12 @@
 [
   {
+    "slug": "cnns-for-images-and-transfer-learning",
+    "title": "CNNs and transfer learning for images",
+    "topic": "CNNs for images, and transfer learning",
+    "series": "how",
+    "posted": "2026-12-26T13:34:40.411Z"
+  },
+  {
     "slug": "training-loops-in-pytorch",
     "title": "Training loops in PyTorch",
     "topic": "Training loops in PyTorch",
