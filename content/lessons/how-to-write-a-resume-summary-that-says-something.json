@@ -1,0 +1,272 @@
+{
+  "topic": "How to write a resume summary that says something",
+  "series": "career",
+  "posted": "2026-12-26T09:34:34.995Z",
+  "title": "Write a resume summary that says something",
+  "hook": {
+    "title": "“Hardworking student seeking a good opportunity.” Who is that?",
+    "text": "It could be almost anyone. Let’s write lines that could only be about you.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "your resume"
+      },
+      {
+        "icon": "search",
+        "label": "who are you?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a street of food stalls. One board says “Best quality food”. Another says “Fresh idli and dosa, ready in 5 minutes”. ==The second one helps you choose.==",
+        "A **resume** is a page about you that you send to get a job. It is your stall on that street."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "your stall"
+        },
+        {
+          "icon": "page",
+          "label": "your resume"
+        },
+        {
+          "icon": "person",
+          "label": "recruiter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The summary is your signboard",
+      "connected": false,
+      "text": [
+        "A **summary** is the 2 or 3 lines near the top of your resume. A **recruiter**, the person who looks for people to hire, often reads it early.",
+        "“Hardworking team player seeking a challenging role” is like “Best quality food”. ==It says nothing you can picture.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "top of the page"
+        },
+        {
+          "icon": "eye",
+          "label": "a quick look"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Build your board in four parts",
+      "steps": [
+        {
+          "title": "Say who you are",
+          "text": "Your course and year. For example: “Final-year computer science student.”",
+          "icon": "person"
+        },
+        {
+          "title": "Say what you can do",
+          "text": "Name skills you really have, like Python, a language for giving computers instructions.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Show one proof",
+          "text": "Name a **project**, which is something you built or did. Say what it does or who used it.",
+          "icon": "folder"
+        },
+        {
+          "title": "Say what you want",
+          "text": "Name the kind of job: “Looking for a junior web developer role.” A web developer builds websites.",
+          "icon": "pin"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Weak board, stronger board",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Who you are",
+          "a": "A hardworking individual",
+          "b": "Final-year computer science student"
+        },
+        {
+          "name": "What you can do",
+          "a": "Knowledge of many technologies",
+          "b": "Builds small websites using Python"
+        },
+        {
+          "name": "Proof",
+          "a": "Quick learner and team player",
+          "b": "Made an attendance tracker that my college club uses"
+        },
+        {
+          "name": "What you want",
+          "a": "Seeking a challenging opportunity",
+          "b": "Looking for a junior web developer role"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Change the board for each job",
+      "connected": true,
+      "text": [
+        "A stall near a school may show snacks first. Near an office, lunch. Both are real food. So read the **job description**, the company’s note about the work. ==Put your matching true skills first.==",
+        "Some companies use computer programs to search resumes for **keywords**, meaning important words like a skill’s name. So if the note says “Python” and you know it, write “Python”."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "job description"
+        },
+        {
+          "icon": "swap",
+          "label": "match it"
+        },
+        {
+          "icon": "search",
+          "label": "keywords"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about the summary",
+      "good_title": "Fact",
+      "good": [
+        "A few clear lines are usually enough",
+        "A college or personal project can be your proof",
+        "Only write what you can explain in an interview"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Bigger words make you sound more skilled",
+        "With no job experience, you have nothing to say",
+        "Listing every tool you have heard of helps"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Three checks before you send it",
+      "items": [
+        {
+          "title": "The friend test",
+          "text": "Could your classmate paste these lines on their resume without changing anything? If yes, add a detail that is yours."
+        },
+        {
+          "title": "The “show me” test",
+          "text": "For each claim, imagine someone saying “Tell me more.” If you have no true example, remove the claim."
+        },
+        {
+          "title": "The read-aloud test",
+          "text": "Read it aloud once. If you run out of breath or would never say it that way, shorten it."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Resume",
+          "means": "A short document about your studies, skills and work, sent when you ask for a job."
+        },
+        {
+          "word": "Summary",
+          "means": "A few lines at the top of a resume that tell the reader who you are."
+        },
+        {
+          "word": "Project",
+          "means": "Something you made or did, like a small app, a website or a college event system."
+        },
+        {
+          "word": "Job description",
+          "means": "The company’s note saying what the work is and what skills they want."
+        },
+        {
+          "word": "Keyword",
+          "means": "An important word someone may search for, such as the name of a skill."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "I have no work experience. What do I write?",
+          "a": "Use what you have really done: a class project, something you built at home, an internship or volunteer work. Small is fine. Say clearly what your part was."
+        },
+        {
+          "q": "Do I have to include a summary at all?",
+          "a": "Not always. Many resumes have one, but it depends on the company and your page space. If yours says nothing specific, fix it or leave it out."
+        },
+        {
+          "q": "Should I write “I” in the summary?",
+          "a": "Both styles are seen. Many resumes skip it, as in “Built a quiz app”. Pick one style and use it throughout."
+        },
+        {
+          "q": "Can I ask an AI (artificial intelligence) tool to write it?",
+          "a": "You can use it for a rough draft. It may sound like everyone else or add things you never did. Check every word and rewrite it in your own way."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a notes app on your phone.",
+        "Write four short lines: who you are, one skill, one proof, the job you want.",
+        "Underline, or mark with a star, any word a classmate could also claim.",
+        "Replace one of those words with a true detail."
+      ],
+      "result": "You will have a first draft that sounds more like you and less like a template."
+    },
+    {
+      "layout": "check",
+      "q": "A job note asks for Java, a programming language. You have never used it. What should your summary do?",
+      "options": [
+        "Add Java, and learn it if they call",
+        "Say you are an expert in all languages",
+        "Show the skills you do have, with proof"
+      ],
+      "answer": 2,
+      "why": "Write only what is true. A claim you cannot explain can quickly cause trouble in an interview."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A summary is your signboard. Say ==who you are, what you can do, one true proof== and the job you want."
+    }
+  ],
+  "guess": {
+    "q": "Which line tells a recruiter the most about a student?",
+    "options": [
+      "I am a passionate and dedicated learner",
+      "I want to grow with a reputed company",
+      "I made a quiz app for my college club"
+    ],
+    "answer": 2,
+    "why": "It names something the student actually did. The others are feelings and wishes that anyone can write."
+  },
+  "also": "resume cv summary profile objective fresher job career internship placement biodata recruiter ats",
+  "art": [
+    "page",
+    "person"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Résumé"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T09:34:34.995Z"
+}
