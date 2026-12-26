@@ -505,7 +505,18 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 .start { margin-bottom: clamp(48px, 7vw, 84px) }
 .start h2 { font-size: clamp(1.8rem, 4vw, 2.8rem) }
 .start-sub { margin-top: 10px; max-width: 60ch; font-size: 1.15rem; line-height: 1.5 }
-.start-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 24px }
+/* One line at every size, scrolled sideways. The width of a card leaves a part of the next one in view */
+.start { position: relative }
+.start-row { display: flex; gap: 18px; overflow-x: auto; margin: 14px calc(var(--edge) * -1) 0; padding: 10px var(--edge) 12px; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none }
+.start-row::-webkit-scrollbar { display: none }
+.start-row > .start-card { flex: 0 0 clamp(210px, 22.5%, 330px); scroll-snap-align: start }
+.start-move { position: absolute; right: 0; top: 0; display: flex; gap: 10px }
+.start-move[hidden] { display: none }
+@media (min-width: 821px) { .start-sub { max-width: min(60ch, 100% - 130px) } } /* room for the arrows */
+.start-move button { display: grid; place-items: center; width: 48px; height: 48px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px 11px 16px 10px / 11px 15px 10px 14px; cursor: pointer; transition: opacity .2s, background .2s }
+.start-move button:hover:not(:disabled) { background: var(--hl) }
+.start-move button:disabled { opacity: .3; cursor: default }
+.start-move svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
 .start-card { display: grid; gap: 4px; align-content: start; padding: 16px 16px 18px; text-decoration: none; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; border: 2.5px solid var(--ink); border-radius: 16px 12px 18px 11px / 12px 17px 11px 16px; transition: transform .3s var(--out) }
 .start-card:hover { transform: rotate(-1deg) translateY(-3px) }
 .start-art { --size: 54px; height: 58px; display: flex; align-items: center }
@@ -513,11 +524,10 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 .start-name { font-weight: 800; font-size: 1.15rem; line-height: 1.15 }
 .start-meta { font-size: .95rem; opacity: .75 }
 .start-all { margin-top: 16px; font-weight: 700 }
-@media (max-width: 900px) { .start-row { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 820px), (hover: none) { .start-move { display: none } } /* fingers swipe */
 @media (max-width: 620px) {
-  .start-row { display: flex; overflow-x: auto; margin-inline: calc(var(--edge) * -1); padding: 4px var(--edge) 10px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none }
-  .start-row::-webkit-scrollbar { display: none }
-  .start-card { flex: 0 0 64%; scroll-snap-align: start }
+  .start-row { scroll-snap-type: x mandatory }
+  .start-row > .start-card { flex-basis: 64% }
   .tcard-series { line-height: 1.2; font-size: .95rem }
   .tcard h2, .tcard h3 { line-height: 1.12 }
   .open h1 { font-size: clamp(2rem, 8.6vw, 2.5rem) }

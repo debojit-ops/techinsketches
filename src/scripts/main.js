@@ -193,6 +193,16 @@ function tools() {
     cleanups.push(() => { document.removeEventListener('click', away); document.removeEventListener('keydown', esc); where.disconnect(); done.disconnect(); });
   }
 
+  // The roadmaps on the home page: arrows for people with a mouse, shown only while there is something to scroll
+  const row = $('.start-row'), move = $('.start-move');
+  if (row && move) {
+    const [back, on] = $$('button', move);
+    const ends = () => { const most = row.scrollWidth - row.clientWidth; move.hidden = most < 4; back.disabled = row.scrollLeft < 4; on.disabled = row.scrollLeft > most - 4; };
+    const go = way => { const step = row.children[1].offsetLeft - row.children[0].offsetLeft; row.scrollBy({ left: way * step * Math.max(1, Math.floor(row.clientWidth / step) - 1), behavior: calm() ? 'auto' : 'smooth' }); };
+    back.addEventListener('click', () => go(-1)); on.addEventListener('click', () => go(1));
+    row.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(row); ends();
+  }
+
   const q = $('#q');
   if (!q) return;
   const STEP = 28, // full rows of 7, and of 2 on a phone

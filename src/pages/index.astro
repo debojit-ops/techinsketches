@@ -36,6 +36,10 @@ const used = Object.entries(SERIES).filter(([k]) => topics.some(t => t.series ==
         <section class="start" aria-labelledby="start">
           <h2 id="start">New here? Start with a roadmap</h2>
           <p class="start-sub">Step-by-step paths where every step is its own lesson. Each lesson clears up a common myth, shows how to check what AI tells you, and ends with a line you can say in an interview.</p>
+          <div class="start-move" hidden>
+            <button type="button" data-move="-1" aria-label="Earlier roadmaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.3 Q12 11.6 4.5 12 M10.5 5.5 Q7 9.5 4.2 12 Q7.5 14.6 10.8 18.4" /></svg></button>
+            <button type="button" data-move="1" aria-label="More roadmaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.3 Q12 11.6 19.5 12 M13.5 5.5 Q17 9.5 19.8 12 Q16.5 14.6 13.2 18.4" /></svg></button>
+          </div>
           <div class="start-row">{open.map(r => (
             <a class="start-card" href={`${base}/roadmaps/${r.slug}/`} data-theme={r.theme} data-theme-to={r.theme} data-title={`${r.name} roadmap`}>
               <span class="start-art"><Ink name={r.icon} /></span>
