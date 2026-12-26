@@ -1,0 +1,315 @@
+{
+  "topic": "Train, validation and test splits",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T00:11:44.439Z",
+  "title": "Train, validation and test splits",
+  "hook": {
+    "title": "A model can score 100% and still be useless on new data.",
+    "text": "Split your data into three parts, and you can catch this before your users do.",
+    "icons": [
+      {
+        "icon": "chart",
+        "label": "great score"
+      },
+      {
+        "icon": "warning",
+        "label": "new data?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of exam prep. You practise questions with answers. If the final exam repeats those exact questions, ==full marks may only prove memory.==",
+        "A **model**, a program that learns patterns from examples, has the same trap. To judge it fairly, ask it questions it has never seen."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "practice questions"
+        },
+        {
+          "icon": "robot",
+          "label": "student = model"
+        },
+        {
+          "icon": "search",
+          "label": "unseen questions"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the practice score lies",
+      "text": [
+        "A model can learn the real pattern. It can also learn **noise**: accidents and errors found only in your examples. Learning those too closely is called **overfitting**.",
+        "For example, a very deep decision tree can often memorise every row. ==Its score on those rows looks perfect==, but on new rows it may do badly."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "seen rows: great"
+        },
+        {
+          "icon": "users",
+          "label": "new rows: poor"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Three piles, three jobs",
+      "connected": true,
+      "text": [
+        "The **training set** is your practice book. The model learns from it. The **validation set** is your mock test. You use it to compare choices.",
+        "The **test set** is the final exam. It stays sealed until you finish choosing. Then it estimates ==how well you will do on new data.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "train: learn"
+        },
+        {
+          "icon": "search",
+          "label": "validation: choose"
+        },
+        {
+          "icon": "lock",
+          "label": "test: final check"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path, step by step",
+      "steps": [
+        {
+          "title": "Shuffle and split",
+          "text": "Mix the rows, then cut. 70/15/15 or 60/20/20 are common starting points, not rules.",
+          "icon": "swap"
+        },
+        {
+          "title": "Train each candidate",
+          "text": "Each model learns its parameters, the numbers inside it, from the training set only.",
+          "icon": "gear"
+        },
+        {
+          "title": "Score on validation",
+          "text": "Compare hyperparameters: settings you choose before training, such as how deep a tree may grow.",
+          "icon": "chart"
+        },
+        {
+          "title": "Pick the winner",
+          "text": "Keep the settings with the best validation score. You may loop back and try more.",
+          "icon": "search"
+        },
+        {
+          "title": "Open the test set",
+          "text": "Score the chosen model. Report this number, and don't tune anything because of it.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Small data? Take turns at the mock test",
+      "connected": true,
+      "text": [
+        "With few rows, one mock test can be lucky or unlucky. In **cross-validation**, you cut the non-test data into k equal parts, called **folds**. Often k is 5 or 10.",
+        "Train on all folds but one, score on that one, and repeat until each has had a turn. ==Average the scores.== The test set still stays sealed."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "k folds"
+        },
+        {
+          "icon": "swap",
+          "label": "take turns"
+        },
+        {
+          "icon": "chart",
+          "label": "average score"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the exam paper leaks",
+      "steps": [
+        {
+          "title": "Scale before splitting",
+          "text": "You rescale a column using the average of all rows. This feels like harmless cleaning.",
+          "icon": "gear"
+        },
+        {
+          "title": "Test facts slip in",
+          "text": "That average includes test rows. Training data now carries hints about the exam. This is data leakage.",
+          "icon": "warning"
+        },
+        {
+          "title": "The score may look too good",
+          "text": "The model was prepared using information it won't have in real life.",
+          "icon": "chart"
+        },
+        {
+          "title": "Fix the order",
+          "text": "Split first. Learn the average from training rows only, then apply that same number to the other sets.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When do you need a three-way split?",
+      "items": [
+        {
+          "title": "Use it: you are comparing models",
+          "text": "You are building an SMS spam filter and trying several models. Choose on validation, then test once, because picking the best score tends to flatter the winner."
+        },
+        {
+          "title": "Skip it: you have very few rows",
+          "text": "You labelled only 60 phone photos as bill or not. Three fixed piles would be tiny and jumpy. Use cross-validation, and treat any score as rough."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will you change anything after seeing this score? If yes, use validation data. If no, it can be the test. The main cost is fewer rows to learn from."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Validation scores guide your choices",
+        "Tuning on test data makes its score too hopeful",
+        "Time-ordered data usually needs past to train, later to test"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Validation and test are always the same thing",
+        "A high training score proves the model is good",
+        "A random shuffle is right for every dataset"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Was anything learned too early?",
+          "text": "Find every fit or fit_transform call in its code. Scalers and fillers must be fitted after the split, on training rows only. With cross-validation, inside each fold."
+        },
+        {
+          "title": "Can twins cross the split?",
+          "text": "Copies of a row, or many photos of one person, can land on both sides. Count shared IDs between your sets. If new people matter, the count should be zero."
+        },
+        {
+          "title": "Is the test set really sealed?",
+          "text": "Search the code for your test variable, often X_test. If it helps pick a model, a setting or a stopping point, that score is no longer a fair final exam."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Overfitting",
+          "means": "Learning the examples so closely, mistakes included, that the model does badly on new ones."
+        },
+        {
+          "word": "Hyperparameter",
+          "means": "A setting you choose for the model, like how deep a tree can grow. Training does not learn it by itself."
+        },
+        {
+          "word": "Validation set",
+          "means": "Examples kept away from learning, used to compare models and settings. Your mock test."
+        },
+        {
+          "word": "Test set",
+          "means": "Examples kept sealed until the end, to estimate how the chosen model does on new data. Your final exam."
+        },
+        {
+          "word": "Data leakage",
+          "means": "Information the model should not have slips into training, so the score looks better than real life."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why isn't a validation score enough to report?",
+          "a": "You chose the model because it did well there. Some of that may be luck. After many tries, the best validation score tends to be too hopeful. The test set was not part of the choosing."
+        },
+        {
+          "q": "What is a stratified split?",
+          "a": "It keeps the share of each class about the same in every set. If 5% of messages are spam, each set gets about 5% spam. It helps when one class is rare. In scikit-learn, use the stratify argument."
+        },
+        {
+          "q": "How do I get three sets in scikit-learn?",
+          "a": "Call train_test_split twice: first to set aside the test set, then to split the rest into training and validation. By default it shuffles and holds out 25%. Set random_state to get the same split again."
+        },
+        {
+          "q": "After choosing, can I retrain on train plus validation?",
+          "a": "Yes, this is common. Keep the chosen hyperparameters, train on both sets together, then score once on the test set. The test rows must still stay out of training."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser on a blank tab. Press F12 and click Console.",
+        "Type and enter: d = [1,2,3,4,5,6,7,8,9,10].map(x => [Math.random(), x])",
+        "Then: s = d.sort((a,b) => a[0]-b[0]).map(p => p[1])",
+        "Then: [s.slice(0,6), s.slice(6,8), s.slice(8)]  Now repeat all three lines."
+      ],
+      "result": "You see groups of 6, 2 and 2 with no number shared. On repeating, the groups usually change. That is why real code fixes a random seed."
+    },
+    {
+      "layout": "check",
+      "q": "Your test score is low. You tweak settings until it rises. What is that new score now?",
+      "options": [
+        "A fair estimate for new data",
+        "Likely too hopeful",
+        "The same as a training score"
+      ],
+      "answer": 1,
+      "why": "Your choices were shaped by the test rows, so they now act like validation data. You need fresh, unseen data for an honest final score."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "==Train to learn, validate to choose, test to report.== Split before any step that learns from data, and never tune on the test set."
+    }
+  ],
+  "guess": {
+    "q": "You try 20 model settings. Which data should pick the winner?",
+    "options": [
+      "A separate set used for choosing",
+      "The data the model learned from",
+      "The final test data"
+    ],
+    "answer": 0,
+    "why": "Training data rewards memorising. The final test must stay untouched by your choices. So you keep a separate set just for choosing."
+  },
+  "also": "train test split validation holdout overfitting leakage crossvalidation kfold sklearn hyperparameter tuning dataset accuracy ml",
+  "art": [
+    "database",
+    "lock"
+  ],
+  "sources": [
+    "Training, validation, and test data sets"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T00:11:44.439Z"
+}
