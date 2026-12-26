@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { words } from './find.mjs';
 import { SERIES } from './series.mjs';
+import { domainOf } from './domains.mjs';
 
 const DIR = path.resolve('content/lessons');
 /** Extra parts of a lesson: shown folded, so the page stays short. */
@@ -15,16 +16,16 @@ export const rich = s => esc(s ?? '').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)
 
 export const topics = fs.readdirSync(DIR).map(f => {
     const x = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')), { title } = x, slug = f.replace('.json', '');
-    const slides = [{ layout: 'hook', ...x.hook }, ...x.sections], series = SERIES[x.series];
+    const slides = [{ layout: 'hook', ...x.hook }, ...x.sections], series = SERIES[x.series], domain = domainOf(x);
     // Reading time counts what is open on the page, not the parts a reader can choose to unfold.
     const read = v => plain(JSON.stringify(v)).split(/\s+/).length, main = slides.filter(s => !FOLDED.includes(s.layout));
     const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question)":/g, ' '));
     return {
-      slug, title, topic: x.topic, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme, // mixed below
+      slug, title, topic: x.topic, domain, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme, // mixed below
       slides, hook: slides[0], guess: x.guess, sources: x.sources ?? [], posted: x.posted, written: x.written, path: x.path, link: x.link,
       icons: x.art ?? slides[0].icons?.map(i => i.icon) ?? ['laptop'],
       about: plain(`${slides[0].title} ${slides[0].text ?? ''}`),
-      words: words(`${text} ${x.also ?? ''} ${series.name}`),
+      words: words(`${text} ${x.also ?? ''} ${series.name} ${domain}`),
     };
   })
   .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || a.slug.localeCompare(b.slug));

@@ -661,3 +661,9 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
   #library { grid-template-columns: repeat(7, minmax(0, 1fr)) }
   #library > :is(:nth-child(7n + 2), :nth-child(7n + 4), :nth-child(7n + 6)) { margin-top: var(--step); margin-bottom: calc(var(--step) * -1) }
 }
+
+/* The subject of a lesson, on a strip of tape in the top right corner of its sketch */
+#library > .tcard { container-type: inline-size } /* 1cqw is a hundredth of the sketch's width */
+.tag { position: absolute; z-index: 1; font-size: clamp(.75rem, 8cqw, .875rem); font-weight: 750; line-height: 1.2; white-space: nowrap; color: var(--ink);
+  top: -7px; right: -7px; padding: 5px 15px 6px; background: rgb(255 254 250 / .82); box-shadow: 0 1px 0 rgb(35 40 58 / .12); transform: rotate(5deg); clip-path: polygon(0 0, 4px 17%, 0 34%, 4px 50%, 0 67%, 4px 84%, 0 100%, 100% 100%, calc(100% - 4px) 84%, 100% 67%, calc(100% - 4px) 50%, 100% 34%, calc(100% - 4px) 17%, 100% 0) }
+#library .tcard-read { top: calc(92cqw - 30px); left: 5px; gap: 0; padding: 3px 6px; font-size: 0 } /* a tick alone at the bottom of the drawing, so it never meets the tag */
