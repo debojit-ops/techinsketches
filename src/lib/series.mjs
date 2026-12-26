@@ -1,4 +1,4 @@
-// The kinds of lessons, with the colour each one is drawn in.
+// The kinds of lessons, with the colour of their button. The lessons themselves are in mixed colours, see topics.mjs.
 export const SERIES = {
   how: { name: 'How does it work?', theme: 'green' },
   vs: { name: 'This vs That', theme: 'blue' },

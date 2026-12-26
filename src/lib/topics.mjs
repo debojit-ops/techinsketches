@@ -20,11 +20,26 @@ export const topics = fs.readdirSync(DIR).map(f => {
     const read = v => plain(JSON.stringify(v)).split(/\s+/).length, main = slides.filter(s => !FOLDED.includes(s.layout));
     const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question)":/g, ' '));
     return {
-      slug, title, topic: x.topic, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme,
+      slug, title, topic: x.topic, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme, // mixed below
       slides, hook: slides[0], guess: x.guess, sources: x.sources ?? [], posted: x.posted, written: x.written, path: x.path, link: x.link,
       icons: x.art ?? slides[0].icons?.map(i => i.icon) ?? ['laptop'],
       about: plain(`${slides[0].title} ${slides[0].text ?? ''}`),
       words: words(`${text} ${x.also ?? ''} ${series.name}`),
     };
   })
-  .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''));
+  .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || a.slug.localeCompare(b.slug));
+
+// Each lesson gets a colour that none of the 4 lessons before it has, so the wall is always a mix, in 2, 3 or 4 columns.
+// Worked out from the oldest to the newest, so a new lesson never changes the colour of an older one.
+const COLOURS = Object.values(SERIES).map(s => s.theme), APART = 4;
+const number = s => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+export function mixColours(newestFirst) {
+  const last = [];
+  for (const t of [...newestFirst].reverse()) {
+    const free = COLOURS.filter(c => !last.includes(c));
+    t.theme = free[number(t.slug) % free.length];
+    last.push(t.theme); if (last.length > APART) last.shift();
+  }
+  return newestFirst;
+}
+mixColours(topics);

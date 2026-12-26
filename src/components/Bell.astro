@@ -67,7 +67,7 @@ import { BELL } from '../lib/bell.mjs';
       step = 'saving'; try { await tell('/subscribe', sub.endpoint); } catch (e) { await sub.unsubscribe(); throw e; }
       draw(ON);
       // A welcome notification, so it is plain that it works
-      reg.showNotification('Notifications are on ✓', { body: 'We’ll tell you each evening when new lessons are up.', icon: '/icon.png', badge: '/icon.png', tag: 'welcome', data: { url: '/explore/' } }).catch(() => {});
+      reg.showNotification('Notifications are on ✓', { body: 'We’ll tell you each evening when new lessons are up.', icon: '/icon.png', badge: '/badge.png', tag: 'welcome', data: { url: '/explore/' } }).catch(() => {});
     } catch (e: any) {
       draw({ ...OFF, title: 'That didn’t work this time', text: `Something went wrong while ${step}. Please try again in a minute.`, steps: ['Private or incognito windows can’t get notifications: use a normal window', 'Check you are online'], button: 'Try again' });
     }

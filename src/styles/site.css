@@ -515,7 +515,7 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
 .start-all { margin-top: 16px; font-weight: 700 }
 @media (max-width: 900px) { .start-row { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
 @media (max-width: 620px) {
-  .start-row { display: flex; overflow-x: auto; margin-inline: calc(var(--edge) * -1); padding: 4px var(--edge) 10px; scroll-snap-type: x mandatory; scrollbar-width: none }
+  .start-row { display: flex; overflow-x: auto; margin-inline: calc(var(--edge) * -1); padding: 4px var(--edge) 10px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none }
   .start-row::-webkit-scrollbar { display: none }
   .start-card { flex: 0 0 64%; scroll-snap-align: start }
   .tcard-series { line-height: 1.2; font-size: .95rem }
