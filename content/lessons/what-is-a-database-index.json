@@ -1,0 +1,274 @@
+{
+  "topic": "What is a database index",
+  "series": "interview",
+  "posted": "2026-12-26T16:34:31.221Z",
+  "title": "What is a database index?",
+  "hook": {
+    "title": "An app can find one name in a huge list, often in a blink.",
+    "text": "It usually doesn’t read the whole list. Let’s see the shortcut.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "find Priya"
+      },
+      {
+        "icon": "database",
+        "label": "huge list"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a thick school textbook. You want the pages about “magnets”. The book has hundreds of pages, and you need only a few.",
+        "Apps have the same problem. They keep huge amounts of information, and often need one small piece of it, ==right now.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "thick textbook"
+        },
+        {
+          "icon": "search",
+          "label": "where is it?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Where apps keep their information",
+      "connected": true,
+      "text": [
+        "An app stores its information in a **database**, an organised store on a computer. Inside, information sits in **tables**, which look like a register with lines and headings.",
+        "Each line is a **row**, such as one customer. Each heading is a **column**, such as name or city."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "database"
+        },
+        {
+          "icon": "users",
+          "label": "one row per person"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Without a shortcut, check every page",
+      "text": [
+        "Suppose your book has no list of topics. To find “magnets”, you turn every page, from the first to the last.",
+        "A database may have to do the same, reading every row to find each “Priya”. This is a **full table scan**. ==The bigger the table, the longer it takes.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "every page"
+        },
+        {
+          "icon": "clock",
+          "label": "slow"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The list at the back of the book",
+      "connected": true,
+      "text": [
+        "Many books have an index at the back. Words are in A to Z order, each with its page numbers. You find “magnets” there and jump to the page.",
+        "A **database index** is similar. It is a separate, ==sorted list== of one column, noting where each row is."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "sorted names"
+        },
+        {
+          "icon": "pin",
+          "label": "where the row is"
+        },
+        {
+          "icon": "database",
+          "label": "full table"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How a search uses the index",
+      "steps": [
+        {
+          "title": "You ask for a name",
+          "text": "You search for “Priya”. The app asks the database for rows with that name.",
+          "icon": "phone"
+        },
+        {
+          "title": "The database opens the index",
+          "text": "It sees there is an index on the name column, and looks there first.",
+          "icon": "folder"
+        },
+        {
+          "title": "It skips most of the list",
+          "text": "Because names are sorted, it can narrow down to “P” quickly, as you would in a book.",
+          "icon": "search"
+        },
+        {
+          "title": "It jumps to the row",
+          "text": "The index says where each Priya’s row is. The database goes there and fetches it.",
+          "icon": "pin"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The shortcut is not free",
+      "text": [
+        "A book’s index takes extra pages. If the author adds a new topic, the index must be updated too.",
+        "A database index also takes extra space. When rows are added, removed or changed, the index may need updating. ==Faster finding, more work when saving.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "extra space"
+        },
+        {
+          "icon": "gear",
+          "label": "extra work"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Which columns deserve an index?",
+      "items": [
+        {
+          "title": "Ones you search by often",
+          "text": "If people often log in with their email, an index on the email column usually helps a lot."
+        },
+        {
+          "title": "Ones with many different values",
+          "text": "Email is different for almost everyone, so it narrows the search well. A yes or no column usually doesn’t, with this kind of index."
+        },
+        {
+          "title": "Not every column",
+          "text": "Each extra index takes space and adds work. Add one when it helps a search that really happens."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "An index can make searching much faster",
+        "A table can have several indexes",
+        "A very small table may not need an extra index"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "More indexes always make an app faster",
+        "One index speeds up searches on every column",
+        "An A to Z index helps find names by their last letters"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Database",
+          "means": "An organised store of information kept on a computer, so apps can save things and find them again."
+        },
+        {
+          "word": "Table",
+          "means": "One list inside a database, arranged in rows and columns, like a register."
+        },
+        {
+          "word": "Row and column",
+          "means": "A row is one line, like one person. A column is one kind of detail, like city."
+        },
+        {
+          "word": "Database index",
+          "means": "A separate sorted list that helps the database find rows without reading them all."
+        },
+        {
+          "word": "Full table scan",
+          "means": "Reading every row, one after another, to find what you asked for."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do I have to tell the database to use the index?",
+          "a": "Usually not. Someone creates the index once. After that, the database decides for each search whether using it is worth it."
+        },
+        {
+          "q": "Is the index a second copy of the whole table?",
+          "a": "Usually not. A common index holds the values of the chosen column or columns, plus a way to reach each row."
+        },
+        {
+          "q": "What is a B-tree, which people mention with indexes?",
+          "a": "It is a very common way to arrange an index. Think of signboards: each one sends you to a smaller group, until you reach the value you want."
+        },
+        {
+          "q": "Can an index do anything besides speed up searches?",
+          "a": "Yes. A unique index can stop two rows from having the same value, such as two accounts with one email address."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the contacts app on your phone.",
+        "Find one person by scrolling to the first letter of their name.",
+        "Now pick two digits, like 47. Scroll and look for a number ending in them, without using search."
+      ],
+      "result": "Finding by name is quick if your list is in name order. Finding by number means opening or checking contacts one by one, like a full scan."
+    },
+    {
+      "layout": "check",
+      "q": "A table gets new rows all day. Nobody searches its “notes” column. Should it have an index?",
+      "options": [
+        "Probably not, it adds work and helps no search",
+        "Yes, every column should have one",
+        "Yes, it will make saving new rows faster"
+      ],
+      "answer": 0,
+      "why": "An index pays off when it helps searches. Here it would only take space and add work each time a row is saved."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A database index is like the index at the back of a book. ==It makes finding faster==, but takes extra space and extra work when information changes."
+    }
+  ],
+  "guess": {
+    "q": "How can an app find one person quickly in a huge list?",
+    "options": [
+      "It checks a sorted list that says where each name is",
+      "It reads every name, very fast",
+      "It remembers everyone who was searched before"
+    ],
+    "answer": 0,
+    "why": "A sorted list lets the computer jump close to the name and skip most of the others. That sorted list is called an index."
+  },
+  "also": "sql dbms mysql postgresql table search query slow fast btree primary key lookup interview data indexing",
+  "art": [
+    "database",
+    "search"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Database index"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T16:34:31.221Z"
+}

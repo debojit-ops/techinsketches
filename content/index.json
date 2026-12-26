@@ -1,5 +1,12 @@
 [
   {
+    "slug": "what-is-a-database-index",
+    "title": "What is a database index?",
+    "topic": "What is a database index",
+    "series": "interview",
+    "posted": "2026-12-26T16:34:31.221Z"
+  },
+  {
     "slug": "gpus-batches-and-why-training-is-slow",
     "title": "GPUs, batches and why training is slow",
     "topic": "GPUs, batches and why training is slow",

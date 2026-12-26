@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T16:34:31.222Z",
+      "text": "New lesson: What is a database index?",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T15:36:24.139Z",
       "text": "New lesson: GPUs, batches and why training is slow",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T15:34:59.155Z",
       "text": "New lesson: A routine for system design interviews",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T13:34:23.237Z",
-      "text": "New lesson: What is a deadlock?",
       "ok": true
     }
   ]
