@@ -1,0 +1,320 @@
+{
+  "topic": "Backpropagation, at the level of the idea",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T10:34:35.171Z",
+  "title": "How backpropagation teaches a network",
+  "hook": {
+    "title": "A network gets an answer wrong. Which of its many numbers is to blame?",
+    "text": "Backpropagation works out every number’s share of the blame in one backward sweep.",
+    "icons": [
+      {
+        "icon": "warning",
+        "label": "wrong answer"
+      },
+      {
+        "icon": "search",
+        "label": "who caused it?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a kitchen where cooks work in a line. Each one adds something and passes the pot on. At the end, a taster says, “Too salty.”",
+        "Who should change, and by how much? Changing one spoon and cooking the whole dish again, cook by cook, ==would take forever.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "cooks in a line"
+        },
+        {
+          "icon": "page",
+          "label": "finished dish"
+        },
+        {
+          "icon": "chat",
+          "label": "“too salty”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A network has the same problem",
+      "text": [
+        "Each cook is a layer. Each spoon amount is a **weight**, a number the network can change. The taster is the **loss**, one number saying ==how wrong the answer was.==",
+        "Without backpropagation, you could nudge one weight and run the network again. With a million weights, that is about a million extra runs for one small improvement."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "weights"
+        },
+        {
+          "icon": "warning",
+          "label": "loss: how wrong"
+        },
+        {
+          "icon": "clock",
+          "label": "one by one: too slow"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A gradient says which way to turn",
+      "connected": true,
+      "text": [
+        "A weight’s **gradient** says how fast the loss changes if you raise that weight a little. Take one neuron: input 2, weight 3, so it answers 6. You wanted 10. Squared error makes the loss 16.",
+        "The gradient here is -16: raising the weight lowers the loss. Move against it by a small **learning rate**, 0.05. ==The weight becomes 3.8==, the answer 7.6, and the loss 5.76."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "weight 3 to 3.8"
+        },
+        {
+          "icon": "chart",
+          "label": "loss 16 to 5.76"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Blame travels backwards",
+      "connected": true,
+      "text": [
+        "With many layers, a weight affects the loss through every step after it. The **chain rule** from calculus says: ==multiply the effects along that path.== If paths split and rejoin, add them up.",
+        "**Backpropagation** starts at the loss and works backwards. Each layer reuses the blame already worked out for the layer after it, like each cook passing the complaint up the line."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "loss"
+        },
+        {
+          "icon": "gear",
+          "label": "last layer"
+        },
+        {
+          "icon": "gear",
+          "label": "first layer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One training step, start to finish",
+      "steps": [
+        {
+          "title": "Forward pass",
+          "text": "Inputs go through the layers to give an answer. Each layer’s outputs, called activations, are kept for later.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Measure the loss",
+          "text": "A loss function compares the answer with the correct one and gives a single number.",
+          "icon": "chart"
+        },
+        {
+          "title": "Backward pass",
+          "text": "Going from last layer to first, each weight’s gradient is found using the saved activations and the blame from ahead.",
+          "icon": "swap"
+        },
+        {
+          "title": "Update the weights",
+          "text": "An optimizer, such as gradient descent, moves each weight a small step against its gradient.",
+          "icon": "gear"
+        },
+        {
+          "title": "Repeat with new examples",
+          "text": "Usually a small group of examples, called a batch, is used each time. The loss should tend to fall.",
+          "icon": "queue"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the blame fades away",
+      "steps": [
+        {
+          "title": "A deep stack of layers",
+          "text": "Suppose ten layers use the sigmoid activation. The blame must travel back through all of them.",
+          "icon": "database"
+        },
+        {
+          "title": "Each layer shrinks it",
+          "text": "Sigmoid’s slope is never above 0.25. The backward pass multiplies by that slope at every such layer.",
+          "icon": "battery-low"
+        },
+        {
+          "title": "Small numbers multiply",
+          "text": "0.25 multiplied ten times is about 0.000001. Weights also multiply in, but often don’t make up for it.",
+          "icon": "search"
+        },
+        {
+          "title": "Early layers barely learn",
+          "text": "Their gradients are close to zero, so their weights hardly move. This is the vanishing gradient problem.",
+          "icon": "ghost"
+        },
+        {
+          "title": "Common fixes",
+          "text": "Use ReLU in hidden layers, start with sensible weights, add normalisation layers or add shortcut links called skip connections.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use backpropagation?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "You want a photo app to recognise kinds of food. Train or fine-tune a network on labelled photos ahead of time, because its weights must learn from mistakes."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "Someone points the camera at a plate and waits. Run only the forward pass with the trained model. There is usually no correct answer to learn from, and backward work adds delay."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Do the weights need to change? If yes, run backpropagation. If no, run forward only. The main cost of training is extra computing, plus memory to hold the saved activations."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Backpropagation finds gradients. The optimizer updates weights",
+        "One backward pass gives gradients for all the weights",
+        "A falling training loss can still hide poor results on new data"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Backpropagation and gradient descent are the same thing",
+        "The error is shared equally between all the weights",
+        "It always finds the best possible set of weights"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are old gradients cleared?",
+          "text": "In PyTorch, a popular AI library, gradients add up by default. In a normal loop, check that zero_grad() runs once per step, and not between backward() and step()."
+        },
+        {
+          "title": "Is the maths right?",
+          "text": "Raise one weight by a tiny amount, then lower it by the same. Divide the change in loss by twice that amount. It should nearly match the AI’s gradient."
+        },
+        {
+          "title": "Which part does what?",
+          "text": "If it says backward() changes the weights, check yourself. Print a weight before and after backward(), then after step(). It should change only after step()."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Loss",
+          "means": "One number that says how wrong the network’s answer was. Lower is better."
+        },
+        {
+          "word": "Gradient",
+          "means": "For each weight, how fast the loss changes when that weight goes up a little."
+        },
+        {
+          "word": "Chain rule",
+          "means": "A maths rule: when one change causes another, multiply their effects to get the total effect."
+        },
+        {
+          "word": "Backward pass",
+          "means": "The trip from the loss back to the first layer, working out every gradient."
+        },
+        {
+          "word": "Learning rate",
+          "means": "A small number that controls how big each change to the weights is."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why go backwards and not forwards?",
+          "a": "There is one loss but many weights. Starting at the loss, one sweep reuses shared results and covers every weight. Going forwards from each weight would repeat much of the same work."
+        },
+        {
+          "q": "Why can’t we use a step function as the activation?",
+          "a": "A step is flat almost everywhere, so its slope is zero and no blame gets through. At the jump it has no slope. That is why networks use functions like sigmoid or ReLU."
+        },
+        {
+          "q": "ReLU has a sharp corner at zero. Isn’t that a problem?",
+          "a": "In practice, no. Libraries pick a value for the slope there, often 0. A different risk is a neuron that always gets negative input: its gradient stays zero and it can stop learning."
+        },
+        {
+          "q": "What happens if the learning rate is too large?",
+          "a": "Steps can jump past the low point, so the loss bounces or grows. Too small, and training is very slow. The gradient gives the direction and steepness; the learning rate scales the step."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In a computer browser, open developer tools and click the Console tab.",
+        "Type let w = 3 and press Enter. This is the weight from the example.",
+        "Run: w -= 0.05 * 2 * (w*2 - 10) * 2; [w, (w*2 - 10) ** 2]",
+        "Press the up arrow and Enter a few times to repeat that line."
+      ],
+      "result": "You see the weight and the loss. First about 3.8 and 5.76, then about 4.28 and 2.07. The weight creeps towards 5 and the loss towards 0."
+    },
+    {
+      "layout": "check",
+      "q": "In a deep network, the last layers learn but the first barely change. Why, most likely?",
+      "options": [
+        "The first layers already have perfect weights",
+        "Gradients shrink on the way back",
+        "The forward pass skips the first layers"
+      ],
+      "answer": 1,
+      "why": "Blame is multiplied layer by layer going backwards. If the factors are small, very little reaches the early layers."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Backpropagation uses the chain rule, ==from the loss backwards,== to get every weight’s gradient in one pass. The optimizer then uses those gradients to update the weights."
+    }
+  ],
+  "guess": {
+    "q": "What does backpropagation itself actually do?",
+    "options": [
+      "Works out how each weight affects the error",
+      "Tries random weights until one set works",
+      "Stores the right answer for every input"
+    ],
+    "answer": 0,
+    "why": "It calculates how the error changes when each weight changes. A separate update step then uses those results to change the weights."
+  },
+  "also": "backprop gradient descent training neural network loss chain rule vanishing learning rate pytorch deep mlp optimizer",
+  "art": [
+    "swap",
+    "chart"
+  ],
+  "sources": [
+    "Multilayer perceptron"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T10:34:35.171Z"
+}
