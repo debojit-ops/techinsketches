@@ -29,16 +29,16 @@ export const topics = fs.readdirSync(DIR).map(f => {
   })
   .sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? '') || a.slug.localeCompare(b.slug));
 
-// Each lesson gets a colour that none of the 4 lessons before it has, so the wall is always a mix, in 2, 3 or 4 columns.
+// Each lesson gets a colour that differs from its neighbours on the wall: beside it, and above it in rows of 2, 3, 5, 7 or 10.
 // Worked out from the oldest to the newest, so a new lesson never changes the colour of an older one.
-const COLOURS = Object.values(SERIES).map(s => s.theme), APART = 4;
+const COLOURS = Object.values(SERIES).map(s => s.theme), NEAR = { 1: 99, 2: 99, 3: 99, 5: 6, 7: 5, 10: 4, 4: 1 }; // how bad the same colour is, this many lessons apart
 const number = s => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 export function mixColours(newestFirst) {
-  const last = [];
+  const done = [];
   for (const t of [...newestFirst].reverse()) {
-    const free = COLOURS.filter(c => !last.includes(c));
-    t.theme = free[number(t.slug) % free.length];
-    last.push(t.theme); if (last.length > APART) last.shift();
+    const lately = done.slice(-18), cost = c => Object.entries(NEAR).reduce((n, [apart, bad]) => n + (done.at(-apart) === c ? bad : 0), 0) + lately.filter(x => x === c).length * 0.3;
+    const best = Math.min(...COLOURS.map(cost)), good = COLOURS.filter(c => cost(c) < best + 0.5);
+    t.theme = good[number(t.slug) % good.length]; done.push(t.theme);
   }
   return newestFirst;
 }

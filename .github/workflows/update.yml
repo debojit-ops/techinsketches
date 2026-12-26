@@ -49,8 +49,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: public/og
-          key: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-${{ github.run_id }}
-          restore-keys: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css') }}-
+          key: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css', 'src/lib/topics.mjs') }}-${{ github.run_id }}
+          restore-keys: og-${{ hashFiles('scripts/previews.mjs', 'src/styles/site.css', 'src/lib/topics.mjs') }}-
       - name: Check and build # before saving, so a lesson that breaks the website is thrown away and never blocks the others
         if: steps.need.outputs.publish == 'true'
         env:

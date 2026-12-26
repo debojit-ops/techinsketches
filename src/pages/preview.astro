@@ -1,0 +1,87 @@
+---
+// For the owner: the lesson wall with 3, 5, 7 or 10 in a row, loose or as a grid. Not linked, not in the sitemap, and hidden from search engines.
+import Page from '../layouts/Page.astro';
+import TopicCard from '../components/TopicCard.astro';
+import { icon } from '../lib/pen.mjs';
+import { topics } from '../lib/topics.mjs';
+const OWN = 12, shared = [...new Set<string>(topics.slice(OWN).flatMap(t => t.icons.slice(0, 2)))];
+const ROWS = [[3, '3 (now)'], [5, '5'], [7, '7'], [10, '10']] as const;
+---
+<Page title="Wall preview | Tech in Sketches" description="Trying out the wall of sketches." theme="blue" hidden>
+  <svg class="ink" aria-hidden="true" style="position:absolute;width:0;height:0">{shared.map(n => { const d = icon(n); return <symbol id={`ink-${n}`} viewBox={`${-d.w / 2} ${-d.h / 2} ${d.w} ${d.h}`} overflow="visible" set:html={`<g class="ink-shared">${d.svg}</g>`} />; })}</svg>
+  <div class="try" data-row="5" data-look="loose">
+    <h1>Wall preview</h1>
+    <div class="try-bar">
+      <div class="try-set" role="group" aria-label="Sketches in a row"><span>In a row</span>{ROWS.map(([n, name]) => <button type="button" data-row-to={n} aria-pressed={String(n === 5)}>{name}</button>)}</div>
+      <button type="button" class="try-grid" role="switch" aria-checked="false" data-grid><i aria-hidden="true"></i>Grid</button>
+    </div>
+    <p class="try-small">On a phone the wall stays 2 in a row. Open this page on a computer to compare 5, 7 and 10.</p>
+    <div class="wall try-wall" id="library">{/* this id keeps the scroll drift of main.js away: it would push the rows into each other */}{topics.map((t, i) => <TopicCard t={t} i={i} tag="h2" shared={i >= OWN} />)}</div>
+  </div>
+</Page>
+<script>
+  // The choice is kept in the address, so a view can be shared: /preview/?row=7&grid=1
+  document.addEventListener('astro:page-load', () => {
+    const page = document.querySelector<HTMLElement>('.try'); if (!page) return;
+    const from = new URLSearchParams(location.search), rows = [...page.querySelectorAll<HTMLButtonElement>('[data-row-to]')], grid = page.querySelector<HTMLButtonElement>('[data-grid]')!;
+    let row = rows.some(b => b.dataset.rowTo === from.get('row')) ? from.get('row')! : '5', lined = from.get('grid') === '1';
+    const show = () => {
+      page.dataset.row = row; page.dataset.look = lined ? 'grid' : 'loose';
+      for (const b of rows) b.setAttribute('aria-pressed', String(b.dataset.rowTo === row)); grid.setAttribute('aria-checked', String(lined));
+      const to = new URL(location.href); to.searchParams.set('row', row); to.searchParams.set('grid', lined ? '1' : '0'); history.replaceState(history.state, '', to);
+    };
+    for (const b of rows) b.addEventListener('click', () => { row = b.dataset.rowTo!; show(); });
+    grid.addEventListener('click', () => { lined = !lined; show(); });
+    show();
+  });
+</script>
+<style is:global>
+  .try { padding: 96px 0 160px; background: var(--paper) radial-gradient(circle, var(--dot) 1.5px, transparent 1.9px) 0 0 / 28px 28px }
+  .try h1, .try-bar, .try-small, .try-wall { width: min(1760px, 100% - 2 * clamp(20px, 3.4vw, 64px)); margin-inline: auto }
+  .try h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.1 }
+  .try-bar { position: sticky; top: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 16px; padding: 10px 14px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px 12px 18px 11px / 12px 17px 11px 16px }
+  .try-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px } .try-set span { margin-right: 6px; font-weight: 700 }
+  .try-set button, .try-grid { min-height: 44px; padding: 4px 16px 6px; font-weight: 750; border: 2.5px solid var(--ink); border-radius: 12px 9px 13px 8px; cursor: pointer }
+  .try-set button:hover { background: var(--hl) } .try-set button[aria-pressed='true'] { background: var(--ink); color: var(--paper) }
+  .try-grid { display: flex; align-items: center; gap: 12px; border-color: transparent }
+  .try-grid i { position: relative; width: 50px; height: 28px; border: 2.5px solid var(--ink); border-radius: 99px; transition: background .2s } .try-grid i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); transition: transform .2s var(--out) }
+  .try-grid[aria-checked='true'] i { background: #76dba4 } .try-grid[aria-checked='true'] i::after { transform: translateX(22px) }
+  .try-small { display: none; margin-top: 14px }
+  .try .tcard :is(h2, h3) { text-wrap: balance; overflow-wrap: break-word }
+
+  @media (min-width: 821px) {
+    .try-wall { margin-top: 44px }
+    .try .try-wall > .tcard { margin-block: 0 } /* the usual 3-in-a-row stagger is set again below, per design */
+    .try[data-row='3'] .try-wall { max-width: 1240px }
+    .try[data-row='3'][data-look='loose'] .try-wall > :nth-child(3n + 2) { margin-top: 74px; margin-bottom: -74px }
+
+    /* 5: still sticky notes on a desk, a little closer together */
+    .try[data-row='5'] .try-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(34px, 3vw, 52px) clamp(18px, 2vw, 36px) }
+    .try[data-row='5'] .tcard :is(h2, h3) { margin-top: 14px; font-size: clamp(1.05rem, 1.35vw, 1.4rem) }
+    .try[data-row='5'] .tcard-series { font-size: .95rem }
+    .try[data-row='5'][data-look='loose'] .try-wall > :nth-child(5n + 2), .try[data-row='5'][data-look='loose'] .try-wall > :nth-child(5n + 4) { margin-top: 36px; margin-bottom: -36px }
+
+    /* 7: smaller notes, a gentle wave instead of a big step */
+    .try[data-row='7'] .try-wall { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 32px clamp(14px, 1.4vw, 24px) }
+    .try[data-row='7'] .tcard :is(h2, h3) { margin-top: 10px; font-size: clamp(.95rem, 1.1vw, 1.15rem); line-height: 1.18; letter-spacing: -.01em }
+    .try[data-row='7'] .tcard-series { margin-top: 3px; font-size: .85rem }
+    .try[data-row='7'][data-look='loose'] .try-wall > :nth-child(7n + 2), .try[data-row='7'][data-look='loose'] .try-wall > :nth-child(7n + 4), .try[data-row='7'][data-look='loose'] .try-wall > :nth-child(7n + 6) { margin-top: 18px; margin-bottom: -18px }
+
+    /* 10: the whole collection at a glance. One drawing a note, no series, short titles */
+    .try[data-row='10'] .try-wall { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 24px clamp(10px, .9vw, 16px) }
+    .try[data-row='10'] .tcard-art { padding: 16%; aspect-ratio: 1 } .try[data-row='10'] .tcard-art .ink { width: auto; height: 100%; max-width: 100% } .try[data-row='10'] .tcard-art .ink + .ink { display: none }
+    .try[data-row='10'] .tcard :is(h2, h3) { margin-top: 8px; font-size: clamp(.8125rem, .9vw, 1rem); line-height: 1.2; letter-spacing: -.02em; hyphens: auto }
+    .try[data-row='10'] .tcard-series { display: none }
+  }
+  @media (max-width: 820px) { .try-small { display: block } .try-wall { margin-top: 28px } }
+
+  /* Grid: every sketch in a drawn box, coloured edge to edge, nothing tilted */
+  .try[data-look='grid'] .try-wall { gap: 0; border: solid var(--ink); border-width: 2.5px 0 0 2.5px }
+  .try[data-look='grid'] .try-wall > .tcard { display: flex; flex-direction: column; margin-block: 0; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; border: solid var(--ink); border-width: 0 2.5px 2.5px 0 }
+  .try[data-look='grid'] .tcard-art { background: none; clip-path: none; transform: none; aspect-ratio: 1 / .72; padding: 11% 13% 6% }
+  .try[data-look='grid'][data-row='10'] .tcard-art { aspect-ratio: 1 / .8; padding: 14% 18% 6% }
+  .try[data-look='grid'] .tcard :is(h2, h3) { margin: 0; padding: 0 8% } .try[data-look='grid'] .tcard > :last-child { padding: 0 8% 14px }
+  .try[data-look='grid'][data-row='10'] .tcard :is(h2, h3) { padding: 0 4px 12px 6px; letter-spacing: -.03em }
+  .try[data-look='grid'] .tcard-series { margin-top: 4px; color: var(--ink) }
+  .try[data-look='grid'] .tcard:hover { background-color: var(--hl) } .try[data-look='grid'] .tcard:focus-visible { outline-offset: -6px }
+</style>
