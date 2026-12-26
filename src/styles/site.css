@@ -636,3 +636,18 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
   .rm-side { margin-top: 0 } .rm-side-art { display: block }
 }
 @media (min-width: 1000px) and (max-height: 720px) { .rm-list li a { min-height: 46px; padding-block: 2px } .rm-list-art { width: 36px; height: 36px } }
+
+/* Home: 7 sketches in a row on a computer, 5 on a small laptop or tablet, 2 on a phone. Smaller notes in a gentle wave */
+@media (min-width: 821px) {
+  .wrap.wide { width: min(1760px, 100% - 2 * var(--edge)) }
+  #library { --step: 18px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(14px, 1.4vw, 24px) }
+  #library > .tcard { margin-block: 0 }
+  #library .tcard :is(h2, h3) { margin-top: 10px; font-size: clamp(.95rem, 1.1vw, 1.2rem); line-height: 1.18; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word }
+  #library .tcard-series { margin-top: 3px; font-size: .9rem; line-height: 1.25 }
+  #library .tcard-read { top: 4px; left: 4px; font-size: .85rem }
+}
+@media (min-width: 821px) and (max-width: 1199px) { #library > :is(:nth-child(5n + 2), :nth-child(5n + 4)) { margin-top: var(--step); margin-bottom: calc(var(--step) * -1) } }
+@media (min-width: 1200px) {
+  #library { grid-template-columns: repeat(7, minmax(0, 1fr)) }
+  #library > :is(:nth-child(7n + 2), :nth-child(7n + 4), :nth-child(7n + 6)) { margin-top: var(--step); margin-bottom: calc(var(--step) * -1) }
+}

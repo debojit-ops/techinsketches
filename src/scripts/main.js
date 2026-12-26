@@ -195,7 +195,8 @@ function tools() {
 
   const q = $('#q');
   if (!q) return;
-  const STEP = 24, more = $('.wall-more');
+  const STEP = 28, // full rows of 7, and of 2 on a phone
+     more = $('.wall-more');
   const kinds = new Set(); let limit = STEP; // several kinds can be chosen; none means everything
   const fits = c => !kinds.size || kinds.has(c.dataset.series);
   const cards = $$('#library .tcard'), read = store.get('read') ?? [], items = cards.map(c => ({ c, words: c.dataset.words.split(' ') })), names = cards.map(c => ({ c, words: words(c.dataset.title) }));
