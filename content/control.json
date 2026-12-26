@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-26T03:35:43.611Z",
+      "text": "New lesson: Linear, logistic regression and trees",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T01:34:27.153Z",
       "text": "New lesson: How a hash table finds things instantly",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-24T01:34:55.341Z",
       "text": "New lesson: Strong vs eventual consistency",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T00:35:32.688Z",
-      "text": "New lesson: The CAP theorem in plain words",
       "ok": true
     }
   ]

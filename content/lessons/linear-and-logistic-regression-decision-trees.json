@@ -1,0 +1,321 @@
+{
+  "topic": "Linear and logistic regression, decision trees",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T03:35:43.611Z",
+  "title": "Linear, logistic regression and trees",
+  "hook": {
+    "title": "Three old, simple models still solve many real prediction problems.",
+    "text": "One draws a line, one gives odds, one asks questions. See how each learns.",
+    "icons": [
+      {
+        "icon": "chart",
+        "label": "past examples"
+      },
+      {
+        "icon": "bulb",
+        "label": "a new guess"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a shopkeeper with a notebook of past orders. She guesses how long a delivery will take, or whether a customer will pay later.",
+        "Writing every rule by hand as if and else soon gets messy and misses cases. A **model** is a rule that the computer ==learns from past examples== instead."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "shopkeeper"
+        },
+        {
+          "icon": "page",
+          "label": "past orders"
+        },
+        {
+          "icon": "bulb",
+          "label": "next guess"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Linear regression: draw the best line",
+      "connected": true,
+      "text": [
+        "She notices each extra kilometre adds about the same delivery time. **Linear regression** predicts a number this way: ==minutes = weight × distance + start==.",
+        "The input, distance, is a **feature**. The **weight** says how much it matters. Training picks the line with the smallest average squared miss, called **mean squared error**."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "distance"
+        },
+        {
+          "icon": "chart",
+          "label": "best line"
+        },
+        {
+          "icon": "clock",
+          "label": "minutes"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Fit a line yourself",
+      "text": "Four deliveries: distance in km is x, minutes is y. This finds the weight w and the start b with the exact formula for one feature. The last line previews the next idea: it turns a score of 2 into a chance.",
+      "code": "import math\nx, y = [1, 2, 3, 4], [15, 20, 25, 30]\nmx, my = sum(x) / 4, sum(y) / 4\nt = sum((a - mx) * (c - my)\n        for a, c in zip(x, y))\nw = t / sum((a - mx) ** 2 for a in x)\nb = my - w * mx\nprint(w, b)\nprint(round(1 / (1 + math.exp(-2)), 2))",
+      "output": "5.0 10.0\n0.88"
+    },
+    {
+      "layout": "idea",
+      "title": "Logistic regression: score to chance",
+      "connected": true,
+      "text": [
+        "“Will this customer pay later?” is yes or no. **Logistic regression** first adds up weighted features, plus a start value, into a score. The score can be any number.",
+        "The **sigmoid**, an S-shaped function, squeezes that score into ==0 to 1==. A score of 0 becomes 0.5. You then pick a cut-off, called a **threshold**, often 0.5, to say yes or no."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "weighted score"
+        },
+        {
+          "icon": "chart",
+          "label": "S-shaped curve"
+        },
+        {
+          "icon": "coin",
+          "label": "chance of paying"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How the weights are learned",
+      "steps": [
+        {
+          "title": "Start with a first guess",
+          "text": "Set the weights to starting values, often zero. Early predictions are usually poor.",
+          "icon": "page"
+        },
+        {
+          "title": "Predict the training rows",
+          "text": "Run each past example through the formula to get a number or a chance.",
+          "icon": "gear"
+        },
+        {
+          "title": "Measure the loss",
+          "text": "Loss is one number for how wrong you are. Logistic uses log loss, which punishes confident mistakes hard.",
+          "icon": "warning"
+        },
+        {
+          "title": "Nudge the weights",
+          "text": "A method such as gradient descent moves each weight a small step in the direction that lowers the loss.",
+          "icon": "swap"
+        },
+        {
+          "title": "Repeat until it settles",
+          "text": "Stop when loss barely improves. Linear regression can also be solved directly with a formula.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Decision tree: ask one question at a time",
+      "connected": true,
+      "text": [
+        "The shopkeeper could instead ask: “Ordered before?” Then: “Bill under the usual amount?” A **decision tree** is this chain of questions, learned from data.",
+        "At each step it tries many splits and keeps the one that ==separates the answers best==, often measured by **Gini impurity**, a score of how mixed a group is. The end of a branch is a **leaf**."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "ask"
+        },
+        {
+          "icon": "swap",
+          "label": "split"
+        },
+        {
+          "icon": "folder",
+          "label": "leaf: answer"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a tree memorises the notebook",
+      "steps": [
+        {
+          "title": "The tree keeps splitting",
+          "text": "With no limit, it can keep asking until each leaf holds only one kind of answer.",
+          "icon": "search"
+        },
+        {
+          "title": "Leaves become tiny",
+          "text": "Some rules now describe one or two odd customers, not a real pattern.",
+          "icon": "users"
+        },
+        {
+          "title": "Training score looks superb",
+          "text": "It gets the old rows almost all right. This is easy to mistake for success.",
+          "icon": "chart"
+        },
+        {
+          "title": "Validation score is worse",
+          "text": "On rows it never saw, it misses much more. This gap is a sign of overfitting.",
+          "icon": "warning"
+        },
+        {
+          "title": "Limit and compare",
+          "text": "Cap the depth or require more rows per leaf. Choose the setting using validation data, not test data.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use these simple models?",
+      "items": [
+        {
+          "title": "Use them: your data is a table",
+          "text": "A food app estimating delivery time has columns like distance and number of items. Start with linear regression, because it is fast and you can read what each weight does."
+        },
+        {
+          "title": "Skip them: the input is a raw photo",
+          "text": "Face unlock has to find patterns across a great many pixels. A line or one small tree usually does poorly here, so neural networks are the usual choice."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is the answer a number? If yes, try linear regression. If no, try logistic regression and compare it with a tree. The main cost is that a line can miss curves and a deep tree can overfit."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that catch beginners",
+      "good_title": "Fact",
+      "good": [
+        "Logistic regression is mostly used to classify",
+        "A linear model can use curved inputs, like distance squared",
+        "Trees usually don’t need features on the same scale"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Logistic regression predicts any number, like price",
+        "A big weight always means an important feature",
+        "A deeper tree is always a better tree"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Was the score measured fairly?",
+          "text": "Find where the code calls fit, which means train. Only training rows should go in. Scaling must also be learned from training rows alone."
+        },
+        {
+          "title": "Is accuracy hiding a failure?",
+          "text": "Count each class. If 99 of 100 emails are normal, always saying “normal” scores 99%. Check how many spam emails were actually caught."
+        },
+        {
+          "title": "Which settings were left unset?",
+          "text": "In the Python library scikit-learn, LogisticRegression by default uses **regularization**, a penalty on big weights (set by C). DecisionTreeClassifier has no depth limit. Check the docs."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Feature",
+          "means": "One input the model looks at, like distance or number of items."
+        },
+        {
+          "word": "Weight",
+          "means": "A number saying how strongly a feature pushes the answer up or down."
+        },
+        {
+          "word": "Loss",
+          "means": "A score for how wrong the model is. Training tries to make it small."
+        },
+        {
+          "word": "Sigmoid",
+          "means": "An S-shaped function that turns any number into one between 0 and 1."
+        },
+        {
+          "word": "Overfitting",
+          "means": "Memorising the old examples so closely that new ones go wrong."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why is it called regression if it classifies?",
+          "a": "It models a continuous value underneath: the log-odds, the logarithm of the chance of yes divided by the chance of no. The sigmoid turns that into a probability. A threshold then makes it a class."
+        },
+        {
+          "q": "Why not use linear regression for yes or no?",
+          "a": "A straight line can give values below 0 or above 1, which make no sense as chances. Logistic regression stays between them and uses a loss suited to yes or no answers."
+        },
+        {
+          "q": "What is a random forest?",
+          "a": "Many decision trees, each usually trained on a random sample of rows and trying random subsets of features. Their answers are averaged or voted. It usually overfits less than one deep tree, but is harder to read."
+        },
+        {
+          "q": "Should the threshold always be 0.5?",
+          "a": "No. It depends on which mistake costs more. To catch more fraud, you might lower it and accept more false alarms. Choose it using validation data."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A tree scores 100% on training data and 70% on validation. What next?",
+      "options": [
+        "Ship it, training is perfect",
+        "Make the tree even deeper",
+        "Limit the depth and check validation again"
+      ],
+      "answer": 2,
+      "why": "The big gap suggests the tree memorised the training rows. Simpler rules often do better on new data, and validation tells you if they do."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Linear regression predicts a number, logistic regression predicts a ==chance of a class==, and a decision tree learns questions; judge each on unseen data."
+    }
+  ],
+  "guess": {
+    "q": "You want the chance that an email is spam. Which model fits?",
+    "options": [
+      "Linear regression",
+      "Logistic regression",
+      "Neither can handle emails"
+    ],
+    "answer": 1,
+    "why": "Despite its name, logistic regression is used for classification. It gives a number between 0 and 1, which you can read as a chance."
+  },
+  "also": "ml ai machine learning regression linear logistic sigmoid classification prediction tree overfitting gini sklearn spam model",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "sources": [
+    "Logistic regression"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T03:35:43.611Z"
+}
