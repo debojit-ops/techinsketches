@@ -1,0 +1,324 @@
+{
+  "topic": "RAG: answering from your own documents",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T23:35:10.981Z",
+  "title": "RAG: answering from your own documents",
+  "hook": {
+    "title": "An AI model can answer from a file it was never trained on.",
+    "text": "The trick is to find the right page first, then hand it over with the question.",
+    "icons": [
+      {
+        "icon": "folder",
+        "label": "your documents"
+      },
+      {
+        "icon": "robot",
+        "label": "AI model"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The model never read your rule book",
+      "connected": true,
+      "text": [
+        "Say you ask an AI chatbot, “When does my hostel gate close?” A **large language model** (LLM), the program writing the reply, learned from text collected before a certain date. Your hostel’s rule book was probably never in it.",
+        "So it may say it doesn’t know. Worse, it may ==invent a likely sounding time==. That confident, made-up answer is called a **hallucination**."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you ask"
+        },
+        {
+          "icon": "robot",
+          "label": "never saw the rules"
+        },
+        {
+          "icon": "warning",
+          "label": "may guess"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of an **open-book exam**. You don’t memorise the book. You read the question, find the right pages, and write your answer from them.",
+        "**RAG**, short for retrieval augmented generation, does this. **Retrieval** finds the pages. ==The pages are added to the prompt==, which augments it. Then the model generates the answer."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "find pages"
+        },
+        {
+          "icon": "page",
+          "label": "keep them open"
+        },
+        {
+          "icon": "robot",
+          "label": "write answer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Before the exam: index the book",
+      "connected": true,
+      "text": [
+        "A whole book is often too big or costly to send every time. So your code cuts it into **chunks**, small passages often a few hundred tokens long. Neighbouring chunks usually overlap a little, so ideas aren’t cut apart.",
+        "Each chunk gets an embedding. You store the vector, the text and its source in a **vector database** or search index. This is ==done ahead of time==, and redone when documents change."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "document"
+        },
+        {
+          "icon": "chip",
+          "label": "embed each chunk"
+        },
+        {
+          "icon": "database",
+          "label": "store"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you ask",
+      "steps": [
+        {
+          "title": "You ask a question",
+          "text": "“When does the hostel gate close?” reaches your app’s backend, the code running on the server.",
+          "icon": "chat"
+        },
+        {
+          "title": "The question is embedded",
+          "text": "Use the same embedding model as for the chunks, so both vectors can be compared.",
+          "icon": "chip"
+        },
+        {
+          "title": "Search returns the closest chunks",
+          "text": "The database returns the top k, meaning the k best matches. Often k is a handful.",
+          "icon": "search"
+        },
+        {
+          "title": "Your code builds the prompt",
+          "text": "Instructions, the chunks and the question. Such as: “Answer only from these notes. If it isn’t there, say so.”",
+          "icon": "page"
+        },
+        {
+          "title": "The model answers with sources",
+          "text": "It writes from the chunks. Your app can show which file and section they came from.",
+          "icon": "robot"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the answer comes out wrong",
+      "steps": [
+        {
+          "title": "A rule is split badly",
+          "text": "“Gate closes at 9 pm” lands in one chunk. “Except on weekends” lands in the next.",
+          "icon": "swap"
+        },
+        {
+          "title": "Search misses a chunk",
+          "text": "Only the first half is retrieved. The model cannot use text it was never given.",
+          "icon": "search"
+        },
+        {
+          "title": "The reply sounds sure",
+          "text": "It says 9 pm for every day. A weekend student gets the wrong answer.",
+          "icon": "warning"
+        },
+        {
+          "title": "You inspect what was retrieved",
+          "text": "Log the chunks for each question. Missing text means fix search. Correct text means fix the prompt or model.",
+          "icon": "eye"
+        },
+        {
+          "title": "You fix and test again",
+          "text": "Cut at headings, add overlap, or mix in keyword search. This mix is called hybrid search.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "RAG or fine-tuning?",
+      "a": "RAG",
+      "b": "Fine-tuning",
+      "rows": [
+        {
+          "name": "What it does",
+          "a": "Gives the model pages to read",
+          "b": "Trains the model further on examples"
+        },
+        {
+          "name": "Best for",
+          "a": "Facts in your documents",
+          "b": "A steady style, format or task habit"
+        },
+        {
+          "name": "When facts change",
+          "a": "Update the index",
+          "b": "Usually train again"
+        },
+        {
+          "name": "Showing sources",
+          "a": "Possible, you know the chunks",
+          "b": "Hard, knowledge is mixed into weights"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use RAG?",
+      "items": [
+        {
+          "title": "Use it: answers live in documents",
+          "text": "A bank app’s help chat must explain current fee rules. Use RAG to fetch the matching rule for each question, because rules change and the model may never have seen them."
+        },
+        {
+          "title": "Skip it: you need an exact value",
+          "text": "Your payment app shows your balance. Read it from the database with a normal query. RAG matches by similarity and rewrites text, which risks a wrong figure."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Does the answer depend on text the model lacks? Yes: use RAG, or paste it all if it’s small. No: ask the model directly. Main cost: a search system to build and keep fresh."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong about RAG",
+      "good_title": "Fact",
+      "good": [
+        "The model’s weights stay the same",
+        "RAG can still give wrong answers",
+        "Keyword search can be used for retrieval too"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Uploading a file trains the model",
+        "RAG puts an end to hallucination",
+        "RAG always needs a vector database"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Does the source really say it?",
+          "text": "Open the cited file and find the exact sentence. Check numbers, dates and words like “not” or “except”. A citation can point to text that doesn’t support the claim."
+        },
+        {
+          "title": "Do those functions exist?",
+          "text": "AI tools can write outdated or invented library calls. Look up each function and setting in the official docs for the version you installed, then run it."
+        },
+        {
+          "title": "Is one embedding model used?",
+          "text": "In AI-written code, find both embedding calls: for documents and for questions. The model names must match. Then print the retrieved chunks for a question you know."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "RAG",
+          "means": "Finding useful text first, then asking the AI model to answer using it."
+        },
+        {
+          "word": "Chunk",
+          "means": "A small piece of a document, like one passage cut from a book."
+        },
+        {
+          "word": "Retrieval",
+          "means": "Searching your stored text and picking the pieces that best match the question."
+        },
+        {
+          "word": "Hallucination",
+          "means": "When an AI says something false or made up as if it were true."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not paste every document into the prompt?",
+          "a": "For a few small files, that can be the best choice. With many, they may not fit the context window, and you pay in money and time for every token sent. Extra text can also distract the model."
+        },
+        {
+          "q": "How do you measure whether a RAG system is good?",
+          "a": "Test the two halves separately. Collect real questions with known answers. Check that search returns the right chunk. Then check that the answer is correct and supported by the retrieved text."
+        },
+        {
+          "q": "What is a reranker?",
+          "a": "A second model that re-orders search results. Fast search first picks many candidates. The reranker reads each one with the question and keeps the best. It often improves results, but adds delay and cost."
+        },
+        {
+          "q": "What security risks should you think about?",
+          "a": "Search only documents this user may read, and filter before building the prompt. Also, a document can hide instructions meant to mislead the model. This is called prompt injection. Treat retrieved text as untrusted."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a long article in your computer’s browser.",
+        "Open developer tools (often the F12 key) and click Console.",
+        "Type document.body.innerText.slice(0, 500) and press Enter.",
+        "Now type document.body.innerText.slice(500, 1000) and compare."
+      ],
+      "result": "You see the page’s text cut into two pieces by length. The cut ignores meaning and can split a word or sentence. That is why chunking needs care."
+    },
+    {
+      "layout": "check",
+      "q": "The right paragraph is in your files but was not retrieved. What do you fix first?",
+      "options": [
+        "The chunking and search",
+        "The model, by fine-tuning it",
+        "The tone of the model’s replies"
+      ],
+      "answer": 0,
+      "why": "The model can only use what reaches its prompt. If the paragraph never arrives, the problem is in preparing or searching the text."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "RAG ==retrieves relevant chunks and puts them in the prompt==, so the model answers from your documents without retraining. Poor retrieval means poor answers."
+    }
+  ],
+  "guess": {
+    "q": "You add a new PDF to a RAG app. What happens to the AI model?",
+    "options": [
+      "It gets retrained on the PDF",
+      "It memorises the whole PDF",
+      "Nothing. The PDF is stored to be searched"
+    ],
+    "answer": 2,
+    "why": "The model stays unchanged. The app stores the text and pastes the relevant parts into the prompt when someone asks."
+  },
+  "also": "rag retrieval augmented generation llm chatbot pdf chunking embeddings vector database documents hallucination finetuning search rerank",
+  "art": [
+    "search",
+    "page"
+  ],
+  "sources": [],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T23:35:10.981Z"
+}

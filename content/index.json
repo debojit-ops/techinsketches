@@ -1,5 +1,19 @@
 [
   {
+    "slug": "rag-answering-from-your-own-documents",
+    "title": "RAG: answering from your own documents",
+    "topic": "RAG: answering from your own documents",
+    "series": "how",
+    "posted": "2026-12-26T23:35:10.981Z"
+  },
+  {
+    "slug": "embeddings-and-vector-search",
+    "title": "Embeddings and vector search",
+    "topic": "Embeddings and vector search",
+    "series": "how",
+    "posted": "2026-12-26T23:34:34.733Z"
+  },
+  {
     "slug": "tokens-context-windows-and-transformers-in-plain-words",
     "title": "Tokens, context windows and transformers",
     "topic": "Tokens, context windows and transformers, in plain words",

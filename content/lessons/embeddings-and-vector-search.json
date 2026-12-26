@@ -1,0 +1,341 @@
+{
+  "topic": "Embeddings and vector search",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-26T23:34:34.733Z",
+  "title": "Embeddings and vector search",
+  "hook": {
+    "title": "Type “can’t log in” and a good search finds “reset your password”.",
+    "text": "The two share no words. Let’s see how a computer matches them by meaning.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "your words"
+      },
+      {
+        "icon": "page",
+        "label": "right answer"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Word matching misses the meaning",
+      "text": [
+        "A basic search looks for the words you typed. This is called **keyword search**. It is fast and great for names and codes.",
+        "But people say one thing in many ways. “Refund not received” and “money hasn’t come back” share no words, so ==the right page can be missed.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "money not back"
+        },
+        {
+          "icon": "page",
+          "label": "refund help"
+        },
+        {
+          "icon": "warning",
+          "label": "no shared words"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a huge city map. Every sentence gets its own pin. Sentences about refunds land in one neighbourhood. Sentences about cricket land far away.",
+        "To search, you drop a pin for the question and ==look at its nearest neighbours.== Matching words are not needed."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "your question"
+        },
+        {
+          "icon": "house",
+          "label": "refund area"
+        },
+        {
+          "icon": "globe",
+          "label": "the map"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "An embedding is the pin’s address",
+      "connected": true,
+      "text": [
+        "An **embedding** is a list of numbers that stands for a piece of text. Such a list is called a **vector**. Its length is the number of **dimensions**, often hundreds or a few thousand.",
+        "An **embedding model**, often a transformer, produces it. It learned from lots of text to place ==related meanings close together.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "text"
+        },
+        {
+          "icon": "chip",
+          "label": "embedding model"
+        },
+        {
+          "icon": "pin",
+          "label": "[0.12, -0.48, …]"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How “close” is measured",
+      "connected": true,
+      "text": [
+        "On a street map you measure distance. Here, a common measure is **cosine similarity**. Treat each vector as an arrow and check how closely two arrows point the same way.",
+        "Higher means closer in direction. 1 is the same direction, 0 is at right angles. If every arrow has length 1, the **dot product** (multiply matching numbers, then add) gives ==the same score.=="
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "vector A"
+        },
+        {
+          "icon": "swap",
+          "label": "compare angle"
+        },
+        {
+          "icon": "pin",
+          "label": "vector B"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Vector search, step by step",
+      "steps": [
+        {
+          "title": "Cut documents into chunks",
+          "text": "A chunk is a small passage, such as a few paragraphs. One pin for a whole book would blur many topics together.",
+          "icon": "page"
+        },
+        {
+          "title": "Embed each chunk",
+          "text": "The embedding model turns every chunk into a vector. This is done ahead of time.",
+          "icon": "chip"
+        },
+        {
+          "title": "Store them in an index",
+          "text": "Save vector, text and details such as the source. A vector database or a search library builds an index for fast lookup.",
+          "icon": "database"
+        },
+        {
+          "title": "Embed the question",
+          "text": "When a user searches, the same model turns the question into a vector.",
+          "icon": "search"
+        },
+        {
+          "title": "Return the nearest chunks",
+          "text": "The index finds the closest vectors. You get back the top few, often called top k, where k is how many you asked for.",
+          "icon": "pin"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Finding neighbours without checking all",
+      "text": [
+        "Comparing the question with every pin is **exact search**. It works for small collections, but the work grows with each chunk you add.",
+        "Large systems often use **approximate nearest neighbour** search. One popular method, **HNSW** (Hierarchical Navigable Small World), links pins like roads: long jumps first, then short streets. It is fast, but ==can miss a true neighbour.=="
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "check every pin"
+        },
+        {
+          "icon": "bolt",
+          "label": "take shortcuts"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the search returns the wrong thing",
+      "steps": [
+        {
+          "title": "A user types an error code",
+          "text": "Say the code is E4012. Embeddings capture general meaning, and can easily confuse it with a similar looking code.",
+          "icon": "warning"
+        },
+        {
+          "title": "Something nearby always comes back",
+          "text": "The search returns the closest pins even if all are far. Test a minimum score on real questions to drop weak matches.",
+          "icon": "pin"
+        },
+        {
+          "title": "Inspect the retrieved chunks",
+          "text": "Print the text and scores. Check if the answer was cut in half, buried in a big chunk, or never stored.",
+          "icon": "eye"
+        },
+        {
+          "title": "Add keyword search",
+          "text": "Hybrid search runs keyword and vector search, then merges the results. Exact codes and meanings both get a chance.",
+          "icon": "swap"
+        },
+        {
+          "title": "Rerank and test again",
+          "text": "A reranker is a second model that reads the question with each result and reorders them. Measure on questions with known answers.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use vector search?",
+      "items": [
+        {
+          "title": "Use it: people word things freely",
+          "text": "In a shopping app, someone types “money cut but order failed”. Use vector search on help articles, because the right one may say “payment debited, order not confirmed”."
+        },
+        {
+          "title": "Skip it: you need an exact match",
+          "text": "You look up a payment by its transaction ID. Use a normal database lookup. A similar looking ID is a wrong answer, however close its vector may be."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will users often describe things in words unlike your text? If yes, try vector or hybrid search. If no, keep keyword search. The main cost is embedding, storing and updating every chunk."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about embeddings",
+      "good_title": "Fact",
+      "good": [
+        "Single numbers usually have no readable meaning",
+        "Close vectors suggest related text, which may be false",
+        "Vectors from different models usually can’t be compared"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Each number stands for one clear idea, like “food”",
+        "The top result is always a correct answer",
+        "Any new model can search your old stored vectors"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Is the same model used twice?",
+          "text": "Read the code where chunks and questions are embedded. Both should use the same model and version. Follow any separate query or document setting in that model’s documentation."
+        },
+        {
+          "title": "Is the score read correctly?",
+          "text": "Some tools return similarity, where higher is better. Others return distance, where lower is better. Search for a sentence you stored and see what score an identical match gets."
+        },
+        {
+          "title": "Does the fast index miss results?",
+          "text": "Do not trust “it finds the nearest” as a promise. Run exact search on a small sample with the same questions, then count how many of its results the fast index also returns."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Embedding",
+          "means": "A list of numbers that stands for a text, made so that related meanings get similar lists."
+        },
+        {
+          "word": "Vector",
+          "means": "An ordered list of numbers. You can picture it as an arrow, or as a pin’s address on a map."
+        },
+        {
+          "word": "Cosine similarity",
+          "means": "A score for how closely two arrows point the same way. Higher means more alike in direction."
+        },
+        {
+          "word": "Chunk",
+          "means": "A small piece of a long document that gets its own embedding."
+        },
+        {
+          "word": "Approximate search",
+          "means": "A fast way to find very close neighbours without checking every one. It can miss some."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is this related to RAG?",
+          "a": "RAG means retrieval augmented generation. You first retrieve useful chunks, often with vector search, then put them in the model’s prompt so it can answer from them. It reduces guessing but does not remove it."
+        },
+        {
+          "q": "Do I always need a vector database?",
+          "a": "No. For a small collection, you can keep vectors in memory and compare them all. Some ordinary databases also support vectors, such as PostgreSQL with the pgvector extension."
+        },
+        {
+          "q": "How big should a chunk be?",
+          "a": "It depends on your documents and model. Small chunks can lose context, and big ones mix topics. Split at natural breaks, try a few sizes, and test with real questions. Stay within the model’s token limit."
+        },
+        {
+          "q": "What happens if you change the embedding model?",
+          "a": "You usually have to embed all stored chunks again and rebuild the index. A common approach is to build the new index beside the old one, test it, then switch."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and choose the Console tab.",
+        "Type this and press Enter: cos=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)/(Math.hypot(...a)*Math.hypot(...b))",
+        "Run cos([3,1],[6,2]). These two arrows point the same way.",
+        "Run cos([1,0],[0,1]). These two are at right angles."
+      ],
+      "result": "The first gives 1, or a tiny bit off due to rounding, though one arrow is longer. The second gives 0. These are toy vectors, not real embeddings."
+    },
+    {
+      "layout": "check",
+      "q": "You embed questions with a new model but keep the old stored vectors. What is likely?",
+      "options": [
+        "Search gets better on its own",
+        "Only the speed changes",
+        "Results become unreliable"
+      ],
+      "answer": 2,
+      "why": "Each model draws its own map. A pin placed using one map usually means nothing on another, even if both lists have the same length."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Embeddings turn text into vectors so that ==related meanings sit close together==, and vector search finds the nearest ones, often approximately."
+    }
+  ],
+  "guess": {
+    "q": "A help page says “reset your password”. What can match “can’t log in”?",
+    "options": [
+      "Comparing meanings as numbers",
+      "Matching the exact words",
+      "Sorting pages by their titles"
+    ],
+    "answer": 0,
+    "why": "The two texts share no words. A model can turn each into numbers, and texts with related meanings usually get similar numbers."
+  },
+  "also": "embedding vector semantic search similarity cosine rag retrieval hnsw database pgvector chunking word2vec ann hybrid llm",
+  "art": [
+    "pin",
+    "search"
+  ],
+  "sources": [
+    "Word embedding"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-26T23:34:34.733Z"
+}
