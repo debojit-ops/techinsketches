@@ -1,0 +1,323 @@
+{
+  "topic": "Logging inputs and outputs",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T07:34:35.314Z",
+  "title": "Logging model inputs and outputs",
+  "hook": {
+    "title": "A user says your model gave a silly answer yesterday. Can you prove it?",
+    "text": "Only if you wrote it down. Let’s see what to record, and how to do it safely.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "unhappy user"
+      },
+      {
+        "icon": "search",
+        "label": "what happened?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a shop with a bill book. Each sale gets a numbered bill: when, what was asked, what was given. A customer returns with a complaint, and the shopkeeper ==looks up the bill.==",
+        "Your model API is that shop. A **log** is its bill book: a saved record of events."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "customer"
+        },
+        {
+          "icon": "page",
+          "label": "the bill"
+        },
+        {
+          "icon": "folder",
+          "label": "bill book"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What goes on one bill",
+      "text": [
+        "Give each request a **request ID**, a unique label. Save it with the time, input, output, model version, status and **latency**, which is how long the answer took.",
+        "Write it as a **structured log**: named fields, often one JSON object per line. Then ==code can search it.=="
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "request ID"
+        },
+        {
+          "icon": "chip",
+          "label": "model version"
+        },
+        {
+          "icon": "clock",
+          "label": "latency"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A normal request, step by step",
+      "steps": [
+        {
+          "title": "The request arrives",
+          "text": "The API creates a request ID, often a UUID, which is a long random label. It also starts a timer.",
+          "icon": "swap"
+        },
+        {
+          "title": "The model predicts",
+          "text": "Your code checks the input, runs the model and gets the output. The timer gives the latency.",
+          "icon": "chip"
+        },
+        {
+          "title": "Private parts are hidden",
+          "text": "Before saving, the code removes or covers things like phone numbers in the record.",
+          "icon": "shield"
+        },
+        {
+          "title": "The record joins a queue",
+          "text": "A queue is a waiting line, here in memory. Adding to it is usually much quicker than writing to disk.",
+          "icon": "queue"
+        },
+        {
+          "title": "A background worker saves it",
+          "text": "It writes records to a file or database. The user gets the answer and request ID without waiting for this.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a request crashes",
+      "steps": [
+        {
+          "title": "An odd input arrives",
+          "text": "Say a field is empty. It slips past your checks, and the model code raises an error.",
+          "icon": "warning"
+        },
+        {
+          "title": "The code catches it",
+          "text": "It logs the request ID, the safe input and the stack trace: the chain of function calls that led to the error.",
+          "icon": "shield"
+        },
+        {
+          "title": "The user gets the ID",
+          "text": "The API returns status 500, meaning the server failed. It sends the request ID, not the internal details.",
+          "icon": "phone"
+        },
+        {
+          "title": "You search for that ID",
+          "text": "One search shows the input, model version and error together.",
+          "icon": "search"
+        },
+        {
+          "title": "You fix it and keep a test",
+          "text": "Run the same kind of input on your machine. Fix the cause, then add it to your tests.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Don’t copy secrets into the bill book",
+      "connected": true,
+      "text": [
+        "Logs get copied, searched and read by many people. So hide private data before writing. This is called **masking** or **redaction**. A phone number might keep only its last two digits.",
+        "Never log passwords, one-time passwords or secret API keys."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "private input"
+        },
+        {
+          "icon": "lock",
+          "label": "mask it"
+        },
+        {
+          "icon": "page",
+          "label": "safe record"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The bill book becomes a report card",
+      "connected": true,
+      "text": [
+        "The true answer often arrives later. A user marks an email “not spam”, or a delivery reaches its door. Save that with the ==same request ID.==",
+        "Now you can count how often the model was right, and notice when inputs start to look different."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "old prediction"
+        },
+        {
+          "icon": "chat",
+          "label": "real outcome"
+        },
+        {
+          "icon": "chart",
+          "label": "how good?"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you log inputs and outputs?",
+      "items": [
+        {
+          "title": "Use it: the answer may be questioned",
+          "text": "A spam filter hides an important email. Log the model’s input, score and version, with private parts protected, so you can explain and fix the mistake."
+        },
+        {
+          "title": "Skip it: the input is a secret",
+          "text": "A user types a one-time password into your app. Don’t save it. A copy in a log adds risk. Record only that the step passed or failed."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Do you need this input to explain a bad answer? Yes: log it, masked, with a delete date. No: log only ID, version, time and status. The cost is storage and privacy risk."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A wrong prediction can still return status 200, meaning OK",
+        "A hashed (scrambled) phone number can be guessed by trial",
+        "By default, Python logging shows only warnings and above"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "No error means the model answered correctly",
+        "Hashing a phone number makes it anonymous",
+        "Every logger.info line appears without any setup"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Does it log the whole request?",
+          "text": "AI code often saves the full body. Send a fake password and phone number in a test, then search your log for them. Neither should appear in full."
+        },
+        {
+          "title": "Is the logging really in background?",
+          "text": "A normal Python file handler writes while your code waits. Look for a queue, such as QueueHandler with QueueListener, or another background step."
+        },
+        {
+          "title": "Will the lines actually show up?",
+          "text": "Run one request and open the output. If info lines are missing, check the logger’s level and whether a handler, the part that sends logs out, is set."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Log",
+          "means": "A saved record of what a program did, and when. Like a shop’s bill book."
+        },
+        {
+          "word": "Request ID",
+          "means": "A unique label for one request, so you can find everything about it later."
+        },
+        {
+          "word": "Structured log",
+          "means": "A log with named fields, like a form, so a computer can search and count it."
+        },
+        {
+          "word": "Latency",
+          "means": "How long you wait between asking and getting the answer."
+        },
+        {
+          "word": "Masking",
+          "means": "Covering private parts before saving, like showing only the last two digits of a number."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not use print instead of a logging library?",
+          "a": "Print is fine for a quick test. A logging library adds levels like info and error, timestamps if you set them in the format, and control over where each message goes."
+        },
+        {
+          "q": "What happens if the log queue fills up or the server crashes?",
+          "a": "Records still in memory can be lost. With a full queue, you choose to drop records or make requests wait. For audit records that must survive, save them more carefully and accept the delay."
+        },
+        {
+          "q": "Won’t logs grow forever?",
+          "a": "They will if you let them. Set a retention period, meaning how long you keep them, and rotate files. For heavy traffic, teams often save only a sample of successful requests."
+        },
+        {
+          "q": "Why log the model version?",
+          "a": "After an update, two requests may be answered by different models. Without the version, you can’t tell which one made the mistake."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and pick the Network tab.",
+        "Visit example.com, reloading if the list is empty. Click the first request.",
+        "Find the method, status code, response headers and timing."
+      ],
+      "result": "You see facts about one request and its response. A server’s log often records similar things, such as method, status and time taken."
+    },
+    {
+      "layout": "check",
+      "q": "You updated your model, and complaints rose. Which logged field helps most to compare old and new?",
+      "options": [
+        "The server’s name only",
+        "The user’s password",
+        "Model version"
+      ],
+      "answer": 2,
+      "why": "With the version on every record, you can group answers by model and see whether the new one does worse."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I log each prediction with ==a request ID, model version, input, output and latency==, mask private data, and write it without making the user wait."
+    }
+  ],
+  "guess": {
+    "q": "Your model API gives a wrong prediction. What will an error log show?",
+    "options": [
+      "The wrong answer, flagged",
+      "Often nothing at all",
+      "The reason the model was wrong"
+    ],
+    "answer": 1,
+    "why": "A wrong prediction is usually not a crash. The code runs fine and returns an answer, so no error is raised."
+  },
+  "also": "logs logger monitoring mlops api prediction debugging python json privacy pii redaction latency requestid tracing",
+  "art": [
+    "page",
+    "search"
+  ],
+  "sources": [
+    "C++ input/output library"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T07:34:35.314Z"
+}

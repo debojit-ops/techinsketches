@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T07:34:35.315Z",
+      "text": "New lesson: Logging model inputs and outputs",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T06:34:36.174Z",
       "text": "New lesson: Serving a model behind an API",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T07:35:07.716Z",
       "text": "New lesson: Python puzzle: tuples that can change",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T06:19:58.230Z",
-      "text": "New lesson: pandas: load, clean, group and join",
       "ok": true
     }
   ]

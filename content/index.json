@@ -1,5 +1,12 @@
 [
   {
+    "slug": "logging-inputs-and-outputs",
+    "title": "Logging model inputs and outputs",
+    "topic": "Logging inputs and outputs",
+    "series": "how",
+    "posted": "2026-12-27T07:34:35.314Z"
+  },
+  {
     "slug": "serving-a-model-behind-an-api",
     "title": "Serving a model behind an API",
     "topic": "Serving a model behind an API",
