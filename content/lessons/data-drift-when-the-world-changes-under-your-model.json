@@ -1,0 +1,329 @@
+{
+  "topic": "Data drift: when the world changes under your model",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T10:39:22.819Z",
+  "title": "Data drift: when your model goes stale",
+  "hook": {
+    "title": "Your model passed every test. Months later, it is quietly getting worse.",
+    "text": "No crash and no error message. Let’s see why it happens and how you catch it.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "same model"
+      },
+      {
+        "icon": "globe",
+        "label": "new world"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a printed city map. It was correct on the day it was printed. Then new roads open and old ones close. The map looks as neat as ever, but ==it now misleads you.==",
+        "A **model**, a program that learned patterns from past examples, is that map."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "old map"
+        },
+        {
+          "icon": "house",
+          "label": "city changes"
+        },
+        {
+          "icon": "warning",
+          "label": "wrong turns"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The map fails without any error",
+      "connected": true,
+      "text": [
+        "Say your model predicts food delivery time. It learned from old orders, called **training data**. Later the app reaches a new area with longer trips.",
+        "Your model still replies, and your logs show success. But the times are off. ==Nothing crashes==, so without a check, users often notice first."
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "model"
+        },
+        {
+          "icon": "swap",
+          "label": "reply looks fine"
+        },
+        {
+          "icon": "users",
+          "label": "late dinners"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Two ways the map goes wrong",
+      "a": "Data drift",
+      "b": "Concept drift",
+      "rows": [
+        {
+          "name": "What changes",
+          "a": "The mix of inputs the model receives",
+          "b": "The link between inputs and the right answer"
+        },
+        {
+          "name": "Map version",
+          "a": "You now travel in areas the map barely covered",
+          "b": "Same street, but it is now one-way"
+        },
+        {
+          "name": "Delivery example",
+          "a": "Far more long-distance orders than before",
+          "b": "Same distance takes longer due to road work"
+        },
+        {
+          "name": "Visible from inputs alone?",
+          "a": "Usually yes",
+          "b": "Often no, you need the real outcomes"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path: a regular map check",
+      "steps": [
+        {
+          "title": "Save a baseline",
+          "text": "Keep a summary of each **feature** (one input, like distance) from training. This **baseline** is your printed map.",
+          "icon": "database"
+        },
+        {
+          "title": "Collect a recent window",
+          "text": "From your input logs, take a **window**: a recent slice, such as the last day or week of requests.",
+          "icon": "folder"
+        },
+        {
+          "title": "Compare the shapes",
+          "text": "For each feature, compare the **distribution**: how often each value or range appears, then and now.",
+          "icon": "chart"
+        },
+        {
+          "title": "Score the gap",
+          "text": "One common score is the **Population Stability Index** (PSI). It measures how much the share in each range moved.",
+          "icon": "search"
+        },
+        {
+          "title": "Alert past a limit",
+          "text": "If the score crosses a **threshold**, a limit you chose, the job warns your team. A person then looks.",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The real road often reports back late",
+      "connected": true,
+      "text": [
+        "The true outcome is called **ground truth**, like the actual delivery time. With it, you can measure the model’s error directly. That is your strongest evidence.",
+        "For a loan model, truth may take months. So you ==watch the inputs as an early warning== meanwhile."
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "prediction today"
+        },
+        {
+          "icon": "clock",
+          "label": "wait"
+        },
+        {
+          "icon": "pin",
+          "label": "truth later"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the alarm rings",
+      "steps": [
+        {
+          "title": "Suspect a bug first",
+          "text": "Did distance switch from kilometres to metres? Is a field suddenly empty? Fix the code that prepares data, not the model.",
+          "icon": "gear"
+        },
+        {
+          "title": "Find what moved",
+          "text": "Check which features shifted, when, and for whom. A sudden jump and a slow creep often have different causes.",
+          "icon": "search"
+        },
+        {
+          "title": "Check the damage",
+          "text": "Where real outcomes exist, compare the recent error with the error you had at release.",
+          "icon": "chart"
+        },
+        {
+          "title": "Redraw the map",
+          "text": "If quality dropped, **retrain**: teach the model again using data that includes recent, correct examples.",
+          "icon": "robot"
+        },
+        {
+          "title": "Test, then release",
+          "text": "Compare old and new models on recent data neither trained on. Keep the old one ready in case you must switch back.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you monitor for drift?",
+      "items": [
+        {
+          "title": "Use it: the world keeps changing",
+          "text": "A food app shows your arrival time. Traffic, weather and ordering habits keep shifting. Check inputs and errors regularly, so you notice before many dinners run late."
+        },
+        {
+          "title": "Skip it: it is a one-time job",
+          "text": "You use a model once to sort last year’s holiday photos, then check the folders yourself. No new data will arrive, so a drift monitor has nothing to watch."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will the model keep receiving new data after release? If yes, monitor it. If no, check the results once. The main cost is storage, computing and time spent on false alarms."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about drift",
+      "good_title": "Fact",
+      "good": [
+        "A drift alert is a clue. Quality may still be fine",
+        "Inputs can look the same while right answers change",
+        "Retraining on broken data can make things worse"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A drift alert proves the model is now wrong",
+        "No input drift means the model is healthy",
+        "Retraining always fixes drift"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Did it mix up the two drifts?",
+          "text": "Some writers use “data drift” for any change. Ask: did the inputs change, or the right answer for the same inputs? An input test alone cannot prove the second."
+        },
+        {
+          "title": "Are its limits treated as laws?",
+          "text": "PSI limits of 0.1 and 0.25 are only rules of thumb. Run the check on several normal weeks of your own data and see how often it would have alerted."
+        },
+        {
+          "title": "Does its code compare fairly?",
+          "text": "Bin edges, the cut points between ranges, must come from the baseline and be reused. Compare a dataset with itself: PSI should be 0. Then shift the values and see it rise."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Data drift",
+          "means": "The inputs your model gets now look different from the ones it learned from."
+        },
+        {
+          "word": "Concept drift",
+          "means": "The right answer for the same inputs has changed."
+        },
+        {
+          "word": "Baseline",
+          "means": "A saved picture of what the data used to look like, to compare new data against."
+        },
+        {
+          "word": "Ground truth",
+          "means": "What really happened, which tells you if the prediction was right."
+        },
+        {
+          "word": "Retrain",
+          "means": "To teach the model again with newer examples."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is PSI, the Population Stability Index, calculated?",
+          "a": "Split a feature into ranges. For each, take (new share − old share) × ln(new share ÷ old share), where ln is the natural logarithm. Add the results. Zero means identical shares. Empty ranges need a tiny value to avoid dividing by zero."
+        },
+        {
+          "q": "Is training-serving skew the same as drift?",
+          "a": "No. Skew means training and live data differ because they are handled differently, such as two versions of the same calculation. It can appear on day one. Drift usually develops as time passes."
+        },
+        {
+          "q": "Why not retrain every night and forget monitoring?",
+          "a": "Scheduled retraining can help. But it can also learn from broken data, and recent true outcomes may be missing. You still need to test each new model and watch live quality."
+        },
+        {
+          "q": "A statistical test says the change is significant. Do you act?",
+          "a": "Not on that alone. With very large samples, tests can flag tiny, harmless differences. Look at how big the shift is, which feature moved, and whether predictions or business results suffered."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open any website and press F12, or open developer tools from the browser menu.",
+        "Click Console, type [navigator.language, window.innerWidth] and press Enter.",
+        "Make the browser window narrower, then run the same line again."
+      ],
+      "result": "You see a language code and a window width, and the width gets smaller. If a model used such inputs and your visitors’ mix changed, that would be data drift."
+    },
+    {
+      "layout": "check",
+      "q": "Delivery inputs look as before, but prediction errors have grown a lot. What should you suspect?",
+      "options": [
+        "Nothing, since the inputs have not changed",
+        "Concept drift: the same inputs now lead to new outcomes",
+        "Data drift: the mix of orders has clearly changed"
+      ],
+      "answer": 1,
+      "why": "Familiar inputs with worse results suggest the link between them has changed. Also confirm the recorded outcomes are correct."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Data drift means the inputs changed; concept drift means the ==input-to-answer link changed.== Monitor inputs early, confirm with ground truth, and rule out data bugs before retraining."
+    }
+  ],
+  "guess": {
+    "q": "A model’s code and learned numbers never change. Can it get worse?",
+    "options": [
+      "No, same model means same quality",
+      "Only if the server is overloaded",
+      "Yes, because the data around it can change"
+    ],
+    "answer": 2,
+    "why": "The model stays frozen at what it learned. The people and situations sending it requests keep changing."
+  },
+  "also": "drift concept model monitoring mlops psi retraining accuracy decay production skew distribution machine learning",
+  "art": [
+    "chart",
+    "globe"
+  ],
+  "sources": [
+    "Concept drift"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "gemini:gemini-3.6-flash",
+  "written": "2026-12-27T10:39:22.819Z"
+}

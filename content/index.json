@@ -1,5 +1,12 @@
 [
   {
+    "slug": "data-drift-when-the-world-changes-under-your-model",
+    "title": "Data drift: when your model goes stale",
+    "topic": "Data drift: when the world changes under your model",
+    "series": "how",
+    "posted": "2026-12-27T10:39:22.819Z"
+  },
+  {
     "slug": "what-happens-when-a-model-learns-too-much-overfitting",
     "title": "Overfitting: when a model memorises",
     "topic": "What happens when a model learns too much: overfitting",
