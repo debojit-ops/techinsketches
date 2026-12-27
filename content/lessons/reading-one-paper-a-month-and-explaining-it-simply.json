@@ -1,0 +1,302 @@
+{
+  "topic": "Reading one paper a month and explaining it simply",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T23:35:35.949Z",
+  "title": "How to read one ML paper a month",
+  "hook": {
+    "title": "A research paper can look unreadable, even if you can code.",
+    "text": "The trick is not to read it from top to bottom. Here is a way that works.",
+    "icons": [
+      {
+        "icon": "page",
+        "label": "one paper"
+      },
+      {
+        "icon": "bulb",
+        "label": "your explanation"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a chef’s new recipe, written for other chefs. It skips the basics. Read it once, line by line, and you get lost.",
+        "A research **paper** is that recipe: a written report of an idea and its tests. Without a reading method, people often ==give up, or repeat claims they never checked.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "chef: researcher"
+        },
+        {
+          "icon": "page",
+          "label": "recipe: paper"
+        },
+        {
+          "icon": "laptop",
+          "label": "your kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Find the five parts of the recipe",
+      "text": [
+        "The **abstract** is the short summary at the top, like a menu line. Then look for the problem, the new idea, and the **baseline**, which is the old recipe it is compared with.",
+        "Last, find the result and the limits. A result uses a **metric**, a number that scores the dish. ==These five parts are your reading map.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "problem and idea"
+        },
+        {
+          "icon": "chart",
+          "label": "baseline and result"
+        },
+        {
+          "icon": "warning",
+          "label": "limits"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One month, read in passes",
+      "steps": [
+        {
+          "title": "Week 1: pick one paper",
+          "text": "Choose a method your project used. Your own results give you a reason to care.",
+          "icon": "folder"
+        },
+        {
+          "title": "Pass 1: skim for 5 to 10 minutes",
+          "text": "Read the title, abstract, introduction, headings and conclusion. Ask: what is being cooked, and why?",
+          "icon": "eye"
+        },
+        {
+          "title": "Pass 2: about an hour",
+          "text": "Study figures and tables. Check the axes, units and baseline. Mark unknown words, and skip hard proofs for now.",
+          "icon": "chart"
+        },
+        {
+          "title": "Pass 3: cook a small part",
+          "text": "Rebuild one idea on tiny data, or trace it by hand. Guess each step before reading how the authors did it.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Week 4: explain it",
+          "text": "Close the paper and write one page from memory. Then reopen it and fix what you got wrong.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Explain it like you’re teaching a friend",
+      "connected": true,
+      "text": [
+        "Telling a friend how to cook the dish shows what you really know. Write five lines: the problem, the old way, the new idea, the result, and the limit.",
+        "Use your own words and one small example. ==Where you can only copy the authors’ sentence, you have found a gap.== Go back to that part."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "five lines"
+        },
+        {
+          "icon": "chat",
+          "label": "tell a friend"
+        },
+        {
+          "icon": "search",
+          "label": "spot the gap"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When you get stuck on one line",
+      "steps": [
+        {
+          "title": "Name the exact blocker",
+          "text": "Is it a word, a symbol, a figure or a whole step? Write it down as a question.",
+          "icon": "warning"
+        },
+        {
+          "title": "Look inside the paper",
+          "text": "Symbols are usually defined near their first use. Figure captions often explain what the text rushes past.",
+          "icon": "search"
+        },
+        {
+          "title": "Fetch the older recipe",
+          "text": "Papers build on earlier work. Follow the cited reference, or read a textbook section on that one idea.",
+          "icon": "database"
+        },
+        {
+          "title": "Try tiny numbers",
+          "text": "Put a list of three numbers through the formula in code. Print the shape and value after each step.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Park it and move on",
+          "text": "Still stuck? Note the question and continue. Later sections often make it clearer.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you read a paper?",
+      "items": [
+        {
+          "title": "Use it: you want to know why",
+          "text": "Your spam message filter misses some obvious spam. Read the paper behind its method, because it can show what the method assumes and where it may fail."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "Your app’s demo is tomorrow and it crashes on upload. Read the error message and the official documentation. A paper will not fix your bug tonight."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you say what you want this paper to answer? If yes, read it. If no, build or read a tutorial first. The main cost is several hours of focus."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that stop beginners",
+      "good_title": "Fact",
+      "good": [
+        "Skipping a hard proof on the first reading is fine",
+        "A **preprint**, shared before expert checks, may change",
+        "A better score holds for the tests that were run"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You must understand every line before moving on",
+        "Anything posted online as a paper has been verified",
+        "A better score means better on your data too"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are the numbers real?",
+          "text": "AI tools can invent or mix up results. Search the PDF for each number. Check its table, its metric, the dataset and which model it belongs to."
+        },
+        {
+          "title": "Did the authors really claim that?",
+          "text": "Ask the AI for the section behind each claim, then read it yourself. Watch for “may” turned into “does”, and for limits that were left out."
+        },
+        {
+          "title": "Is the formula explained correctly?",
+          "text": "Match every symbol with the paper’s definition. Then code a tiny example and check that shapes and values behave as the explanation says."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Abstract",
+          "means": "The short summary at the top of a paper: what was tried and what was found."
+        },
+        {
+          "word": "Baseline",
+          "means": "The older or simpler method that a new one is compared against."
+        },
+        {
+          "word": "Preprint",
+          "means": "A paper shared publicly before, or without, being checked by outside experts."
+        },
+        {
+          "word": "Peer review",
+          "means": "Other researchers check a paper before a journal or conference accepts it. It catches some mistakes, not all."
+        },
+        {
+          "word": "Ablation study",
+          "means": "Removing or changing one part of a method to see how much that part mattered."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Tell me about a paper you read recently.",
+          "a": "Give the problem, the old way, the new idea, one result and one limit, in about a minute. Then say what you tried yourself. If you did not rebuild anything, say so honestly."
+        },
+        {
+          "q": "What would make you doubt a paper’s result?",
+          "a": "A weak or poorly tuned baseline, test data that leaked into training, only one dataset, or a tiny gain with no repeated runs. An ablation study helps show which part caused the gain."
+        },
+        {
+          "q": "Where do I find a first paper?",
+          "a": "Start with a method you already used. arXiv, a free website for research papers, has many. Examples are the papers on Dropout or the Adam optimiser, if your project used them."
+        },
+        {
+          "q": "I can’t follow the maths. Should I stop?",
+          "a": "Not yet. First learn what goes in, what comes out and what is being made smaller or larger. Then learn the symbols you need, one at a time. Tell people which parts you have not understood."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In your browser, open arxiv.org and search for “Attention Is All You Need”.",
+        "Open its page, read only the abstract, and find “Submission history”.",
+        "Open the PDF. Spend five minutes on Figure 1, Table 2 and Table 3.",
+        "Close it and say aloud what problem it tackles and what it changes."
+      ],
+      "result": "You see the paper has more than one version. Table 2 compares it with earlier models, and Table 3 shows what happens when parts are varied."
+    },
+    {
+      "layout": "check",
+      "q": "A paper’s new method beats an old one on one dataset. What can you fairly say?",
+      "options": [
+        "It is better for every task",
+        "The old method is now useless",
+        "It did better in that test"
+      ],
+      "answer": 2,
+      "why": "A result belongs to its data, metric and setup. Other data may give a different winner, so you would need to test it."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I read a paper in passes, then ==explain the problem, baseline, idea, result and limits== in my own words."
+    }
+  ],
+  "guess": {
+    "q": "You have 10 minutes with a new paper. What should you read?",
+    "options": [
+      "Every line from page one",
+      "Title, abstract, headings and conclusion",
+      "Only the maths"
+    ],
+    "answer": 1,
+    "why": "A quick skim shows what problem the paper solves and what it claims. Then you can decide whether it deserves more hours."
+  },
+  "also": "paper research arxiv abstract preprint journal reading summary study ml ai portfolio interview transformer",
+  "art": [
+    "page",
+    "bulb"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Rock paper scissors"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T23:35:35.949Z"
+}

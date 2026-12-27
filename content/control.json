@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T23:35:35.949Z",
+      "text": "New lesson: How to read one ML paper a month",
+      "ok": true
+    },
+    {
+      "at": "2026-12-27T23:34:59.409Z",
+      "text": "New lesson: How to write up an ML project",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T16:34:20.123Z",
       "text": "New lesson: The STAR way to answer HR questions",
       "ok": true
@@ -144,16 +154,6 @@
     {
       "at": "2026-12-25T23:35:20.396Z",
       "text": "New lesson: Supervised vs unsupervised learning",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T23:34:35.491Z",
-      "text": "New lesson: How gradient descent teaches a model",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T16:35:04.593Z",
-      "text": "New lesson: Probability and conditional probability",
       "ok": true
     }
   ]

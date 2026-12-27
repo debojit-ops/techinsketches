@@ -1,0 +1,318 @@
+{
+  "topic": "A short write-up per project: data, baseline, result, limits",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T23:34:59.408Z",
+  "title": "How to write up an ML project",
+  "hook": {
+    "title": "“My model is 95% accurate.” An interviewer may ask: so what?",
+    "text": "A short page with four parts answers that before they ask. Let’s build it.",
+    "icons": [
+      {
+        "icon": "chart",
+        "label": "95%"
+      },
+      {
+        "icon": "search",
+        "label": "compared to what?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a blood test report. A lone number like “11” tells you little. You need to know what was tested, the normal range, and what the test can’t tell.",
+        "A project that only says “95% accurate” is that lone number. ==Nobody can judge it,== not even you, a few months later."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "lab report"
+        },
+        {
+          "icon": "warning",
+          "label": "a lone number"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Four parts, like four lines on the report",
+      "connected": true,
+      "text": [
+        "**Data** is the sample you tested. A **model** is a program that learns patterns from examples. The **baseline** is the score of a very simple method, your “normal range”.",
+        "The **result** is your model’s score. **Limits** say where it may fail. Put these in the **README**, the front page file of your project."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "data and baseline"
+        },
+        {
+          "icon": "chart",
+          "label": "result"
+        },
+        {
+          "icon": "warning",
+          "label": "limits"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Writing it, step by step",
+      "steps": [
+        {
+          "title": "State the problem and the data",
+          "text": "Say what you predict, where the data came from, how many rows, what you removed, and how common each answer is.",
+          "icon": "database"
+        },
+        {
+          "title": "Hold back a test set",
+          "text": "A **test set** is data the model never learns from. Split it off early, and say how you split it.",
+          "icon": "lock"
+        },
+        {
+          "title": "Score a baseline",
+          "text": "Always guess the most common answer, or use one plain rule. For predicting numbers, guess the training average.",
+          "icon": "pin"
+        },
+        {
+          "title": "Score your model the same way",
+          "text": "Use the same test set and the same **metric**, meaning the way you measure the score. Put both numbers side by side.",
+          "icon": "chart"
+        },
+        {
+          "title": "Write limits and how to rerun",
+          "text": "List where it fails. Add the run command, library versions and the **commit**, a saved snapshot of your code.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Why the baseline changes the story",
+      "text": "Here are 20 made-up test messages, 2 of them spam. The baseline calls everything “ok”. The model catches one spam. Each output line shows **accuracy**, the share of correct answers, then the spam caught.",
+      "code": "truth = [\"ok\"] * 18 + [\"spam\"] * 2\nbase = [\"ok\"] * 20\nmodel = [\"ok\"] * 19 + [\"spam\"]\nfor pred in (base, model):\n    pairs = list(zip(truth, pred))\n    n = sum(t == p for t, p in pairs)\n    hit = pairs.count((\"spam\", \"spam\"))\n    print(n / 20, hit, \"of 2\")",
+      "output": "0.9 0 of 2\n0.95 1 of 2"
+    },
+    {
+      "layout": "compare",
+      "title": "Weak write-up or strong write-up?",
+      "a": "Weak",
+      "b": "Strong",
+      "rows": [
+        {
+          "name": "Data",
+          "a": "“I used a spam dataset”",
+          "b": "Source, size, share of spam, what you cleaned"
+        },
+        {
+          "name": "Baseline",
+          "a": "Missing",
+          "b": "Always “ok”: 90% accuracy, 0 of 2 spam caught"
+        },
+        {
+          "name": "Result",
+          "a": "“95% accurate, works great”",
+          "b": "95% accuracy, 1 of 2 spam caught, on 20 messages"
+        },
+        {
+          "name": "Limits",
+          "a": "“None”",
+          "b": "Tiny test set, misses spam, other languages untested"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Limits show you understand",
+      "connected": true,
+      "text": [
+        "The report analogy holds here too: an honest lab says what a test can miss. Name the cases your data never covered, such as messages in Hinglish.",
+        "Then look at real mistakes. Show two or three, guess why each happened, and say ==what you would try next.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "read the mistakes"
+        },
+        {
+          "icon": "bulb",
+          "label": "next idea"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the score looks too good",
+      "steps": [
+        {
+          "title": "You see a near perfect score",
+          "text": "Be suspicious. It can be **data leakage**: the model got information it won’t have in real use.",
+          "icon": "warning"
+        },
+        {
+          "title": "Look for copies",
+          "text": "Check whether the same or nearly the same rows sit in both the training data and the test set.",
+          "icon": "search"
+        },
+        {
+          "title": "Look for answer giveaways",
+          "text": "A column like “date marked as spam” exists only after the answer is known. Remove such columns.",
+          "icon": "eye"
+        },
+        {
+          "title": "Split first, then prepare",
+          "text": "Learn things like word lists or averages from training data only. Then apply them to the test data.",
+          "icon": "gear"
+        },
+        {
+          "title": "Run again and update the page",
+          "text": "Report the new score, even if it is lower. Mention the leak you found. It is a good interview story.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you do a full project write-up?",
+      "items": [
+        {
+          "title": "Use it: someone else will judge it",
+          "text": "You built an SMS spam filter and are applying for jobs. A recruiter may open it on a phone and never run your code. Write all four parts so the page speaks for you."
+        },
+        {
+          "title": "Skip it: you are still experimenting",
+          "text": "You are trying ideas quickly, like testing photo filters before posting one. A full page now would soon be outdated. Keep one log line per try: the change and the score."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will someone who wasn’t there need to trust your number? If yes, write the page. If no, keep the log. The main cost is time, including updating it when results change."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about project write-ups",
+      "good_title": "Fact",
+      "good": [
+        "A small gain over a fair baseline can be worth reporting",
+        "Stating limits helps people trust your result",
+        "The best metric depends on which mistakes cost more"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Only a very high score is worth showing",
+        "Admitting weaknesses makes the project look bad",
+        "Accuracy alone is enough for every problem"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are the numbers really yours?",
+          "text": "An AI draft may include scores or dataset sizes you never measured. Rerun your code and match every number on the page with its printed output."
+        },
+        {
+          "title": "Is the baseline fair?",
+          "text": "Check that it used the same test set and metric as your model. Run both from one script and print them next to each other."
+        },
+        {
+          "title": "Are the claims bigger than the test?",
+          "text": "Look for phrases like “works on any message”. For each claim, point to test rows that support it. If you can’t, cut it or list it as a limit."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Baseline",
+          "means": "The score of a very simple method. Your model has to beat it to show it is useful."
+        },
+        {
+          "word": "Test set",
+          "means": "Examples kept aside, like unseen exam questions, to check what the model really learned."
+        },
+        {
+          "word": "Metric",
+          "means": "The way you measure a score, such as the share of answers that are correct."
+        },
+        {
+          "word": "Recall",
+          "means": "Out of all the real cases, like all spam messages, the share your model caught."
+        },
+        {
+          "word": "Data leakage",
+          "means": "When the model peeks at information it should not have, so its score looks better than it is."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why did you pick this metric?",
+          "a": "Tie it to the cost of mistakes. For spam, recall is the share of all real spam that you caught. Precision is the share of messages marked as spam that actually were spam. Low precision means important messages can get hidden."
+        },
+        {
+          "q": "What if your model doesn’t beat the baseline?",
+          "a": "Say so. Then explain what you checked: the data, the inputs you gave the model, and its mistakes. A simple method winning is a real finding, and it may be the better choice."
+        },
+        {
+          "q": "How do you know the gain isn’t luck?",
+          "a": "With a small test set, you often can’t. Use more test data, or cross-validation, which tests on different slices in turn. Report how much the scores vary."
+        },
+        {
+          "q": "How long should the write-up be?",
+          "a": "There is no fixed rule. About one screen or page is a good aim. Lead with the problem and the result against the baseline, and put long details further down."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Your model scores 92% accuracy. Always guessing the common answer scores 93%. What now?",
+      "options": [
+        "Report both and study the mistakes",
+        "Report 92% and leave out the 93%",
+        "Change the test set until you win"
+      ],
+      "answer": 0,
+      "why": "On accuracy the model has not beaten the simple method. Say so, check other metrics that matter, and find where it goes wrong."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "“For each project I state the data, a simple ==baseline==, my result on the same test set, and where it fails.”"
+    }
+  ],
+  "guess": {
+    "q": "90 of 100 messages are normal. A program calls every message normal. Its accuracy?",
+    "options": [
+      "0%",
+      "90%",
+      "50%"
+    ],
+    "answer": 1,
+    "why": "It is right on all the normal messages and wrong on all the spam. So it scores 90% while catching nothing."
+  },
+  "also": "readme portfolio github resume baseline accuracy recall precision leakage documentation report kaggle machine learning interview",
+  "art": [
+    "page",
+    "chart"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Version control"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T23:34:59.408Z"
+}
