@@ -1,5 +1,12 @@
 [
   {
+    "slug": "what-happens-when-a-model-learns-too-much-overfitting",
+    "title": "Overfitting: when a model memorises",
+    "topic": "What happens when a model learns too much: overfitting",
+    "series": "interview",
+    "posted": "2026-12-27T09:34:26.788Z"
+  },
+  {
     "slug": "logging-inputs-and-outputs",
     "title": "Logging model inputs and outputs",
     "topic": "Logging inputs and outputs",

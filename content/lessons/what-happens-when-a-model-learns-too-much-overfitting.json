@@ -1,0 +1,264 @@
+{
+  "topic": "What happens when a model learns too much: overfitting",
+  "series": "interview",
+  "posted": "2026-12-27T09:34:26.788Z",
+  "title": "Overfitting: when a model memorises",
+  "hook": {
+    "title": "A computer can ace every practice question and still fail the real test.",
+    "text": "It learned its examples too closely. Let’s see how that happens.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "full marks?"
+      },
+      {
+        "icon": "page",
+        "label": "new questions"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Two students prepare for a maths exam using an old question paper. Meena learns ==how to solve== each sum. Ravi learns the answers by heart.",
+        "On the old paper, Ravi gets full marks. In the real exam, the numbers change. Meena can still solve the sums. Ravi is stuck."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "old paper"
+        },
+        {
+          "icon": "person",
+          "label": "Meena and Ravi"
+        },
+        {
+          "icon": "warning",
+          "label": "new exam"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A computer can be a student too",
+      "connected": true,
+      "text": [
+        "Some computer programs are not given every rule. They are shown many examples and find patterns. What they learn is called a **model**.",
+        "The examples it learns from are its **training data**. That is its old question paper. The goal is to ==answer new questions== well."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "training data"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        },
+        {
+          "icon": "bulb",
+          "label": "guess on new things"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "When the model learns by heart",
+      "connected": true,
+      "text": [
+        "Say a model learns to spot ripe mangoes from photos. By chance, every ripe mango in them sits on a steel plate.",
+        "The model may decide the plate means “ripe”. Learning such accidental details as if they matter is called **overfitting**. It is ==Ravi’s mistake.=="
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "looks too closely"
+        },
+        {
+          "icon": "warning",
+          "label": "plate means ripe?"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Catch it with a surprise test",
+      "connected": true,
+      "text": [
+        "A teacher can catch Ravi by asking questions he has never seen. People building a model do the same.",
+        "They hide some examples while it learns. These are the **test data**. A high score in practice but a much lower one here is ==the warning sign.=="
+      ],
+      "icons": [
+        {
+          "icon": "lock",
+          "label": "kept hidden"
+        },
+        {
+          "icon": "chart",
+          "label": "compare scores"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Learning too little is a problem too",
+      "a": "Underfitting",
+      "b": "Overfitting",
+      "rows": [
+        {
+          "name": "The student",
+          "a": "Barely understood the chapter",
+          "b": "Learned the old answers by heart"
+        },
+        {
+          "name": "What the model learns",
+          "a": "Misses the real pattern",
+          "b": "Picks up the pattern and the accidents"
+        },
+        {
+          "name": "Score in practice",
+          "a": "Usually low",
+          "b": "Usually very high"
+        },
+        {
+          "name": "Score on new questions",
+          "a": "Usually low",
+          "b": "Usually much lower than in practice"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "How to help the model be like Meena",
+      "items": [
+        {
+          "title": "Give more, varied examples",
+          "text": "Show mangoes on plates, on trees and in baskets. Now the plate is a poor clue, and the model has a better chance of looking at the mango."
+        },
+        {
+          "title": "Stop practice at the right time",
+          "text": "Keep checking the model on examples it isn’t learning from. When that score stops improving and starts falling, stop. This is called early stopping."
+        },
+        {
+          "title": "Keep the model simple enough",
+          "text": "A very complex model has lots of room to store tiny details. A simpler one is pushed to learn the main pattern. Too simple, and it underfits."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about overfitting",
+      "good_title": "Fact",
+      "good": [
+        "A top practice score can hide a weak model",
+        "More varied examples usually help",
+        "The real test is on examples it has not seen"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Full marks in practice means it will work",
+        "More practice on the same examples always helps",
+        "A more complex model is always better"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Model",
+          "means": "What a computer has learned from examples, which it uses to make guesses about new things."
+        },
+        {
+          "word": "Training data",
+          "means": "The examples a model learns from, like a student’s practice questions."
+        },
+        {
+          "word": "Overfitting",
+          "means": "Learning the examples so closely, accidents and all, that the model does badly on new ones."
+        },
+        {
+          "word": "Underfitting",
+          "means": "Learning so little that the model misses the main pattern."
+        },
+        {
+          "word": "Test data",
+          "means": "Examples kept hidden during learning, used to check the model like a surprise exam."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is memorising always bad for a model?",
+          "a": "Not always. Some very large models fit their practice examples perfectly and still do well on new ones. This is called benign overfitting. You still need to check on unseen examples."
+        },
+        {
+          "q": "How is overfitting different from a simple mistake?",
+          "a": "Any model can get things wrong. Overfitting is a particular pattern: it does much better on the examples it learned from than on new ones."
+        },
+        {
+          "q": "Why not let the model learn from the test data too?",
+          "a": "Then it is no longer a surprise test. It is like giving Ravi the exam paper early. His marks would look good but tell you little."
+        },
+        {
+          "q": "How would I explain this in an interview?",
+          "a": "Say: “The model learns the training data too closely, including random details, so it does poorly on new data.” Then add how you would check: test it on unseen data."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your photos and pick three that show a cup, or any one object.",
+        "Note what the photos share, like colour, table or background.",
+        "Cross out anything a cup does not need in order to be a cup."
+      ],
+      "result": "Whatever you crossed out is an accidental detail. A model shown only these photos could wrongly learn it."
+    },
+    {
+      "layout": "check",
+      "q": "A model gets 99 out of 100 in practice, but 60 out of 100 on new examples. What is likely?",
+      "options": [
+        "It is ready to use",
+        "It is underfitting",
+        "It is overfitting"
+      ],
+      "answer": 2,
+      "why": "The big gap is the clue. It does well on what it has seen and much worse on what it hasn’t."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Overfitting is ==learning by heart== instead of learning the idea. Always check a model on examples it has never seen."
+    }
+  ],
+  "guess": {
+    "q": "A student memorises last year’s answers. This year’s questions are new. What happens?",
+    "options": [
+      "They do great, since they practised",
+      "They score the same as in practice",
+      "They struggle, since they only know the old answers"
+    ],
+    "answer": 2,
+    "why": "Remembering an answer helps only when the same question comes back. New questions need the idea behind the answer."
+  },
+  "also": "AI ML machine learning model training test data underfitting memorise memorize accuracy neural network interview ChatGPT",
+  "art": [
+    "robot",
+    "page"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Overfitting"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T09:34:26.788Z"
+}
