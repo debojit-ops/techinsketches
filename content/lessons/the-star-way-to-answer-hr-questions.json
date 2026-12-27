@@ -1,0 +1,268 @@
+{
+  "topic": "The STAR way to answer HR questions",
+  "series": "career",
+  "posted": "2026-12-27T16:34:20.122Z",
+  "title": "The STAR way to answer HR questions",
+  "hook": {
+    "title": "“Tell me about a time you faced a problem.” And your mind goes blank.",
+    "text": "There’s a four-step shape that helps you tell it clearly. Let’s learn it.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "interviewer"
+      },
+      {
+        "icon": "chat",
+        "label": "your story"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of telling a friend about a cricket match. You say how the game stood, what was needed, what the batter did, and how it ended.",
+        "Your friend can ==follow it easily==. Skip a part, or jump around, and they get lost. A good interview answer works the same way."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "you tell it in order"
+        },
+        {
+          "icon": "person",
+          "label": "friend follows"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Some questions ask for a story",
+      "connected": true,
+      "text": [
+        "In many companies, one interview round is with **HR** (human resources), the team that looks after hiring and staff.",
+        "They may ask, “Tell me about a time you disagreed with a teammate.” They want ==a real example==, like a match you actually played. “I am a good team player” is only a claim."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "HR asks"
+        },
+        {
+          "icon": "page",
+          "label": "real example"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "STAR: four parts, in order",
+      "steps": [
+        {
+          "title": "S is for Situation",
+          "text": "How the match stood. “In our final year project, a teammate stopped replying a week before the demo.”",
+          "icon": "clock"
+        },
+        {
+          "title": "T is for Task",
+          "text": "What you had to get done. “I had to make sure the login page was still ready for the demo.”",
+          "icon": "pin"
+        },
+        {
+          "title": "A is for Action",
+          "text": "The shots you played. “I called him, learnt he was unwell, split his work, and built the login page.”",
+          "icon": "gear"
+        },
+        {
+          "title": "R is for Result",
+          "text": "How it ended, and what you learnt. “The demo worked. Now I check on teammates every few days.”",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Weak line or stronger line?",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Situation",
+          "a": "“We had many problems in college.”",
+          "b": "“Our app kept crashing two days before the demo.”"
+        },
+        {
+          "name": "Task",
+          "a": "“Something had to be done.”",
+          "b": "“My job was to find the cause and fix it.”"
+        },
+        {
+          "name": "Action",
+          "a": "“We worked hard and managed.”",
+          "b": "“I tested each screen and traced it to the photo upload.”"
+        },
+        {
+          "name": "Result",
+          "a": "“It was all fine.”",
+          "b": "“The demo ran without crashing. I now test earlier.”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Spend most time on your shots",
+      "connected": true,
+      "text": [
+        "Nobody wants ten minutes on the pitch and the weather. Keep Situation and Task to a sentence or two each. Give ==Action the most time==.",
+        "Say “I” for what you did, and “we” for what the team did. Tell what you chose, and why you chose it."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "short start"
+        },
+        {
+          "icon": "gear",
+          "label": "long Action"
+        },
+        {
+          "icon": "chart",
+          "label": "clear Result"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Get your stories ready before match day",
+      "items": [
+        {
+          "title": "Pick three or four moments",
+          "text": "Think of a tough bug, a team disagreement, a tight deadline and a mistake you made. One story can often answer more than one question."
+        },
+        {
+          "title": "Small moments count",
+          "text": "You don’t need a job or a prize. A college project, a fest you helped run, or teaching a classmate can all work."
+        },
+        {
+          "title": "Practise aloud, not by heart",
+          "text": "Remember four short points for each story. Aim for about one to two minutes. Word-for-word lines can sound stiff and are easy to forget."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "An honest small story is enough",
+        "A mistake is fine if you show what you learnt",
+        "A result without numbers can still be clear"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You need a big, impressive story",
+        "You must look perfect in every story",
+        "Adding made-up numbers makes it stronger"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "HR",
+          "means": "Short for human resources. The team in a company that looks after hiring and staff."
+        },
+        {
+          "word": "STAR",
+          "means": "Situation, Task, Action, Result. Four parts that put your story in order."
+        },
+        {
+          "word": "Situation",
+          "means": "Where you were and what was going on when the story began."
+        },
+        {
+          "word": "Task",
+          "means": "The thing you had to get done, or the goal you set yourself."
+        },
+        {
+          "word": "Result",
+          "means": "How the story ended, and what you learnt from it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Should I use STAR for “Tell me about yourself”?",
+          "a": "Usually not. That question asks for a short introduction. STAR fits questions like “Tell me about a time…” or “Give an example of…”."
+        },
+        {
+          "q": "What if my story ended badly?",
+          "a": "You can still use it. Say honestly what happened, what your part was, and what you do differently now."
+        },
+        {
+          "q": "What if I have never faced that situation?",
+          "a": "Don’t invent one. Say so, share the closest real example you have, or explain what you would do and why."
+        },
+        {
+          "q": "Can the interviewer interrupt with more questions?",
+          "a": "Yes, often. They may ask why you chose something or what else you could have done. A true story is much easier to explain."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the notes app on your phone.",
+        "Think of one real problem you faced in college or at home.",
+        "Write S, T, A and R, with one short line beside each.",
+        "Tell the story aloud once, looking only at those four lines."
+      ],
+      "result": "You have your first interview story. You can also see which of the four parts still feels thin."
+    },
+    {
+      "layout": "check",
+      "q": "Asha says, “Our project was late, so we all worked hard and finished.” What is missing most?",
+      "options": [
+        "What Asha herself did",
+        "The name of her college",
+        "A longer background"
+      ],
+      "answer": 0,
+      "why": "“We all worked hard” hides her part. The interviewer needs to hear the steps she took herself."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Tell a real story in order: ==Situation, Task, Action, Result==. Keep the start short, and spend most of your time on what you did."
+    }
+  ],
+  "guess": {
+    "q": "In a story about your team project, what should get the most time?",
+    "options": [
+      "The background of the project",
+      "What you yourself did",
+      "What your whole team did"
+    ],
+    "answer": 1,
+    "why": "The interviewer is deciding about you. Your own actions show how you think and work."
+  },
+  "also": "interview hr behavioural behavioral questions answer job fresher placement campus strengths teamwork conflict star method round",
+  "art": [
+    "chat",
+    "person"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Situation, task, action, result"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T16:34:20.122Z"
+}
