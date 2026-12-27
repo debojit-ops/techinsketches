@@ -1,0 +1,352 @@
+{
+  "topic": "Cost, speed and privacy trade-offs",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T12:34:33.530Z",
+  "title": "Cost, speed and privacy trade-offs",
+  "hook": {
+    "title": "Your model works. Now every answer costs money, takes time and moves data.",
+    "text": "Improving one often hurts another. Here is how engineers choose.",
+    "icons": [
+      {
+        "icon": "coin",
+        "label": "cost"
+      },
+      {
+        "icon": "clock",
+        "label": "speed"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a food stall. Customers want food quickly. The owner must pay for cooks and stoves. Some orders include private things, like a home address.",
+        "Your model API is that stall. Without a plan, ==bills grow, people wait, and private data spreads== to places you forgot about."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "customers order"
+        },
+        {
+          "icon": "house",
+          "label": "your stall, your API"
+        },
+        {
+          "icon": "coin",
+          "label": "every dish costs"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Three things you keep balancing",
+      "text": [
+        "Cost is what you pay for machines or for each call. Speed is measured as **latency**: the time from sending a request to getting the answer. Privacy is about who gets to see the data.",
+        "Engineers watch **p95 latency**: 95 out of 100 requests finish within this time. Like timing your slower customers, ==it reveals waits that an average hides.=="
+      ],
+      "icons": [
+        {
+          "icon": "coin",
+          "label": "cost"
+        },
+        {
+          "icon": "clock",
+          "label": "latency"
+        },
+        {
+          "icon": "lock",
+          "label": "privacy"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One order, from counter to plate",
+      "steps": [
+        {
+          "title": "The request arrives",
+          "text": "Your API receives the input and checks it. Network travel time already counts towards latency.",
+          "icon": "swap"
+        },
+        {
+          "title": "Check the cache",
+          "text": "A **cache** stores ready answers, like pre-packed snacks. If this request was answered before, return it and skip the model.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Wait to form a batch",
+          "text": "**Batching** means running several requests together, like frying many samosas at once. A short wait limit stops endless waiting.",
+          "icon": "queue"
+        },
+        {
+          "title": "The model runs",
+          "text": "Often on a GPU (graphics processing unit), a chip that does many sums at once. You pay for it even while it sits idle.",
+          "icon": "chip"
+        },
+        {
+          "title": "Reply and log",
+          "text": "Send the answer. Record time taken and model version. Keep only the personal data you truly need.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A smaller cook for simple dishes",
+      "connected": true,
+      "text": [
+        "You don’t need a head chef to make tea. A smaller model is usually cheaper and faster. **Distillation** trains a small model to copy a big one.",
+        "**Quantization** stores the model’s numbers with fewer bits, such as 8 instead of 32. It saves memory and often time. ==Test accuracy again afterwards.=="
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "big model"
+        },
+        {
+          "icon": "gear",
+          "label": "shrink it"
+        },
+        {
+          "icon": "chip",
+          "label": "lighter model"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the lunch rush hits",
+      "steps": [
+        {
+          "title": "Traffic jumps",
+          "text": "Requests arrive faster than your model can finish them.",
+          "icon": "users"
+        },
+        {
+          "title": "The queue grows",
+          "text": "Each new request waits behind all the others. p95 latency climbs, often well before the average looks alarming.",
+          "icon": "chart"
+        },
+        {
+          "title": "Callers give up",
+          "text": "A **timeout** is the longest a caller will wait. The server may still cook the order nobody will collect.",
+          "icon": "clock"
+        },
+        {
+          "title": "Retries pile on",
+          "text": "Callers send the same request again. The overloaded server now has even more work.",
+          "icon": "warning"
+        },
+        {
+          "title": "Protect the stall",
+          "text": "Cap the queue and reject extra work early. Retry with growing gaps. Add copies of the server, or fall back to a smaller model.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Cook it yourself or order it in?",
+      "a": "Your own server",
+      "b": "Outside model API",
+      "rows": [
+        {
+          "name": "How you usually pay",
+          "a": "For machine time, busy or idle",
+          "b": "For each use, such as per chunk of text"
+        },
+        {
+          "name": "Where data goes",
+          "a": "Stays on systems you control",
+          "b": "Travels to the provider"
+        },
+        {
+          "name": "Who handles scaling",
+          "a": "You",
+          "b": "Mostly the provider, within its limits"
+        },
+        {
+          "name": "Often suits",
+          "a": "Steady heavy traffic or strict data rules",
+          "b": "Early projects or uneven traffic"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Follow the address slip",
+      "connected": true,
+      "text": [
+        "A food order slip can be copied many times. So can user data: into logs, caches, backups and outside APIs. ==Every copy is one more place it can leak.==",
+        "Send only needed fields. Mask phone numbers before logging. Set a deletion date. Never serve one user’s private cached answer to another."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "user data"
+        },
+        {
+          "icon": "folder",
+          "label": "logs and backups"
+        },
+        {
+          "icon": "cloud",
+          "label": "outside API"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you batch work for later?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "Your phone’s gallery grouping photos by face can run later, say while charging. Process many photos together, because nobody is staring at the screen for that result."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "A payment app checking for fraud must decide before the money moves. A nightly batch would be too late, so score each payment as it arrives."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Is someone waiting for this answer? Yes: serve it live and pay for ready machines. No: run it in scheduled batches. The main cost of batching is older results."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Busting common beliefs",
+      "good_title": "Fact",
+      "good": [
+        "A GPU pays off mainly when you keep it busy",
+        "A good average can hide very slow requests",
+        "Data without names can still point to a person"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A GPU always makes serving cheaper",
+        "Low average latency means everyone is happy",
+        "Removing names makes data anonymous"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Prices and limits",
+          "text": "AI tools can quote old or invented prices. Open the provider’s official pricing and limits pages. Then multiply by your own expected requests and input sizes."
+        },
+        {
+          "title": "“This will make it faster”",
+          "text": "Measure before and after on the same hardware with realistic traffic. Compare p95 latency, cost per request and accuracy, not a single test call."
+        },
+        {
+          "title": "Cache and logging code",
+          "text": "Send two test users with fake private details. Confirm neither gets the other’s answer. Then search your logs for those details."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Latency",
+          "means": "How long you wait between asking and getting the answer."
+        },
+        {
+          "word": "p95 latency",
+          "means": "The time within which 95 out of 100 requests finish. The other 5 take longer."
+        },
+        {
+          "word": "Batching",
+          "means": "Doing several requests in one go, like washing a full load of clothes."
+        },
+        {
+          "word": "Cache",
+          "means": "A nearby store of ready answers, so the same work isn’t done twice."
+        },
+        {
+          "word": "Quantization",
+          "means": "Storing a model’s numbers less precisely, so it takes less space."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Your model API is too slow. What do you do first?",
+          "a": "Measure where the time goes: network, queue, data preparation or the model. Fix the biggest part first. Shrinking the model won’t help much if requests spend most of their time waiting in a queue."
+        },
+        {
+          "q": "How does batch size affect latency and throughput?",
+          "a": "Throughput is how many requests you finish per second. Bigger batches often raise it, but each batch takes longer and uses more memory. Test several sizes against your latency target."
+        },
+        {
+          "q": "Does running the model on the phone solve privacy?",
+          "a": "It helps, because the input need not leave the device. But the app can still send logs or results elsewhere. The model must also fit the phone’s memory and battery, and updating it is harder."
+        },
+        {
+          "q": "How do you choose between accuracy and cost?",
+          "a": "Agree on the lowest quality users can accept and the longest wait. Then pick the cheapest option that meets both, tested on real examples. Check important user groups separately."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and choose the Network tab.",
+        "Visit a news website. Compare the Time column across different requests.",
+        "Reload the page and look in the Size column for entries marked as cached.",
+        "Click one request and read its headers to see what your browser sent."
+      ],
+      "result": "Some requests take much longer than others, and cached files are often reused. You also see that each request carries details about your browser."
+    },
+    {
+      "layout": "check",
+      "q": "A shop’s chatbot caches answers to save money. Which choice is risky?",
+      "options": [
+        "Reusing the answer about opening hours",
+        "Reusing one user’s order status for others",
+        "Clearing price answers when prices change"
+      ],
+      "answer": 1,
+      "why": "An order status belongs to one person. Sharing it leaks private data and is also wrong for everyone else. General answers are much safer to reuse."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Set the ==quality, latency and privacy needs first==, then choose the cheapest design that meets them, and measure again after every change."
+    }
+  ],
+  "guess": {
+    "q": "Your server starts running requests in groups. What usually happens?",
+    "options": [
+      "Every answer gets faster and cheaper",
+      "Each costs less, but some wait longer",
+      "The model gets more accurate"
+    ],
+    "answer": 1,
+    "why": "Grouping keeps the hardware busy, so each answer costs less. But early requests may wait for the group to form. The model itself is unchanged."
+  },
+  "also": "latency batching caching quantization distillation inference gpu serving mlops deployment p95 throughput api pricing",
+  "art": [
+    "coin",
+    "clock"
+  ],
+  "sources": [
+    "Privacy"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T12:34:33.530Z"
+}

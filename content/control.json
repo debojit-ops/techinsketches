@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T12:34:33.531Z",
+      "text": "New lesson: Cost, speed and privacy trade-offs",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T10:39:22.820Z",
       "text": "New lesson: Data drift: when your model goes stale",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T12:34:51.857Z",
       "text": "New lesson: Vectors, matrices and dot products",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T10:34:40.441Z",
-      "text": "New lesson: Jupyter notebooks and virtual environments",
       "ok": true
     }
   ]

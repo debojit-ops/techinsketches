@@ -1,5 +1,12 @@
 [
   {
+    "slug": "cost-speed-and-privacy-trade-offs",
+    "title": "Cost, speed and privacy trade-offs",
+    "topic": "Cost, speed and privacy trade-offs",
+    "series": "how",
+    "posted": "2026-12-27T12:34:33.530Z"
+  },
+  {
     "slug": "data-drift-when-the-world-changes-under-your-model",
     "title": "Data drift: when your model goes stale",
     "topic": "Data drift: when the world changes under your model",
