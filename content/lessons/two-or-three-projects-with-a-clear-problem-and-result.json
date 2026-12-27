@@ -1,0 +1,356 @@
+{
+  "topic": "Two or three projects with a clear problem and result",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T15:35:04.045Z",
+  "title": "Projects that prove your machine learning skill",
+  "hook": {
+    "title": "Ten half-finished notebooks can say less than two finished projects.",
+    "text": "See what makes a project count: a clear problem, an honest result, and proof you checked it.",
+    "icons": [
+      {
+        "icon": "folder",
+        "label": "your projects"
+      },
+      {
+        "icon": "search",
+        "label": "interviewer"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "You need a shirt stitched. One tailor says, “I have studied many stitching books.” Another shows you a finished shirt and the person it was made to fit.",
+        "An interviewer is that customer. Certificates are the books. ==A finished project is the shirt==, and without one your skill is only a claim."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "only claims"
+        },
+        {
+          "icon": "folder",
+          "label": "finished work"
+        },
+        {
+          "icon": "person",
+          "label": "interviewer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A clear problem and a clear result",
+      "connected": true,
+      "text": [
+        "A clear problem says who needs what. “Flag spam messages so a shop owner doesn’t miss real orders.” Your **model**, code that learns patterns from examples, has one job.",
+        "A clear result uses a **metric**, a number that scores the job. Compare it with a **baseline**, the simplest method, like a keyword rule. ==Without a baseline, a score means little.=="
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "who needs it"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        },
+        {
+          "icon": "chart",
+          "label": "beat the baseline"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From messy data to a result",
+      "steps": [
+        {
+          "title": "Write the problem first",
+          "text": "One sentence: the user, the input, the guess to make, and the metric. Do this before picking any model.",
+          "icon": "page"
+        },
+        {
+          "title": "Clean the data",
+          "text": "Look for missing values, repeated rows and wrong labels. A label is the correct answer attached to an example.",
+          "icon": "database"
+        },
+        {
+          "title": "Split it into three",
+          "text": "Training data teaches. Validation data helps you choose. The **test set** stays locked away for the final score.",
+          "icon": "lock"
+        },
+        {
+          "title": "Baseline, then model",
+          "text": "Score the simple method first. Train your model and compare both on validation data. Keep notes on each try.",
+          "icon": "gear"
+        },
+        {
+          "title": "Test once and write it up",
+          "text": "Score the test set at the end. Put problem, data, result and limits in a **README**, the project’s front page.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Pick a score that can’t fool you",
+      "text": [
+        "Say 95 of 100 messages are normal. A model that always says “normal” has 95% **accuracy**, the share of correct guesses. Yet it catches no spam.",
+        "So also report **recall**, how much real spam you caught, and **precision**, how much of what you ==flagged was truly spam.=="
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "95 normal"
+        },
+        {
+          "icon": "warning",
+          "label": "5 spam"
+        },
+        {
+          "icon": "eye",
+          "label": "all missed"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the score is too good to be true",
+      "steps": [
+        {
+          "title": "The score looks amazing",
+          "text": "You predict which customers will cancel, and the first model is almost never wrong. Stop and be suspicious.",
+          "icon": "warning"
+        },
+        {
+          "title": "Hunt for the clue",
+          "text": "Check each column: would you know this at the moment of guessing? “Cancellation date” gives the answer away.",
+          "icon": "search"
+        },
+        {
+          "title": "Name the bug",
+          "text": "This is **data leakage**: the model learns from information it won’t have in real use.",
+          "icon": "ghost"
+        },
+        {
+          "title": "Fix the preparation steps",
+          "text": "Drop that column. Split the data before any step learns from it, such as finding an average to fill gaps.",
+          "icon": "gear"
+        },
+        {
+          "title": "Measure again and record it",
+          "text": "The score often falls. Write what leaked and how you found it. That story is strong interview material.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why two or three, and which ones",
+      "text": [
+        "A few projects give you time to finish and understand each one. Make them differ: one on table data, one on text or images, and one that others can actually try.",
+        "For each, be ready to explain ==every choice you made==. A copied project usually breaks at the second “why?”."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "tables"
+        },
+        {
+          "icon": "chat",
+          "label": "text"
+        },
+        {
+          "icon": "browser",
+          "label": "live demo"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Vague project or clear project?",
+      "a": "Vague",
+      "b": "Clear",
+      "rows": [
+        {
+          "name": "Problem",
+          "a": "“Sentiment analysis”",
+          "b": "“Find angry reviews so support can reply first”"
+        },
+        {
+          "name": "Data",
+          "a": "“A dataset from online”",
+          "b": "Source, size, cleaning steps and known gaps"
+        },
+        {
+          "name": "Result",
+          "a": "“Good accuracy”",
+          "b": "Metric on test data, next to the baseline"
+        },
+        {
+          "name": "Mistakes",
+          "a": "Not mentioned",
+          "b": "Examples it gets wrong, with likely reasons"
+        },
+        {
+          "name": "Running it",
+          "a": "A notebook run in random order",
+          "b": "Listed libraries and steps that work from a fresh start"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should a project go in your portfolio?",
+      "items": [
+        {
+          "title": "Use it: someone has a real pain",
+          "text": "Your phone gets spam messages that bury real ones. Build a filter, compare it with a keyword rule, and show its mistakes. Anyone can see why it matters."
+        },
+        {
+          "title": "Skip it: a simple rule solves it",
+          "text": "An app must check that a mobile number has the right number of digits. A few lines of code do that. Adding a model would show poor judgement."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you say who is helped and how you’ll measure it? Yes: build it. No: narrow the problem first. The main cost is time, often spent on cleaning data."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A simple model that you understand can be a strong project",
+        "A weak result, honestly explained, still shows skill",
+        "A small, messy, local dataset can show real work"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You need deep learning to impress anyone",
+        "More projects always make a better portfolio",
+        "The highest score wins, however you measured it"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Is the split honest?",
+          "text": "Read the code order. Filling gaps, rescaling numbers or choosing columns must learn from training data only, after the split. Also search for rows repeated across splits."
+        },
+        {
+          "title": "Is the score real?",
+          "text": "Run it yourself from a fresh start. Print how many examples each class has, score a baseline, and read some wrong guesses. Never copy a number the AI states."
+        },
+        {
+          "title": "Do the functions and data exist?",
+          "text": "Open the library’s official documentation for unfamiliar functions. Open the dataset’s own page to confirm its columns, source and usage terms."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Baseline",
+          "means": "The simplest method you try first, so you know if your model is really any better."
+        },
+        {
+          "word": "Metric",
+          "means": "A number that scores how well the job is done, like marks in a test."
+        },
+        {
+          "word": "Test set",
+          "means": "Examples kept hidden until the end, like an exam paper the student hasn’t seen."
+        },
+        {
+          "word": "Data leakage",
+          "means": "When the model gets a peek at the answer, so its score looks better than it really is."
+        },
+        {
+          "word": "README",
+          "means": "The front page of a project that says what it does, how to run it and what you found."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can I use a popular practice dataset?",
+          "a": "Yes, for learning. In a portfolio, many people may show the same one. Add your own angle, such as a sharper question, careful error analysis or data you collected with permission."
+        },
+        {
+          "q": "Why did you choose this metric?",
+          "a": "Answer from the cost of mistakes. If missing a case hurts more, watch recall. If false alarms hurt more, watch precision. Say which error your user can live with."
+        },
+        {
+          "q": "Do I need to deploy the model, so others can use it?",
+          "a": "Not always. But a small demo or a script that takes new input shows you can go beyond a notebook. It matters more for roles that involve running models in real products."
+        },
+        {
+          "q": "What would you do with more time?",
+          "a": "Name a specific weakness you saw, such as errors on mixed Hindi and English messages. Then say what you’d try and how you’d know it helped."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and click Console.",
+        "Type this and press Enter: const real = Array(95).fill(\"ok\").concat(Array(5).fill(\"spam\"))",
+        "Then enter: const guess = real.map(() => \"ok\")",
+        "Then enter: real.filter((x, i) => Object.is(x, guess[i])).length / real.length"
+      ],
+      "result": "You see 0.95. That looks great, yet your “model” never flags a single spam message."
+    },
+    {
+      "layout": "check",
+      "q": "You predict late deliveries and score very high. One input is “minutes late”. What now?",
+      "options": [
+        "Keep it, since the score is high",
+        "Use a bigger model to confirm it",
+        "Remove it and measure again"
+      ],
+      "answer": 2,
+      "why": "Minutes late is only known after the delivery, and it gives the answer away. That is data leakage, so the old score can’t be trusted."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I’d rather show ==two or three finished projects==, each with a real problem, a baseline, a fair test and the mistakes I found."
+    }
+  ],
+  "guess": {
+    "q": "Which line on a resume tells an interviewer the most?",
+    "options": [
+      "Built a spam filter using a deep neural network",
+      "Spam filter caught more spam than a keyword rule, on unseen data",
+      "Completed six machine learning courses"
+    ],
+    "answer": 1,
+    "why": "It names the problem, gives something to compare with, and says the test was fair. A model name or course count shows none of that."
+  },
+  "also": "portfolio projects resume github kaggle machine learning AI interview job fresher baseline metric accuracy data leakage readme",
+  "art": [
+    "folder",
+    "chart"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Boy or girl paradox"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T15:35:04.045Z"
+}
