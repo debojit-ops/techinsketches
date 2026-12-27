@@ -1,5 +1,12 @@
 [
   {
+    "slug": "prompt-injection-and-other-risks",
+    "title": "Prompt injection and other LLM risks",
+    "topic": "Prompt injection and other risks",
+    "series": "how",
+    "posted": "2026-12-27T04:35:07.875Z"
+  },
+  {
     "slug": "evaluations-measuring-whether-answers-are-right",
     "title": "Evals: are your AI's answers right?",
     "topic": "Evaluations: measuring whether answers are right",

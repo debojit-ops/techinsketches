@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T04:35:07.876Z",
+      "text": "New lesson: Prompt injection and other LLM risks",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T03:34:41.057Z",
       "text": "New lesson: Evals: are your AI's answers right?",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T04:34:44.895Z",
       "text": "New lesson: NumPy arrays and vector maths",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T03:34:58.449Z",
-      "text": "New lesson: Python lists, dicts, functions and classes",
       "ok": true
     }
   ]
