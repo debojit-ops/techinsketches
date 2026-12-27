@@ -1,0 +1,324 @@
+{
+  "topic": "Serving a model behind an API",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T06:34:36.174Z",
+  "title": "Serving a model behind an API",
+  "hook": {
+    "title": "Your model works in your notebook. Now how does anyone else use it?",
+    "text": "Give it a front door that apps can knock on. Let’s build the picture.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "your notebook"
+      },
+      {
+        "icon": "users",
+        "label": "people who need it"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a great cook who only cooks in a closed home kitchen. The food is good, but hungry people have no way to order it.",
+        "A **model**, a program that learned from examples to make predictions, is that cook. Left in your notebook, ==only you can use it==."
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "the cook: your model"
+        },
+        {
+          "icon": "laptop",
+          "label": "closed kitchen"
+        },
+        {
+          "icon": "users",
+          "label": "hungry, no way in"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The API is the order window",
+      "connected": true,
+      "text": [
+        "Open a window in the kitchen, with a menu. An **API** is that window: fixed rules for how one program asks another for something.",
+        "A **server**, a program waiting for calls, takes the order. The app sends a **request** and gets a **response**, ==often written as JSON==, a simple text format."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "app: the customer"
+        },
+        {
+          "icon": "swap",
+          "label": "API: order window"
+        },
+        {
+          "icon": "robot",
+          "label": "model: the cook"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One prediction, step by step",
+      "steps": [
+        {
+          "title": "The app sends a request",
+          "text": "Often a POST, the web’s way of sending data, to an address like /predict. That address is an **endpoint**.",
+          "icon": "phone"
+        },
+        {
+          "title": "The server checks the order",
+          "text": "Are all fields there, with the right types? If not, it replies with an error code, often 400 or 422.",
+          "icon": "shield"
+        },
+        {
+          "title": "It prepares the input",
+          "text": "**Preprocessing** turns raw data into the numbers the model expects, the same way as in training.",
+          "icon": "gear"
+        },
+        {
+          "title": "The model predicts",
+          "text": "Running a trained model on new input is called **inference**. This is the cooking.",
+          "icon": "robot"
+        },
+        {
+          "title": "The server sends the answer",
+          "text": "The result goes back as a response, with status code 200, which means the request worked.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Hire the cook once, not per order",
+      "connected": true,
+      "text": [
+        "A trained model is saved as a file. Loading reads it from disk into **memory**, the fast working space of a computer or its graphics chip.",
+        "Load it ==when the server starts==, not inside each request. Otherwise every customer waits while you hire the cook again."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "saved model file"
+        },
+        {
+          "icon": "bolt",
+          "label": "loaded in memory"
+        },
+        {
+          "icon": "swap",
+          "label": "reused by requests"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "When a crowd reaches the window",
+      "connected": true,
+      "text": [
+        "One cook can only do so much. Extra orders wait in a **queue**, or line. **Batching** cooks several together, which often helps a lot on graphics chips.",
+        "You can also run copies, called **replicas**. A **load balancer** shares requests among them."
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "orders waiting"
+        },
+        {
+          "icon": "balancer",
+          "label": "load balancer"
+        },
+        {
+          "icon": "server",
+          "label": "replicas"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the kitchen gets into trouble",
+      "steps": [
+        {
+          "title": "Orders pile up",
+          "text": "Requests arrive faster than the model can finish them. The queue grows, and so does the waiting.",
+          "icon": "queue"
+        },
+        {
+          "title": "Callers give up",
+          "text": "A **timeout** is the longest a caller will wait. After that it stops, even if your server is still working.",
+          "icon": "clock"
+        },
+        {
+          "title": "The server says no early",
+          "text": "With a queue limit set, extra requests get a quick error, often 429 or 503, instead of a long wait.",
+          "icon": "warning"
+        },
+        {
+          "title": "A copy crashes",
+          "text": "A **health check** is a regular “are you OK?” call. When a copy stops answering, the balancer stops sending it work.",
+          "icon": "search"
+        },
+        {
+          "title": "A fresh copy takes over",
+          "text": "If your platform is set to restart it, the new copy loads the model first, then starts taking requests.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you serve a model behind an API?",
+      "items": [
+        {
+          "title": "Use it: the app needs it now",
+          "text": "You tap to remove a photo’s background. If the model is too big for the phone, put it on a server behind an API, so the app can ask and get the result."
+        },
+        {
+          "title": "Skip it: it must work offline",
+          "text": "Your phone unlocks with your face, even with no internet. Run that model on the phone itself. A faraway server adds delay and fails without a network."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must the answer come when someone asks? Yes: use an API. No: run all predictions on a schedule and save them. The API’s main cost is a server you must keep running and watch."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What beginners often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A working API can still give wrong predictions",
+        "Server code must prepare data the way training did",
+        "Slowest requests matter, not only the average"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Status 200 means the prediction is correct",
+        "High notebook accuracy means it is ready for users",
+        "Adding more replicas makes one prediction much faster"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Where is the model loaded?",
+          "text": "Find the loading line. It should run at startup, not inside the function that handles each request. Add a print there: it should appear once per server process."
+        },
+        {
+          "title": "Does preprocessing match?",
+          "text": "Compare it line by line with your training code. Then send one example to the API and run it in your notebook. The two predictions should match, or differ only very slightly."
+        },
+        {
+          "title": "Can slow work block others?",
+          "text": "In Python’s FastAPI, a slow model call inside an async def function can stall other requests. Check how it is run, then send several at once and time them."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "API",
+          "means": "Application programming interface: the agreed rules for how one program asks another to do something."
+        },
+        {
+          "word": "Endpoint",
+          "means": "One particular address in an API for one job, such as /predict."
+        },
+        {
+          "word": "Inference",
+          "means": "Using an already trained model to get an answer for new input."
+        },
+        {
+          "word": "Latency",
+          "means": "How long you wait from sending a request until the answer comes back."
+        },
+        {
+          "word": "Replica",
+          "means": "One more running copy of the same server and model, to share the work."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not just put the model inside the app?",
+          "a": "Sometimes you should. It works offline and keeps data on the device. But the model must fit the phone, and updating it means shipping new files. A server lets you change the model in one place."
+        },
+        {
+          "q": "How would you make a slow model API faster?",
+          "a": "First measure where the time goes: network, preprocessing or inference. Then fix that part. Options include a smaller model, better hardware, batching, or caching repeated answers. Each has a cost."
+        },
+        {
+          "q": "How do you release a new model safely?",
+          "a": "Keep versions, and send the new one a small share of requests first. This is often called a canary release. Compare errors, speed and prediction quality, and keep a quick way to go back."
+        },
+        {
+          "q": "What would you monitor after launch?",
+          "a": "Errors, latency, traffic and memory use. Also watch the inputs and predictions. If real data drifts away from training data, quality can drop while the server still looks healthy."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal and run: curl -I https://example.com",
+        "Read the first line and the content-type line.",
+        "In your browser, open developer tools, choose Network, and reload a page.",
+        "Click one request. Find its method, status code and time taken."
+      ],
+      "result": "You see requests and responses with status codes, often 200. A model API talks in the same way, usually sending data and getting a prediction back."
+    },
+    {
+      "layout": "check",
+      "q": "Your API returns 200 quickly, but predictions are far worse than in your notebook. What do you check first?",
+      "options": [
+        "Whether to add more replicas",
+        "Whether the timeout is too short",
+        "Whether inputs are prepared as in training"
+      ],
+      "answer": 2,
+      "why": "The server is answering fine, so look at what reaches the model. Different preprocessing quietly ruins predictions."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Serving means ==loading the model once== and letting apps call it through an API, with input checks, limits and monitoring around it."
+    }
+  ],
+  "guess": {
+    "q": "A server answers predictions all day. When should it load the model?",
+    "options": [
+      "Again for every request",
+      "Once, when the server starts",
+      "Only after training it again"
+    ],
+    "answer": 1,
+    "why": "Reading a model from disk can be slow. Load it once, keep it in memory, and every request can reuse it."
+  },
+  "also": "deployment deploy inference serving fastapi flask rest endpoint mlops production predict docker latency server json",
+  "art": [
+    "server",
+    "swap"
+  ],
+  "sources": [
+    "Flux (text-to-image model)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T06:34:36.174Z"
+}

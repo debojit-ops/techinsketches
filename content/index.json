@@ -1,5 +1,12 @@
 [
   {
+    "slug": "serving-a-model-behind-an-api",
+    "title": "Serving a model behind an API",
+    "topic": "Serving a model behind an API",
+    "series": "how",
+    "posted": "2026-12-27T06:34:36.174Z"
+  },
+  {
     "slug": "prompt-injection-and-other-risks",
     "title": "Prompt injection and other LLM risks",
     "topic": "Prompt injection and other risks",

@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T06:34:36.174Z",
+      "text": "New lesson: Serving a model behind an API",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T04:35:07.876Z",
       "text": "New lesson: Prompt injection and other LLM risks",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T06:19:58.230Z",
       "text": "New lesson: pandas: load, clean, group and join",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T04:34:44.895Z",
-      "text": "New lesson: NumPy arrays and vector maths",
       "ok": true
     }
   ]
