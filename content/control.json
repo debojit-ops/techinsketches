@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T00:35:17.620Z",
+      "text": "New lesson: Prompting that is clear and testable",
+      "ok": true
+    },
+    {
       "at": "2026-12-26T23:35:10.981Z",
       "text": "New lesson: RAG: answering from your own documents",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T00:34:19.301Z",
       "text": "New lesson: What a full stack developer really does",
-      "ok": true
-    },
-    {
-      "at": "2026-12-24T23:34:48.653Z",
-      "text": "New lesson: Design a news feed",
       "ok": true
     }
   ]

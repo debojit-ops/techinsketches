@@ -1,5 +1,12 @@
 [
   {
+    "slug": "prompting-that-is-clear-and-testable",
+    "title": "Prompting that is clear and testable",
+    "topic": "Prompting that is clear and testable",
+    "series": "how",
+    "posted": "2026-12-27T00:35:17.619Z"
+  },
+  {
     "slug": "rag-answering-from-your-own-documents",
     "title": "RAG: answering from your own documents",
     "topic": "RAG: answering from your own documents",
