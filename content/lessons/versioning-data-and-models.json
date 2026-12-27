@@ -1,0 +1,320 @@
+{
+  "topic": "Versioning data and models",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T13:34:55.445Z",
+  "title": "Versioning data and models",
+  "hook": {
+    "title": "Your model worked last month. Today it doesn’t, and nobody knows what changed.",
+    "text": "Let’s see how to keep every version, so you can go back and find out.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "today’s model"
+      },
+      {
+        "icon": "clock",
+        "label": "last month’s?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "A model is more than its code",
+      "text": [
+        "A trained model comes from three things: code, **training data** (the examples it learned from) and settings. Change any one, and you can get a different model.",
+        "Git saves your code’s history. But if the data file was overwritten, ==you can’t rebuild the old model==, or explain why the new one behaves differently."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "code"
+        },
+        {
+          "icon": "database",
+          "label": "data"
+        },
+        {
+          "icon": "gear",
+          "label": "settings"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a library. A thick book sits on a shelf. A thin catalogue card in a drawer tells you exactly which shelf to go to.",
+        "Here, Git is the card drawer. Big data and model files sit on the shelves, in separate storage. ==Git keeps only the cards.== A new edition gets a new shelf spot, and the old one stays."
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "small card: Git"
+        },
+        {
+          "icon": "folder",
+          "label": "shelves: storage"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The shelf number comes from the contents",
+      "connected": true,
+      "text": [
+        "A tool such as **DVC** (Data Version Control) reads your file and computes a **hash**: a short fingerprint made from its contents. DVC uses a method called MD5.",
+        "The card is a small **pointer file**, like data.csv.dvc, holding that hash, the size and the file name. Same contents give the same hash. ==Change one character and the hash changes.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "data.csv"
+        },
+        {
+          "icon": "key",
+          "label": "hash"
+        },
+        {
+          "icon": "page",
+          "label": "data.csv.dvc"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Saving a version, step by step",
+      "steps": [
+        {
+          "title": "Run dvc add data.csv",
+          "text": "DVC hashes the file and keeps it in a cache, a local store where the hash decides the file’s place.",
+          "icon": "database"
+        },
+        {
+          "title": "A pointer file appears",
+          "text": "DVC writes data.csv.dvc and tells Git to ignore the big file itself, using a list called .gitignore.",
+          "icon": "card"
+        },
+        {
+          "title": "Commit the pointer in Git",
+          "text": "A commit is a saved snapshot. Now this exact code and this exact data are recorded together.",
+          "icon": "pin"
+        },
+        {
+          "title": "Run dvc push",
+          "text": "The big file is uploaded to remote storage you set up once, such as a cloud bucket. git push sends only the code and cards.",
+          "icon": "cloud"
+        },
+        {
+          "title": "A teammate fetches it",
+          "text": "They run git pull for the cards, then dvc pull. DVC reads each hash and downloads the matching file.",
+          "icon": "users"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Give each model a birth record",
+      "connected": true,
+      "text": [
+        "A model file alone tells you little. Save its **lineage** with it: the code commit, data hash, settings, library versions and test scores.",
+        "A **model registry**, such as the one in MLflow, is a list of model versions. A label marks which one is live. Log that version with every prediction, and ==any answer can be traced back.=="
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "model v7"
+        },
+        {
+          "icon": "folder",
+          "label": "its record"
+        },
+        {
+          "icon": "server",
+          "label": "live API"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a new model goes wrong",
+      "steps": [
+        {
+          "title": "Users get bad answers",
+          "text": "Say version 7 went live, and now your app often labels food bills as travel.",
+          "icon": "warning"
+        },
+        {
+          "title": "Check the logs",
+          "text": "Each logged prediction carries a model version. You confirm the bad ones came from version 7.",
+          "icon": "search"
+        },
+        {
+          "title": "Roll back first",
+          "text": "Roll back means return to an older version. Point the live label to version 6 and make sure your API reloads it.",
+          "icon": "swap"
+        },
+        {
+          "title": "Restore what built version 7",
+          "text": "Read its record. Run git checkout on that commit, then dvc checkout. Use dvc pull if the files aren’t on your machine.",
+          "icon": "clock"
+        },
+        {
+          "title": "Compare and fix",
+          "text": "Compare with version 6’s data and settings. You may find wrong labels in new rows. Fix, retrain and test.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you version data and models?",
+      "items": [
+        {
+          "title": "Use it: people depend on the model",
+          "text": "Your expense app reads photos of bills for real users. Version the data and model, so that after a bad update you can return to the old one and find the cause."
+        },
+        {
+          "title": "Skip it: it’s a five-minute try",
+          "text": "You’re testing on a tiny public sample to learn how a library works, and will delete it today. Extra tools add work and give little back. Git for your code is enough."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would it hurt if you couldn’t rebuild this model next month? If yes, version it now. If no, wait. The main cost is extra storage and the habit of committing and pushing every change."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Common beliefs, checked",
+      "good_title": "Fact",
+      "good": [
+        "A DVC pointer file holds a hash, not your data",
+        "Same code with new data can give a different model",
+        "git checkout alone leaves DVC data unchanged by default"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Git handles huge data files as well as it handles code",
+        "Saving the model file is enough to rebuild it",
+        "Same code and data always give an identical model"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are both restore steps there?",
+          "text": "AI may give only git checkout. With DVC you usually need dvc checkout too. On a practice project, restore an old version and check the file’s size or contents."
+        },
+        {
+          "title": "Do the commands match your version?",
+          "text": "Tools change between releases, and AI can mix old and new or invent options. Run dvc version, then run the command with --help and read the official documentation."
+        },
+        {
+          "title": "Did the data leave your laptop?",
+          "text": "A git push does not upload DVC data. Check for dvc push. Then clone the project into a new folder and run dvc pull. If files are missing, others can’t rebuild your work."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Hash",
+          "means": "A short fingerprint worked out from a file’s contents. If the contents change, the fingerprint changes."
+        },
+        {
+          "word": "Pointer file",
+          "means": "A tiny note that says which big file you mean, using its hash."
+        },
+        {
+          "word": "Remote storage",
+          "means": "A shared place away from your laptop where the big files are kept."
+        },
+        {
+          "word": "Lineage",
+          "means": "The record of what a model was made from: which code, data and settings."
+        },
+        {
+          "word": "Model registry",
+          "means": "A list of saved model versions that shows which one is being used."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not put the data straight into Git?",
+          "a": "Git keeps history, so big files that keep changing make the project heavy and slow to copy. Hosts set limits too: GitHub blocks files over 100 MiB. Git LFS is another option for large files."
+        },
+        {
+          "q": "If one row changes, does DVC store only that row?",
+          "a": "No. DVC works at file level, so a changed file is stored again in full. Unchanged files aren’t duplicated. Splitting data into several files can save space."
+        },
+        {
+          "q": "Does versioning guarantee I can reproduce a model exactly?",
+          "a": "No. Randomness, different library versions and some GPU (graphics chip) calculations can change the result. Fix the random seed, the starting number for randomness, and record versions. Keep the trained model file too."
+        },
+        {
+          "q": "What if the data contains personal information?",
+          "a": "Old versions keep it too. Limit who can read the storage, and plan how to delete a person’s data from every version when rules or a request require it."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Copy any small text file you have. Open a terminal in its folder.",
+        "Run md5sum NAME on Linux, md5 NAME on Mac, or certutil -hashfile NAME MD5 on Windows. Use your copy’s name.",
+        "Rename the copy and run the command again with the new name.",
+        "Add one letter to the copy, save it, and run the command once more."
+      ],
+      "result": "Renaming leaves the hash the same. Adding one letter gives a completely different one. This is how a tool can tell that the contents changed."
+    },
+    {
+      "layout": "check",
+      "q": "You git checkout last month’s commit, but the DVC data file is still new. Why?",
+      "options": [
+        "The old data is always deleted",
+        "Git stores the data and it is broken",
+        "Only the pointer changed; run dvc checkout"
+      ],
+      "answer": 2,
+      "why": "Git brought back the old card, not the book. DVC must read the old hash and put the matching file in your folder."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "To rebuild or roll back a model, ==version code, data and model together==: Git holds small pointers, storage holds the big files, and every prediction logs its model version."
+    }
+  ],
+  "guess": {
+    "q": "Your training file is 2 GB. How do teams usually track its versions?",
+    "options": [
+      "Big file elsewhere, small note in Git",
+      "Commit every copy into Git",
+      "Rename it final, final2, final3"
+    ],
+    "answer": 0,
+    "why": "Git is built for small text files like code. The big file goes to separate storage, and Git keeps a tiny note that says exactly which version belongs with the code."
+  },
+  "also": "dvc git mlflow mlops dataset rollback registry hash md5 reproducibility lineage lfs checkpoint experiment",
+  "art": [
+    "database",
+    "clock"
+  ],
+  "sources": [
+    "Data Version Control (software)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T13:34:55.445Z"
+}
