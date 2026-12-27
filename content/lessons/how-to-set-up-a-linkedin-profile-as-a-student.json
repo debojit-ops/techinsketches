@@ -1,0 +1,269 @@
+{
+  "topic": "How to set up a LinkedIn profile as a student",
+  "series": "career",
+  "posted": "2026-12-27T01:34:25.184Z",
+  "title": "Set up your LinkedIn profile as a student",
+  "hook": {
+    "title": "Someone may look you up online before they ever speak to you.",
+    "text": "Let’s set up a page that shows what you can do, even with no job yet.",
+    "icons": [
+      {
+        "icon": "search",
+        "label": "looking you up"
+      },
+      {
+        "icon": "person",
+        "label": "you"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of a shop on a busy street. People walking past look at the window first. If it shows something interesting, they ==step inside.==",
+        "**LinkedIn** is an app and website about work and study. Your **profile**, your own page there, is your shop window."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "passer-by"
+        },
+        {
+          "icon": "house",
+          "label": "your shop"
+        },
+        {
+          "icon": "page",
+          "label": "your profile"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The signboard: photo and headline",
+      "text": [
+        "A **recruiter** is a person whose job is to find people to hire. Like someone walking past, they may only glance at your window.",
+        "Add a clear photo of your face in good light. Then write your **headline**, the line under your name. Say ==what you study and what you can do.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "clear photo"
+        },
+        {
+          "icon": "page",
+          "label": "headline"
+        },
+        {
+          "icon": "eye",
+          "label": "quick glance"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Weak window, stronger window",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Photo",
+          "a": "No photo, or a cropped group picture",
+          "b": "Just you, face clear, plain background"
+        },
+        {
+          "name": "Headline",
+          "a": "Student",
+          "b": "BCA student | Learning Python | Built a quiz app"
+        },
+        {
+          "name": "About yourself",
+          "a": "I am a hardworking and passionate person.",
+          "b": "I’m a second-year student who likes building small apps."
+        },
+        {
+          "name": "A project",
+          "a": "Quiz app",
+          "b": "I made a quiz app in Python. It saves each player’s score."
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The shopkeeper’s hello: About",
+      "text": [
+        "The **About** part is where you introduce yourself. Write as you would talk. Cover who you are, what you have tried, and what you want next.",
+        "“I’m a second-year BCA student. I built a quiz app in Python. I’m looking for an internship where I can learn.”"
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your hello"
+        },
+        {
+          "icon": "bulb",
+          "label": "what you want"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Now fill your shelves",
+      "steps": [
+        {
+          "title": "Add your education",
+          "text": "Your college, course and the years. Add school too if you like.",
+          "icon": "folder"
+        },
+        {
+          "title": "Add one or two projects",
+          "text": "A **project** is something you made. Say what it does, what you used and which part you did.",
+          "icon": "laptop"
+        },
+        {
+          "title": "List skills you really have",
+          "text": "Only add what you can talk about if someone asks. A short, true list is fine.",
+          "icon": "gear"
+        },
+        {
+          "title": "Show your proof",
+          "text": "Add a link to your work if you have one. Add courses you actually finished.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Invite people to your shop",
+      "items": [
+        {
+          "title": "Send a short note",
+          "text": "A **connection** is someone who accepted your invite, or whose invite you accepted. If you can add a note, say why you are writing."
+        },
+        {
+          "title": "Words you can use",
+          "text": "“Hello, I’m Riya, a BCA student learning Python. I liked your post about testing apps. I’d like to connect and learn from your work.”"
+        },
+        {
+          "title": "Don’t open by asking for a job",
+          "text": "Start with people you know, like classmates and teachers. With strangers, be polite, ask one small question, and accept that some may not reply."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What students often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "College projects and practice work count",
+        "A few real skills are easier to defend",
+        "Your phone number need not be on show"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "With no job, you have nothing to add",
+        "A longer skill list always looks better",
+        "More personal details build more trust"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Profile",
+          "means": "Your own page on LinkedIn that tells people about you."
+        },
+        {
+          "word": "Headline",
+          "means": "The short line under your name. It is like the signboard on a shop."
+        },
+        {
+          "word": "Recruiter",
+          "means": "A person whose job is to find people for a company to hire."
+        },
+        {
+          "word": "Connection",
+          "means": "Someone on LinkedIn who is linked with you because one of you accepted the other’s invite."
+        },
+        {
+          "word": "Project",
+          "means": "Something you made yourself or with a team, like a small app or website."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "I have no projects. What do I write?",
+          "a": "Say what you are learning right now. Then make one small thing, like a calculator or a simple web page, and add it. Never list work you didn’t do."
+        },
+        {
+          "q": "Will a good profile get me a job?",
+          "a": "No profile can promise that. It can help people understand you. You still need to learn skills, apply and prepare for interviews."
+        },
+        {
+          "q": "Do I have to post every day?",
+          "a": "No. Sharing something useful now and then is enough, such as what you learned while building a project."
+        },
+        {
+          "q": "Someone offers a job but asks me for money. What now?",
+          "a": "Be very careful. Asking you to pay for a job is a common sign of a scam. Don’t send money, passwords or ID numbers. Check with the company through its official website."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your LinkedIn profile, or any classmate’s profile.",
+        "Look only at the photo, name and headline for a few seconds.",
+        "Ask: do I know what this person studies and can do?",
+        "Write a better headline for yourself on paper or in your notes."
+      ],
+      "result": "You will notice how much, or how little, the top of a profile tells a stranger."
+    },
+    {
+      "layout": "check",
+      "q": "Arjun watched one video about Java but has never written any. What should he do?",
+      "options": [
+        "List Java as a skill to look stronger",
+        "Say he is an expert and learn it later",
+        "Practise first, or say he is just starting"
+      ],
+      "answer": 2,
+      "why": "Your profile should be true. Someone may ask about anything you list, and honest beginners are fine."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Your profile is your ==shop window.== Show a clear photo, a headline that says what you can do, and real work you can talk about."
+    }
+  ],
+  "guess": {
+    "q": "Which line under your name tells someone who hires the most?",
+    "options": [
+      "Student at my college",
+      "Hardworking and passionate fresher",
+      "CS student | Learning Python | Built a quiz app"
+    ],
+    "answer": 2,
+    "why": "It says what you study, what you are learning and what you have made. Words like “passionate” show nothing."
+  },
+  "also": "linkedin profile student fresher job internship headline about resume cv recruiter career placement networking connections",
+  "art": [
+    "person",
+    "users"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "LinkedIn"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T01:34:25.184Z"
+}
