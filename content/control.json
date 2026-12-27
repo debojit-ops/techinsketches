@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-27T03:34:41.057Z",
+      "text": "New lesson: Evals: are your AI's answers right?",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T01:34:25.185Z",
       "text": "New lesson: Set up your LinkedIn profile as a student",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-25T03:34:58.449Z",
       "text": "New lesson: Python lists, dicts, functions and classes",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T01:34:58.119Z",
-      "text": "New lesson: Design a rate limiter",
       "ok": true
     }
   ]

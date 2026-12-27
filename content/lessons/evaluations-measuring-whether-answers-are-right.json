@@ -1,0 +1,357 @@
+{
+  "topic": "Evaluations: measuring whether answers are right",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-27T03:34:41.057Z",
+  "title": "Evals: are your AI's answers right?",
+  "hook": {
+    "title": "Your AI app answered three questions well. Is it ready for real users?",
+    "text": "Three good tries prove very little. See how engineers put a number on “right”.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "your AI app"
+      },
+      {
+        "icon": "chart",
+        "label": "how good?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One fix can quietly break five answers",
+      "connected": true,
+      "text": [
+        "You change a prompt, a model or a search setting. You try two questions, and both look good. The other questions users ask are still ==untested.==",
+        "The same input can also give different wording each time. So “it looked fine when I tried it” is weak proof."
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "small change"
+        },
+        {
+          "icon": "eye",
+          "label": "you check two"
+        },
+        {
+          "icon": "warning",
+          "label": "others break"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a school exam. There is a question paper, an answer key, and an examiner who gives marks. Every student faces the same paper, so ==marks can be compared.==",
+        "An **eval**, short for evaluation, is an exam for your AI app. Each question, with what a good answer needs, is a **test case**."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "question paper"
+        },
+        {
+          "icon": "key",
+          "label": "answer key"
+        },
+        {
+          "icon": "search",
+          "label": "examiner"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One eval run, step by step",
+      "steps": [
+        {
+          "title": "Write the question paper",
+          "text": "Collect real questions, including hard and odd ones. Note what each good answer must contain. This is your eval set.",
+          "icon": "folder"
+        },
+        {
+          "title": "Let the app sit the exam",
+          "text": "A script sends every question through your whole app, with the same prompt and search that users get.",
+          "icon": "robot"
+        },
+        {
+          "title": "Mark each answer",
+          "text": "A grader compares each answer with what you noted, and records pass or fail, or a score.",
+          "icon": "search"
+        },
+        {
+          "title": "Add up the marks",
+          "text": "For example, 17 passes out of 20 is an 85% pass rate. With only 20 cases, one answer moves it by 5 points.",
+          "icon": "chart"
+        },
+        {
+          "title": "Compare and read the failures",
+          "text": "Compare with the score before your change. A case that passed earlier and fails now is called a regression.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Choosing your examiner",
+      "text": [
+        "A **grader** is whatever gives the marks. The cheapest is plain code. Does the answer contain “7 days”? Is it valid **JSON**, a strict text format for data?",
+        "Open answers can be worded many ways. A second model can mark them, called an **LLM judge**. You give it a **rubric**, a written marking scheme. ==People check the judge.=="
+      ],
+      "icons": [
+        {
+          "icon": "gear",
+          "label": "code"
+        },
+        {
+          "icon": "robot",
+          "label": "LLM judge"
+        },
+        {
+          "icon": "person",
+          "label": "human"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Code check or LLM judge?",
+      "a": "Code check",
+      "b": "LLM judge",
+      "rows": [
+        {
+          "name": "How it marks",
+          "a": "Follows a fixed rule you wrote",
+          "b": "Reads the answer against your rubric"
+        },
+        {
+          "name": "Good for",
+          "a": "Exact facts, format, allowed labels",
+          "b": "Meaning, tone, completeness"
+        },
+        {
+          "name": "Same marks every time?",
+          "a": "Yes, for the same answer",
+          "b": "Not always"
+        },
+        {
+          "name": "Cost and speed",
+          "a": "Almost free and fast",
+          "b": "A model call for each marking, so slower"
+        },
+        {
+          "name": "Typical mistake",
+          "a": "Fails a right answer worded differently",
+          "b": "Passes an answer that only sounds right"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "In RAG, mark search and answer separately",
+      "connected": true,
+      "text": [
+        "A wrong RAG answer has two suspects. First, search. **Recall at k** asks: of the chunks you needed, what share appeared in the top k results?",
+        "Second, the answer. **Faithfulness** asks: do the retrieved chunks support every claim? A faithful answer can still be wrong if a chunk is outdated. So ==check correctness too.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "your documents"
+        },
+        {
+          "icon": "search",
+          "label": "right chunks?"
+        },
+        {
+          "icon": "chat",
+          "label": "backed answer?"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the score rises but users suffer",
+      "steps": [
+        {
+          "title": "You chase the failed cases",
+          "text": "You keep adding prompt rules until those exact questions pass.",
+          "icon": "page"
+        },
+        {
+          "title": "The score looks great",
+          "text": "The prompt now fits your question paper, like a student who memorised last year’s paper.",
+          "icon": "chart"
+        },
+        {
+          "title": "Users ask something else",
+          "text": "Their wording and problems differ from your cases, and answers fail. This is called overfitting.",
+          "icon": "users"
+        },
+        {
+          "title": "Test with a hidden paper",
+          "text": "Keep some cases you never tune against, called a held-out set. Check it before release.",
+          "icon": "lock"
+        },
+        {
+          "title": "Feed real failures back",
+          "text": "Add new failures to your eval set, after removing private details. The exam grows with real use.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you build an eval?",
+      "items": [
+        {
+          "title": "Use it: a help bot for many users",
+          "text": "A food delivery app’s bot answers refund questions. Rerun saved cases before changing its prompt or model, because one wrong rule can reach many people."
+        },
+        {
+          "title": "Skip it: a one-time message",
+          "text": "You ask an AI to reword one birthday wish on your phone. Don’t build an eval. You will read the whole answer yourself, so a test set only wastes time."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will it handle inputs you won’t read yourself? If yes, save test cases and rerun them after changes. If no, just read the output. The main cost is upkeep."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths about evals",
+      "good_title": "Fact",
+      "good": [
+        "A small set of real cases is a useful start",
+        "Temperature 0 can still give varying output",
+        "An LLM judge needs testing too"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You need thousands of cases before starting",
+        "Temperature 0 guarantees identical answers",
+        "A second model is always a fair examiner"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Did it compare whole sentences?",
+          "text": "If the grader uses  ==  on free text, give it a correct answer in different words. If that fails, check for the key facts or use a rubric."
+        },
+        {
+          "title": "Did it change the exam?",
+          "text": "AI coding tools have been seen editing tests to pass. Compare your cases and grader before and after, for example with git diff."
+        },
+        {
+          "title": "Does that metric function exist?",
+          "text": "AI can invent library calls. Find the function in the official docs for your version. Then run it on one case you have marked by hand."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Eval",
+          "means": "An exam for an AI app: the same questions, marked the same way, so you can compare versions."
+        },
+        {
+          "word": "Test case",
+          "means": "One exam question, plus a note of what a good answer must have."
+        },
+        {
+          "word": "Grader",
+          "means": "The examiner that marks an answer. It can be code, another model or a person."
+        },
+        {
+          "word": "Rubric",
+          "means": "A written marking scheme that says what earns a pass and what fails."
+        },
+        {
+          "word": "Regression",
+          "means": "Something that worked before and is broken after a change."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How many test cases do you need?",
+          "a": "It depends on the risk and how varied the inputs are. A few dozen real cases is often a useful start. Small score changes on a small set can be chance, so read the answers that changed."
+        },
+        {
+          "q": "How do you know you can trust an LLM judge?",
+          "a": "Mark a sample yourself and compare. Where you disagree, tighten the rubric. Judges can favour longer answers, or the one shown first when comparing two. Recheck after changing the judge model."
+        },
+        {
+          "q": "What is the difference between offline and online evals?",
+          "a": "Offline evals run on a saved set before release. Online evals watch real use after release, such as user ratings or marking a sample of live answers. Teams often use both."
+        },
+        {
+          "q": "Why not rely on public benchmarks?",
+          "a": "A benchmark is a shared public exam. It helps to shortlist models, but it doesn’t test your documents, prompt or users. Its questions may also have leaked into training data."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open an AI chat website you use, and open developer tools on the Network tab.",
+        "Ask: “Name 3 Indian states with a coastline. Reply only with names and commas.”",
+        "Ask the same in a new chat. Watch the Network list as you send it.",
+        "Mark both: exactly 3 names? All coastal states? Commas only? Give pass or fail."
+      ],
+      "result": "New network activity appears when you send. Wording or order may differ between answers, but your three rules can mark both. That is a tiny eval."
+    },
+    {
+      "layout": "check",
+      "q": "After many edits against the same 20 cases, your pass rate went from 70% to 95%. What now?",
+      "options": [
+        "Release it, since 95% of users will be happy",
+        "Test on fresh cases you never tuned against",
+        "Delete the failing case to reach 100%"
+      ],
+      "answer": 1,
+      "why": "The prompt may have learned those 20 questions. Fresh cases show whether it improved in general."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I keep a ==fixed set of real test cases==, rerun it after every change, read the failures, and hold some cases back so I don’t just tune to the test."
+    }
+  ],
+  "guess": {
+    "q": "You edit a prompt, and one bad answer is now good. What next?",
+    "options": [
+      "Release it, because the bug is fixed",
+      "Rerun a saved set of questions and compare",
+      "Ask the model if the new prompt is better"
+    ],
+    "answer": 1,
+    "why": "A change that fixes one answer can break others. Only rerunning the same questions shows what moved."
+  },
+  "also": "eval evals evaluation testing llm judge grader rubric benchmark accuracy rag faithfulness recall hallucination regression chatgpt",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "sources": [
+    "Reward hacking"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-27T03:34:41.057Z"
+}
