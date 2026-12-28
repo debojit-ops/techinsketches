@@ -1,0 +1,351 @@
+{
+  "topic": "What it does well: prototypes, boilerplate, small apps",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T04:34:33.896Z",
+  "title": "What vibe coding does well",
+  "hook": {
+    "title": "AI can draft a working to-do app before your tea gets cold.",
+    "text": "So why does the same AI stumble on other jobs? The answer tells you when to lean on it.",
+    "icons": [
+      {
+        "icon": "chat",
+        "label": "you describe"
+      },
+      {
+        "icon": "browser",
+        "label": "an app appears"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Before a small app does anything useful, you write setup: files, a page layout, a form, code to save data. ==Your actual idea waits== behind all that, and many side projects die there.",
+        "Think of a cook who has made thousands of everyday dishes. Ask for dal and rice, and it arrives fast. AI is that cook for code. You still taste before serving."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you order"
+        },
+        {
+          "icon": "robot",
+          "label": "the AI cooks"
+        },
+        {
+          "icon": "laptop",
+          "label": "you taste"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why familiar dishes come out well",
+      "connected": true,
+      "text": [
+        "An AI coding tool runs on a **language model**, a program that learned patterns from huge amounts of text and code. It writes one **token**, a small chunk of text, at a time, choosing a likely next one.",
+        "Common tasks appeared many times in that learning material, so ==the likely code is often correct code.== Rare tasks, new libraries and your private rules appeared little or never. There it may guess, in the same confident tone."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "lots of public code"
+        },
+        {
+          "icon": "chip",
+          "label": "learned patterns"
+        },
+        {
+          "icon": "page",
+          "label": "likely next code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Boilerplate: the chopping and boiling",
+      "text": [
+        "**Boilerplate** is code you must write, in nearly the same shape every time. Examples are a page skeleton, reading a form, or a Java class full of getters and setters, the tiny methods that read and change its values.",
+        "It is the cook's chopping and boiling: necessary, repeated, with few decisions. ==AI is usually very good at it,== because the pattern is well known and a mistake often shows up as soon as you run it."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "project setup"
+        },
+        {
+          "icon": "page",
+          "label": "repeated code"
+        },
+        {
+          "icon": "bolt",
+          "label": "drafted fast"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Prototypes and small apps: a tasting plate",
+      "connected": true,
+      "text": [
+        "A **prototype** is a rough first version, built to test an idea. Say, a clickable screen for splitting hostel expenses. You show three friends and learn what confuses them. ==Throwing it away is fine.==",
+        "A small app for yourself or your class also suits AI. There is little code, so the tool can often read all of it at once. Few people depend on it, and you notice quickly when it breaks."
+      ],
+      "icons": [
+        {
+          "icon": "bulb",
+          "label": "your idea"
+        },
+        {
+          "icon": "browser",
+          "label": "rough version"
+        },
+        {
+          "icon": "users",
+          "label": "friends try it"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From one sentence to a small app",
+      "steps": [
+        {
+          "title": "Describe one small slice",
+          "text": "“A page where I add an expense and see the total.” Name the language and where data should be saved.",
+          "icon": "chat"
+        },
+        {
+          "title": "The AI drafts the files",
+          "text": "It writes the setup, the page and the logic, filling gaps in your request with common choices.",
+          "icon": "robot"
+        },
+        {
+          "title": "You run it",
+          "text": "Add a real expense. Then try an empty box, a negative amount and a page refresh.",
+          "icon": "browser"
+        },
+        {
+          "title": "You report what you saw",
+          "text": "Say what you did, what you expected and what happened. That beats “it doesn't work”.",
+          "icon": "search"
+        },
+        {
+          "title": "Save, then add the next slice",
+          "text": "Keep a working copy, for example with a Git commit, a saved snapshot. Then you can always go back.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the cook invents an ingredient",
+      "steps": [
+        {
+          "title": "You ask for something less common",
+          "text": "Say, a feature from a **package**, which is downloadable code that other people wrote.",
+          "icon": "chat"
+        },
+        {
+          "title": "The AI writes a believable name",
+          "text": "It may call a function that doesn't exist, or one that only an older version had.",
+          "icon": "ghost"
+        },
+        {
+          "title": "Running it shows an error",
+          "text": "For example, “module not found” or “is not a function”. Some wrong code gives no error at all.",
+          "icon": "warning"
+        },
+        {
+          "title": "You check the official documentation",
+          "text": "Find your installed version and see whether that name really exists in it.",
+          "icon": "page"
+        },
+        {
+          "title": "You give the AI the facts",
+          "text": "Paste the full error, the version and the correct documentation. Then run it again.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A tasting plate is not a wedding feast",
+      "a": "Prototype",
+      "b": "Real product",
+      "rows": [
+        {
+          "name": "Main goal",
+          "a": "Learn if the idea works",
+          "b": "Keep working for people who rely on it"
+        },
+        {
+          "name": "Data",
+          "a": "Made-up samples",
+          "b": "Real people's private details"
+        },
+        {
+          "name": "If it breaks",
+          "a": "You shrug and retry",
+          "b": "Someone may lose money, data or trust"
+        },
+        {
+          "name": "Reading the code",
+          "a": "A quick look is often enough",
+          "b": "Review, tests and security checks"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you let AI write the code?",
+      "items": [
+        {
+          "title": "Use it: a rough first version",
+          "text": "Your class needs an event sign-up page to try out. Let AI draft it with fake names, because you can see every screen and fixing a mistake costs little."
+        },
+        {
+          "title": "Skip it: mistakes cost real money",
+          "text": "Don't vibe code the payment step of a food ordering app and ship it unread. A hidden bug could charge someone twice. That code needs careful review and tests."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would a mistake be quick to notice and cheap to undo? If yes, let AI draft. If no, read and test every line. The main cost is your review time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Code can run fine and still have a security hole",
+        "Clear, small requests usually give better results",
+        "A demo proves only the cases you tried"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "If it runs, it is correct",
+        "One giant prompt builds a finished product",
+        "A working demo is ready for real users"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is every package real?",
+          "text": "Before installing, find it on the official registry, the public package list. Check the exact spelling and project page. Attackers can publish packages under names AI tends to invent."
+        },
+        {
+          "title": "Are any secrets exposed?",
+          "text": "Search the code for passwords and API keys, the secret codes that let your app use another service. Anything sent to the browser can be read by visitors."
+        },
+        {
+          "title": "What happens with bad input?",
+          "text": "Try an empty field, a huge number, odd symbols and a double click on Submit. Watch the screen and the browser console, where errors are listed."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Language model",
+          "means": "A program that learned patterns from lots of text and code, and uses them to write new text."
+        },
+        {
+          "word": "Token",
+          "means": "A small chunk of text, like a word or part of a word, that the model reads and writes."
+        },
+        {
+          "word": "Boilerplate",
+          "means": "Code that looks nearly the same every time, but still has to be there."
+        },
+        {
+          "word": "Prototype",
+          "means": "A rough first version you make to find out if an idea is any good."
+        },
+        {
+          "word": "Package",
+          "means": "Code someone else wrote that you can download and use in your own program."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "If AI writes boilerplate, why should I learn it?",
+          "a": "You have to spot when it is wrong. Write it yourself a few times and understand each part. After that, letting AI type it saves effort without leaving you stuck."
+        },
+        {
+          "q": "Why does the same prompt give different code?",
+          "a": "The model often picks among several likely tokens with some randomness. Tool settings and the files it can see also change the result. So test each new version."
+        },
+        {
+          "q": "Can a prototype become the real product?",
+          "a": "Sometimes, but not by default. First review the code, add tests, check who can access which data, and handle failures. Rewriting parts is often the sensible choice."
+        },
+        {
+          "q": "How would you decide what to hand to AI?",
+          "a": "I look at how common the task is, how easily I can check the result, and what a mistake would cost. Common, checkable and low-risk work is the best fit."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open example.com in a browser on your computer.",
+        "Right-click the page and choose “View page source”.",
+        "Compare the lines that set up the page with the lines of text you can actually read on screen."
+      ],
+      "result": "You see HTML, the language of web pages. Tags such as head, title and body wrap a few sentences. Much of that wrapping is boilerplate."
+    },
+    {
+      "layout": "check",
+      "q": "Your AI-built expense app works on your laptop. Strangers will use it next week. What first?",
+      "options": [
+        "Add more features",
+        "Check who can see and change data",
+        "Ask the AI if it is safe"
+      ],
+      "answer": 1,
+      "why": "Strangers bring real data and unexpected actions. You must verify access yourself. An AI saying it is safe is not proof."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "AI is strongest on ==common, small and easy-to-check== work like boilerplate and prototypes. The more a mistake would cost, the more I review and test."
+    }
+  ],
+  "guess": {
+    "q": "Which job is AI most likely to get right on the first try?",
+    "options": [
+      "Your college's unusual fee rules",
+      "A crash only your real users see",
+      "A standard sign-up form"
+    ],
+    "answer": 2,
+    "why": "Sign-up forms have been written countless times in public code. The other two depend on facts the AI can't see unless you supply them."
+  },
+  "also": "vibecoding ai coding prototype boilerplate mvp chatgpt claude copilot cursor gemini llm app sideproject hallucination",
+  "art": [
+    "robot",
+    "browser"
+  ],
+  "sources": [
+    "Java (programming language)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T04:34:33.896Z"
+}
