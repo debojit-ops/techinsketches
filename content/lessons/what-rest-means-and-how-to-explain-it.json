@@ -1,0 +1,296 @@
+{
+  "topic": "What REST means and how to explain it",
+  "series": "interview",
+  "posted": "2026-12-28T23:34:35.919Z",
+  "title": "What REST is and how to explain it",
+  "hook": {
+    "title": "Many apps talk to faraway computers using the same good manners.",
+    "text": "Those manners are called REST. Learn them once and explain them with ease.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "your app"
+      },
+      {
+        "icon": "server",
+        "label": "faraway computer"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Your apps are always asking for things",
+      "connected": true,
+      "text": [
+        "Open a shopping app and you see products. Most of them aren’t stored in your phone. They sit on a **server**, a computer whose job is to answer other computers.",
+        "Your app sends a message asking for something. This is a **request**. The server sends back ==an answer.=="
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "asks"
+        },
+        {
+          "icon": "server",
+          "label": "answers"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a library with a help counter. You don’t walk into the storeroom. You fill in a slip and hand it to the librarian.",
+        "The slip says ==what you want done== and to which book. Every book has its own number, so there’s no confusion."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "page",
+          "label": "your slip"
+        },
+        {
+          "icon": "folder",
+          "label": "the books"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "REST is the rule book for the counter",
+      "connected": true,
+      "text": [
+        "A server’s help counter for other programs is called an **API**, short for application programming interface.",
+        "**REST** is a style for designing how that talk works. It stands for Representational State Transfer. It’s ==not an app or a language.== It’s a set of ideas to follow."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "program asking"
+        },
+        {
+          "icon": "swap",
+          "label": "API"
+        },
+        {
+          "icon": "server",
+          "label": "server"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Name the thing, then say the action",
+      "a": "At the library",
+      "b": "In a REST API",
+      "rows": [
+        {
+          "name": "The thing you want",
+          "a": "A book with its own number",
+          "b": "A **resource** with its own web address"
+        },
+        {
+          "name": "See it",
+          "a": "“Show me this book”",
+          "b": "GET"
+        },
+        {
+          "name": "Add a new one",
+          "a": "“Add this book to the shelf”",
+          "b": "POST"
+        },
+        {
+          "name": "Replace it",
+          "a": "“Swap in this new copy”",
+          "b": "PUT"
+        },
+        {
+          "name": "Remove it",
+          "a": "“Take this book away”",
+          "b": "DELETE"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The librarian doesn’t remember you",
+      "connected": false,
+      "text": [
+        "Imagine a librarian who forgets you after every slip. So each slip must say everything needed, including who you are if that matters.",
+        "This is called being **stateless**. The server doesn’t rely on remembering your earlier requests. So ==any counter can help you,== which makes it easier to serve huge crowds."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "full details"
+        },
+        {
+          "icon": "users",
+          "label": "many counters"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "You get a copy, with directions",
+      "connected": true,
+      "text": [
+        "The librarian keeps the original and hands you a copy of its details. The server does the same. It sends a **representation**: the thing’s current details, written out.",
+        "In full REST, the answer also has ==links to what you can do next,== like a note saying “Part 2 is at shelf 8”. Many so-called REST APIs skip this."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "a copy"
+        },
+        {
+          "icon": "pin",
+          "label": "where to go next"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How to explain it in an interview",
+      "steps": [
+        {
+          "title": "Say what it is",
+          "text": "“REST is a style for designing how programs talk over a network, usually the web.”",
+          "icon": "chat"
+        },
+        {
+          "title": "Explain things and actions",
+          "text": "“Each thing has an address. Methods like GET and DELETE say what to do with it.”",
+          "icon": "pin"
+        },
+        {
+          "title": "Mention stateless",
+          "text": "“Each request carries what the server needs to understand it.”",
+          "icon": "envelope"
+        },
+        {
+          "title": "Give one example",
+          "text": "“To see order 25, the app sends GET to that order’s address.”",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "REST is a style of design",
+        "REST usually travels using HTTP, the web’s message rules",
+        "A RESTful API is one that follows REST’s ideas"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "REST is a programming language",
+        "Any API on the web is automatically REST",
+        "REST is only about using GET and POST"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "API",
+          "means": "A help counter that lets one program ask another for things, in an agreed way."
+        },
+        {
+          "word": "REST",
+          "means": "A set of design ideas for how programs should talk to each other over a network like the web."
+        },
+        {
+          "word": "Resource",
+          "means": "Any thing you can ask about, such as a product, a photo or an order."
+        },
+        {
+          "word": "Stateless",
+          "means": "Each request explains itself. The server doesn’t depend on remembering your last one."
+        },
+        {
+          "word": "HTTP",
+          "means": "The message rules of the web. It gives us actions like GET, POST, PUT and DELETE."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "If the server is stateless, how do apps keep me logged in?",
+          "a": "Usually your app gets a kind of pass when you log in. It sends that pass with each request, so the server can check who is asking."
+        },
+        {
+          "q": "Who came up with REST?",
+          "a": "A computer scientist named Roy Fielding described it in the year 2000, in his university research. He had also worked on the standards behind the web."
+        },
+        {
+          "q": "Are there other rules besides stateless?",
+          "a": "Yes, there are six in all. The others cover splitting app and server, saving answers for reuse, one standard way of talking, layers in between, and optionally sending code to run."
+        },
+        {
+          "q": "Do all REST APIs follow every rule?",
+          "a": "No. Many are called REST but follow only some of the ideas. In an interview, it’s fine to say this honestly."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open your browser and visit Wikipedia’s page about Tea.",
+        "Tap or click the address bar and find the word Tea at the end.",
+        "Change Tea to Coffee and open it."
+      ],
+      "result": "A different page appears. Each thing has its own address, which is a key idea in REST. This alone doesn’t prove a site follows all of REST."
+    },
+    {
+      "layout": "check",
+      "q": "A server is stateless. You want page 2 of search results. What must your app do?",
+      "options": [
+        "Say what you searched and that you want page 2",
+        "Say “next” and nothing else",
+        "Wait for the server to remember page 1"
+      ],
+      "answer": 0,
+      "why": "A stateless server doesn’t rely on your earlier request, so the new one must carry all the needed details."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "REST is a ==style for how programs talk.== Give each thing an address, use standard actions on it, and make every request explain itself."
+    }
+  ],
+  "guess": {
+    "q": "Someone says, “Our app uses REST.” What is REST?",
+    "options": [
+      "A set of design ideas",
+      "A programming language",
+      "A special kind of computer"
+    ],
+    "answer": 0,
+    "why": "REST is a style of design. It describes how computers should talk, and you can follow it using many languages."
+  },
+  "also": "api restful http get post put delete stateless server client request backend web interview json endpoint",
+  "art": [
+    "server",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "REST"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T23:34:35.919Z"
+}

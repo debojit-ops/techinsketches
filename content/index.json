@@ -1,5 +1,19 @@
 [
   {
+    "slug": "give-context-files-examples-rules-for-the-project",
+    "title": "Give your AI coding tool the right context",
+    "topic": "Give context: files, examples, rules for the project",
+    "series": "how",
+    "posted": "2026-12-28T23:35:12.219Z"
+  },
+  {
+    "slug": "what-rest-means-and-how-to-explain-it",
+    "title": "What REST is and how to explain it",
+    "topic": "What REST means and how to explain it",
+    "series": "interview",
+    "posted": "2026-12-28T23:34:35.919Z"
+  },
+  {
     "slug": "write-a-short-spec-before-you-start",
     "title": "Write a short spec before you start",
     "topic": "Write a short spec before you start",

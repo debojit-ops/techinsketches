@@ -1,0 +1,347 @@
+{
+  "topic": "Give context: files, examples, rules for the project",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T23:35:12.219Z",
+  "title": "Give your AI coding tool the right context",
+  "hook": {
+    "title": "Your AI tool can write a login page, yet not know your project has one.",
+    "text": "It works from what it can read. Let’s see how to put the right things in front of it.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "AI tool"
+      },
+      {
+        "icon": "folder",
+        "label": "your project"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a skilled cook on day one in your family kitchen. They can cook, but don’t know where the salt is, or that Dad can’t eat peanuts.",
+        "An AI coding tool is that cook. Without your project’s details, it ==fills the gaps with guesses==: wrong folder, wrong library, wrong style."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "new cook"
+        },
+        {
+          "icon": "house",
+          "label": "your kitchen"
+        },
+        {
+          "icon": "warning",
+          "label": "guesses"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The cook only sees the counter",
+      "connected": true,
+      "text": [
+        "The AI model receives one bundle of text, called a **request**. Everything it can read for this answer is its **context**, like items on the cook’s counter.",
+        "The counter has a size limit, the **context window**. It is measured in **tokens**, small chunks of text, often parts of words. ==What isn’t on the counter doesn’t exist== for the model."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your message"
+        },
+        {
+          "icon": "queue",
+          "label": "context window"
+        },
+        {
+          "icon": "robot",
+          "label": "model"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Files: hand over the right ingredients",
+      "connected": true,
+      "text": [
+        "Name the files that matter: the one to change, the ones it calls, and the related **test** (code that checks your code). Add the full error message if there is one.",
+        "Don’t dump the whole project. Extra files use up space and ==can pull attention away== from what matters."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "whole project"
+        },
+        {
+          "icon": "search",
+          "label": "pick"
+        },
+        {
+          "icon": "page",
+          "label": "files that matter"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Examples: let it taste one dish",
+      "connected": true,
+      "text": [
+        "“Write clean code” can mean many things. “Build this like `orders.js`” shows your naming, folders and error handling in one go.",
+        "Pick an example you are happy with. The AI ==tends to copy what it sees==, including bad habits. For data, paste a small sample with fake values."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "good example"
+        },
+        {
+          "icon": "swap",
+          "label": "same pattern"
+        },
+        {
+          "icon": "laptop",
+          "label": "new code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Rules: the note on the fridge",
+      "connected": true,
+      "text": [
+        "A **rules file** is a text file in your project that the tool reads automatically, so you don’t repeat yourself. Claude Code reads `CLAUDE.md`. Many other tools read `AGENTS.md`.",
+        "Keep it short: how to run tests, which libraries to use, what never to touch. These are ==instructions, not locks==."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "rules file"
+        },
+        {
+          "icon": "robot",
+          "label": "reads it"
+        },
+        {
+          "icon": "gear",
+          "label": "follows, usually"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you press Enter",
+      "steps": [
+        {
+          "title": "You write the request",
+          "text": "Say the task, name the files and point to an example.",
+          "icon": "chat"
+        },
+        {
+          "title": "The tool packs the context",
+          "text": "It combines its own instructions, your rules file, the chat so far and your message.",
+          "icon": "folder"
+        },
+        {
+          "title": "It fetches more if it can",
+          "text": "An **agent**, a tool that can take actions, may search and open files. What it reads joins the context.",
+          "icon": "search"
+        },
+        {
+          "title": "The model predicts a reply",
+          "text": "It produces the answer token by token, based on its training and this context.",
+          "icon": "chip"
+        },
+        {
+          "title": "You check the change",
+          "text": "Read the **diff**, the list of lines added and removed. Then run your tests.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When it goes wrong: a made-up helper",
+      "steps": [
+        {
+          "title": "A vague request",
+          "text": "You type “add a discount to checkout” and name no files.",
+          "icon": "chat"
+        },
+        {
+          "title": "The key file is never read",
+          "text": "Your project has `applyCoupon()`, but that file never enters the context.",
+          "icon": "ghost"
+        },
+        {
+          "title": "The AI fills the gap",
+          "text": "It writes a second discount function, or calls one that doesn’t exist. A confident invention is a **hallucination**.",
+          "icon": "warning"
+        },
+        {
+          "title": "You point to the truth",
+          "text": "Name the right file, paste the exact error, and ask it to reuse what is there.",
+          "icon": "pin"
+        },
+        {
+          "title": "Start fresh if it keeps drifting",
+          "text": "Long chats may get trimmed or summarised, losing details. Open a new one with a short recap.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you give extra context?",
+      "items": [
+        {
+          "title": "Use it: the change must fit in",
+          "text": "A food app needs a “reorder” button. Share the order screen, the cart code and a similar button, because the new one must behave like the rest of the app."
+        },
+        {
+          "title": "Skip it: a general question",
+          "text": "You wonder how phone alarms handle time zones, out of curiosity. Ask directly. Your project files add nothing and may steer the answer toward your own code."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would a new teammate need to open your project to do this? Yes: share those files. No: ask directly. The main cost is your time and space in the context window."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "It reads only what reaches its context",
+        "A few relevant files often beat a huge dump",
+        "A rule guides it, but tests catch broken rules"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "It already knows your whole project",
+        "More text always gives a better answer",
+        "Once it’s in the rules file, it can’t be broken"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Do those names exist?",
+          "text": "Search your project for each function and file it uses. For a new library, check its official documentation and confirm the package name before installing."
+        },
+        {
+          "title": "Did it follow your rules?",
+          "text": "Read the diff beside your rules file and example. Look for new libraries, renamed things and edits to files you didn’t ask about. Then run the tests."
+        },
+        {
+          "title": "Is its tool advice current?",
+          "text": "If it tells you which rules file a tool reads, check that tool’s official docs. File names and loading behaviour differ between tools and can change."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Context",
+          "means": "All the text the AI can read while making one answer, like everything on the cook’s counter."
+        },
+        {
+          "word": "Context window",
+          "means": "The most text a model can handle at once. It is the size of the counter."
+        },
+        {
+          "word": "Token",
+          "means": "A small chunk of text that the model reads or writes. It is often a word or part of one."
+        },
+        {
+          "word": "Rules file",
+          "means": "A note in your project with standing instructions that the AI tool reads for you."
+        },
+        {
+          "word": "Hallucination",
+          "means": "When the AI states or writes something made up as if it were true."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does the model learn my project as I chat?",
+          "a": "Not during the chat itself. It rereads the context it is sent. Some tools save notes and add them later. Whether your chats are used for future training depends on the product and your settings."
+        },
+        {
+          "q": "What belongs in a rules file, and what doesn’t?",
+          "a": "Put in lasting facts: commands to run, conventions, folders to leave alone. Leave out one-time task details and secrets. Remove stale rules, because an outdated rule misleads the AI."
+        },
+        {
+          "q": "How is a rules file different from a linter or a test?",
+          "a": "A rules file is text the model may follow. A linter, a program that flags code problems, and tests check the actual code. Use rules to guide and checks to verify."
+        },
+        {
+          "q": "Is it safe to share any file with the AI?",
+          "a": "No. Keep passwords, secret keys and real user data out, including files like .env. Shared content is often sent to the provider’s servers. Follow your team’s policy and check what your tool can read."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal inside one of your own projects.",
+        "Run ls -a on Mac or Linux, or dir /a on Windows.",
+        "Pick the 3 items a new teammate should read first.",
+        "Spot anything that holds secrets, such as a .env file."
+      ],
+      "result": "You see your project’s files and folders, including hidden ones on this level. You now have a short list to share and a list to keep private."
+    },
+    {
+      "layout": "check",
+      "q": "The AI keeps using a date library your team dropped. What is the best fix?",
+      "options": [
+        "Repeat the same request until it changes",
+        "Add a rule naming the right choice, with an example file",
+        "Paste every file in the project"
+      ],
+      "answer": 1,
+      "why": "A lasting rule plus a real example tells it what to use in this project. Checking the diff is still needed, since rules are not locks."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "An AI tool ==works from its context==, so I give it the relevant files, one good example and short project rules, then verify the result."
+    }
+  ],
+  "guess": {
+    "q": "You open a fresh chat. What does the AI know about your project?",
+    "options": [
+      "Everything saved on your laptop",
+      "All that you told it last week",
+      "Only what the tool puts into the request"
+    ],
+    "answer": 2,
+    "why": "The model reads the text sent to it. A tool may add files or saved notes, but anything left out of the request is unknown to it."
+  },
+  "also": "context prompt prompting claude copilot cursor codex agents rules tokens window hallucination vibe coding llm",
+  "art": [
+    "folder",
+    "robot"
+  ],
+  "sources": [
+    "Epstein Files Transparency Act"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T23:35:12.219Z"
+}

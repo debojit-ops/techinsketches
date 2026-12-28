@@ -7,6 +7,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T23:35:12.220Z",
+      "text": "New lesson: Give your AI coding tool the right context",
+      "ok": true
+    },
+    {
+      "at": "2026-12-28T23:34:35.919Z",
+      "text": "New lesson: What REST is and how to explain it",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T16:35:02.737Z",
       "text": "New lesson: Write a short spec before you start",
       "ok": true
@@ -144,16 +154,6 @@
     {
       "at": "2026-12-26T23:34:34.734Z",
       "text": "New lesson: Embeddings and vector search",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T18:13:20.508Z",
-      "text": "New lesson: Tokens, context windows and transformers",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T16:34:31.222Z",
-      "text": "New lesson: What is a database index?",
       "ok": true
     }
   ]
