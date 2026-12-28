@@ -1,0 +1,330 @@
+{
+  "topic": "The idea: you describe, the AI writes, you steer",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T01:34:36.945Z",
+  "title": "Vibe coding: describe, generate, steer",
+  "hook": {
+    "title": "You type one plain sentence, and working code appears.",
+    "text": "So what is your job now? Let’s see how the loop works, and where it can fool you.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "you describe"
+      },
+      {
+        "icon": "robot",
+        "label": "AI writes"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "The slow road from idea to code",
+      "connected": true,
+      "text": [
+        "You want a small app that splits a dinner bill. You know what it should do. But you must also remember **syntax**, the exact spelling and grammar of a programming language.",
+        "Without help, you can lose an evening to a missing bracket or an unfamiliar tool. ==Many small ideas never get built== because starting feels too costly."
+      ],
+      "icons": [
+        {
+          "icon": "bulb",
+          "label": "your idea"
+        },
+        {
+          "icon": "clock",
+          "label": "hours of typing"
+        },
+        {
+          "icon": "browser",
+          "label": "working app"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a tailor. You describe the shirt, the tailor stitches it, you try it on. Then you say, “Sleeves a bit shorter.”",
+        "**Vibe coding** works like that. You describe software in plain words, AI writes the code, you try it and ==steer with the next request.=="
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "you describe"
+        },
+        {
+          "icon": "robot",
+          "label": "AI stitches"
+        },
+        {
+          "icon": "eye",
+          "label": "you try it on"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What the AI tailor really does",
+      "connected": true,
+      "text": [
+        "The writer is a **large language model**, a program trained on huge amounts of text and code. It builds its reply piece by piece, predicting what should come next. Each small piece is a **token**.",
+        "Your request is the **prompt**. The model works from it, its training, and whatever else the tool sends along. ==Predicting likely code is not the same as proving it right.=="
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your prompt"
+        },
+        {
+          "icon": "chip",
+          "label": "model predicts"
+        },
+        {
+          "icon": "page",
+          "label": "code, token by token"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "One round, step by step",
+      "steps": [
+        {
+          "title": "You describe the goal",
+          "text": "“Split a bill equally. Take the total and number of people. Show each share in rupees.”",
+          "icon": "chat"
+        },
+        {
+          "title": "The tool gathers context",
+          "text": "It adds things like your files and earlier messages. All the model can see at once is its **context window**.",
+          "icon": "folder"
+        },
+        {
+          "title": "The model writes code",
+          "text": "It generates new code or suggests edits. Some tools, called **agents**, can also run commands and read the results.",
+          "icon": "robot"
+        },
+        {
+          "title": "You run it and look",
+          "text": "Try a normal bill, then odd ones: zero people, an empty box, a total that doesn’t divide evenly.",
+          "icon": "browser"
+        },
+        {
+          "title": "You steer",
+          "text": "Say what happened and what you expected. The loop repeats until the fit is right.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A vague order or a clear one?",
+      "a": "Vague ask",
+      "b": "Clear ask",
+      "rows": [
+        {
+          "name": "Goal",
+          "a": "Make a bill app",
+          "b": "Split one bill equally among friends"
+        },
+        {
+          "name": "Rules",
+          "a": "Left for the AI to guess",
+          "b": "People must be a whole number, at least 1"
+        },
+        {
+          "name": "Example",
+          "a": "None",
+          "b": "₹900 for 3 people gives ₹300 each"
+        },
+        {
+          "name": "Fixing a bug",
+          "a": "It’s broken",
+          "b": "With 0 people it shows Infinity; show an error instead"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the stitching goes wrong",
+      "steps": [
+        {
+          "title": "Something breaks",
+          "text": "The app shows an error, or worse, a wrong number with no error at all.",
+          "icon": "warning"
+        },
+        {
+          "title": "You say only “fix it”",
+          "text": "The model has little to go on, so it often guesses at the cause.",
+          "icon": "ghost"
+        },
+        {
+          "title": "Patches pile up",
+          "text": "A guess may hide the symptom and break something else. The code grows harder to follow.",
+          "icon": "queue"
+        },
+        {
+          "title": "Go back to what worked",
+          "text": "Return to your last good version. Saving versions with a tool like **Git** makes this easy.",
+          "icon": "clock"
+        },
+        {
+          "title": "Give evidence, ask small",
+          "text": "Paste the exact error, the input, and the expected result. Ask for one change, then test again.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you vibe code?",
+      "items": [
+        {
+          "title": "Use it: mistakes are cheap",
+          "text": "You want to split a trip’s costs with friends. Let AI build a small page, because you can check the sums by hand and a bug is easy to live with."
+        },
+        {
+          "title": "Skip it: mistakes are costly",
+          "text": "An app will take payments or store passwords. Don’t accept code you haven’t understood, because one hidden flaw can lose people’s money or data."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you check the result and afford a mistake? If yes, try it. If no, review every line and get expert help. The main cost is the time spent checking."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A run only proves the cases you tried",
+        "The AI guesses what you leave unsaid",
+        "Knowing code helps you steer and catch mistakes"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "If it runs, it is correct",
+        "The AI knows what you meant",
+        "You never need to understand the code"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Does that library exist?",
+          "text": "A **library** is ready-made code you reuse. AI can invent names. Find its official page and documentation before installing, as fake names can be used to spread harm."
+        },
+        {
+          "title": "Does it survive odd input?",
+          "text": "Run it with zero, a negative number, blank text and a very large value. Work out the right answers yourself first, then compare."
+        },
+        {
+          "title": "Did it change only what you asked?",
+          "text": "Read the **diff**, the list of lines added and removed. Look for deleted checks, unrelated edits, and passwords or secret keys written into the code."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Vibe coding",
+          "means": "Building software by describing it to AI. In its strict sense, you accept the code without reading it closely."
+        },
+        {
+          "word": "Large language model",
+          "means": "A program that learned patterns from lots of text and code, and writes by predicting what comes next. Short form: LLM."
+        },
+        {
+          "word": "Prompt",
+          "means": "What you ask the AI to do, written in everyday words."
+        },
+        {
+          "word": "Context window",
+          "means": "The limited amount of text the model can look at in one go, like the size of the tailor’s work table."
+        },
+        {
+          "word": "Diff",
+          "means": "A before and after list showing which lines of code were added or removed."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is all AI-assisted coding vibe coding?",
+          "a": "Not strictly. Andrej Karpathy popularised the term in 2025 for going with the flow and barely reading the code. If you review, test and understand it, many engineers would call that AI-assisted development."
+        },
+        {
+          "q": "Why can the same prompt give different code?",
+          "a": "The model usually picks each next token with some randomness. Context and model versions can differ too. So test what you actually received, even if an earlier answer worked."
+        },
+        {
+          "q": "How would you review AI-written code?",
+          "a": "Read the diff, check it against the requirement, and run tests, including odd and hostile inputs. Check new libraries and how secrets and user data are handled. If I can’t explain a part, it isn’t ready."
+        },
+        {
+          "q": "Who is responsible if the AI’s code fails?",
+          "a": "On a team, treat it as your code. You chose to accept and submit it. Also follow your company’s rules on what code or data you may share with an AI tool."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open example.com. Open the browser’s developer tools and pick the Console tab.",
+        "Pretend AI wrote this for “split a bill”. Type it and press Enter: const split = (total, people) => total / people",
+        "Type split(900, 3) and press Enter.",
+        "Now steer like a tester: type split(900, 0) and press Enter."
+      ],
+      "result": "You see 300, then Infinity. The code ran both times, but nobody can pay an infinite share. Your next prompt should state that rule."
+    },
+    {
+      "layout": "check",
+      "q": "Your AI-built app shows a wrong total. What should you send next?",
+      "options": [
+        "The input, the wrong total and the expected total",
+        "“It’s wrong, fix it”",
+        "“Rewrite the whole app”"
+      ],
+      "answer": 0,
+      "why": "Exact evidence narrows the guessing. A vague complaint or a full rewrite can easily bring new bugs."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "In vibe coding, ==I describe, the AI writes, and I steer.== Code that runs isn’t proven correct, so I test it and own what I release."
+    }
+  ],
+  "guess": {
+    "q": "AI writes your bill splitter and it runs. What do you know now?",
+    "options": [
+      "It worked for what you tried",
+      "It is right for every input",
+      "It is safe to publish"
+    ],
+    "answer": 0,
+    "why": "Running shows the code handled those inputs that time. Other inputs and security problems can still be hiding."
+  },
+  "also": "vibecoding ai coding chatgpt claude gemini copilot cursor prompt llm agent karpathy code generator programming developer",
+  "art": [
+    "robot",
+    "chat"
+  ],
+  "sources": [
+    "Thank You for Smoking"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T01:34:36.945Z"
+}

@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T01:34:36.945Z",
+      "text": "New lesson: Vibe coding: describe, generate, steer",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T00:35:59.579Z",
       "text": "New lesson: Competitions are practice, not the goal",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T01:34:27.153Z",
       "text": "New lesson: How a hash table finds things instantly",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T00:11:44.440Z",
-      "text": "New lesson: Train, validation and test splits",
       "ok": true
     }
   ]
