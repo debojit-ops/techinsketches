@@ -1,0 +1,340 @@
+{
+  "topic": "JavaScript: variables, functions, events",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T12:34:32.277Z",
+  "title": "JavaScript: variables, functions, events",
+  "hook": {
+    "title": "Your HTML button looks great. You tap it, and nothing happens.",
+    "text": "Three ideas make a page respond: remembering, doing and listening.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "your page"
+      },
+      {
+        "icon": "bolt",
+        "label": "make it react"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "HTML gave your page a button. CSS made it pretty. Neither told it what to do when tapped. **JavaScript** is the language that adds ==behaviour== to a page.",
+        "Picture a tea stall. A slate keeps the count, a recipe says how to make tea, and an order starts the work."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "slate: remembers"
+        },
+        {
+          "icon": "gear",
+          "label": "recipe: does"
+        },
+        {
+          "icon": "chat",
+          "label": "order: starts"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Variables: names that hold values",
+      "text": [
+        "A **variable** is a name for a value, like “cups” on the slate. `let cups = 0` creates it. Later, `cups = cups + 1` ==replaces the old value== with a new one.",
+        "Use `const` when the name should never point to a new value. Use `let` when it must change."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "cups holds 0"
+        },
+        {
+          "icon": "swap",
+          "label": "let: can change"
+        },
+        {
+          "icon": "lock",
+          "label": "const: stays put"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Functions: recipes you can reuse",
+      "connected": true,
+      "text": [
+        "A **function** is a named set of steps: `function bill(cups) { return cups * 10 }`. Here `cups` is a **parameter**, a blank filled in each time. `return` hands the answer back.",
+        "Writing it runs nothing. `bill(3)` **calls** it, meaning ==run it now==, and gives 30."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "input: 3"
+        },
+        {
+          "icon": "gear",
+          "label": "bill"
+        },
+        {
+          "icon": "coin",
+          "label": "output: 30"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Events: something happened",
+      "connected": true,
+      "text": [
+        "An **event** is the browser’s notice that something happened: a click, a key press, a form being sent. A **listener** is a function you ask the browser to run for one kind of event.",
+        "`button.addEventListener(\"click\", addCup)` means ==call addCup on every click==."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "tap"
+        },
+        {
+          "icon": "browser",
+          "label": "click event"
+        },
+        {
+          "icon": "gear",
+          "label": "addCup runs"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you tap",
+      "steps": [
+        {
+          "title": "The script registers the listener",
+          "text": "The browser notes: for clicks on this button, call addCup. Nothing inside addCup runs yet.",
+          "icon": "page"
+        },
+        {
+          "title": "You tap the button",
+          "text": "The browser works out which element was hit and creates an event object with details of the click.",
+          "icon": "phone"
+        },
+        {
+          "title": "The click waits its turn",
+          "text": "It joins a queue. A page’s JavaScript usually runs one piece at a time, on what is called the main thread.",
+          "icon": "queue"
+        },
+        {
+          "title": "The event loop picks it up",
+          "text": "When the current code finishes, the event loop takes the next waiting task and calls addCup.",
+          "icon": "clock"
+        },
+        {
+          "title": "The page updates",
+          "text": "addCup changes cups and writes it into the page, for example with textContent. The browser then redraws.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the button does nothing",
+      "steps": [
+        {
+          "title": "The script runs too early",
+          "text": "A plain script tag in the head runs before the browser has read the button further down the page.",
+          "icon": "clock"
+        },
+        {
+          "title": "The search comes back empty",
+          "text": "document.querySelector(\"#add\") looks for the button. Finding nothing, it gives null, meaning “no value here”.",
+          "icon": "search"
+        },
+        {
+          "title": "The next line crashes",
+          "text": "Calling addEventListener on null throws a TypeError. The rest of that script stops running.",
+          "icon": "warning"
+        },
+        {
+          "title": "You read the Console",
+          "text": "The Console in developer tools shows the error and line number. Fix it by adding defer to the script tag that loads your file.",
+          "icon": "laptop"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Where a variable can be seen",
+      "text": [
+        "**Scope** is the area of code where a name is visible. A `let` or `const` made inside `{ }` stays inside. Code inside can look outwards, but ==outside code can’t look in==.",
+        "So keep `cups` outside `addCup`. Made inside, it would start fresh on every click."
+      ],
+      "icons": [
+        {
+          "icon": "house",
+          "label": "outer: cups"
+        },
+        {
+          "icon": "eye",
+          "label": "inner can look out"
+        },
+        {
+          "icon": "gear",
+          "label": "addCup"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use an event listener?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "A like button in a photo app should react only when you tap it. Attach a click listener, because nobody knows when, or whether, that tap will come."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "Your cart page must show the total as soon as it opens. Don’t wait for a click. Call the function directly, so the number is there without any action."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Must this wait for something to happen? If yes, use a listener. If no, call the function directly. The cost of listeners: code runs later, so it is harder to trace."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths that cause real bugs",
+      "good_title": "Fact",
+      "good": [
+        "A const object’s properties can still be changed",
+        "Pass addCup to a listener, without brackets",
+        "Text from an input box is a string, even if it looks like 5"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "const freezes everything inside the value",
+        "addCup() and addCup mean the same thing",
+        "\"5\" + 1 gives 6 (it gives the text \"51\")"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Does it use var?",
+          "text": "Older examples use var, which ignores block boundaries like those of an if. Prefer const, or let when the value changes. Search the code for “var ”."
+        },
+        {
+          "title": "Do the names match your HTML?",
+          "text": "AI may guess an id such as #submit-btn. Compare each selector with your HTML, then click the button with the Console open and look for errors."
+        },
+        {
+          "title": "Is the listener added only once?",
+          "text": "Adding listeners inside another listener can stack them up. Put a console.log in the function, click a few times, and check you get one line per click."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Variable",
+          "means": "A name that holds a value, so your code can use it or change it later."
+        },
+        {
+          "word": "Function",
+          "means": "A set of steps you can run whenever you need. It can take inputs and give back an answer."
+        },
+        {
+          "word": "Event",
+          "means": "The browser’s notice that something happened, like a click or a key press."
+        },
+        {
+          "word": "Event listener",
+          "means": "A function the browser runs for you when a chosen event happens."
+        },
+        {
+          "word": "Scope",
+          "means": "The part of the code where a name can be seen and used."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between let, const and var?",
+          "a": "let and const stay inside the nearest { } block. const can’t be reassigned. var is older: it belongs to the whole function, or is global outside one. In new code, avoid var."
+        },
+        {
+          "q": "What is a closure?",
+          "a": "A function that keeps access to variables from where it was created, even after the outer function has finished. A click listener can use this to remember a count."
+        },
+        {
+          "q": "What is an arrow function?",
+          "a": "A shorter way to write a function, like (cups) => cups * 10. It isn’t only shorter: it takes the meaning of the word this from the surrounding code. Check that before swapping one in."
+        },
+        {
+          "q": "What happens if a click function takes very long?",
+          "a": "The page usually feels frozen. Other clicks wait in the queue, and the screen often can’t redraw until your function finishes."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open example.com. Right-click, choose Inspect, then open the Console tab.",
+        "Type let cups = 0 and press Enter.",
+        "Type document.addEventListener(\"click\", () => { cups = cups + 1; console.log(cups) }) and press Enter.",
+        "Click on the page a few times, watch the Console, then reload the page."
+      ],
+      "result": "Each click prints the next number: 1, 2, 3. The reload removes your listener and your count, because they lived only in that open page."
+    },
+    {
+      "layout": "check",
+      "q": "A click function starts with let cups = 0, adds 1, and shows cups. What shows after 3 clicks?",
+      "options": [
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "why": "Each call creates a new cups starting at 0. To keep counting, declare it outside the function."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Variables ==hold values==, functions ==group steps==, and event listeners are functions the browser ==calls when something happens==."
+    }
+  ],
+  "guess": {
+    "q": "A page is waiting for your click. What is its click code doing?",
+    "options": [
+      "Nothing until the browser calls it",
+      "Checking for a click again and again",
+      "Running once early and saving the result"
+    ],
+    "answer": 0,
+    "why": "You hand the code to the browser. The browser watches for the click and runs your code only when it happens."
+  },
+  "also": "js javascript variable function event listener click button let const var scope closure dom console webpage",
+  "art": [
+    "browser",
+    "gear"
+  ],
+  "sources": [
+    "JavaScript syntax"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T12:34:32.277Z"
+}
