@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T09:35:04.295Z",
+      "text": "New lesson: HTML for structure, CSS for looks",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T07:35:05.597Z",
       "text": "New lesson: Why reading code still matters",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T09:34:34.996Z",
       "text": "New lesson: Write a resume summary that says something",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T07:35:31.852Z",
-      "text": "New lesson: Neurons, layers and activations",
       "ok": true
     }
   ]
