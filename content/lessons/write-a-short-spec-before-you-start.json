@@ -1,0 +1,314 @@
+{
+  "topic": "Write a short spec before you start",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T16:35:02.736Z",
+  "title": "Write a short spec before you start",
+  "hook": {
+    "title": "“Add a signup form.” Four words, and many decisions left open.",
+    "text": "Who makes those decisions? If you don’t, your AI tool guesses. A short note fixes that.",
+    "icons": [
+      {
+        "icon": "chat",
+        "label": "your request"
+      },
+      {
+        "icon": "robot",
+        "label": "guessing"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Tell a tailor “stitch me a shirt” and walk away. He must guess the size, sleeves, collar and pocket. You may get a fine shirt that ==isn’t yours.==",
+        "An AI coding tool is a very fast tailor. A vague request gets you code that runs, but does the wrong thing."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you: “a shirt”"
+        },
+        {
+          "icon": "robot",
+          "label": "fast tailor"
+        },
+        {
+          "icon": "warning",
+          "label": "wrong fit"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The tailor only knows what’s on the counter",
+      "connected": true,
+      "text": [
+        "An AI tool works from its **context**: the text it can see right now. That includes your message, the chat so far, and any project files the tool reads.",
+        "It can’t see the picture in your head. Where the context is silent, it often picks ==what is common== in code it learned from."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your message"
+        },
+        {
+          "icon": "folder",
+          "label": "files it reads"
+        },
+        {
+          "icon": "robot",
+          "label": "fills the gaps"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The order slip is your spec",
+      "text": [
+        "A good tailor writes an order slip. Yours is a **spec**, short for specification: a few lines saying what to build, written ==before any code== exists.",
+        "Goal: signup by email. Input: email, password. Rule: one account per email. Don’t touch: login page. Done when: you list checks."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "spec"
+        },
+        {
+          "icon": "pin",
+          "label": "goal and limits"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Say how you will check the fit",
+      "text": [
+        "An **edge case** is an unusual but possible situation: a blank box, a repeated email, no internet. Name the ones that matter, and say what should happen.",
+        "**Acceptance criteria** are your “done when” lines. Each must be testable: “A used email shows ‘Account already exists’.”"
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "edge cases"
+        },
+        {
+          "icon": "search",
+          "label": "testable checks"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From order slip to working code",
+      "steps": [
+        {
+          "title": "Write the spec",
+          "text": "Note the goal, inputs, rules, what not to change and the “done when” checks. Often half a page is enough.",
+          "icon": "page"
+        },
+        {
+          "title": "Ask for questions and a plan",
+          "text": "Say: “Don’t code yet. Ask what is unclear, then list your steps and the files you will change.”",
+          "icon": "chat"
+        },
+        {
+          "title": "Fix the slip, not your memory",
+          "text": "Put your answers into the spec file. A new chat can then read the same decisions.",
+          "icon": "folder"
+        },
+        {
+          "title": "Build one small piece",
+          "text": "Ask for one part, such as saving a new account. A small change is easier to read and test.",
+          "icon": "gear"
+        },
+        {
+          "title": "Try every check",
+          "text": "Run the app and test each “done when” line yourself. Only then move to the next piece.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When the shirt doesn’t fit",
+      "steps": [
+        {
+          "title": "A check fails",
+          "text": "You sign up twice with one email, and the app creates two accounts.",
+          "icon": "warning"
+        },
+        {
+          "title": "Read the spec first",
+          "text": "Was the rule missing or unclear? Or was it clearly written, and the code ignored it?",
+          "icon": "page"
+        },
+        {
+          "title": "Repair the right thing",
+          "text": "Unclear rule: rewrite it. Ignored rule: point to the line and share exactly what you did and saw.",
+          "icon": "gear"
+        },
+        {
+          "title": "Start fresh if the chat is muddled",
+          "text": "Old wrong attempts stay in the context. A new chat with the updated spec can work better.",
+          "icon": "swap"
+        },
+        {
+          "title": "Run all the checks again",
+          "text": "A fix in one place can break another. Retest what worked before, not only the failed line.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you write a spec first?",
+      "items": [
+        {
+          "title": "Use it: guessing would hurt",
+          "text": "You are building “forgot password”, like in many phone apps. Write down how long the link works and whether it works twice, because a wrong guess can expose accounts."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "A button says “Sumbit” and you want it to say “Submit”. Just ask for that change. A spec would take longer than the fix and add nothing."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Could two people build different things from your request? Yes: write a spec. No: ask directly. The main cost is time spent writing it and keeping it up to date."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong about specs",
+      "good_title": "Fact",
+      "good": [
+        "A useful spec can be just a few lines",
+        "An AI may fill a gap with a guess and not tell you",
+        "A spec should change when you learn something new"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A spec must be a long, formal document",
+        "The AI will always ask when something is unclear",
+        "Once written, a spec must never be touched"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is every rule really met?",
+          "text": "“Done” in the chat is not proof. Run the app and try each check yourself, including blank boxes and a repeated email."
+        },
+        {
+          "title": "Did it change more than you asked?",
+          "text": "Read the **diff**, the list of added and removed lines. Use your tool’s changes view or git diff. Question any file your spec didn’t call for."
+        },
+        {
+          "title": "Is that library real and needed?",
+          "text": "A library is ready-made code you add. AI can invent names or settings. Before installing, find its official documentation and confirm the name and usage."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Spec",
+          "means": "A short note saying what to build, its rules, and how to tell it is done."
+        },
+        {
+          "word": "Context",
+          "means": "Everything the AI can read right now. It is like the things lying on the tailor’s counter."
+        },
+        {
+          "word": "Edge case",
+          "means": "An unusual but possible situation, like someone leaving a box empty."
+        },
+        {
+          "word": "Acceptance criteria",
+          "means": "The “done when” checks. If they all pass, you accept the work."
+        },
+        {
+          "word": "Diff",
+          "means": "A list showing which lines of code were added or removed."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How is a spec different from a prompt?",
+          "a": "A prompt is whatever you type to the AI. A spec is the decisions about the work, ideally saved in a file. You can give the spec as part of a prompt, and reuse it in later chats."
+        },
+        {
+          "q": "Can the AI write the spec for me?",
+          "a": "It can draft one and point out questions you missed. But read every line. If you accept its guesses without thinking, you have only moved the guessing to an earlier step."
+        },
+        {
+          "q": "Is this the same as test-driven development?",
+          "a": "No. In test-driven development, you write an automated test that fails, then code to pass it, then tidy up, and repeat. A spec is in plain words. Its “done when” lines can become tests."
+        },
+        {
+          "q": "Does a good spec guarantee correct code?",
+          "a": "No. It lowers guessing and gives you something to check against. The AI can still miss a rule or write a bug, and your spec can miss a case. You still test and review."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and click the Console tab.",
+        "Type [10, 9, 1].sort() and press Enter.",
+        "Now type [10, 9, 1].sort((a, b) => a - b) and press Enter."
+      ],
+      "result": "First you see 1, 10, 9, because plain sort compares them as text. Then 1, 9, 10. “Sort these” was not enough: you had to say how."
+    },
+    {
+      "layout": "check",
+      "q": "Which “done when” line can you actually test?",
+      "options": [
+        "The signup should work nicely",
+        "A used email shows “Account already exists”",
+        "The code should feel clean and modern"
+      ],
+      "answer": 1,
+      "why": "It names a situation and the exact result, so you can try it and see pass or fail. The others are matters of opinion."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Before the AI writes code, I write ==what to build, what to leave alone and how to check it==, so important choices are mine and not its guesses."
+    }
+  ],
+  "guess": {
+    "q": "You ask an AI to add a signup form. You skip repeat emails. What then?",
+    "options": [
+      "It will always stop and ask you",
+      "It may decide by itself, without saying",
+      "It will refuse to write any code"
+    ],
+    "answer": 1,
+    "why": "An AI tool may ask, but it often fills a gap with a likely choice. That choice may not be yours."
+  },
+  "also": "spec specification prompt prompting requirements vibe coding ai copilot cursor claude chatgpt planning brief edge acceptance",
+  "art": [
+    "page",
+    "robot"
+  ],
+  "sources": [
+    "Test-driven development"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T16:35:02.736Z"
+}

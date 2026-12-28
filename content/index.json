@@ -1,5 +1,12 @@
 [
   {
+    "slug": "write-a-short-spec-before-you-start",
+    "title": "Write a short spec before you start",
+    "topic": "Write a short spec before you start",
+    "series": "how",
+    "posted": "2026-12-28T16:35:02.736Z"
+  },
+  {
     "slug": "git-commit-branch-undo",
     "title": "Git: commit, branch and undo",
     "topic": "Git: commit, branch, undo",

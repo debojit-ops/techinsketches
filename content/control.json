@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T16:35:02.737Z",
+      "text": "New lesson: Write a short spec before you start",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T15:34:38.525Z",
       "text": "New lesson: Git: commit, branch and undo",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T16:34:31.222Z",
       "text": "New lesson: What is a database index?",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T15:36:24.139Z",
-      "text": "New lesson: GPUs, batches and why training is slow",
       "ok": true
     }
   ]
