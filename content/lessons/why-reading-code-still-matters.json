@@ -1,0 +1,289 @@
+{
+  "topic": "Why reading code still matters",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T07:35:05.596Z",
+  "title": "Why reading code still matters",
+  "hook": {
+    "title": "The AI wrote it, it ran, and now your name is on it.",
+    "text": "Running is not the same as being right. Here’s what reading the code can tell you.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "AI writes"
+      },
+      {
+        "icon": "eye",
+        "label": "you read"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Say an agent fills in a bank form for you. It’s quick and looks neat. But you sign it. If one digit in the account number is wrong, the trouble is yours.",
+        "AI-written code is that form. Skip reading it, and you ==sign what you haven’t seen.== Bugs reach users, and when something breaks, you don’t know where to look."
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "the agent"
+        },
+        {
+          "icon": "page",
+          "label": "the filled form"
+        },
+        {
+          "icon": "person",
+          "label": "you sign it"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A neat form can still be wrong",
+      "text": [
+        "The computer checks whether it can follow your code. It doesn’t know what you meant. Python stops at a missing bracket, but not at a discount added instead of subtracted.",
+        "AI code often looks tidy, with clear names and helpful comments. ==Tidy is not proof.== You have to compare what the code does with what you wanted."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "looks neat"
+        },
+        {
+          "icon": "warning",
+          "label": "wrong inside"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Spot the mistake before the output",
+      "text": "An AI wrote this for a shopping cart. cart=[] is a **default value**, used when you pass no cart. Python makes that list only once, when it defines the function. So both calls ==share one list==. Fix: use cart=None and make a new list inside.",
+      "code": "def add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n\nprint(add_item(\"pen\"))   # shopper 1\nprint(add_item(\"book\"))  # shopper 2",
+      "output": "['pen']\n['pen', 'book']"
+    },
+    {
+      "layout": "flow",
+      "title": "How to read what the AI changed",
+      "steps": [
+        {
+          "title": "Open the diff",
+          "text": "A **diff** shows which lines were added and removed. Start here, so no change slips past you.",
+          "icon": "page"
+        },
+        {
+          "title": "Follow one input",
+          "text": "Pick a real value, like a bill of 500. Walk it line by line and note what each variable holds.",
+          "icon": "search"
+        },
+        {
+          "title": "Try the awkward values",
+          "text": "Now walk an empty list, a zero or a missing name through the same lines.",
+          "icon": "warning"
+        },
+        {
+          "title": "See what it touches",
+          "text": "Look for lines that save, delete or send data. Mistakes there can be very hard to undo.",
+          "icon": "database"
+        },
+        {
+          "title": "Run it, then accept it",
+          "text": "Compare the result with what you expected. If you can’t explain a line, look it up before accepting.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When it breaks, reading finds the cause",
+      "steps": [
+        {
+          "title": "A user reports a problem",
+          "text": "“The app crashed when I opened my cart.” This tells you what happened, but not why.",
+          "icon": "users"
+        },
+        {
+          "title": "You read the error",
+          "text": "A **stack trace** lists the function calls that led to an error. In Python, start reading at the bottom.",
+          "icon": "warning"
+        },
+        {
+          "title": "You open that line",
+          "text": "The trace names a file and line number. The mistake may be there, or earlier, where a bad value was made.",
+          "icon": "search"
+        },
+        {
+          "title": "You walk backwards",
+          "text": "Ask who called this function and what they passed in. Repeat until you find where the value went wrong.",
+          "icon": "swap"
+        },
+        {
+          "title": "You fix and retest",
+          "text": "Fix the cause, then repeat the user’s action. This whole hunt is called **debugging**.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Reading helps you steer",
+      "connected": true,
+      "text": [
+        "If you can tell the agent “this box on the form is wrong”, the fix is easy to ask for. “Something is off” leaves them guessing.",
+        "“In add_item, make a new list when no cart is passed” is ==much clearer== than “fix the cart”. Reading gives you the words to steer the AI."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "you find the line"
+        },
+        {
+          "icon": "chat",
+          "label": "you ask exactly"
+        },
+        {
+          "icon": "robot",
+          "label": "AI changes it"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you read every line?",
+      "items": [
+        {
+          "title": "Use it: money or data is involved",
+          "text": "Your app splits a dinner bill among friends and records who paid. Read every line of it, because a small mistake can leave someone paying the wrong amount."
+        },
+        {
+          "title": "Skip it: it’s a throwaway try",
+          "text": "You want to see how a birthday invite page might look. It stays on your laptop, holds no private data and gets deleted. Studying each line is wasted effort."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Could a mistake cost someone money, data or privacy? Yes: read every line before others use it. No: run it and skim. The main cost of reading is your time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Code can run without errors and still be wrong",
+        "Tests only check the cases they were written for",
+        "An AI’s explanation can differ from what its code does"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "If it runs, it works",
+        "Passing tests prove there are no bugs",
+        "Reading the AI’s summary is as good as reading code"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "“This code does what you asked”",
+          "text": "Pick one input and work out the answer by hand first. Then run the code with it and compare. Repeat with an empty value and a second call."
+        },
+        {
+          "title": "“Use this function or package”",
+          "text": "AI can invent names that sound real. Find the function or package in the official documentation before you use or install it."
+        },
+        {
+          "title": "“Fixed. All tests pass now”",
+          "text": "Run the tests yourself. Then read the diff to see that no test was deleted, skipped or changed to accept the wrong answer."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Diff",
+          "means": "A view of what changed in the code: the lines taken out and the lines put in."
+        },
+        {
+          "word": "Default value",
+          "means": "The value a function uses when you don’t give it one."
+        },
+        {
+          "word": "Stack trace",
+          "means": "The trail printed with an error. It shows which function called which until things went wrong."
+        },
+        {
+          "word": "Debugging",
+          "means": "Finding why a program misbehaves, and fixing that cause."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How would you review code that you didn’t write?",
+          "a": "First I learn what it should do. Then I read the diff, follow a normal input and some awkward ones, check anything that saves or deletes data, and run the tests."
+        },
+        {
+          "q": "Can’t the AI just review its own code?",
+          "a": "It can help, and it often catches real problems. It can also miss them, or sound sure and be wrong. Treat its review as a list of places to look, not as approval."
+        },
+        {
+          "q": "The change is huge. Do you really read all of it?",
+          "a": "Ask for smaller changes, one thing at a time. Read risky parts like login, payments and deleting data very closely. If you can’t understand a change, don’t ship it yet."
+        },
+        {
+          "q": "How do I get better at reading code?",
+          "a": "Before running a small function, write down what you think it will print. Then run it. Each wrong guess shows you something you had misunderstood."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A test was failing. The AI says it’s fixed, and the test passes. What next?",
+      "options": [
+        "Read the diff, including any change to the test",
+        "Ship it, since the test passes",
+        "Ask the AI if it is sure"
+      ],
+      "answer": 0,
+      "why": "A test can pass because the code was fixed, or because the test was weakened. The diff shows which one happened."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "AI can write the code, but I’m responsible for what I ship. Running shows what happened once; ==reading helps me see what else can happen.=="
+    }
+  ],
+  "guess": {
+    "q": "An AI-written function runs with no error. What do you know?",
+    "options": [
+      "It is correct",
+      "It worked without crashing on what you tried",
+      "It is safe to give to real users"
+    ],
+    "answer": 1,
+    "why": "A run only shows what happened for those inputs. The answer can still be wrong, and other inputs can still break it."
+  },
+  "also": "vibe coding review debug debugging diff bug error traceback copilot chatgpt claude cursor python",
+  "art": [
+    "page",
+    "search"
+  ],
+  "sources": [
+    "Science of reading"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T07:35:05.596Z"
+}

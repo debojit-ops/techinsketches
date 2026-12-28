@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T07:35:05.597Z",
+      "text": "New lesson: Why reading code still matters",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T06:34:36.315Z",
       "text": "New lesson: Where vibe coding breaks",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T07:35:31.852Z",
       "text": "New lesson: Neurons, layers and activations",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T06:07:16.833Z",
-      "text": "New lesson: Accuracy, precision, recall and F1",
       "ok": true
     }
   ]
