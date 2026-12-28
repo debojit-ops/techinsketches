@@ -1,0 +1,357 @@
+{
+  "topic": "Git: commit, branch, undo",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T15:34:38.524Z",
+  "title": "Git: commit, branch and undo",
+  "hook": {
+    "title": "You changed five files, the app broke, and Ctrl+Z can’t save you.",
+    "text": "Git can take you back, if you know what it saved. Let’s open it up.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "your code"
+      },
+      {
+        "icon": "warning",
+        "label": "now broken"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of building a room, and taking a photo each time it looks right. If something goes wrong, the album shows exactly how things were.",
+        "Code without this has one version: the current one. People make folders like final2 and final-REAL. ==Git is the photo album== for your project."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "your project"
+        },
+        {
+          "icon": "eye",
+          "label": "take a photo"
+        },
+        {
+          "icon": "folder",
+          "label": "the album"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A commit is one photo in the album",
+      "connected": true,
+      "text": [
+        "A **commit** is a saved snapshot of all the files Git is tracking, with your name, the time and a message. Unchanged files are reused, not stored again.",
+        "Each commit has an ID called a **hash**, a code calculated from its contents. It also records its parent, the commit before it. ==Those links form your history.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "first commit"
+        },
+        {
+          "icon": "page",
+          "label": "next commit"
+        },
+        {
+          "icon": "page",
+          "label": "latest commit"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From an edit to a saved commit",
+      "steps": [
+        {
+          "title": "You edit files",
+          "text": "These edits sit in your working tree, the normal folder you see. Git has not saved them yet.",
+          "icon": "laptop"
+        },
+        {
+          "title": "git add picks what goes in",
+          "text": "It copies changes into the staging area, like choosing who stands in the frame before the photo.",
+          "icon": "queue"
+        },
+        {
+          "title": "git commit takes the photo",
+          "text": "Git saves the staged snapshot in the repository, its database inside the hidden .git folder.",
+          "icon": "database"
+        },
+        {
+          "title": "Your branch label moves",
+          "text": "The branch you are on now points to the new commit. The new commit points back to the old one.",
+          "icon": "pin"
+        },
+        {
+          "title": "git push shares it",
+          "text": "Until now it was only on your computer. Push sends your commits to a shared copy, for example on GitHub.",
+          "icon": "cloud"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "A branch is a sticky flag on a photo",
+      "text": [
+        "A **branch** is a named pointer to one commit: a flag stuck on a photo. The first one is usually called main. A new branch is just a second flag.",
+        "**HEAD** is your “you are here” marker. It usually points to a branch. Commit, and ==only that branch’s flag moves== forward, so main stays untouched."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "main"
+        },
+        {
+          "icon": "pin",
+          "label": "new-login"
+        },
+        {
+          "icon": "person",
+          "label": "HEAD: you"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a merge goes wrong",
+      "steps": [
+        {
+          "title": "Two branches change one line",
+          "text": "You edit a line on your branch. A teammate edits the same line differently on main.",
+          "icon": "users"
+        },
+        {
+          "title": "You run git merge main",
+          "text": "Merge combines the two histories. Git handles many changes alone, but it can’t choose between these two.",
+          "icon": "swap"
+        },
+        {
+          "title": "Git stops and marks the file",
+          "text": "This is a merge conflict. Both versions appear between lines starting <<<<<<< and >>>>>>>.",
+          "icon": "warning"
+        },
+        {
+          "title": "You decide what stays",
+          "text": "Edit the file into the correct code, delete the marker lines, and test it.",
+          "icon": "search"
+        },
+        {
+          "title": "Finish, or back out",
+          "text": "Run git add, then git commit. If you’d rather not continue, git merge --abort cancels the merge.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "To undo, first ask where the change is",
+      "connected": true,
+      "text": [
+        "Not staged yet? git restore app.js throws away those edits, usually for good. Staged by mistake? git restore --staged app.js unstages it and keeps your edits.",
+        "Already committed? git commit --amend replaces your latest commit. For older ones, use reset or revert."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "edited"
+        },
+        {
+          "icon": "queue",
+          "label": "staged"
+        },
+        {
+          "icon": "database",
+          "label": "committed"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Reset or revert?",
+      "a": "git reset",
+      "b": "git revert",
+      "rows": [
+        {
+          "name": "What it does",
+          "a": "Moves your branch to an older commit",
+          "b": "Adds a new commit that reverses an old one"
+        },
+        {
+          "name": "History",
+          "a": "Later commits drop off the branch",
+          "b": "Old commits all stay"
+        },
+        {
+          "name": "Your files",
+          "a": "--hard overwrites them. Default keeps them",
+          "b": "Updated to cancel that commit’s changes"
+        },
+        {
+          "name": "Best for",
+          "a": "Commits you have not shared",
+          "b": "Commits other people already have"
+        },
+        {
+          "name": "Main risk",
+          "a": "--hard erases uncommitted work",
+          "b": "It can cause conflicts"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you make a new branch?",
+      "items": [
+        {
+          "title": "Use it: the work may break things",
+          "text": "Your team is adding a new payment screen to a food delivery app. Build it on a branch, so main stays ready for urgent fixes while the screen is half done."
+        },
+        {
+          "title": "Skip it: you need an on-off switch",
+          "text": "A chat app wants to show a new button to only some users. Don’t keep a branch for each group. Use one codebase with a setting that turns the button on."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Could this change leave the project broken for a while? If yes, branch. If no, and your team allows it, commit directly. The cost of branching is merging later."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A commit stays on your computer until you push it",
+        "Git can often recover commits that reset left behind",
+        "A deleted secret can still be found in older commits"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Git and GitHub are the same thing",
+        "git reset --hard can always be undone",
+        "Git saves every change you type, automatically"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Does it delete or overwrite?",
+          "text": "Look for --hard, --force, clean or restore. Run git status first to see unsaved work, and read git help for that command before running it."
+        },
+        {
+          "title": "Is the commit already shared?",
+          "text": "AI may suggest reset or amend on pushed commits. Run git status and git log to see whether your branch is ahead of the shared copy. If already pushed, prefer revert."
+        },
+        {
+          "title": "Is it your branch and your commit?",
+          "text": "AI can guess names like main or a wrong hash. Run git branch to see your current branch, and git log --oneline to match the commit ID and message."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Commit",
+          "means": "A saved snapshot of your project, with a message saying what changed and a link to the snapshot before it."
+        },
+        {
+          "word": "Staging area",
+          "means": "The waiting spot for changes you have picked for the next commit. Engineers also call it the index."
+        },
+        {
+          "word": "Branch",
+          "means": "A movable name tag on a commit. It moves forward when you commit while you are on it."
+        },
+        {
+          "word": "HEAD",
+          "means": "Git’s “you are here” marker. It shows which branch or commit you are working from."
+        },
+        {
+          "word": "Hash",
+          "means": "A long code made from the commit’s contents. It works as the commit’s ID."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Does a commit store a full snapshot or only the differences?",
+          "a": "Logically, a full snapshot. Identical file contents are stored once and reused. Git can also compress similar data into differences to save space. When you view a diff, Git works it out by comparing snapshots."
+        },
+        {
+          "q": "What is the difference between merge and rebase?",
+          "a": "Merge joins two histories, sometimes with a commit that has two parents. Rebase replays your commits on top of another branch, creating new commits with new IDs. Avoid rebasing commits others are using."
+        },
+        {
+          "q": "I ran git reset --hard. Is my work gone?",
+          "a": "Committed work is often recoverable. git reflog lists where HEAD has been on your computer, so you can find the old ID and make a branch there. Old entries expire. Edits never committed or staged are usually lost."
+        },
+        {
+          "q": "What is a detached HEAD?",
+          "a": "HEAD is pointing straight at a commit instead of a branch. You can look around safely. If you commit there and want to keep it, create a branch before you switch away."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal in a project that already uses Git. You need Git installed.",
+        "Run git status to see your branch and any unsaved changes.",
+        "Run git log --oneline --graph --all to see the commits. Press q if it fills the screen.",
+        "Run git reflog to see where HEAD has been."
+      ],
+      "result": "You see short commit IDs, messages, branch names beside some commits, and a trail of your recent moves. These commands only read, so your files stay as they are."
+    },
+    {
+      "layout": "check",
+      "q": "You pushed a commit that broke the app. Teammates already pulled it. What’s the safest undo?",
+      "options": [
+        "git reset --hard, then force the push",
+        "Delete your folder and download it again",
+        "git revert that commit, then push"
+      ],
+      "answer": 2,
+      "why": "Revert adds a new commit that cancels the bad one. Your teammates’ history stays valid, and they receive the fix like any other commit."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A commit is a ==snapshot==, a branch is a ==movable pointer== to a commit, and for shared mistakes I use revert, not reset."
+    }
+  ],
+  "guess": {
+    "q": "In Git, what is a branch underneath?",
+    "options": [
+      "A full copy of your project folder",
+      "A small movable label on one saved version",
+      "A separate list of only the changed lines"
+    ],
+    "answer": 1,
+    "why": "A branch only stores which saved version it points to. That’s why creating one is almost instant, even in a big project."
+  },
+  "also": "github gitlab version control merge conflict revert reset reflog rollback push repository repo rebase staging HEAD",
+  "art": [
+    "folder",
+    "clock"
+  ],
+  "sources": [
+    "Jujutsu (version control software)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T15:34:38.524Z"
+}

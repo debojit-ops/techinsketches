@@ -1,5 +1,12 @@
 [
   {
+    "slug": "git-commit-branch-undo",
+    "title": "Git: commit, branch and undo",
+    "topic": "Git: commit, branch, undo",
+    "series": "how",
+    "posted": "2026-12-28T15:34:38.524Z"
+  },
+  {
     "slug": "how-a-browser-talks-to-a-server",
     "title": "How a browser talks to a server",
     "topic": "How a browser talks to a server",
