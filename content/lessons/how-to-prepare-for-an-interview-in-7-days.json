@@ -1,0 +1,272 @@
+{
+  "topic": "How to prepare for an interview in 7 days",
+  "series": "career",
+  "posted": "2026-12-28T10:34:20.058Z",
+  "title": "How to prepare for an interview in 7 days",
+  "hook": {
+    "title": "Your interview is a week away. Where do you even start?",
+    "text": "You can’t learn everything in seven days. You can get ready for what matters most.",
+    "icons": [
+      {
+        "icon": "clock",
+        "label": "7 days"
+      },
+      {
+        "icon": "person",
+        "label": "you"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a cricket team with a match in one week. They don’t try to learn a new sport. They study the match, practise in the nets, and rest.",
+        "A job **interview** is your match. It’s a conversation where a company checks ==whether you can do the job.== You get to learn about them too."
+      ],
+      "icons": [
+        {
+          "icon": "search",
+          "label": "study the match"
+        },
+        {
+          "icon": "gear",
+          "label": "practise"
+        },
+        {
+          "icon": "chat",
+          "label": "play: interview"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "First, study the match",
+      "text": [
+        "The company usually shares a **job description**. It’s a note saying what the work is and which skills they want. Read it twice and circle those skills.",
+        "Then read your **resume**, the page listing your studies, skills and work. ==Any line on it can become a question.== If you can’t explain a line, learn it or remove it."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "job description"
+        },
+        {
+          "icon": "folder",
+          "label": "your resume"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Your seven days of net practice",
+      "steps": [
+        {
+          "title": "Day 1: Make your list",
+          "text": "Write the skills from the job description. Mark each one: I know it, I half know it, or it’s new to me.",
+          "icon": "search"
+        },
+        {
+          "title": "Days 2 and 3: Fix the basics",
+          "text": "Start with the half known skills. Explain each in simple words, with one small example.",
+          "icon": "bulb"
+        },
+        {
+          "title": "Day 4: Prepare your project story",
+          "text": "A **project** is something you built. Practise saying what it does, your part, and one problem you solved.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Days 5 and 6: Practise matches",
+          "text": "Do a **mock interview**, a pretend one. Ask a friend to question you, or record yourself. Note where you get stuck.",
+          "icon": "users"
+        },
+        {
+          "title": "Day 7: Rest and pack",
+          "text": "Revise your short notes. Check the time, place or video link. Keep your resume ready and sleep well.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Weak answer or stronger answer?",
+      "a": "Weak",
+      "b": "Stronger",
+      "rows": [
+        {
+          "name": "Tell me about yourself",
+          "a": "“I am hardworking and a quick learner.”",
+          "b": "“I’m a final year student. I built a library app.”"
+        },
+        {
+          "name": "Tell me about your project",
+          "a": "“We made a library app.”",
+          "b": "“I built the search, so students can find books by name.”"
+        },
+        {
+          "name": "A question you can’t answer",
+          "a": "Guessing, and sounding sure",
+          "b": "“I’m not sure. Here is how I would find out.”"
+        },
+        {
+          "name": "Any questions for us?",
+          "a": "“No, nothing.”",
+          "b": "“What would I work on in the first few months?”"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why the stronger answers work",
+      "connected": true,
+      "text": [
+        "“Hardworking” is a claim anyone can make. “I built the search” is something the listener can ==ask more about.== Real details help them picture your work.",
+        "Use only what is true for you. If a friend built part of the project, say so. Follow-up questions often go deep."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your detail"
+        },
+        {
+          "icon": "search",
+          "label": "their follow-up"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When you get stuck in the match",
+      "items": [
+        {
+          "title": "You need time to think",
+          "text": "Say: “Let me think about that for a moment.” A short pause is better than a rushed answer."
+        },
+        {
+          "title": "You didn’t understand",
+          "text": "Say: “Could you please repeat or explain the question?” This is a normal thing to ask."
+        },
+        {
+          "title": "You know only a part",
+          "text": "Say: “I know this much. I’m not sure about the rest.” Then explain the part you know well."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Interview myths",
+      "good_title": "Fact",
+      "good": [
+        "Saying “I don’t know” politely is okay",
+        "Practising out loud shows where you get stuck",
+        "You can ask the interviewer questions"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You must answer every single question",
+        "Reading notes silently is enough practice",
+        "Big English words make you sound smarter"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Interview",
+          "means": "A conversation where a company checks if you suit a job, and you learn about the job too."
+        },
+        {
+          "word": "Job description",
+          "means": "A note from the company saying what the work is and what skills they want."
+        },
+        {
+          "word": "Resume",
+          "means": "A short page about your studies, skills and work, which you send to companies."
+        },
+        {
+          "word": "Project",
+          "means": "Something you built or made, alone or with others, to solve a problem."
+        },
+        {
+          "word": "Mock interview",
+          "means": "A pretend interview for practice, like a practice match."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What if I have no project?",
+          "a": "Talk about real college work, such as an assignment or lab exercise. You can also build something very small this week. Say honestly how small it is and when you made it."
+        },
+        {
+          "q": "Should I memorise my answers?",
+          "a": "Remember the main points, not every word. A memorised speech is easy to forget midway, and a follow-up question can throw you off."
+        },
+        {
+          "q": "What if my English is not perfect?",
+          "a": "Use short, simple sentences and speak at a calm pace. Being clear matters more than big words. How much English matters varies by company and job."
+        },
+        {
+          "q": "Will seven days of practice get me the job?",
+          "a": "Nobody can promise that. It depends on the role, the company and the other people applying. Practice helps you show what you really know."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the voice recorder or camera on your phone.",
+        "Answer “Tell me about yourself” out loud, in about one minute.",
+        "Play it back and note one thing to improve.",
+        "Record it once more."
+      ],
+      "result": "You may notice long pauses, repeated words or missing details that you didn’t catch while speaking."
+    },
+    {
+      "layout": "check",
+      "q": "Your resume lists a skill you only heard about in one class. What should you do?",
+      "options": [
+        "Learn its basics and be honest, or remove it",
+        "Keep it and hope nobody asks",
+        "Say you used it in a big project"
+      ],
+      "answer": 0,
+      "why": "Anything on your resume can be asked about. Be ready to explain it honestly, or leave it out."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Study the job, know every line of your resume, and ==practise out loud.== When you don’t know something, say so honestly."
+    }
+  ],
+  "guess": {
+    "q": "You have 7 days. What is usually the best use of them?",
+    "options": [
+      "Learn as many new topics as you can",
+      "Practise explaining what you already know, out loud",
+      "Memorise perfect answers from the internet"
+    ],
+    "answer": 1,
+    "why": "Knowing something and saying it clearly are different skills. A week is enough to practise the second a lot."
+  },
+  "also": "interview job fresher placement campus resume cv prepare preparation mock hr questions career hiring",
+  "art": [
+    "chat",
+    "clock"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Job interview"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T10:34:20.058Z"
+}

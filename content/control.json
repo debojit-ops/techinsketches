@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T10:34:20.059Z",
+      "text": "New lesson: How to prepare for an interview in 7 days",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T09:35:04.295Z",
       "text": "New lesson: HTML for structure, CSS for looks",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T10:34:35.172Z",
       "text": "New lesson: How backpropagation teaches a network",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T09:34:34.996Z",
-      "text": "New lesson: Write a resume summary that says something",
       "ok": true
     }
   ]
