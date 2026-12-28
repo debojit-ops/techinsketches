@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T03:34:22.840Z",
+      "text": "New lesson: What is an API?",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T01:34:36.945Z",
       "text": "New lesson: Vibe coding: describe, generate, steer",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T03:35:43.611Z",
       "text": "New lesson: Linear, logistic regression and trees",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T01:34:27.153Z",
-      "text": "New lesson: How a hash table finds things instantly",
       "ok": true
     }
   ]

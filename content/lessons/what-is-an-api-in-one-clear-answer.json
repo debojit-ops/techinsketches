@@ -1,0 +1,276 @@
+{
+  "topic": "What is an API, in one clear answer",
+  "series": "interview",
+  "posted": "2026-12-28T03:34:22.839Z",
+  "title": "What is an API?",
+  "hook": {
+    "title": "Your weather app knows it’s raining, but it never looks out of a window.",
+    "text": "It asks another computer. Let’s see how one program asks another for things.",
+    "icons": [
+      {
+        "icon": "phone",
+        "label": "weather app"
+      },
+      {
+        "icon": "cloud",
+        "label": "rain?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a restaurant. You want food, but you don’t walk into the kitchen and cook it. You look at the menu and tell the waiter.",
+        "The waiter takes your order to the kitchen and brings back the dish. You get your food ==without knowing how it was cooked.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you"
+        },
+        {
+          "icon": "page",
+          "label": "menu and waiter"
+        },
+        {
+          "icon": "house",
+          "label": "kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Apps also order from a kitchen",
+      "connected": true,
+      "text": [
+        "An app is a **program**, which means a set of instructions that a computer follows. One program often needs something that another program has.",
+        "Your weather app needs today’s temperature. It usually asks a **server**, a computer whose job is to answer other computers. That server is the kitchen."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "app: the customer"
+        },
+        {
+          "icon": "server",
+          "label": "server: the kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The menu and waiter is the API",
+      "connected": true,
+      "text": [
+        "An **API** is the agreed way for one program to ask another for something. It says ==what you can ask for, how to ask, and what comes back.==",
+        "API stands for application programming interface. An interface is a meeting point between two things. Here, both things are software, another word for programs."
+      ],
+      "icons": [
+        {
+          "icon": "phone",
+          "label": "one program"
+        },
+        {
+          "icon": "swap",
+          "label": "API"
+        },
+        {
+          "icon": "server",
+          "label": "another program"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Follow one weather order",
+      "steps": [
+        {
+          "title": "You open the app",
+          "text": "You want to know if you need an umbrella today.",
+          "icon": "person"
+        },
+        {
+          "title": "The app places an order",
+          "text": "It sends a request, such as “weather for Pune today”, written the way the API expects.",
+          "icon": "phone"
+        },
+        {
+          "title": "The server prepares it",
+          "text": "It checks that it understands the request, then finds the weather data.",
+          "icon": "server"
+        },
+        {
+          "title": "The answer comes back",
+          "text": "This is called the response. It is usually plain data, like temperature and chance of rain.",
+          "icon": "envelope"
+        },
+        {
+          "title": "The app serves it nicely",
+          "text": "It turns that data into the numbers and cloud pictures you see.",
+          "icon": "cloud"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A screen is for you, an API is for programs",
+      "a": "App screen",
+      "b": "API",
+      "rows": [
+        {
+          "name": "Who uses it",
+          "a": "You",
+          "b": "A program, set up by a programmer"
+        },
+        {
+          "name": "How you ask",
+          "a": "Tap, type or swipe",
+          "b": "Send a request in a fixed format"
+        },
+        {
+          "name": "What comes back",
+          "a": "Pictures, buttons and text",
+          "b": "Usually plain data"
+        },
+        {
+          "name": "Can you see it?",
+          "a": "Yes",
+          "b": "Usually not, it works behind the screen"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Why do programmers like APIs?",
+      "items": [
+        {
+          "title": "No need to enter the kitchen",
+          "text": "A programmer only has to learn the menu. How the other system works inside stays hidden."
+        },
+        {
+          "title": "No need to cook everything",
+          "text": "An app maker can use a ready map or payment service through its API, instead of building one from zero."
+        },
+        {
+          "title": "The kitchen can change",
+          "text": "The inside can be rebuilt. If the menu and the way of ordering stay the same, apps using it can keep working."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up the confusion",
+      "good_title": "Fact",
+      "good": [
+        "An API is a way for programs to talk to each other",
+        "You can only ask for what the API offers",
+        "Many APIs work over the internet, but not all"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "An API is an app you download and tap",
+        "An API lets anyone take anything from a system",
+        "An API is the same thing as a database, a store of data"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "API",
+          "means": "The agreed way for one program to ask another for something, like a menu and waiter for programs."
+        },
+        {
+          "word": "Server",
+          "means": "A computer whose job is to answer other computers."
+        },
+        {
+          "word": "Request",
+          "means": "The order one program sends, asking for something."
+        },
+        {
+          "word": "Response",
+          "means": "The answer that comes back for a request."
+        },
+        {
+          "word": "Documentation",
+          "means": "The written guide to an API. It lists what you can ask for and how to ask."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do I use APIs without knowing it?",
+          "a": "Yes, very often. When an app fetches new messages, scores or weather, it is usually using an API behind the screen."
+        },
+        {
+          "q": "Are APIs only for the internet?",
+          "a": "No. APIs also work inside one device. For example, an app usually asks your phone’s system for the camera through an API."
+        },
+        {
+          "q": "Can anyone use any API?",
+          "a": "No. Some are open to the public and many are private. Many ask for a key, a secret code that shows who is asking. Some also charge money."
+        },
+        {
+          "q": "How would I explain an API in an interview?",
+          "a": "Say: “An API is a set of rules that lets one program ask another for data or an action, without knowing how it works inside.” Then give the waiter example."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a weather app and look at what it shows.",
+        "Turn off both mobile data and Wi‑Fi, then try to refresh the weather.",
+        "Turn them back on and refresh again."
+      ],
+      "result": "While you are offline, new weather can’t arrive. You may see older numbers or an error, because the app’s request can’t reach the server."
+    },
+    {
+      "layout": "check",
+      "q": "A company rebuilds its server but keeps its API the same. What happens to apps using it?",
+      "options": [
+        "They must all be built again",
+        "They can usually keep asking the same way",
+        "They can now see how the server works"
+      ],
+      "answer": 1,
+      "why": "Apps depend on the way of asking. If that stays the same and behaves the same, changes inside usually don’t disturb them."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "An API is ==the agreed way for one program to ask another for something.== Like a menu and waiter, it gets you the dish without showing you the kitchen."
+    }
+  ],
+  "guess": {
+    "q": "Where does a weather app usually get today’s temperature?",
+    "options": [
+      "Your phone measures the air outside",
+      "Someone types it into your phone",
+      "It asks another company’s or its own computer"
+    ],
+    "answer": 2,
+    "why": "The app usually sends a question over the internet to a computer that has weather data, and shows you the answer."
+  },
+  "also": "apis application programming interface request response server backend integration endpoint software developer interview waiter",
+  "art": [
+    "swap",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "API"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T03:34:22.839Z"
+}
