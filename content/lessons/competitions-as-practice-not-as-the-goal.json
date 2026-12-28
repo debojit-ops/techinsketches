@@ -1,0 +1,316 @@
+{
+  "topic": "Competitions as practice, not as the goal",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-28T00:35:59.578Z",
+  "title": "Competitions are practice, not the goal",
+  "hook": {
+    "title": "You can climb a leaderboard and still build a worse model.",
+    "text": "Here’s how competitions score you, and how to use them to actually get better.",
+    "icons": [
+      {
+        "icon": "chart",
+        "label": "your rank"
+      },
+      {
+        "icon": "search",
+        "label": "your skill?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a mock test before a big exam. You get a fixed paper, a time limit and a rank. The rank feels exciting, but the learning comes from ==checking your mistakes afterwards.==",
+        "A machine learning **competition** is that mock test. Chase only the rank, and you may learn tricks that don’t help in a real job."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "mock paper"
+        },
+        {
+          "icon": "search",
+          "label": "check mistakes"
+        },
+        {
+          "icon": "bulb",
+          "label": "real learning"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How the marking works",
+      "connected": true,
+      "text": [
+        "You get **training data**: examples with answers. You also get **test data** with the answers removed. Your model predicts them, and a **metric**, a fixed scoring formula, marks you.",
+        "The **leaderboard** is the rank list. The **public** one often scores only part of the test data. The **private** one uses data ==held back for the final ranking.=="
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "training data"
+        },
+        {
+          "icon": "robot",
+          "label": "your model"
+        },
+        {
+          "icon": "chart",
+          "label": "leaderboard"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Make your own mock test",
+      "connected": true,
+      "text": [
+        "Don’t rely on the public score. Use **cross-validation**: cut the training data into parts, often 5. Train on 4, score on the fifth, and repeat until each part has been scored once.",
+        "The average is your **local score**. The spread between the 5 scores shows ==how much luck is involved.== A tiny gain inside that spread may be noise."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "5 parts"
+        },
+        {
+          "icon": "swap",
+          "label": "take turns"
+        },
+        {
+          "icon": "chart",
+          "label": "average score"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A practice run that teaches you",
+      "steps": [
+        {
+          "title": "Read the task and metric",
+          "text": "Find out what you predict, how it is scored and what the rules allow. Pick one skill you want to practise.",
+          "icon": "search"
+        },
+        {
+          "title": "Submit a simple baseline",
+          "text": "Use a plain model first. It proves your code works end to end and gives you a number to beat.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Build your local score",
+          "text": "Split so it copies the real task. For future predictions, train on older rows and score on newer ones.",
+          "icon": "folder"
+        },
+        {
+          "title": "Change one thing at a time",
+          "text": "Add a feature, meaning an input column, or try a setting. Log the local and public scores side by side.",
+          "icon": "gear"
+        },
+        {
+          "title": "Review and write it up",
+          "text": "After the deadline, read top solutions people share. Note one idea you missed and try it yourself.",
+          "icon": "page"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How chasing the leaderboard goes wrong",
+      "steps": [
+        {
+          "title": "You submit many small tweaks",
+          "text": "Each submission returns a public score. It feels like quick, clear feedback.",
+          "icon": "queue"
+        },
+        {
+          "title": "You keep whatever scores higher",
+          "text": "Some gains are real. Others are lucky matches with that particular slice of test data.",
+          "icon": "eye"
+        },
+        {
+          "title": "Your model fits the slice",
+          "text": "This is **overfitting** the leaderboard: doing well on data you kept checking, but worse on new data.",
+          "icon": "warning"
+        },
+        {
+          "title": "The hidden data is scored",
+          "text": "The lucky tweaks often stop helping, and your rank can fall sharply. People call this a **shake-up**.",
+          "icon": "lock"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you join a competition?",
+      "items": [
+        {
+          "title": "Use it: you want to practise",
+          "text": "You built a filter for spam messages and wonder if it is any good. Join a beginner contest on similar data. Other scores show you how much better your method could get."
+        },
+        {
+          "title": "Skip it: you must show the full job",
+          "text": "You want to prove you can predict food delivery times from messy records. Build your own project, because a contest usually chooses the question, data and metric for you."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you name one skill you want from it? If yes, join and focus on that skill. If no, work on your project first. The main cost is time, as chasing rank can eat weeks."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A clear write-up shows how you think",
+        "Real work includes choosing the problem and metric",
+        "A simple, well tested model is a solid result"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "Only a top rank is worth mentioning",
+        "Winning proves you can do the whole job",
+        "A higher public score always means a better model"
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Turn practice into proof",
+      "connected": true,
+      "text": [
+        "An interviewer may not know the contest, but can follow your reasoning. Reuse your write-up shape: data, baseline, result, limits.",
+        "Add how you split the data, one experiment that failed, and what a real user would need. A model made of many combined models, an **ensemble**, ==may be too slow or costly to run.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "write-up"
+        },
+        {
+          "icon": "person",
+          "label": "interviewer"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is there data leakage?",
+          "text": "**Leakage** means training sees information it shouldn’t. Check that scaling and filling gaps learn only from each training part. In scikit-learn, a Pipeline inside cross-validation does this."
+        },
+        {
+          "title": "Is it the right metric and split?",
+          "text": "Compare the code’s scoring with the contest’s evaluation page. Then check that rows from one person, or from the future, can’t slip into the training side."
+        },
+        {
+          "title": "Is it allowed by the rules?",
+          "text": "An AI may suggest outside data or a ready-trained model. Read the rules page yourself for outside data, AI tools, team sharing and submission limits."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Metric",
+          "means": "The formula that turns your predictions into a score, like the marking scheme of an exam."
+        },
+        {
+          "word": "Leaderboard",
+          "means": "The rank list of everyone in the contest, sorted by score."
+        },
+        {
+          "word": "Cross-validation",
+          "means": "Taking several small tests on different parts of your data, then averaging the marks."
+        },
+        {
+          "word": "Overfitting",
+          "means": "Learning the quirks of particular examples so well that you do worse on new ones."
+        },
+        {
+          "word": "Data leakage",
+          "means": "When your model gets a peek at information it won’t have in real use, like seeing the answers early."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Your local score went up but the public score went down. What now?",
+          "a": "Check the size of both changes against the spread across your parts. Small moves may be noise. If the gap is large or keeps happening, check for leakage or a split that doesn’t match the test data."
+        },
+        {
+          "q": "Should I put a low rank on my resume?",
+          "a": "The rank alone may not help. Describe the problem, what you tried and what you learned. A careful write-up of an average result can give you plenty to discuss."
+        },
+        {
+          "q": "Is it fine to start from someone’s shared code?",
+          "a": "Often yes, if the rules and licence allow it. Say what you borrowed. Run it, change it, and be ready to explain every step. Copying a score teaches you very little."
+        },
+        {
+          "q": "How is real work different from a contest?",
+          "a": "You often have to define the problem, collect and clean data, and choose the metric. Then the model must run fast and cheaply enough, and be watched as data changes."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "In your browser, search for Kaggle competitions and open any one.",
+        "Read its overview and find the part about evaluation. Name the metric.",
+        "Open the leaderboard tab and look for a note on how much test data it uses."
+      ],
+      "result": "You’ll see how the contest marks entries. Where there is a note, it tells you how much of the ranking is still hidden."
+    },
+    {
+      "layout": "check",
+      "q": "Model A leads on the public board. B is clearly better in sound cross-validation. Which do you trust more?",
+      "options": [
+        "B, because it was tested on several splits",
+        "A, because the board is official",
+        "Neither score tells you anything"
+      ],
+      "answer": 0,
+      "why": "A sound local test checks many parts of the data. The public score may rest on one small slice, so it can be lucky."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I use competitions to practise specific skills, ==trust a careful local test over the public rank,== and write up what I learned."
+    }
+  ],
+  "guess": {
+    "q": "You’re near the top during a contest. What usually decides your final rank?",
+    "options": [
+      "The score you can already see",
+      "How many times you submitted",
+      "A score on data kept hidden"
+    ],
+    "answer": 2,
+    "why": "Contests such as those on Kaggle usually hold back some test data. The final ranking is worked out on that hidden part."
+  },
+  "also": "kaggle competition contest hackathon leaderboard ranking overfitting crossvalidation leakage portfolio metric machinelearning shakeup submission",
+  "art": [
+    "chart",
+    "laptop"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Header (association football)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T00:35:59.578Z"
+}

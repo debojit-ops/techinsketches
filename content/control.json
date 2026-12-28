@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T00:35:59.579Z",
+      "text": "New lesson: Competitions are practice, not the goal",
+      "ok": true
+    },
+    {
       "at": "2026-12-27T23:35:35.949Z",
       "text": "New lesson: How to read one ML paper a month",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T00:11:44.440Z",
       "text": "New lesson: Train, validation and test splits",
-      "ok": true
-    },
-    {
-      "at": "2026-12-25T23:35:20.396Z",
-      "text": "New lesson: Supervised vs unsupervised learning",
       "ok": true
     }
   ]
