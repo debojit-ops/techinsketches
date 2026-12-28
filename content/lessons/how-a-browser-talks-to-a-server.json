@@ -1,0 +1,348 @@
+{
+  "topic": "How a browser talks to a server",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T13:34:38.427Z",
+  "title": "How a browser talks to a server",
+  "hook": {
+    "title": "You press Enter, and a page arrives from a computer you’ve never seen.",
+    "text": "Let’s follow that trip step by step, including the places where it breaks.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "your browser"
+      },
+      {
+        "icon": "server",
+        "label": "far-off server"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Your page lives on another computer",
+      "connected": true,
+      "text": [
+        "You’ve written HTML, CSS and JavaScript. For others to use them, the files usually sit on a **server**: a computer program that waits for requests and answers them.",
+        "The browser and server may be built by strangers. Without ==shared rules for asking and answering==, neither would understand the other."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "browser asks"
+        },
+        {
+          "icon": "swap",
+          "label": "shared rules"
+        },
+        {
+          "icon": "server",
+          "label": "server answers"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of ordering at a restaurant. You write an order slip. The kitchen reads it and sends back a dish, or a note saying why it can’t.",
+        "The browser is the customer and the server is the kitchen. The slip is a **request**. What comes back is a **response**. ==The customer always orders first.=="
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "customer"
+        },
+        {
+          "icon": "page",
+          "label": "order slip"
+        },
+        {
+          "icon": "house",
+          "label": "kitchen"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From Enter to page: the normal path",
+      "steps": [
+        {
+          "title": "Find the address",
+          "text": "DNS, the Domain Name System, turns example.com into an IP address, the server’s number. Answers are often saved for reuse.",
+          "icon": "search"
+        },
+        {
+          "title": "Open a connection",
+          "text": "Usually with TCP, rules that deliver data complete and in order. Three short messages start it. HTTP/3 uses QUIC instead.",
+          "icon": "swap"
+        },
+        {
+          "title": "Make it private",
+          "text": "For HTTPS, TLS checks the server’s certificate, its proof of identity, and agrees on secret keys.",
+          "icon": "lock"
+        },
+        {
+          "title": "Send the request",
+          "text": "The browser now orders in HTTP, the web’s request and response rules: “GET me the page at /”.",
+          "icon": "envelope"
+        },
+        {
+          "title": "Read the response",
+          "text": "HTML comes back. The browser reads it, then requests the CSS, scripts and images it mentions, often on the same connection.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What’s written on the slip",
+      "connected": true,
+      "text": [
+        "A request has a **method**, the action, such as GET to read or POST to submit. It has a path, like /menu. It has **headers**, labelled notes such as which formats you accept.",
+        "A response has a **status code**, a number giving the result, plus headers and usually a **body**, the content itself. A POST request has a body too, like your form’s data."
+      ],
+      "icons": [
+        {
+          "icon": "envelope",
+          "label": "method, path, headers"
+        },
+        {
+          "icon": "page",
+          "label": "status, headers, body"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Status codes: read the first digit",
+      "a": "What it says",
+      "b": "Common example",
+      "rows": [
+        {
+          "name": "2xx",
+          "a": "The request succeeded",
+          "b": "200 OK"
+        },
+        {
+          "name": "3xx",
+          "a": "Look elsewhere, or use your saved copy",
+          "b": "301 moved permanently, 304 not modified"
+        },
+        {
+          "name": "4xx",
+          "a": "Something is wrong with the request",
+          "b": "401 not logged in, 404 not found"
+        },
+        {
+          "name": "5xx",
+          "a": "The server failed to handle it",
+          "b": "500 internal server error"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The kitchen forgets you",
+      "connected": true,
+      "text": [
+        "HTTP is **stateless**: each request stands on its own. By itself, the protocol doesn’t remember that your last order came from you.",
+        "So after login, a server often sends a **cookie**, a small piece of text, like a table token. The browser stores it and ==sends it back with later requests== to that site."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "you log in"
+        },
+        {
+          "icon": "card",
+          "label": "get a cookie"
+        },
+        {
+          "icon": "swap",
+          "label": "send it back"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When fetch goes wrong",
+      "steps": [
+        {
+          "title": "Name not found",
+          "text": "DNS has no address for a mistyped name. No HTTP request is sent, and your fetch call fails with an error.",
+          "icon": "search"
+        },
+        {
+          "title": "No connection",
+          "text": "You’re offline, or the server isn’t accepting connections. Again there’s no status code, only a failed fetch.",
+          "icon": "wifi"
+        },
+        {
+          "title": "Certificate rejected",
+          "text": "If the server can’t prove its identity, the browser stops before sending your request.",
+          "icon": "shield"
+        },
+        {
+          "title": "Server says 404 or 500",
+          "text": "A response did arrive. So fetch does not treat this as a failure, and your catch block won’t run for it.",
+          "icon": "warning"
+        },
+        {
+          "title": "Your code checks",
+          "text": "Test response.ok, which is true only for 2xx. Handle a false value, and use catch for network failures.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use fetch?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "You tap like on a photo. Send it with fetch, JavaScript’s request function, so you can keep scrolling. The page stays put while the answer travels."
+        },
+        {
+          "title": "Skip it: a plain link will do",
+          "text": "You tap to open a different article. A normal link is better, because the browser already handles loading, the address bar and the back button for you."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Should the current page stay on screen? If yes, use fetch. If no, use a link or form. The cost of fetch: you must show loading and errors yourself."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up common mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "HTTPS protects data while it travels",
+        "A 404 reply means a server was reached",
+        "Users can read your front-end code and requests"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "HTTPS proves a website is honest",
+        "fetch throws an error for every bad status",
+        "An API key hidden in JavaScript stays secret"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI’s answer",
+      "items": [
+        {
+          "title": "Does it check the status?",
+          "text": "Look for response.ok or response.status after fetch. Verify by requesting a path your app lacks, and see that your error message appears."
+        },
+        {
+          "title": "Did it expose a secret?",
+          "text": "Search the code for keys and passwords. Open the Network tab and inspect the request headers and address. What you see there, a user can see too."
+        },
+        {
+          "title": "Is its CORS fix real?",
+          "text": "CORS is the browser rule on reading replies from other sites. Be wary of mode: 'no-cors': your code can’t read that reply. The server must allow your site."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "HTTP",
+          "means": "HyperText Transfer Protocol: the agreed rules for how a browser asks and a server answers."
+        },
+        {
+          "word": "DNS",
+          "means": "Domain Name System: the internet’s phone book. It turns a website name into the number of a computer."
+        },
+        {
+          "word": "TLS",
+          "means": "Transport Layer Security: it locks the conversation and checks the server’s proof of identity. It’s the S in HTTPS."
+        },
+        {
+          "word": "Status code",
+          "means": "A three-digit number in the reply that says how the request went."
+        },
+        {
+          "word": "Cookie",
+          "means": "A small note a site asks your browser to keep and send back, so the site can recognise you."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What’s the difference between GET and POST?",
+          "a": "GET asks to read and shouldn’t change anything. POST submits data for the server to process, often creating something. Repeating a POST can do the action twice. POST alone doesn’t encrypt anything; HTTPS does."
+        },
+        {
+          "q": "401 or 403: which is which?",
+          "a": "401 means the request lacks valid login proof, so logging in may help. 403 means the server understood but refuses. Logging in again with the same account usually won’t change that."
+        },
+        {
+          "q": "What is an API?",
+          "a": "An application programming interface is the set of requests a server agrees to answer. A web API often replies with JSON, a text format for data, instead of a whole HTML page."
+        },
+        {
+          "q": "Can the server send something without being asked?",
+          "a": "In plain request and response, the browser asks first. For live updates, apps can keep a channel open, for example with WebSocket, where either side can send, or server-sent events."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and choose the Network tab.",
+        "Visit example.com, reload, and click the first request. Read its method, status and headers.",
+        "In a terminal, run: nslookup example.com",
+        "Then run: curl -I https://example.com (in Windows PowerShell, type curl.exe)."
+      ],
+      "result": "You see the request and its status, then the IP addresses for the name, then only the response’s status line and headers, without the page itself."
+    },
+    {
+      "layout": "check",
+      "q": "Your fetch call gets a 500 reply. What happens in your code?",
+      "options": [
+        "The catch block runs on its own",
+        "The browser retries until it succeeds",
+        "You get a response, and ok is false"
+      ],
+      "answer": 2,
+      "why": "The server did answer, so fetch hands you that response. Your code has to notice that it reports a failure."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "The browser ==looks up the address, connects, secures the line, then sends an HTTP request==; the server returns a status, headers and usually a body."
+    }
+  ],
+  "guess": {
+    "q": "You type a new website name and press Enter. What’s needed first?",
+    "options": [
+      "The page’s HTML",
+      "The server’s number on the internet",
+      "The page’s JavaScript"
+    ],
+    "answer": 1,
+    "why": "A name is for humans. The browser must find the server’s numeric address before it can ask for any file."
+  },
+  "also": "http https request response fetch api dns tcp tls cookie 404 500 status client server website",
+  "art": [
+    "browser",
+    "server"
+  ],
+  "path": "Your first tech interview",
+  "sources": [],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T13:34:38.427Z"
+}

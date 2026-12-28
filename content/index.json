@@ -1,5 +1,12 @@
 [
   {
+    "slug": "how-a-browser-talks-to-a-server",
+    "title": "How a browser talks to a server",
+    "topic": "How a browser talks to a server",
+    "series": "how",
+    "posted": "2026-12-28T13:34:38.427Z"
+  },
+  {
     "slug": "javascript-variables-functions-events",
     "title": "JavaScript: variables, functions, events",
     "topic": "JavaScript: variables, functions, events",
