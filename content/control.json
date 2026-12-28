@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-28T06:34:36.315Z",
+      "text": "New lesson: Where vibe coding breaks",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T04:34:33.897Z",
       "text": "New lesson: What vibe coding does well",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T06:07:16.833Z",
       "text": "New lesson: Accuracy, precision, recall and F1",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T04:34:36.943Z",
-      "text": "New lesson: Overfitting and regularisation",
       "ok": true
     }
   ]

@@ -1,0 +1,347 @@
+{
+  "topic": "Where it fails: security, edge cases, big messy codebases",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-28T06:34:36.314Z",
+  "title": "Where vibe coding breaks",
+  "hook": {
+    "title": "Your AI-built app works on the first try. So why can a stranger read your data?",
+    "text": "Code that runs isn’t always code that’s safe. Let’s find the three places it breaks.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "it works"
+      },
+      {
+        "icon": "warning",
+        "label": "or does it?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Picture a very fast builder. You say, “I want a house with a blue door.” Soon it’s standing there. You open the door, and it works.",
+        "But did anyone lock the back window? Will the roof survive heavy rain? ==A house can look finished and still be unsafe.== AI-written code is the same."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your description"
+        },
+        {
+          "icon": "robot",
+          "label": "fast builder"
+        },
+        {
+          "icon": "house",
+          "label": "looks finished"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why working code can still be wrong",
+      "connected": true,
+      "text": [
+        "An AI coding tool runs on a **large language model**. It learned from huge amounts of text and code, and predicts what should come next.",
+        "So it writes what’s ==likely, not what’s proven.== It often nails the **happy path**, where everyone behaves. It can’t know a rule of your house that you never told it."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "learned patterns"
+        },
+        {
+          "icon": "robot",
+          "label": "predicts code"
+        },
+        {
+          "icon": "page",
+          "label": "looks right"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The safe path for one feature",
+      "steps": [
+        {
+          "title": "Describe it, with the rules",
+          "text": "Say what it should do and what must never happen. “A user can see only their own orders.”",
+          "icon": "chat"
+        },
+        {
+          "title": "The AI writes the code",
+          "text": "It may change several files. Ask it to list what it changed and what it assumed.",
+          "icon": "robot"
+        },
+        {
+          "title": "Read the changes",
+          "text": "Look at the **diff**, the list of lines added and removed. Ask about any line you can’t explain.",
+          "icon": "search"
+        },
+        {
+          "title": "Try to break it",
+          "text": "Send empty boxes, huge text and wrong numbers. Log in as a different user.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Save and ship",
+          "text": "Save a version with **Git**, a tool that records changes. Then release it, so you can go back if needed.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Security: the unlocked back window",
+      "connected": true,
+      "text": [
+        "**Authentication** checks who you are, like logging in. **Authorization** checks what you’re allowed to touch. The front door can be locked while every room inside is open.",
+        "AI code may check the login but ==forget the ownership check.== You won’t notice, because you only ever ask for your own things."
+      ],
+      "icons": [
+        {
+          "icon": "key",
+          "label": "who are you?"
+        },
+        {
+          "icon": "lock",
+          "label": "is this yours?"
+        },
+        {
+          "icon": "folder",
+          "label": "the data"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How one missing check leaks data",
+      "steps": [
+        {
+          "title": "You ask for an order page",
+          "text": "“Show an order when a logged-in user opens it.” You don’t mention who owns the order.",
+          "icon": "chat"
+        },
+        {
+          "title": "The code looks up by number",
+          "text": "The server, the computer answering requests, checks the login. Then it fetches order 101 by its number.",
+          "icon": "server"
+        },
+        {
+          "title": "Your test passes",
+          "text": "You log in, open your own order 101, and see it. Everything looks correct.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Someone changes the number",
+          "text": "Another logged-in user edits the web address from 101 to 102.",
+          "icon": "ghost"
+        },
+        {
+          "title": "The server hands it over",
+          "text": "Order 102 belongs to someone else. The fix: on every request, check that the order belongs to this user.",
+          "icon": "warning"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Edge cases: the stormy days",
+      "connected": true,
+      "text": [
+        "An **edge case** is an unusual but possible situation: an empty cart, a zero, a name with an apostrophe, or the internet dropping halfway. It’s the storm your roof was never tried in.",
+        "Timing is harder. In a **race condition**, two requests act at once. Both see ==one ticket left==, and both buy it. Clicking through the app alone rarely shows this."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "two buyers"
+        },
+        {
+          "icon": "server",
+          "label": "same moment"
+        },
+        {
+          "icon": "card",
+          "label": "one ticket"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Big messy codebases: the old mansion",
+      "connected": true,
+      "text": [
+        "A **codebase** is all the code of a project. A big old one is a mansion with years of hidden wiring. The AI can only consider a limited amount of text at once, called its **context window**.",
+        "It may search files, but can still ==miss a connection.== Then it rewrites a helper that already exists, or changes one that other parts depend on."
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "thousands of files"
+        },
+        {
+          "icon": "search",
+          "label": "sees a part"
+        },
+        {
+          "icon": "warning",
+          "label": "breaks elsewhere"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you trust vibe-coded software?",
+      "items": [
+        {
+          "title": "Use it: the mistake is cheap",
+          "text": "You want to split a trip’s expenses among friends. Let the AI build it, then check one total by hand. An error is easy to spot and fix."
+        },
+        {
+          "title": "Skip it: a mistake hurts people",
+          "text": "An app that takes payments or stores ID documents should never ship on “it seems to work”. A hidden flaw can cost strangers money or privacy."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Could a bug lose someone’s money or data? If yes, review, test and get a skilled second person. If no, try it and ship. The cost of care is time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "Tests only check what someone thought to test",
+        "The server must check permission on every request",
+        "An AI may see only part of a large project"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "If the tests pass, the code is secure",
+        "Hiding a button stops people from using that action",
+        "The AI always knows your whole project"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Can user B see user A’s data?",
+          "text": "Make two test accounts. Using B, try opening, editing and deleting A’s items by their address or number. Every attempt should be refused."
+        },
+        {
+          "title": "Are any secrets exposed?",
+          "text": "Search the code for passwords and secret keys. They must not be in code sent to the browser or saved in Git. Anyone who gets them can use them."
+        },
+        {
+          "title": "Is that package real?",
+          "text": "A **package** is ready-made code you download. AI can invent names or use outdated functions. Check the official docs and publisher before installing."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Happy path",
+          "means": "The easy case where the user does everything as expected and nothing goes wrong."
+        },
+        {
+          "word": "Authorization",
+          "means": "Checking whether you are allowed to see or change one particular thing."
+        },
+        {
+          "word": "Edge case",
+          "means": "An unusual situation that can still happen, like an empty list or a very long name."
+        },
+        {
+          "word": "Race condition",
+          "means": "A bug where the result depends on which of two actions happens to get there first."
+        },
+        {
+          "word": "Context window",
+          "means": "The limited amount of text an AI model can consider at one time."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can’t I just ask the AI to make the code secure?",
+          "a": "Ask, because it can catch real problems. But it can also miss some or sound sure when wrong. Name the rules, such as who may see what, and then test them yourself."
+        },
+        {
+          "q": "What is SQL injection, and can AI code have it?",
+          "a": "SQL is a language for talking to databases. If user text is glued into a command, it can change the command. AI code can do this. Look for parameterised queries, which keep text and command apart."
+        },
+        {
+          "q": "How would you use AI in a large old codebase?",
+          "a": "Give it one small task. Point it to the relevant files, ask it to find every caller before changing a function, run the existing tests, and read the diff."
+        },
+        {
+          "q": "Who is responsible for a bug the AI wrote?",
+          "a": "Treat it as yours. If you ship the code, your team and users will expect you to understand it and fix it."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open any website in your browser.",
+        "Right-click the page, choose Inspect, and open the Network tab.",
+        "Reload the page and click any line in the list to see its request."
+      ],
+      "result": "You see the addresses your browser asked for and details of each. Users can see and change requests, so the server must check every one."
+    },
+    {
+      "layout": "check",
+      "q": "Your AI-built notes app passes all its tests. What is a smart next step?",
+      "options": [
+        "Launch, since passing tests prove safety",
+        "Ask the AI if it is sure, and trust a yes",
+        "Log in as a second user and ask for the first user’s note"
+      ],
+      "answer": 2,
+      "why": "The tests may never have tried another user. Trying it yourself shows whether the ownership check really exists."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "AI-written code that runs is ==not yet proven safe.== I check permissions, edge cases and how a change affects the rest of the codebase."
+    }
+  ],
+  "guess": {
+    "q": "You try your AI-built shop page and it works. What does that prove?",
+    "options": [
+      "It is safe to launch",
+      "It works for the things you tried",
+      "The AI tested every other case"
+    ],
+    "answer": 1,
+    "why": "A working demo only covers what you actually did. It says nothing about strange input, attackers or parts of the code you never ran."
+  },
+  "also": "vibecoding ai coding security bugs edge cases codebase copilot cursor chatgpt claude review testing hacking",
+  "art": [
+    "warning",
+    "robot"
+  ],
+  "sources": [
+    "Grok (chatbot)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-28T06:34:36.314Z"
+}
