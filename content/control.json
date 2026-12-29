@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T12:34:50.609Z",
+      "text": "New lesson: How a SQL JOIN puts two tables together",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T10:34:30.266Z",
       "text": "New lesson: Secrets, input checks and permissions",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-27T10:39:22.820Z",
       "text": "New lesson: Data drift: when your model goes stale",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T09:34:26.789Z",
-      "text": "New lesson: Overfitting: when a model memorises",
       "ok": true
     }
   ]

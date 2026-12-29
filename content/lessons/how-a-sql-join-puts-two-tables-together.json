@@ -1,0 +1,268 @@
+{
+  "topic": "How a SQL JOIN puts two tables together",
+  "series": "interview",
+  "posted": "2026-12-29T12:34:50.609Z",
+  "title": "How a SQL JOIN puts two tables together",
+  "hook": {
+    "title": "One list knows who your customers are. Another knows what they bought.",
+    "text": "So who bought the rice? Let’s see how a computer joins the two lists to answer that.",
+    "icons": [
+      {
+        "icon": "users",
+        "label": "who they are"
+      },
+      {
+        "icon": "page",
+        "label": "what they bought"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Picture a shopkeeper with two notebooks. In the first, each customer has a number and a name: 1 is Asha, 2 is Ravi, 3 is Meena.",
+        "In the second, she writes each order with only the customer’s number: tea for 1, rice for 2, soap for 2."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "customer notebook"
+        },
+        {
+          "icon": "page",
+          "label": "order notebook"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why not use just one notebook?",
+      "text": [
+        "She could write the name, phone number and address beside every order. But that means writing the same details again and again.",
+        "If Ravi moves house, she must fix every old line. With two notebooks, she ==changes his address once.== The number does the linking."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "details kept once"
+        },
+        {
+          "icon": "key",
+          "label": "number links them"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Computers keep notebooks too",
+      "text": [
+        "A **database** is an organised store of information on a computer. Inside it, each notebook is called a **table**. Each line is a **row**, and each kind of detail, like name, is a **column**.",
+        "You ask a database questions using a language called **SQL**, short for Structured Query Language. Its word for ==putting tables side by side== is **JOIN**."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "database"
+        },
+        {
+          "icon": "page",
+          "label": "customers table"
+        },
+        {
+          "icon": "page",
+          "label": "orders table"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How the matching works",
+      "steps": [
+        {
+          "title": "Pick an order",
+          "text": "Start with rice. Beside it is customer number 2.",
+          "icon": "page"
+        },
+        {
+          "title": "Find the same number",
+          "text": "Look in the customers table for number 2. It belongs to Ravi.",
+          "icon": "search"
+        },
+        {
+          "title": "Put them on one line",
+          "text": "Write “Ravi, rice” as a row in a new result table.",
+          "icon": "folder"
+        },
+        {
+          "title": "Repeat for every order",
+          "text": "You get Asha with tea, Ravi with rice and Ravi with soap. The two original tables stay unchanged.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "How you ask for it",
+      "connected": true,
+      "text": [
+        "SELECT name, item FROM customers JOIN orders ON customers.number = orders.customer_number;",
+        "Read it as: show me names and items, from both tables, ==matching rows where the numbers are equal.== The part after ON is the matching rule."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "your question"
+        },
+        {
+          "icon": "database",
+          "label": "finds matches"
+        },
+        {
+          "icon": "page",
+          "label": "result table"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "What happens to Meena?",
+      "a": "JOIN",
+      "b": "LEFT JOIN",
+      "rows": [
+        {
+          "name": "Asha, who ordered once",
+          "a": "One row: tea",
+          "b": "One row: tea"
+        },
+        {
+          "name": "Ravi, who ordered twice",
+          "a": "Two rows: rice and soap",
+          "b": "Two rows: rice and soap"
+        },
+        {
+          "name": "Meena, who ordered nothing",
+          "a": "Left out",
+          "b": "Kept, with the item left empty"
+        },
+        {
+          "name": "Question it answers",
+          "a": "Who bought what?",
+          "b": "What did each customer buy, if anything?"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Clear up some mix-ups",
+      "good_title": "Fact",
+      "good": [
+        "A plain JOIN keeps only rows that find a match",
+        "One customer can appear on many result rows",
+        "LEFT JOIN keeps every row of the table named first"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "JOIN glues the first row to the first row, and so on",
+        "JOIN permanently merges the two tables into one",
+        "Every customer always shows up in the result"
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Database",
+          "means": "An organised store of information on a computer, made so things are easy to find."
+        },
+        {
+          "word": "Table",
+          "means": "One list inside a database, arranged in rows and columns, like a ruled notebook page."
+        },
+        {
+          "word": "SQL",
+          "means": "Structured Query Language. The language used to ask a database for information or change it."
+        },
+        {
+          "word": "JOIN",
+          "means": "An instruction that puts matching rows from two tables side by side in one result."
+        },
+        {
+          "word": "NULL",
+          "means": "The database’s mark for “there is no value here”. It is not the same as zero."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is a plain JOIN the same as an INNER JOIN?",
+          "a": "Yes. INNER JOIN is the full name. It keeps only the rows that match in both tables."
+        },
+        {
+          "q": "What if the customer number is missing from an order?",
+          "a": "The empty value is called NULL. It never matches anything, not even another NULL. So a plain JOIN leaves that order out, without any warning."
+        },
+        {
+          "q": "Does the computer really check every row against every other?",
+          "a": "That is a good way to picture the result. Real databases usually use faster methods to find the matches."
+        },
+        {
+          "q": "Are there other kinds of JOIN?",
+          "a": "Yes. RIGHT JOIN keeps every row of the second table. FULL JOIN keeps every row of both. CROSS JOIN pairs every row with every other row. Not every database offers all of them."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the list of recent calls on your phone.",
+        "Find a number you saved and one you never saved."
+      ],
+      "result": "The saved one usually shows a name, matched by its number. The other has no saved name, but stays in the list, much like a LEFT JOIN."
+    },
+    {
+      "layout": "check",
+      "q": "A new customer, Imran, has no orders yet. You want every customer listed. What do you use?",
+      "options": [
+        "A LEFT JOIN, with customers named first",
+        "A plain JOIN",
+        "A LEFT JOIN, with orders named first"
+      ],
+      "answer": 0,
+      "why": "LEFT JOIN keeps every row of the table named first. So Imran stays, with an empty item."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "A JOIN ==matches rows from two tables using a value they share.== A plain JOIN keeps only matches. A LEFT JOIN also keeps every row of the first table."
+    }
+  ],
+  "guess": {
+    "q": "One list has customers, another has orders. What can link them?",
+    "options": [
+      "The line each entry is written on",
+      "The order the lists were made in",
+      "A customer number written in both"
+    ],
+    "answer": 2,
+    "why": "A value that appears in both lists shows which entries belong together. Position on the page proves nothing."
+  },
+  "also": "sql join database table inner left right outer query mysql dbms rows columns merge interview",
+  "art": [
+    "database",
+    "swap"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Join (SQL)"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T12:34:50.609Z"
+}

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "how-a-sql-join-puts-two-tables-together",
+    "title": "How a SQL JOIN puts two tables together",
+    "topic": "How a SQL JOIN puts two tables together",
+    "series": "interview",
+    "posted": "2026-12-29T12:34:50.609Z"
+  },
+  {
     "slug": "security-basics-secrets-input-checks-permissions",
     "title": "Secrets, input checks and permissions",
     "topic": "Security basics: secrets, input checks, permissions",
