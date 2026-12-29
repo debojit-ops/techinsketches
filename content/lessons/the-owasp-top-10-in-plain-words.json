@@ -1,0 +1,325 @@
+{
+  "topic": "The OWASP Top 10, in plain words",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T23:37:05.024Z",
+  "kind": "theory",
+  "core": [
+    "What the OWASP Top 10 is: an awareness list of web app risk categories from a non-profit; current edition is 2025, ranked A01 to A10",
+    "A01 Broken Access Control: changing /orders/101 to /orders/102 shows another user's order; fix by checking ownership on the server for every request",
+    "A05 Injection: SQL built by joining strings vs a parameterized query (WHERE email = ?); XSS from innerHTML vs textContent",
+    "A02 Security Misconfiguration and A03 Software Supply Chain Failures: debug mode on, default passwords, public storage; old or fake packages, checked with npm audit",
+    "A04 Cryptographic Failures and A07 Authentication Failures: use HTTPS, hash passwords with bcrypt or Argon2, limit login and OTP attempts, expire sessions",
+    "A06 Insecure Design: the plan itself is unsafe, e.g. trusting a price sent by the browser or a coupon with no usage limit",
+    "A08 Software or Data Integrity Failures: trusting updates, scripts or data without verifying them, e.g. a payment webhook whose signature is not checked",
+    "A09 Security Logging and Alerting Failures and A10 Mishandling of Exceptional Conditions: log failed logins and alert on them; on error, deny access and hide stack traces",
+    "Using the list on AI code: ask one question per risk, test with two accounts on your own app, ask the AI to review by category, then verify each finding yourself"
+  ],
+  "title": "The OWASP Top 10, in plain words",
+  "hook": {
+    "title": "Your AI-written app works. That doesn’t mean it’s safe.",
+    "text": "Learn ten common ways web apps break, and how to check yours for each one.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "AI wrote it"
+      },
+      {
+        "icon": "search",
+        "label": "you check it"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What the OWASP Top 10 is",
+      "connected": true,
+      "text": [
+        "**OWASP** (Open Worldwide Application Security Project) is a non-profit that works on software security. Its **Top 10** is a list of the ==biggest risks in web apps==.",
+        "It is an **awareness list**: it tells developers what to watch for. Each entry is a category, a family of related mistakes, not one single bug.",
+        "The current edition is **2025**, ranked from A01 (first place) to A10. It replaces the 2021 list, which many older articles still show as the latest."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "OWASP community"
+        },
+        {
+          "icon": "page",
+          "label": "Top 10 list"
+        },
+        {
+          "icon": "laptop",
+          "label": "your web app"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "All ten risks, one line each",
+      "text": [
+        "Here is the whole map. Say each line aloud once. In an interview, ==one plain sentence per risk== is a great start. The next sections show each one with an example."
+      ],
+      "sample": "A01 Broken Access Control: you can open others' data\nA02 Security Misconfiguration: unsafe settings left on\nA03 Software Supply Chain Failures: risky outside code\nA04 Cryptographic Failures: private data poorly protected\nA05 Injection: user input runs as a command\nA06 Insecure Design: the plan itself is unsafe\nA07 Authentication Failures: weak proof of who you are\nA08 Software or Data Integrity Failures: trust, no check\nA09 Security Logging and Alerting Failures: attacks unseen\nA10 Mishandling of Exceptional Conditions: errors go wrong"
+    },
+    {
+      "layout": "sample",
+      "title": "A01: Opening someone else’s order",
+      "text": [
+        "**Access control** means the rules for who may do what. Asha is logged in. She changes 101 to 102 in the address and sees Ravi’s order. That is **Broken Access Control**.",
+        "The fix is to ==check ownership on the server, on every request==: view, edit and delete. Hiding a button is not enough, because anyone can send the request directly."
+      ],
+      "sample": "GET /orders/101     <- Asha's own order: fine\nGET /orders/102     <- Ravi's order: she must not see it\n\n// Unsafe: finds the order by id only\nconst order = await db.orders.findOne({ id });\n\n// Safe: it must also belong to the logged-in user\nconst order = await db.orders.findOne(\n  { id, userId: session.userId });\nif (!order) return res.status(404).send(\"Not found\");"
+    },
+    {
+      "layout": "sample",
+      "title": "A05: Input that turns into SQL",
+      "text": [
+        "**Injection** happens when what a user types is ==treated as part of a command==. In **SQL injection**, the command is a database query. Joining strings lets a quote mark end your text early.",
+        "Here the condition '1'='1' is always true, so the query returns every user. A **parameterized query** uses ? as a slot. The database treats the value only as data."
+      ],
+      "sample": "// Unsafe: input is glued into the SQL\ndb.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\");\n\n// An attacker types this as the email:\nx' OR '1'='1\n\n// The database now reads:\nSELECT * FROM users WHERE email = 'x' OR '1'='1'\n\n// Safe: the query and the value travel separately\ndb.query(\"SELECT * FROM users WHERE email = ?\", [email]);"
+    },
+    {
+      "layout": "sample",
+      "title": "A05: Input that runs in the browser",
+      "text": [
+        "**Cross-site scripting (XSS)** is injection into a web page. Someone saves code as a comment. It then ==runs in other visitors’ browsers==, where it can act as them.",
+        "**innerHTML** reads a string as HTML, the language that builds pages. **textContent** shows the same string as ordinary letters. Use textContent for plain text a user typed."
+      ],
+      "sample": "// A user posts this as their \"comment\"\n<img src=\"x\" onerror=\"alert('hacked')\">\n\n// Unsafe: the picture fails to load, so the code runs\nbox.innerHTML = comment;\n\n// Safe: visitors only see the text\nbox.textContent = comment;"
+    },
+    {
+      "layout": "cards",
+      "title": "A02 and A03: Settings and borrowed code",
+      "items": [
+        {
+          "title": "A02 Security Misconfiguration",
+          "text": "Debug mode left on shows your code details to strangers. An admin login stays admin / admin. A storage folder of ID photos is public. Turn off, change, make private."
+        },
+        {
+          "title": "A03 Supply Chain Failures",
+          "text": "Your app includes other people’s packages and tools. One may be old with a known hole, or fake, with a name close to a real one. AI can also suggest names that don’t exist."
+        },
+        {
+          "title": "How to check packages",
+          "text": "Run npm audit in a Node.js project. It reports known holes in your dependencies. It may miss fake packages, so check the name, publisher and history before installing."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "A04 and A07: Protect data and logins",
+      "steps": [
+        {
+          "title": "A04: Use HTTPS everywhere",
+          "text": "A **Cryptographic Failure** leaves private data poorly protected. HTTPS encrypts, or scrambles, data while it travels.",
+          "icon": "lock"
+        },
+        {
+          "title": "A04: Hash every password",
+          "text": "**Hashing** is a one-way scramble. Store the hash, never the password. Use bcrypt or Argon2, which are slow to guess against.",
+          "icon": "database"
+        },
+        {
+          "title": "A07: Limit login and OTP tries",
+          "text": "**Authentication** is proving who you are. A 4-digit one-time password (OTP) has only 10,000 choices. Allow, say, 5 tries.",
+          "icon": "shield"
+        },
+        {
+          "title": "A07: Expire sessions",
+          "text": "A **session** keeps you logged in. End it on logout and after a set time, so a stolen one stops working.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "A06: When the plan itself is unsafe",
+      "text": [
+        "**Insecure Design** means a safety rule is ==missing from the plan==. The code can do exactly what was asked and still be unsafe. Here the browser decides the price, so a buyer can send 1.",
+        "A coupon with no usage limit is the same kind of flaw. Before coding, ask: “How could someone cheat with this feature?”"
+      ],
+      "sample": "POST /checkout\n{ \"item\": \"headphones\", \"price\": 1, \"coupon\": \"SAVE50\" }\n\n// Unsafe: trusts the price sent by the browser\nconst total = req.body.price;\n\n// Safe: the price comes from your own database\nconst item = await db.items.findOne({ name: req.body.item });\nconst total = item.price;\n\n// Also needed in the plan: SAVE50 works once per user"
+    },
+    {
+      "layout": "sample",
+      "title": "A08: Trusting a message without proof",
+      "text": [
+        "A **webhook** is a request another service sends to your server, such as “order 101 is paid”. Anyone who finds that address could send a fake one.",
+        "A **signature** is a code that proves who sent the data and that ==nobody changed it==. Check it with the payment company’s official method. Verify updates and outside scripts too."
+      ],
+      "sample": "POST /payment-webhook\nx-signature: 9f2c...\n{ \"orderId\": 101, \"status\": \"paid\", \"amount\": 499 }\n\n// Unsafe: believes anyone who sends this\nmarkPaid(req.body.orderId);\n\n// Safe: verify first, then act\nconst sig = req.headers[\"x-signature\"];\nif (!isValidSignature(req.rawBody, sig, SECRET))\n  return res.status(401).end();\n// then match status and amount with order 101"
+    },
+    {
+      "layout": "sample",
+      "title": "A09 and A10: Notice attacks, fail safely",
+      "text": [
+        "**A09**: a **log** is a record of what happened. Record failed logins, and send an **alert** (a message to a person) when many arrive quickly. A log nobody watches stops little.",
+        "**A10**: an **exception** is an error while code runs. If a safety check crashes, ==deny access==. Keep the **stack trace**, the list of code lines behind the error, away from users."
+      ],
+      "sample": "let allowed = false;\ntry {\n  allowed = await canDelete(user, postId);\n} catch (err) {\n  log.error(\"permission check failed\", err); // for your team\n  allowed = false;                           // fail closed\n}\nif (!allowed) return res.status(403).send(\"Not allowed\");\n\n// A09: record it, and alert if these pile up\nlog.warn(\"login failed\", { userId, ip }); // never the password"
+    },
+    {
+      "layout": "sample",
+      "title": "Ten questions to ask your app",
+      "text": [
+        "Turn each risk into a question. Go through them ==feature by feature==: login, orders, uploads, payments. “I don’t know” means you need to open the code or test it."
+      ],
+      "sample": "A01 Can user B open user A's data by changing an id?\nA02 Is debug off and every default password changed?\nA03 Are my packages real, needed and up to date?\nA04 Is it all HTTPS, with passwords hashed?\nA05 Is any user input glued into SQL or HTML?\nA06 Can someone cheat by using a feature as planned?\nA07 Are login and OTP tries limited? Do sessions expire?\nA08 Do I verify webhooks, updates and outside scripts?\nA09 Would I notice 1,000 failed logins?\nA10 If a safety check crashes, is access denied?"
+    },
+    {
+      "layout": "flow",
+      "title": "Check AI-written code, step by step",
+      "steps": [
+        {
+          "title": "Make two test accounts",
+          "text": "On your own app, create order 101 as Asha. Log in as Ravi and try to view, edit and delete it. All three must fail.",
+          "icon": "users"
+        },
+        {
+          "title": "Ask the ten questions",
+          "text": "Note yes, no or unsure for each. Test only apps you own or have permission to test.",
+          "icon": "search"
+        },
+        {
+          "title": "Ask the AI to review by category",
+          "text": "Try: “Check this route for A01 Broken Access Control. Show the line and how I can confirm it.”",
+          "icon": "robot"
+        },
+        {
+          "title": "Verify every finding yourself",
+          "text": "AI can report false problems and miss real ones. Reproduce it, fix one thing, then test again.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Name the category: a live website shows a default admin password that still works.",
+          "answer": "A02 Security Misconfiguration. An unsafe default setting was left in place. Change the password before the app goes live."
+        },
+        {
+          "q": "Predict the output. Then say which risk this shows and how to fix it in a real database call.",
+          "code": "name = \"x' OR '1'='1\"\nsql = \"SELECT * FROM users \"\nsql = sql + \"WHERE name = '\"\nsql = sql + name + \"'\"\nprint(sql)",
+          "output": "SELECT * FROM users WHERE name = 'x' OR '1'='1'",
+          "answer": "A05 Injection. The input changed the query’s logic. Use a parameterized query with a ? slot and pass the name separately."
+        },
+        {
+          "q": "Write view(user, order_id). Return 200 only if the user owns the order, else 404. Order 101 is Asha’s and 102 is Ravi’s. Print Asha viewing both.",
+          "code": "orders = {101: \"asha\", 102: \"ravi\"}\n\ndef view(user, order_id):\n    if orders.get(order_id) != user:\n        return 404\n    return 200\n\nprint(view(\"asha\", 101))\nprint(view(\"asha\", 102))",
+          "output": "200\n404",
+          "answer": "The server compares the owner with the logged-in user before returning anything. A missing order also gives 404. This is the A01 fix."
+        },
+        {
+          "q": "An AI wrote a password reset: a 4-digit OTP, unlimited tries, and it never expires. Which risk is it, and what would you change?",
+          "answer": "A07 Authentication Failures. With 10,000 choices and no limit, a program can try them all. Limit the tries, expire the OTP after a short time, and allow it to be used once."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "OWASP",
+          "means": "Open Worldwide Application Security Project, a non-profit that publishes free security guidance."
+        },
+        {
+          "word": "Access control",
+          "means": "The rules, enforced on the server, for who may see or change what."
+        },
+        {
+          "word": "Injection",
+          "means": "User input being treated as part of a command, such as a database query."
+        },
+        {
+          "word": "Hashing",
+          "means": "A one-way scramble. Used so that real passwords are never stored."
+        },
+        {
+          "word": "Fail closed",
+          "means": "When a safety check breaks, refuse access instead of allowing it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What changed from the 2021 list?",
+          "a": "SSRF, where your server is tricked into calling addresses it shouldn’t, moved into A01. Outdated components grew into A03 Supply Chain Failures. A10, about handling errors, is new."
+        },
+        {
+          "q": "I have little time. What do I check first?",
+          "a": "Start with access control using two accounts. Then look for injection. Then check your settings and packages. Come back for the other risks before real users depend on the app."
+        },
+        {
+          "q": "If I pass all ten, is my app secure?",
+          "a": "No. The Top 10 is an awareness list, not a full standard. For a detailed checklist, look at OWASP ASVS, the Application Security Verification Standard."
+        },
+        {
+          "q": "How is A06 different from an ordinary bug?",
+          "a": "A bug usually means the code doesn’t do what the plan said. In Insecure Design, the plan itself is missing a safety rule, so even neat code stays unsafe until the rule changes."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Every query in an app uses ? slots. Yet changing /invoices/7 to /invoices/8 shows a stranger’s invoice. What is missing?",
+      "options": [
+        "A slower password hash",
+        "A second ? slot for the invoice id",
+        "An ownership check on the server"
+      ],
+      "answer": 2,
+      "why": "Parameterized queries stop input from changing the SQL. They don’t decide who may see a row. That is access control."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "The OWASP Top 10 is a list of risk categories to check, not proof of safety. Start with two accounts: can one reach the other’s data? Then never trust what the browser sends."
+    }
+  ],
+  "guess": {
+    "q": "Which problem do you think sits at number one on the 2025 list?",
+    "options": [
+      "Users reaching data that isn’t theirs",
+      "Hackers breaking encryption with maths",
+      "Old web browsers"
+    ],
+    "answer": 0,
+    "why": "Broken Access Control is ranked first. The app forgets to check whether this user may see or change this thing."
+  },
+  "also": "owasp security hacking website vulnerability injection sql xss login password access interview cybersecurity risks safe bugs",
+  "art": [
+    "shield",
+    "warning"
+  ],
+  "path": "Your first tech interview",
+  "pages": [
+    {
+      "site": "freeCodeCamp",
+      "title": "OWASP Top 10 Vulnerabilities – A Guide for Pen-Testers & Bug Bounty Hunters",
+      "url": "https://www.freecodecamp.org/news/owasp-top-10-vulnerabilities/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "OWASP Top 10 Vulnerabilities",
+      "url": "https://www.geeksforgeeks.org/ethical-hacking/owasp-top-10-vulnerabilities-and-preventions/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Injection in OWASP Top 10",
+      "url": "https://www.geeksforgeeks.org/ethical-hacking/injection-in-owasp-top-10/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T23:37:05.024Z"
+}

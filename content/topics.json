@@ -78,7 +78,9 @@
     "wiki": [
       "Microservices",
       "Monolithic application"
-    ]
+    ],
+    "score": 20,
+    "why": "Interview staple; partly touched by the REST vs gRPC and microservices lesson"
   },
   {
     "series": "vs",
@@ -86,7 +88,9 @@
     "wiki": [
       "HTTP cookie",
       "Session (computer science)"
-    ]
+    ],
+    "score": 23,
+    "why": "Needed for any login project; existing stateless servers lesson only brushes it"
   },
   {
     "series": "vs",
@@ -94,7 +98,9 @@
     "wiki": [
       "Containerization (computing)",
       "Virtual machine"
-    ]
+    ],
+    "score": 23,
+    "why": "Common interview question; container basics exist but not the VM comparison"
   },
   {
     "series": "vs",
@@ -102,7 +108,9 @@
     "wiki": [
       "Semaphore (programming)",
       "Lock (computer science)"
-    ]
+    ],
+    "score": 22,
+    "why": "Classic OS exam and interview question; pairs well with the deadlock lesson"
   },
   {
     "series": "vs",
@@ -110,7 +118,9 @@
     "wiki": [
       "Concurrency (computer science)",
       "Parallel computing"
-    ]
+    ],
+    "score": 22,
+    "why": "Often confused, easy to draw, and not covered by process vs thread"
   },
   {
     "series": "vs",
@@ -118,7 +128,9 @@
     "wiki": [
       "Foreign key",
       "Primary key"
-    ]
+    ],
+    "score": 23,
+    "why": "Core DBMS topic for exams, projects and fresher interviews"
   },
   {
     "series": "vs",
@@ -126,7 +138,9 @@
     "wiki": [
       "Git",
       "Merge (version control)"
-    ]
+    ],
+    "score": 22,
+    "why": "Real team skill that diagrams explain well; Git basics lesson stops short of it"
   },
   {
     "series": "how",
@@ -163,7 +177,9 @@
     "wiki": [
       "Contactless payment",
       "Near-field communication"
-    ]
+    ],
+    "score": 17,
+    "why": "Familiar daily tech that teaches NFC and tokens; differs from the UPI lesson"
   },
   {
     "series": "how",
@@ -186,7 +202,9 @@
     "wiki": [
       "Shazam (music app)",
       "Acoustic fingerprint"
-    ]
+    ],
+    "score": 18,
+    "why": "Fingerprints plus hashing make a great story and a possible project idea"
   },
   {
     "series": "how",
@@ -194,7 +212,9 @@
     "wiki": [
       "Active noise control",
       "Noise-cancelling headphones"
-    ]
+    ],
+    "score": 17,
+    "why": "Lovely wave drawing, but limited use in studies or jobs beyond physics"
   },
   {
     "series": "how",
@@ -209,7 +229,9 @@
     "wiki": [
       "Lossless compression",
       "Huffman coding"
-    ]
+    ],
+    "score": 19,
+    "why": "Shows lossless compression and Huffman ideas with small worked examples"
   },
   {
     "series": "how",
@@ -217,14 +239,18 @@
     "wiki": [
       "Autocorrection",
       "Levenshtein distance"
-    ]
+    ],
+    "score": 16,
+    "why": "Introduces edit distance and word probability; good small project"
   },
   {
     "series": "how",
     "title": "How one-time password apps work without internet",
     "wiki": [
       "Time-based one-time password"
-    ]
+    ],
+    "score": 20,
+    "why": "Shared secret plus time is a neat idea students can code in a login project"
   },
   {
     "series": "how",
@@ -232,7 +258,9 @@
     "wiki": [
       "Load balancing (computing)",
       "Content delivery network"
-    ]
+    ],
+    "score": 0,
+    "why": "Already taught by load balancer, caching, CDN, scaling and sharding lessons"
   },
   {
     "series": "how",
@@ -271,7 +299,9 @@
     "wiki": [
       "CAPTCHA",
       "ReCAPTCHA"
-    ]
+    ],
+    "score": 14,
+    "why": "Curious topic, but bots now beat many CAPTCHAs so details change fast"
   },
   {
     "series": "wonder",
@@ -279,28 +309,36 @@
     "wiki": [
       "Binary number",
       "Transistor"
-    ]
+    ],
+    "score": 22,
+    "why": "Foundation for all computing studies; simple to show with switches"
   },
   {
     "series": "wonder",
     "title": "Why 0.1 + 0.2 is not exactly 0.3",
     "wiki": [
       "Floating-point arithmetic"
-    ]
+    ],
+    "score": 22,
+    "why": "Real bug source in code and money sums; can be shown in one line"
   },
   {
     "series": "wonder",
     "title": "Why keyboards are not in ABC order",
     "wiki": [
       "QWERTY"
-    ]
+    ],
+    "score": 16,
+    "why": "Fun history with disputed origins; little help in studies or jobs"
   },
   {
     "series": "wonder",
     "title": "How the internet crosses oceans",
     "wiki": [
       "Submarine communications cable"
-    ]
+    ],
+    "score": 19,
+    "why": "Undersea cables explain latency and networks well with a map"
   },
   {
     "series": "wonder",
@@ -314,7 +352,9 @@
     "title": "Why websites ask about cookies",
     "wiki": [
       "HTTP cookie"
-    ]
+    ],
+    "score": 16,
+    "why": "Useful privacy knowledge, but consent rules and browser policies keep changing"
   },
   {
     "series": "wonder",
@@ -330,7 +370,9 @@
     "wiki": [
       "Pseudorandom number generator",
       "Hardware random number generator"
-    ]
+    ],
+    "score": 18,
+    "why": "Explains seeds and why secure randomness matters for tokens and passwords"
   },
   {
     "series": "wonder",
@@ -338,14 +380,18 @@
     "wiki": [
       "Thermal design power",
       "Dynamic frequency scaling"
-    ]
+    ],
+    "score": 17,
+    "why": "Widely searched, but mostly general knowledge; near the battery ageing lesson"
   },
   {
     "series": "wonder",
     "title": "Why a software bug is called a bug",
     "wiki": [
       "Software bug"
-    ]
+    ],
+    "score": 16,
+    "why": "Short trivia story; the reader gains little they can use"
   },
   {
     "series": "interview",
@@ -562,14 +608,18 @@
     "title": "What to ask at the end of an interview",
     "wiki": [
       "Job interview"
-    ]
+    ],
+    "score": 23,
+    "why": "Comes up in nearly every interview; ready questions help at once"
   },
   {
     "series": "career",
     "title": "How a cover letter helps, and when to skip it",
     "wiki": [
       "Cover letter"
-    ]
+    ],
+    "score": 17,
+    "why": "Helps some applications, though many Indian campus drives never ask for one"
   },
   {
     "series": "career",
@@ -577,14 +627,18 @@
     "wiki": [
       "Online assessment",
       "Competitive programming"
-    ]
+    ],
+    "score": 19,
+    "why": "First filter in most campus hiring; platforms and proctoring rules may shift"
   },
   {
     "series": "career",
     "title": "How to say “I don’t know” in an interview",
     "wiki": [
       "Job interview"
-    ]
+    ],
+    "score": 21,
+    "why": "Practical phrases for a moment every fresher faces"
   },
   {
     "series": "interview",
@@ -619,21 +673,27 @@
     "title": "What the virtual DOM in React does",
     "wiki": [
       "React (software)"
-    ]
+    ],
+    "score": 18,
+    "why": "Very common React question; compilers and newer frameworks may reduce its weight"
   },
   {
     "series": "interview",
     "title": "Why we split data into training and test sets",
     "wiki": [
       "Training, validation, and test data sets"
-    ]
+    ],
+    "score": 0,
+    "why": "Duplicates our train, validation and test splits lesson"
   },
   {
     "series": "interview",
     "title": "What is a closure in JavaScript",
     "wiki": [
       "Closure (computer programming)"
-    ]
+    ],
+    "score": 22,
+    "why": "Top JavaScript interview question, and used in real code every day"
   },
   {
     "series": "interview",
@@ -647,28 +707,36 @@
     "title": "Precision and recall without the confusion",
     "wiki": [
       "Precision and recall"
-    ]
+    ],
+    "score": 0,
+    "why": "Duplicates our metrics lesson on accuracy, precision, recall and F1"
   },
   {
     "series": "interview",
     "title": "What caching is and when it goes wrong",
     "wiki": [
       "Cache (computing)"
-    ]
+    ],
+    "score": 0,
+    "why": "Duplicates our caching lesson on cache-aside, expiry and invalidation"
   },
   {
     "series": "interview",
     "title": "What is SQL injection and how to prevent it",
     "wiki": [
       "SQL injection"
-    ]
+    ],
+    "score": 25,
+    "why": "Students can fix real project code with it; security basics only hints at it"
   },
   {
     "series": "interview",
     "title": "What CI/CD means in a real team",
     "wiki": [
       "CI/CD"
-    ]
+    ],
+    "score": 21,
+    "why": "Common interview question and usable in projects; no current lesson covers it"
   },
   {
     "series": "how",

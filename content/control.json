@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T23:37:05.024Z",
+      "text": "New lesson: The OWASP Top 10, in plain words",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T13:41:08.910Z",
       "text": "Written again, better: NumPy arrays and vector maths in Python",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-27T16:34:20.123Z",
       "text": "New lesson: The STAR way to answer HR questions",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T15:35:04.046Z",
-      "text": "New lesson: Projects that prove your machine learning skill",
       "ok": true
     }
   ]
