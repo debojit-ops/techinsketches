@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T03:35:00.821Z",
+      "text": "New lesson: Start fresh when your AI goes in circles",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T01:34:39.106Z",
       "text": "New lesson: Review the diff, not just the result",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-27T01:34:25.185Z",
       "text": "New lesson: Set up your LinkedIn profile as a student",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T00:35:17.620Z",
-      "text": "New lesson: Prompting that is clear and testable",
       "ok": true
     }
   ]

@@ -1,0 +1,321 @@
+{
+  "topic": "Start a fresh session when it goes in circles",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T03:35:00.820Z",
+  "title": "Start fresh when your AI goes in circles",
+  "hook": {
+    "title": "Your AI has “fixed” the same bug four times. The bug is still there.",
+    "text": "Typing “still broken” again may not help. Let’s see what the AI is reading, and how to reset it.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "“Fixed it!”"
+      },
+      {
+        "icon": "warning",
+        "label": "same error"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "You and a friend are solving a problem on a whiteboard. Each wrong idea gets written down. Nothing gets wiped.",
+        "Soon the board is crowded. Your friend keeps looking at old wrong ideas and ==builds on them.== A clean board with only the true facts would help more."
+      ],
+      "icons": [
+        {
+          "icon": "users",
+          "label": "you and a friend"
+        },
+        {
+          "icon": "page",
+          "label": "crowded board"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you send a message",
+      "steps": [
+        {
+          "title": "You type a request",
+          "text": "This happens inside a **session**: one continuous conversation with the tool. It is your whiteboard.",
+          "icon": "chat"
+        },
+        {
+          "title": "The tool packs the board",
+          "text": "It gathers the **context**: instructions, project rules, chat so far, file contents and command results.",
+          "icon": "folder"
+        },
+        {
+          "title": "The model reads it",
+          "text": "The **model** is the AI that writes replies. It does not learn from your chat as you go. It works from this context.",
+          "icon": "robot"
+        },
+        {
+          "title": "It replies or acts",
+          "text": "It may answer, edit a file or ask the tool to run a command, such as your tests.",
+          "icon": "laptop"
+        },
+        {
+          "title": "The board gets fuller",
+          "text": "The reply and results join the history. Your next message usually carries them along too.",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How a loop builds up",
+      "steps": [
+        {
+          "title": "A wrong first guess",
+          "text": "Your app shows an error. The AI guesses the cause without enough evidence, and changes the code.",
+          "icon": "search"
+        },
+        {
+          "title": "You report: still broken",
+          "text": "This adds little new information. The wrong guess is still on the board, looking like part of the story.",
+          "icon": "chat"
+        },
+        {
+          "title": "It patches the patch",
+          "text": "The next fix often builds on the last one. Extra code piles up around the real problem.",
+          "icon": "gear"
+        },
+        {
+          "title": "The board fills with noise",
+          "text": "Old code, long error logs and failed ideas now sit beside the facts that matter.",
+          "icon": "warning"
+        },
+        {
+          "title": "You go in circles",
+          "text": "An earlier fix comes back, or one bug returns as another is fixed. ==That is your signal to stop.==",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The board has a size limit",
+      "connected": true,
+      "text": [
+        "A model reads text in **tokens**, small pieces such as words or parts of words. The most it can handle at once is its **context window**. Long logs and big files fill it quickly.",
+        "When space runs low, many tools summarise or drop older parts. This is often called **compaction**. A detail you care about can get lost. Quality can also slip ==before the window is full.=="
+      ],
+      "icons": [
+        {
+          "icon": "queue",
+          "label": "tokens pile up"
+        },
+        {
+          "icon": "chip",
+          "label": "limited window"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Carry a note, not the whole board",
+      "connected": true,
+      "text": [
+        "Before leaving, write a short **handoff note**: the goal, the exact error, how to make it happen, what you tried and why it failed. ==Separate facts from guesses.==",
+        "Undo bad edits with **Git**, a tool that saves snapshots of code. Keep the good ones. Then open a new session, paste the note and ask for a plan."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "short note"
+        },
+        {
+          "icon": "folder",
+          "label": "clean code"
+        },
+        {
+          "icon": "chat",
+          "label": "new session"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "What a fresh session changes",
+      "a": "Same session",
+      "b": "Fresh session",
+      "rows": [
+        {
+          "name": "Old wrong guesses",
+          "a": "Usually still read, or summarised",
+          "b": "Gone, unless you bring them in"
+        },
+        {
+          "name": "Your code files",
+          "a": "Keep the latest edits",
+          "b": "Still keep the latest edits"
+        },
+        {
+          "name": "Project rules file",
+          "a": "Usually loaded",
+          "b": "Usually loaded again"
+        },
+        {
+          "name": "Details you typed in chat",
+          "a": "Usually there, unless trimmed",
+          "b": "Lost, unless saved or written down"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you start a fresh session?",
+      "items": [
+        {
+          "title": "Use it: one bug keeps coming back",
+          "text": "Your food app’s cart total is still wrong after several fixes. Save a note with a failing example, undo the bad edits, and restart. The old guesses are steering the work."
+        },
+        {
+          "title": "Skip it: you are nearly there",
+          "text": "The cart total is now right, and only the currency sign is misplaced. Stay in this session. The AI already has the useful details, and restarting would throw them away."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Did the last two tries reveal anything new? If yes, continue. If no, restart with a note. The main cost is explaining the task again and letting the tool reread files."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Fresh session myths",
+      "good_title": "Fact",
+      "good": [
+        "Your edited files stay edited in a new session",
+        "Chat corrections usually don’t retrain the model",
+        "A short, focused context often works better"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A new chat undoes the bad code",
+        "The model has now learned your bug for good",
+        "More chat history always means better answers"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Is the named cause real?",
+          "text": "Ask which line causes the bug and why. Then check that value yourself with a print statement or a debugger, a tool that pauses code so you can look inside."
+        },
+        {
+          "title": "Is the handoff note true?",
+          "text": "If the AI wrote the note, compare it with the real error and the code diff. Delete claims you cannot confirm, or a wrong guess will travel into the new session."
+        },
+        {
+          "title": "Does “fixed” mean tested?",
+          "text": "Run the failing example yourself, then a few normal ones. Read the diff to make sure no test was removed, skipped or weakened to get a pass."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Session",
+          "means": "One continuous conversation with an AI tool. A new one usually starts with a clean chat history."
+        },
+        {
+          "word": "Context",
+          "means": "Everything the model can read while writing its reply, like all that is on the whiteboard."
+        },
+        {
+          "word": "Context window",
+          "means": "The size of the whiteboard: the most text the model can handle at once."
+        },
+        {
+          "word": "Token",
+          "means": "A small piece of text, such as a short word or part of a longer one."
+        },
+        {
+          "word": "Handoff note",
+          "means": "A short note that tells a new helper the goal, the facts and what already failed."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why not just tell it to forget the wrong idea?",
+          "a": "That can help for a small mix-up. But the old text usually stays in the context, and your request adds more. After repeated failures, a clean start is often more reliable."
+        },
+        {
+          "q": "Isn’t compacting the chat enough?",
+          "a": "Sometimes. It frees space while keeping a summary. But the summary can keep a wrong assumption or drop a key detail. With your own note, you decide what survives."
+        },
+        {
+          "q": "What if the fresh session fails too?",
+          "a": "Then the problem may not be the chat. Reproduce the bug in the smallest example you can, read the error and check the docs. The task may need smaller steps or facts the AI never had."
+        },
+        {
+          "q": "Should every new task get a new session?",
+          "a": "Usually yes, if the tasks are unrelated. Old context can distract. For closely connected steps, staying can save you from explaining everything again."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open an AI chat website you use. Open the browser’s developer tools and choose the Network tab.",
+        "Send “My test word is mango”. Then send “What is my test word?”",
+        "Click the request made by your second message, if one appears, and look at the data it sent.",
+        "Start a new chat and ask for the test word again."
+      ],
+      "result": "You may see the earlier text sent again, or only an ID that points to history kept by the service. The new chat usually won’t know the word, unless a memory feature is on."
+    },
+    {
+      "layout": "check",
+      "q": "An AI made three bad fixes. You open a new session and change nothing else. What happens to them?",
+      "options": [
+        "They are undone automatically",
+        "They vanish when the old chat closes",
+        "They are still in your code files"
+      ],
+      "answer": 2,
+      "why": "A new session clears the chat, not your files. Review the diff and undo the bad edits yourself, for example with Git."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "When the AI loops, ==reset the context, not just the wording:== note the facts and failed tries, clean up the code, then start a new session."
+    }
+  ],
+  "guess": {
+    "q": "Why might an AI coding tool keep repeating a fix that failed?",
+    "options": [
+      "Its old failed tries are still in what it reads",
+      "It gets tired after a long day",
+      "It has permanently learned your bug"
+    ],
+    "answer": 0,
+    "why": "The model usually reads the conversation so far before each reply. Wrong guesses in it can steer the next one."
+  },
+  "also": "vibecoding chatgpt claude copilot cursor gemini context window tokens loop stuck bug newchat reset compact debugging",
+  "art": [
+    "chat",
+    "robot"
+  ],
+  "sources": [
+    "Formula One regulations"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T03:35:00.820Z"
+}
