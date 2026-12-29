@@ -1,0 +1,330 @@
+{
+  "topic": "Manual testing with a checklist",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T06:34:28.306Z",
+  "title": "Manual testing with a checklist",
+  "hook": {
+    "title": "Your AI-written signup form worked once. Does that mean it works?",
+    "text": "A short written list can catch what one lucky try misses. Here’s how to build it.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "AI wrote it"
+      },
+      {
+        "icon": "search",
+        "label": "did you check?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Code can look right and still be wrong",
+      "connected": true,
+      "text": [
+        "You ask an AI tool for a signup form. The code looks neat. You type your name, email and password, press the button, and it works.",
+        "But you tried only ==one friendly input==. What about an empty email, a double click, or an email already used?"
+      ],
+      "icons": [
+        {
+          "icon": "robot",
+          "label": "neat-looking code"
+        },
+        {
+          "icon": "browser",
+          "label": "one good try"
+        },
+        {
+          "icon": "warning",
+          "label": "hidden bugs"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A pilot runs through a written list before a flight. Even an expert does it, because ==memory skips things==, especially when everything looks fine.",
+        "**Manual testing** is you using your app by hand to find problems. The checklist is your pre-flight list."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "pilot: you"
+        },
+        {
+          "icon": "page",
+          "label": "the checklist"
+        },
+        {
+          "icon": "shield",
+          "label": "safer take-off"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal pre-flight, step by step",
+      "steps": [
+        {
+          "title": "Write what should happen",
+          "text": "Before testing, note the rules. Example: a new email creates one account. A used email shows an error.",
+          "icon": "page"
+        },
+        {
+          "title": "Turn rules into test cases",
+          "text": "A **test case** is one check: starting point, exact action, and the result you expect.",
+          "icon": "folder"
+        },
+        {
+          "title": "Start with the happy path",
+          "text": "The **happy path** is normal use with valid input. If this fails, fix it before anything else.",
+          "icon": "browser"
+        },
+        {
+          "title": "Then try to break it",
+          "text": "Leave fields empty, type wrong formats, click twice, refresh, press Back. Try a small phone screen.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Mark pass or fail",
+          "text": "Compare what you see with what you wrote. Note the date and which version of the code you tested.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Look at the edges of the runway",
+      "text": [
+        "An **edge case** is an unusual or extreme input. A **boundary** is the exact limit in a rule. Code often slips here, such as using “more than” where you meant “at least”.",
+        "Say a password allows 8 to 64 characters. Try ==7, 8, 64 and 65==. Two should fail and two should pass."
+      ],
+      "icons": [
+        {
+          "icon": "lock",
+          "label": "7: reject"
+        },
+        {
+          "icon": "key",
+          "label": "8 and 64: accept"
+        },
+        {
+          "icon": "warning",
+          "label": "65: reject"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a check fails",
+      "steps": [
+        {
+          "title": "Make it happen again",
+          "text": "Repeat the same actions from a fresh page. Write down the shortest set of steps that causes the failure.",
+          "icon": "swap"
+        },
+        {
+          "title": "Read the Console",
+          "text": "**Developer tools** are the browser’s built-in inspection panel. Its Console tab shows many JavaScript errors.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Follow the request",
+          "text": "The Network tab shows messages sent to the **server**, the computer behind your app, and its replies.",
+          "icon": "server"
+        },
+        {
+          "title": "Report what you saw",
+          "text": "Give the steps, expected result, actual result and error text. This works well for a teammate or an AI tool.",
+          "icon": "chat"
+        },
+        {
+          "title": "Fix, then fly the list again",
+          "text": "Rerun the failed check and nearby ones. A fix that breaks something that used to work is a **regression**.",
+          "icon": "gear"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you use a testing checklist?",
+      "items": [
+        {
+          "title": "Use it: money is about to move",
+          "text": "You built a checkout with AI help. Before release, check paying once, a failed payment and a double tap, in test mode. A mistake here can charge a real person wrongly."
+        },
+        {
+          "title": "Skip it: the same check runs all day",
+          "text": "A function adds tax to a cart total, and you change the code often. Don’t retype amounts by hand each time. Write an automated test, code that checks code."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Will a person see or feel this flow? If yes, try it by hand with a list. If no, such as a hidden calculation, prefer automated tests. The main cost of manual testing is your time, every run."
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "A weak check and a useful check",
+      "a": "Weak",
+      "b": "Useful",
+      "rows": [
+        {
+          "name": "Action",
+          "a": "Test signup",
+          "b": "Submit the form with the email box empty"
+        },
+        {
+          "name": "Expected result",
+          "a": "It should work",
+          "b": "Error appears by the email box, no account made"
+        },
+        {
+          "name": "Starting point",
+          "a": "Not written",
+          "b": "Logged out, on the signup page"
+        },
+        {
+          "name": "Result",
+          "a": "Seems fine",
+          "b": "Fail: blank account was created"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What checklists can and can’t do",
+      "good_title": "Fact",
+      "good": [
+        "Testing can show bugs exist, not prove there are none",
+        "A check needs an expected result to pass or fail",
+        "Screen checks in the browser can be bypassed"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "If it runs without errors, it is correct",
+        "Manual testing means clicking around randomly",
+        "A disabled button is enough to protect your server"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are the expected results right?",
+          "text": "AI may guess your rules, or copy what the code already does. Compare every expected result with your own requirement, not with the code."
+        },
+        {
+          "title": "Are failure cases there?",
+          "text": "Lists often lean to the happy path. Add empty input, limits, a repeated click and a lost connection. Developer tools can usually simulate being offline."
+        },
+        {
+          "title": "Did anyone really run it?",
+          "text": "A reply saying the code is tested is not proof. Run each check yourself and write what you saw. Also try opening private pages while logged out."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Manual testing",
+          "means": "Using the app yourself, by hand, to see if it does what it should."
+        },
+        {
+          "word": "Test case",
+          "means": "One check: where you start, what you do, and what you expect to see."
+        },
+        {
+          "word": "Edge case",
+          "means": "An unusual or extreme situation, like an empty box or a very long name."
+        },
+        {
+          "word": "Regression",
+          "means": "Something that used to work and stopped working after a change."
+        },
+        {
+          "word": "Developer tools",
+          "means": "A panel built into the browser that shows errors and the messages a page sends."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Manual or automated testing: which is better?",
+          "a": "They do different jobs. Manual testing is good for new screens, confusing layouts and surprises. Automated tests are good for repeating the same checks after every change. Teams often use both."
+        },
+        {
+          "q": "What is the difference between smoke testing and regression testing?",
+          "a": "A smoke test is a quick check that the main features work at all. Regression testing checks that a change has not broken things that worked before. It is usually wider."
+        },
+        {
+          "q": "How many test cases are enough?",
+          "a": "There is no fixed number. Cover the main path, each rule, each limit and the likely failures. Spend the most effort where a bug would hurt most, such as login, payment or deleting data."
+        },
+        {
+          "q": "Does testing by hand cover security?",
+          "a": "Only partly. You can check that logged-out users can’t open private pages, or that one user can’t see another’s data. A proper security review goes further."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open wikipedia.org in your browser.",
+        "Press F12, or Command + Option + I on a Mac, and open the Network tab.",
+        "Write three checks with expected results: a normal word, a misspelled word, a very long phrase.",
+        "Search each one. Note pass or fail, and watch the new entries in the Network tab."
+      ],
+      "result": "You see requests appear as you search, many with a status number. You also learn if your expectations matched what really happened."
+    },
+    {
+      "layout": "check",
+      "q": "You fix the double-click bug in signup. What should you do next?",
+      "options": [
+        "Rerun that check and the related signup checks",
+        "Ship it, since the fix is small",
+        "Ask the AI if the fix is correct and stop there"
+      ],
+      "answer": 0,
+      "why": "A small change can break something that worked before. Running the checks again shows what really happens."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A good manual test says ==where to start, what to do and what to expect==. Cover the happy path, the limits and the failures, then rerun after every fix."
+    }
+  ],
+  "guess": {
+    "q": "A password must be at least 8 characters. Which tries tell you most?",
+    "options": [
+      "Passwords of 7 and 8 characters",
+      "A normal 12-character password, twice",
+      "One very strong 20-character password"
+    ],
+    "answer": 0,
+    "why": "Mistakes often sit right at the limit. Trying one below it and exactly on it shows if the code compares correctly."
+  },
+  "also": "testing test qa checklist bug debug testcase regression smoke edgecase devtools quality vibecoding verify",
+  "art": [
+    "page",
+    "search"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Psychopathy Checklist"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T06:34:28.306Z"
+}
