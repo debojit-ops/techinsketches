@@ -95,3 +95,9 @@ test('code in a sentence never breaks over two lines', async () => {
   const l = lists(); l.body[1].title = '(3,) vs (3, 1)';
   assert.match(lessonProblems(l, { plan }).join('\n'), /title in words/);
 });
+test('big text knows its own length, and a long title is a name with a smaller line', async () => {
+  const { sized, titleParts, widest } = await import('../src/lib/topics.mjs');
+  assert.deepEqual(titleParts('NumPy arrays: create, shape, slice'), { name: 'NumPy arrays', more: 'Create, shape, slice' });
+  assert.deepEqual(titleParts('HTTP vs HTTPS'), { name: 'HTTP vs HTTPS' });
+  assert.equal(sized('**Two** words'), '--len:9;--word:5'); assert.equal(widest('a = 1\nprint(a)'), 8);
+});

@@ -2941,5 +2941,79 @@
         "A write-up of one design problem you solved"
       ]
     }
+  },
+  {
+    "series": "how",
+    "title": "Python dictionaries",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "Python lists"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Python tuples and sets",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "Python lists",
+        "Python dictionaries"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Python functions and arguments",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "Python lists",
+        "Python dictionaries",
+        "Python tuples and sets"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "Python classes and objects",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "ai-ml-developer",
+      "name": "AI/ML Developer",
+      "stage": 1,
+      "stage_title": "Python and data tools",
+      "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
+      "before": [
+        "Python basics: lists, dicts, functions, classes",
+        "Python lists",
+        "Python dictionaries",
+        "Python tuples and sets",
+        "Python functions and arguments"
+      ]
+    }
   }
 ]

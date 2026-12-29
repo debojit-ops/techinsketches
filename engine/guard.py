@@ -70,7 +70,7 @@ def check(tree):
                 refuse(f"import of {name} is not allowed")
         if isinstance(node, ast.Attribute):
             own = isinstance(node.value, ast.Name) and node.value.id == "self"
-            if (node.attr.startswith("__") and node.attr != "__name__") or node.attr in FRAME_ATTRS or (node.attr.startswith("_") and not own):
+            if (node.attr.startswith("__") and node.attr != "__name__") or node.attr in FRAME_ATTRS or (node.attr.startswith("_") and not own and node.attr != "__name__"):
                 refuse(f"access to {node.attr} is not allowed")
             if uses_library and (node.attr in UNSAFE or node.attr.startswith("read_")):
                 refuse(f"{node.attr} is not allowed")

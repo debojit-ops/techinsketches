@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T13:41:08.910Z",
+      "text": "Written again, better: NumPy arrays and vector maths in Python",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T13:36:33.856Z",
       "text": "New way of teaching is on: planned lessons, 4 a day, old weak lessons written again",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-27T15:35:04.046Z",
       "text": "New lesson: Projects that prove your machine learning skill",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T13:34:55.446Z",
-      "text": "New lesson: Versioning data and models",
       "ok": true
     }
   ]

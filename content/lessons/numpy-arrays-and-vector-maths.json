@@ -3,210 +3,260 @@
   "series": "how",
   "roadmap": "ai-ml-developer",
   "posted": "2026-12-25T04:34:44.894Z",
-  "title": "NumPy arrays and vector maths",
+  "kind": "code",
+  "core": [
+    "np.array([1, 2, 3]) from a list, with quick checks of .shape and .dtype",
+    "Element-wise maths: a + 1, a * 2, a / 2, a ** 2, a + b, a * b; contrast [1, 2, 3] * 2 on a list",
+    "Functions on whole arrays: np.sqrt, np.exp, np.abs, np.round",
+    "Aggregates: a.sum(), a.mean(), a.std(), a.max(), a.argmax()",
+    "axis on a 2D array: X.mean(axis=0) per column, X.mean(axis=1) per row",
+    "Broadcasting: (3, 2) with (2,) works, (3, 2) with (3,) fails; fix with reshape(-1, 1) or keepdims=True",
+    "Boolean masks: a > 50, a[a > 50], (a > 50).sum(), combining with & and brackets, np.where",
+    "Dot product and matrix times vector: a @ b, X @ w + b, inner sizes must match; * is not @",
+    "Put together: standardise columns with (X - X.mean(axis=0)) / X.std(axis=0), then predict with X @ w + b"
+  ],
+  "title": "NumPy arrays and vector maths in Python",
   "hook": {
     "layout": "quiz",
-    "title": "Multiply a Python list by 2, and no price gets doubled.",
-    "text": "You get the list twice. NumPy does the maths you meant, and usually far faster on big data.",
-    "code": "prices = [10, 20, 30]\nprint(prices * 2)"
+    "title": "Add 5 bonus marks to every student without writing a loop.",
+    "text": "You’ll do maths on whole tables, filter them and compute predictions with NumPy.",
+    "code": "import numpy as np\n\nmarks = np.array([40, 55, 70])\nprint(marks + 5)"
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "Same sum, a million times",
+      "title": "Maths on many numbers at once",
       "connected": true,
       "text": [
-        "ML work is full of repeated maths. Brighten a photo, and you add something to every pixel value. A photo has millions of them.",
-        "With a list you write a loop. Python handles one item per turn, and ==checks its type every time==. That overhead makes big jobs crawl."
+        "**NumPy** is a Python library for working with numbers. Its main object is the **array**: a grid of values, usually all of the same type.",
+        "With a list, you loop to change every price. With an array, you ==write the maths once== and it applies to every value.",
+        "It exists because this is shorter to write and, on large data, usually much faster than a Python loop. A single row of numbers is often called a **vector**."
       ],
       "icons": [
         {
-          "icon": "users",
+          "icon": "database",
           "label": "many numbers"
         },
         {
-          "icon": "queue",
-          "label": "one at a time"
+          "icon": "bolt",
+          "label": "one line of maths"
         },
         {
-          "icon": "clock",
-          "label": "slow"
+          "icon": "chart",
+          "label": "results"
         }
       ]
     },
     {
-      "layout": "idea",
-      "title": "One real world analogy",
-      "text": [
-        "A Python list is like a page of notes saying where each egg is kept around the house. To use an egg, you read the note, walk there, and check what you found.",
-        "A NumPy **array** is an egg tray. Same-size slots, side by side, ==one kind of thing==. You move along without searching."
+      "layout": "code",
+      "title": "Make an array and check it",
+      "text": "np.array() turns a list into an array. **shape** is the size along each direction: (3,) means 3 values in a row. **dtype** is the type of the values: int64 is a whole number, float64 a decimal. Check both when something looks odd.",
+      "code": "import numpy as np\n\nmarks = np.array([72, 45, 88])\nprices = np.array([9.5, 20.0])\n\nprint(marks)\nprint(marks.shape)\nprint(marks.dtype)\nprint(prices.dtype)",
+      "output": "[72 45 88]\n(3,)\nint64\nfloat64"
+    },
+    {
+      "layout": "code",
+      "title": "One number applies to every value",
+      "text": "This is **element-wise** maths: each value is worked on by itself. Compare the first two lines of output. The list got repeated, but the array got doubled. Division with / always gives decimals.",
+      "code": "import numpy as np\n\nprices = [100, 250, 40]\na = np.array(prices)\n\nprint(prices * 2)\nprint(a * 2)\nprint(a + 1)\nprint(a / 2)\nprint(a ** 2)",
+      "output": "[100, 250, 40, 100, 250, 40]\n[200 500  80]\n[101 251  41]\n[ 50. 125.  20.]\n[10000 62500  1600]"
+    },
+    {
+      "layout": "code",
+      "title": "Combine two arrays position by position",
+      "text": "When two arrays have the same shape, NumPy pairs them up: first with first, second with second. Here price * qty gives the cost of each item. No index and no loop.",
+      "code": "import numpy as np\n\nprice = np.array([40, 15, 120])\nqty = np.array([2, 10, 1])\n\nbill = price * qty\nprint(bill)\nprint(price + qty)",
+      "output": "[ 80 150 120]\n[ 42  25 121]"
+    },
+    {
+      "layout": "code",
+      "title": "Square root, exp, abs and round",
+      "text": "NumPy functions also work on every value. np.sqrt is the square root. np.abs removes the minus sign. np.round keeps the decimals you ask for. np.exp raises the number e (about 2.718) to each value, which is common in machine learning.",
+      "code": "import numpy as np\n\na = np.array([4, 9, 16])\nd = np.array([-3, 2, -1])\nx = np.array([2.346, 7.891])\n\nprint(np.sqrt(a))\nprint(np.abs(d))\nprint(np.round(x, 1))\nprint(np.round(np.exp([0, 1, 2]), 2))",
+      "output": "[2. 3. 4.]\n[3 2 1]\n[2.3 7.9]\n[1.   2.72 7.39]"
+    },
+    {
+      "layout": "table",
+      "title": "Summarise an array into one number",
+      "text": "marks holds four test scores. An **aggregate** reads many values and gives back one. Note that argmax gives a position, counted from 0, and not the mark itself.",
+      "setup": "import numpy as np\nmarks = np.array([62, 91, 45, 78])",
+      "calls": [
+        {
+          "call": "marks.sum()",
+          "does": "Adds all the values.",
+          "gives": "np.int64(276)"
+        },
+        {
+          "call": "marks.mean()",
+          "does": "The average: the sum divided by the count.",
+          "gives": "np.float64(69.0)"
+        },
+        {
+          "call": "marks.std()",
+          "does": "Standard deviation: how far values usually sit from the mean.",
+          "gives": "np.float64(17.24818831066034)"
+        },
+        {
+          "call": "marks.min()",
+          "does": "The smallest value.",
+          "gives": "np.int64(45)"
+        },
+        {
+          "call": "marks.max()",
+          "does": "The largest value.",
+          "gives": "np.int64(91)"
+        },
+        {
+          "call": "marks.argmax()",
+          "does": "The position of the largest value.",
+          "gives": "np.int64(1)"
+        },
+        {
+          "call": "marks.argmin()",
+          "does": "The position of the smallest value.",
+          "gives": "np.int64(2)"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Work down columns or across rows",
+      "text": "A **2D array** is a table. Its shape is (rows, columns). **axis** says which direction gets squashed. axis=0 runs down the rows, giving one result per column (per test). axis=1 runs across, giving one per row (per student).",
+      "code": "import numpy as np\n\n# rows: students, columns: two tests\nX = np.array([[60, 80],\n              [90, 70],\n              [30, 90]])\n\nprint(X.shape)\nprint(X.mean(axis=0))\nprint(X.mean(axis=1))\nprint(X.sum(axis=0))",
+      "output": "(3, 2)\n[60. 80.]\n[70. 80. 60.]\n[180 240]"
+    },
+    {
+      "layout": "code",
+      "title": "Broadcasting: mix different shapes",
+      "text": "**Broadcasting** stretches the smaller array to fit. NumPy compares shapes from the right: sizes must be equal, or one must be 1. So (3, 2) works with (2,), but not with (3,). reshape(-1, 1) makes a column; -1 means “work out this size”.",
+      "code": "import numpy as np\n\nX = np.array([[10, 1],\n              [20, 2],\n              [30, 3]])\nprint(X * np.array([2, 100]))\n\nbonus = np.array([1, 2, 3])\ntry:\n    X + bonus\nexcept ValueError:\n    print(\"ValueError\")\n\nprint(X + bonus.reshape(-1, 1))",
+      "output": "[[ 20 100]\n [ 40 200]\n [ 60 300]]\nValueError\n[[11  2]\n [22  4]\n [33  6]]"
+    },
+    {
+      "layout": "code",
+      "title": "Keep row totals shaped as a column",
+      "text": "To turn each row into shares of its total, divide by the row sums. Plain sum(axis=1) gives shape (3,), which won’t fit (3, 2). Adding keepdims=True keeps shape (3, 1), so each row is divided by its own total.",
+      "code": "import numpy as np\n\nX = np.array([[1, 3],\n              [2, 2],\n              [4, 6]])\n\ntotal = X.sum(axis=1, keepdims=True)\nprint(X.sum(axis=1).shape)\nprint(total.shape)\nprint(X / total)",
+      "output": "(3,)\n(3, 1)\n[[0.25 0.75]\n [0.5  0.5 ]\n [0.4  0.6 ]]"
+    },
+    {
+      "layout": "code",
+      "title": "Filter and choose with masks",
+      "text": "A comparison gives an array of True and False, called a **mask**. Use it inside [ ] to keep the True values. Summing it counts them. Join conditions with & (and) or | (or), each in brackets. np.where picks one of two values.",
+      "code": "import numpy as np\n\na = np.array([35, 72, 50, 91])\n\nprint(a > 50)\nprint(a[a > 50])\nprint((a > 50).sum())\nprint(a[(a > 50) & (a < 80)])\nprint(np.where(a >= 40, \"pass\", \"fail\"))",
+      "output": "[False  True False  True]\n[72 91]\n2\n[72]\n['fail' 'pass' 'pass' 'pass']"
+    },
+    {
+      "layout": "code",
+      "title": "Dot product and matrix times vector",
+      "text": "The **dot product**, written @, multiplies pairs and adds them: 2×10 + 3×20 = 80. A **matrix** is a 2D array. X @ w does a dot product for every row. Inner sizes must match: (3, 2) @ (2,) works and gives (3,).",
+      "code": "import numpy as np\n\nqty = np.array([2, 3])\nprice = np.array([10, 20])\nprint(qty * price)\nprint(qty @ price)\n\nX = np.array([[1, 2],\n              [3, 4],\n              [5, 6]])\nw = np.array([10, 1])\nprint(X @ w)\nprint(X @ w + 5)",
+      "output": "[20 60]\n80\n[12 34 56]\n[17 39 61]"
+    },
+    {
+      "layout": "worked",
+      "title": "Predict scores and measure the error",
+      "problem": "Each row is [hours studied, mock tests]. The weights are w = [10, 5] and b = 20. Rows are [2, 1] and [3, 2]. Real scores are [47, 56]. Find the mean squared error.",
+      "work": [
+        {
+          "say": "Predict the first row: multiply pairs, add them, then add b.",
+          "math": "2×10 + 1×5 + 20 = 45"
+        },
+        {
+          "say": "Do the same for the second row.",
+          "math": "3×10 + 2×5 + 20 = 60"
+        },
+        {
+          "say": "Subtract the real scores from the predictions.",
+          "math": "[45 - 47, 60 - 56] = [-2, 4]"
+        },
+        {
+          "say": "Square each mistake, so minus signs disappear.",
+          "math": "[(-2)², 4²] = [4, 16]"
+        },
+        {
+          "say": "Take the average.",
+          "math": "(4 + 16) / 2 = 10"
+        }
       ],
-      "icons": [
+      "answer": "The mean squared error is 10. In NumPy it is one line: ((y_pred - y) ** 2).mean()",
+      "proof": "import numpy as np\nX = np.array([[2, 1], [3, 2]])\nw = np.array([10, 5])\ny = np.array([47, 56])\np = X @ w + 20\nprint(((p - y) ** 2).mean())",
+      "formula": "y_pred = X @ w + b,  MSE = mean of (y_pred - y) ** 2",
+      "symbols": [
         {
-          "icon": "page",
-          "label": "list: notes"
+          "symbol": "w",
+          "means": "weights: how much each column counts"
         },
         {
-          "icon": "search",
-          "label": "go and find"
+          "symbol": "b",
+          "means": "bias: a fixed number added to every prediction"
         },
         {
-          "icon": "database",
-          "label": "array: the tray"
+          "symbol": "y",
+          "means": "the real values"
+        },
+        {
+          "symbol": "MSE",
+          "means": "mean squared error: the average of the squared mistakes"
         }
       ]
     },
     {
-      "layout": "idea",
-      "title": "What the tray really stores",
-      "text": [
-        "NumPy calls its array an **ndarray**, short for n-dimensional array. All values share one **dtype**, or data type. For example, float64 is a decimal number in 8 bytes. A byte is a small unit of memory.",
-        "Its **shape** gives the size in each direction, like (2, 3) for 2 rows and 3 columns. **Strides** say how many bytes to jump to reach the next item. The numbers usually sit in ==one unbroken block==."
-      ],
-      "icons": [
-        {
-          "icon": "chip",
-          "label": "one memory block"
-        },
-        {
-          "icon": "gear",
-          "label": "dtype and shape"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "What happens when you run a * 2",
-      "steps": [
-        {
-          "title": "Python hands over",
-          "text": "a is an array, so Python lets NumPy decide what * means.",
-          "icon": "swap"
-        },
-        {
-          "title": "NumPy reads the labels",
-          "text": "It checks the dtype and shape once for the whole array, not once per number.",
-          "icon": "search"
-        },
-        {
-          "title": "It gets a new tray",
-          "text": "It reserves a fresh block of memory for the answers. The array a stays unchanged.",
-          "icon": "database"
-        },
-        {
-          "title": "A compiled loop runs",
-          "text": "A loop in C, already turned into machine instructions, multiplies the values. This is **vectorisation**.",
-          "icon": "bolt"
-        },
-        {
-          "title": "You get an array back",
-          "text": "You wrote no Python loop. Some processors also handle several neighbouring values in one instruction.",
-          "icon": "chip"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "When two shapes don't fit",
-      "steps": [
-        {
-          "title": "You add two arrays",
-          "text": "a has shape (3,), meaning 3 items in a row. b has shape (4,). You run a + b.",
-          "icon": "page"
-        },
-        {
-          "title": "NumPy lines up the shapes",
-          "text": "It compares sizes from the right. This matching rule is called **broadcasting**.",
-          "icon": "search"
-        },
-        {
-          "title": "It tests each pair",
-          "text": "Sizes must be equal, or one must be 1. A size of 1 is reused to match the other.",
-          "icon": "gear"
-        },
-        {
-          "title": "3 and 4 fail",
-          "text": "You get ValueError: operands could not be broadcast together. Operands are the things being added.",
-          "icon": "warning"
-        },
-        {
-          "title": "You check the shapes",
-          "text": "Print a.shape and b.shape. Then find out why the data has a different size than you expected.",
-          "icon": "eye"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "A slice is a window, not a copy",
-      "text": [
-        "With a list, a slice like x[0:3] makes a new list. With an array, it usually gives a **view**: a second way of looking at the ==same memory==.",
-        "So if part = a[0:3], then part[0] = 99 also changes a. It saves memory, but can surprise you. Write a[0:3].copy() when you need your own tray."
-      ],
-      "icons": [
-        {
-          "icon": "database",
-          "label": "same data"
-        },
-        {
-          "icon": "eye",
-          "label": "a sees it"
-        },
-        {
-          "icon": "eye",
-          "label": "part sees it"
-        }
-      ]
-    },
-    {
-      "layout": "cards",
-      "title": "When should you use a NumPy array?",
-      "items": [
-        {
-          "title": "Use it: same maths on many numbers",
-          "text": "A photo app brightening a picture is a good case. Store the pixels in an array and change them all at once, because every value needs the same sum."
-        },
-        {
-          "title": "Skip it: mixed, growing data",
-          "text": "A chat where messages keep arriving, each with a name, text and time, is a poor fit. Use lists and dicts, because adding to an array builds a new one."
-        },
-        {
-          "title": "Not sure? Ask one question",
-          "text": "Are you doing the same maths on lots of same-type values? If yes, use an array. If no, stay with a list. The main cost of arrays is less flexibility."
-        }
-      ]
+      "layout": "code",
+      "title": "Scale a table, then predict",
+      "text": "Areas run into hundreds, but room counts are tiny. **Standardising** puts columns on one scale: subtract each column’s mean, then divide by its std. Broadcasting does it for every row. The weights here are made up; a model would learn them.",
+      "code": "import numpy as np\n\n# columns: area in sq ft, rooms\nX = np.array([[600, 1],\n              [1000, 2],\n              [1400, 3]])\n\nmean = X.mean(axis=0)\nstd = X.std(axis=0)\nZ = (X - mean) / std\nprint(np.round(Z, 2))\n\nw = np.array([20, 5])\nb = 60\nprint(np.round(Z @ w + b, 1))",
+      "output": "[[-1.22 -1.22]\n [ 0.    0.  ]\n [ 1.22  1.22]]\n[29.4 60.  90.6]"
     },
     {
       "layout": "dos",
-      "title": "What people get wrong",
-      "good_title": "Fact",
+      "title": "Avoid the common NumPy mistakes",
+      "good_title": "Do this",
       "good": [
-        "a * b multiplies matching items; a @ b is matrix multiplication",
-        "np.vectorize is for convenience and still loops in Python",
-        "An integer array cuts 2.7 down to 2 when you store it"
+        "Use @ for a dot product and * for element by element",
+        "Write (a > 50) & (a < 80), with both pairs of brackets",
+        "Use a.astype(float) before storing decimals in whole numbers"
       ],
-      "bad_title": "Myth",
+      "bad_title": "Mistake",
       "bad": [
-        "* between two 2D arrays does matrix multiplication",
-        "np.vectorize makes any Python function fast",
-        "An array changes its type to fit whatever you put in"
+        "Using * for X and w: it may run and give a wrong-shaped result",
+        "Using the words and / or between masks: it raises an error",
+        "Putting 2.7 into an int array: it stores 2 with no warning"
       ]
     },
     {
-      "layout": "cards",
-      "title": "Check the AI's answer",
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Shapes that silently stretch",
-          "text": "Shapes (3,) and (3, 1) combine into (3, 3) with no error. Print the result's shape and compare it with what you expected."
+          "q": "Predict the output. What do these two lines print?",
+          "code": "import numpy as np\n\na = np.array([5, 10, 15])\nprint(a * 3)\nprint(a - a.mean())",
+          "output": "[15 30 45]\n[-5.  0.  5.]",
+          "answer": "Each value is tripled. The mean is 10.0, a decimal, so the second result is in decimals too."
         },
         {
-          "title": "Numbers that wrap around",
-          "text": "uint8 holds only 0 to 255, so in array maths 200 + 100 can become 44. Print the dtype, and test with large values before trusting photo code."
+          "q": "Convert the temperatures 0, 20 and 100 from Celsius to Fahrenheit without a loop. Use F = C × 9 / 5 + 32.",
+          "code": "import numpy as np\n\nc = np.array([0, 20, 100])\nprint(c * 9 / 5 + 32)",
+          "output": "[ 32.  68. 212.]",
+          "answer": "Write the formula once on the whole array. Each step is element-wise."
         },
         {
-          "title": "Copy or view?",
-          "text": "AI may call every selection a copy, or every one a view. Run np.shares_memory(a, part). True means they share data. False means they don't."
+          "q": "Rows are students and columns are two tests. Print each student’s average, then the position of the best student.",
+          "code": "import numpy as np\n\nX = np.array([[50, 70],\n              [90, 80],\n              [60, 60]])\navg = X.mean(axis=1)\nprint(avg)\nprint(avg.argmax())",
+          "output": "[60. 85. 60.]\n1",
+          "answer": "axis=1 gives one average per row. argmax returns position 1, which is the second student."
+        },
+        {
+          "q": "Give 10% off only to prices above 500. The prices are 200, 800 and 1000.",
+          "code": "import numpy as np\n\np = np.array([200, 800, 1000])\nprint(np.where(p > 500, p * 0.9, p))",
+          "output": "[200. 720. 900.]",
+          "answer": "np.where takes p * 0.9 where the mask is True, and the old price where it is False."
+        },
+        {
+          "q": "X has shape (3, 2). X - X.mean(axis=1) raises an error. Fix it so each row has its own mean removed.",
+          "code": "import numpy as np\n\nX = np.array([[1, 3],\n              [2, 6],\n              [5, 7]])\nm = X.mean(axis=1, keepdims=True)\nprint(X - m)",
+          "output": "[[-1.  1.]\n [-2.  2.]\n [-1.  1.]]",
+          "answer": "Row means have shape (3,), which doesn’t fit (3, 2). keepdims=True makes them (3, 1), which broadcasts across each row."
         }
       ]
     },
@@ -215,24 +265,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "Array",
-          "means": "A grid of values of one type, usually packed side by side, like eggs in a tray."
+          "word": "array",
+          "means": "NumPy’s grid of values, usually all of one type."
         },
         {
-          "word": "dtype",
-          "means": "The kind of value in every slot, and how much room each one takes."
+          "word": "element-wise",
+          "means": "Done on each value separately, matching positions when there are two arrays."
         },
         {
-          "word": "Vectorisation",
-          "means": "Asking for maths on a whole array at once, so the looping happens in fast compiled code."
+          "word": "broadcasting",
+          "means": "How NumPy stretches a smaller shape so it can work with a bigger one."
         },
         {
-          "word": "Broadcasting",
-          "means": "The rule that lets arrays of different shapes work together, by reusing sizes of 1."
+          "word": "mask",
+          "means": "An array of True and False used to pick or count values."
         },
         {
-          "word": "View",
-          "means": "A second window onto the same data. Change it through one and the other sees it."
+          "word": "dot product",
+          "means": "Multiply matching values of two vectors, then add the results."
         }
       ]
     },
@@ -241,70 +291,73 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "Why is NumPy faster than a list loop?",
-          "a": "Values of one type sit in a block, and compiled code loops over them. A list holds references to separate objects, and Python checks each one. For tiny arrays, NumPy's setup cost can erase the gain."
+          "q": "Why is NumPy faster than a loop, and how can I check?",
+          "a": "Its loops run in compiled code over values of one type. In Jupyter, make a = np.arange(1_000_000), then compare %timeit a * 2 with %timeit [x * 2 for x in a.tolist()]. %timeit runs a line repeatedly and times it."
         },
         {
-          "q": "Does vectorised code have any downside?",
-          "a": "Yes, memory. Steps like a * 2 + b can create temporary arrays as large as the inputs. With huge data, that may not fit. In-place operations such as a *= 2 can help, if the dtype allows."
+          "q": "What is the difference between np.dot and @?",
+          "a": "For 1D and 2D arrays they give the same result. @ is shorter and easier to read. Neither is the same as *, which multiplies element by element."
         },
         {
-          "q": "What is the difference between shapes (3,) and (3, 1)?",
-          "a": "(3,) has one dimension: three items. (3, 1) has two: three rows and one column. They behave differently in broadcasting and matrix work."
+          "q": "Can whole numbers overflow in NumPy?",
+          "a": "Yes. Small types have limits: int8 holds only -128 to 127. Doubling 100 in an int8 array wraps around to -56. Use a bigger type such as int64 when values can grow."
         },
         {
-          "q": "What if my maths can't be written as array operations?",
-          "a": "A plain Python loop works but may be slow. First look for a built-in NumPy function. If none fits, tools such as Numba or Cython can compile your loop."
+          "q": "What if a column has the same value in every row?",
+          "a": "Its std is 0, so standardising divides by zero. You get nan, meaning “not a number”, and a warning. Drop that column, or replace a zero std with 1 before dividing."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "Open a terminal and start Python by typing python or python3.",
-        "Type [1, 2, 3] * 2 and press Enter.",
-        "Type from array import array, then array('i', [1, 2.5]).",
-        "If NumPy is already installed, type import numpy as np, then np.array([1, 2, 3]) * 2."
-      ],
-      "result": "The list repeats. Python's own integer array rejects 2.5 with a TypeError. NumPy, if present, shows array([2, 4, 6])."
-    },
-    {
       "layout": "check",
-      "q": "a has shape (3, 1) and b has shape (3,). What is the shape of a + b?",
+      "q": "X has shape (100, 3) and w has shape (3,). What shape is X @ w + b, if b is one number?",
       "options": [
+        "(100, 3)",
         "(3,)",
-        "It raises an error",
-        "(3, 3)"
+        "(100,)"
       ],
       "answer": 2,
-      "why": "From the right, 1 stretches to 3. b's missing dimension counts as 1 and stretches too, giving 3 by 3."
+      "why": "Each of the 100 rows makes one dot product with the 3 weights. Adding one number changes no shape."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "NumPy is fast because ==same-type values sit together== and compiled code loops over them. Always watch the shape, the dtype, and whether you have a view."
+      "quote": "Write the maths on the whole array, not in a loop. Check shapes first: * works value by value, @ takes dot products, and axis=0 gives one result per column."
     }
   ],
   "guess": {
-    "q": "What does [10, 20, 30] * 2 give for a plain Python list?",
+    "q": "A list [1, 2, 3] * 2 repeats it. What is np.array([1, 2, 3]) * 2?",
     "options": [
-      "[20, 40, 60]",
-      "[10, 20, 30, 10, 20, 30]",
+      "[1 2 3 1 2 3]",
+      "[2 4 6]",
       "An error"
     ],
     "answer": 1,
-    "why": "For a list, * means repeat. For a NumPy array, it means multiply each number."
+    "why": "NumPy does maths on each value separately. So every number is doubled and the length stays the same."
   },
-  "also": "numpy np ndarray array vector vectorization vectorisation broadcasting matrix dtype shape slicing python data",
+  "also": "numpy np array vector vectorization vectorisation broadcasting axis dot product matrix multiplication boolean mask np where standardize standardise python arrays",
   "art": [
-    "chip",
+    "chart",
     "bolt"
   ],
-  "sources": [
-    "NumPy"
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "How to create a vector in Python using NumPy",
+      "url": "https://www.geeksforgeeks.org/python/how-to-create-a-vector-in-python-using-numpy/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "NumPy Array Math",
+      "url": "https://www.w3schools.com/python/numpy/numpy_array_math.asp"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "NumPy | Vector Multiplication",
+      "url": "https://www.geeksforgeeks.org/machine-learning/numpy-vector-multiplication/"
+    }
   ],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-25T04:34:44.894Z"
+  "written": "2026-12-29T13:41:08.907Z"
 }

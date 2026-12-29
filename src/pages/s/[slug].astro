@@ -3,14 +3,14 @@ import { socials } from '../../lib/socials.mjs';
 import Page from '../../layouts/Page.astro';
 import Ink from '../../components/Ink.astro';
 import Tear from '../../components/Tear.astro';
-import { topics, rich, plain, FOLDED } from '../../lib/topics.mjs';
+import { topics, rich, plain, sized, titleParts, widest, FOLDED } from '../../lib/topics.mjs';
 import { placesOf, stepUrl } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => {
   // The next sketch is the following one in another colour, so the page change is easy to see.
   const after = (i: number) => { const o = topics.slice(i + 1).concat(topics.slice(0, i)); return o.find(x => x.theme !== topics[i].theme) ?? o[0] ?? topics[i]; };
   return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: after(i) } }));
 };
-const { t } = Astro.props;
+const { t } = Astro.props, head = titleParts(t.title);
 // Someone exploring gets the next sketch. Someone who came from a roadmap (?roadmap=...) also sees which step this is, and goes on to the next step when that lesson is ready.
 const { next } = Astro.props, places = placesOf(t.slug);
 const ends = [{ to: next, road: undefined as string | undefined }, ...places.flatMap(p => { const to = p.next?.slug && topics.find(x => x.slug === p.next.slug); return to ? [{ to, road: p.slug }] : []; })];
@@ -37,12 +37,12 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
       <div class="doodles" aria-hidden="true">{doodles.map((n, i) => <Ink name={n} data-plx={[1.7, 0.6, 2.2, 1, 1.4][i]} />)}</div>
       <div class="wrap open-in">
         <div class="open-copy">
-          <h1 data-write set:html={rich(t.title)} />
+          <h1 data-write style={`${sized(head.name)}${head.name.length <= 18 ? ";--rows:.84" : ""}`}><span set:html={rich(head.name)} />{head.more && <><span class="sr-only">: </span><span class="open-more" set:html={rich(head.more)} /></>}</h1>
           <p class="open-hook">{plain(t.hook.title) !== t.title && t.hook.layout !== 'quiz' && <span set:html={rich(t.hook.title) + ' '} />}<span set:html={rich(t.hook.text ?? 'Read the code. What does it print?')} /></p>
           <p class="open-series">{t.minutes} minute read</p>
         </div>
         <div class="page open-page" data-plx="-0.5">
-          {t.hook.layout === 'quiz' ? <pre class="codebox"><code>{t.hook.code}</code></pre>
+          {t.hook.layout === 'quiz' ? <pre class="codebox" style={`--chars:${widest(t.hook.code)}`}><code>{t.hook.code}</code></pre>
             : t.hook.icons.map((k: any, i: number) => <figure><Ink name={k.icon} class="fit" data-draw />{k.label && <figcaption set:html={rich(k.label)} />}</figure>)}
         </div>
       </div>
@@ -52,7 +52,7 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
       <section class="sheet guess" data-sheet="deep" data-answer={t.guess.answer}>
         <Tear seed={1} />
         <div class="wrap">
-          <h2 set:html={rich(t.guess.q)} />
+          <h2 class="q" style={sized(t.guess.q)} set:html={rich(t.guess.q)} />
           <div class="opts">{t.guess.options.map((o: string, i: number) => <button type="button" class="opt" data-i={i}><span set:html={rich(o)} /></button>)}</div>
           <p class="guess-why" aria-live="polite" data-why={rich(t.guess.why)}>Take a guess. Tap one to see the answer.</p>
         </div>
@@ -65,7 +65,7 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
         <div class="wrap">
           {s.layout === 'idea' && (
             <div class:list={['idea', i % 2 && 'flip']}>
-              <div class="idea-copy"><h2 set:html={rich(s.title)} />{[s.text].flat().map((p: string) => <p set:html={rich(p)} />)}{s.note && <p class="aside" set:html={rich(s.note)} />}</div>
+              <div class="idea-copy"><h2 style={sized(s.title)} set:html={rich(s.title)} />{[s.text].flat().map((p: string) => <p set:html={rich(p)} />)}{s.note && <p class="aside" set:html={rich(s.note)} />}</div>
               <div class:list={['page', 'idea-page', s.connected && 'connected', `n${s.icons.length}`]} data-plx="-0.6" data-swing>
                 {s.icons.map((k: any) => <figure><Ink name={k.icon} class="fit" data-draw />{k.label && <figcaption set:html={rich(k.label)} />}</figure>)}
               </div>
@@ -73,7 +73,7 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
           )}
           {s.layout === 'flow' && (
             <>
-              <h2 set:html={rich(s.title)} />
+              <h2 style={sized(s.title)} set:html={rich(s.title)} />
               <div class="flow">
                 <div class="flow-line" aria-hidden="true"><i></i></div>
                 <ol>{s.steps.map((k: any) => <li><div class="page flow-pic"><Ink name={k.icon} class="fit" data-draw /></div><div class="flow-copy"><h3 set:html={rich(k.title)} /><p set:html={rich(k.text)} /></div></li>)}</ol>
@@ -82,46 +82,46 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
           )}
           {s.layout === 'compare' && (
             <>
-              <h2 set:html={rich(s.title)} />
+              <h2 style={sized(s.title)} set:html={rich(s.title)} />
               <table class="vs"><thead><tr><td></td><th scope="col" set:html={rich(s.a)} /><th scope="col" set:html={rich(s.b)} /></tr></thead>
                 <tbody>{s.rows.map((r: any) => <tr><th scope="row" set:html={rich(r.name)} /><td data-k={s.a} set:html={rich(r.a)} /><td data-k={s.b} set:html={rich(r.b)} /></tr>)}</tbody></table>
             </>
           )}
           {s.layout === 'cards' && (
             <>
-              <h2 set:html={rich(s.title)} />
+              <h2 style={sized(s.title)} set:html={rich(s.title)} />
               <div class="pile">{s.items.map((k: any, n: number) => <div class="pile-card" style={`--n:${n}`}><h3 set:html={rich(k.title)} /><p set:html={rich(k.text)} /></div>)}</div>
               {s.note && <p class="aside" set:html={rich(s.note)} />}
             </>
           )}
           {s.layout === 'dos' && (
             <>
-              <h2 set:html={rich(s.title)} />
+              <h2 style={sized(s.title)} set:html={rich(s.title)} />
               <div class="dos">{[['good', s.good_title, s.good], ['bad', s.bad_title, s.bad]].map(([k, h, list]: any) => (
                 <div class={`page dos-${k}`}><h3>{h}</h3><ul>{list.map((x: string) => <li><svg viewBox="0 0 40 40" class="ink mark" aria-hidden="true">{k === 'good' ? <path class="s" pathLength="1" d="M5 21 Q11 27 15 33 Q22 15 36 6" /> : <><path class="s" pathLength="1" d="M7 8 Q20 18 33 33" /><path class="s" pathLength="1" d="M33 7 Q19 20 8 34" /></>}</svg><span set:html={rich(x)} /></li>)}</ul></div>
               ))}</div>
             </>
           )}
           {s.layout === 'code' && (
-            <div class="idea"><div class="idea-copy"><h2 set:html={rich(s.title)} /><p set:html={rich(s.text)} /></div>
+            <div class="idea"><div class="idea-copy"><h2 style={sized(s.title)} set:html={rich(s.title)} /><p set:html={rich(s.text)} /></div>
               <div class="run"><pre class="codebox"><code>{s.code}</code></pre><button type="button" class="btn" data-run>Run it</button><pre class="codebox out" aria-live="polite" data-out={s.output}><code>{s.output}</code></pre></div></div>
           )}
           {s.layout === 'table' && (
             <>
-              <h2 set:html={rich(s.title)} /><p class="calls-lead" set:html={rich(s.text)} />
+              <h2 style={sized(s.title)} set:html={rich(s.title)} /><p class="calls-lead" set:html={rich(s.text)} />
               {s.setup && <pre class="codebox calls-setup"><code>{s.setup}</code></pre>}
               <table class="calls"><thead><tr><th scope="col">You write</th><th scope="col">What it does</th><th scope="col">You get</th></tr></thead>
                 <tbody>{s.calls.map((r: any) => <tr><th scope="row"><code>{r.call}</code></th><td set:html={rich(r.does)} /><td class="calls-gives"><span class="sr-only">Result: </span><code>{r.gives}</code></td></tr>)}</tbody></table>
             </>
           )}
           {s.layout === 'worked' && (
-            <div class="worked"><div><h2 set:html={rich(s.title)} /><p class="worked-q" set:html={rich(s.problem)} />
+            <div class="worked"><div><h2 style={sized(s.title)} set:html={rich(s.title)} /><p class="worked-q" set:html={rich(s.problem)} />
               {s.formula && <div class="formula"><p>{s.formula}</p><dl>{(s.symbols ?? []).map((x: any) => <div><dt>{x.symbol}</dt><dd set:html={rich(x.means)} /></div>)}</dl></div>}</div>
               <div class="page worked-page"><ol>{s.work.map((k: any) => <li><p set:html={rich(k.say)} /><p class="worked-math">{k.math}</p></li>)}</ol><p class="worked-a" set:html={rich(s.answer)} /></div>
             </div>
           )}
           {s.layout === 'sample' && (
-            <div class="idea"><div class="idea-copy"><h2 set:html={rich(s.title)} />{[s.text].flat().map((p: string) => <p set:html={rich(p)} />)}</div><pre class:list={['codebox', 'sample', t.kind === 'career' && 'words']} tabindex="0"><code>{s.sample}</code></pre></div>
+            <div class="idea"><div class="idea-copy"><h2 style={sized(s.title)} set:html={rich(s.title)} />{[s.text].flat().map((p: string) => <p set:html={rich(p)} />)}</div><pre class:list={['codebox', 'sample', t.kind === 'career' && 'words']} tabindex="0"><code>{s.sample}</code></pre></div>
           )}
           {s.layout === 'practice' && (
             <>
@@ -144,7 +144,7 @@ const tone = (i: number) => (i % 2 ? 'theme' : 'paper');
           )}
           {s.layout === 'check' && (
             <>
-              <h2 set:html={`Quick check: ${rich(s.q)}`} />
+              <h2 class="q" style={sized(s.q)}><span class="q-kicker">Quick check</span><span class="sr-only">: </span><span set:html={rich(s.q)} /></h2>
               <div class="opts">{s.options.map((o: string, n: number) => <button type="button" class="opt" data-i={n}><span set:html={rich(o)} /></button>)}</div>
               <p class="guess-why" aria-live="polite" data-why={rich(s.why)}>One question to see if it clicked.</p>
             </>

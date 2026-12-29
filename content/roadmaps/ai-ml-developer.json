@@ -64,18 +64,13 @@
           "part": true
         },
         {
-          "text": "NumPy arrays and vector maths",
-          "id": "0:1"
-        },
-        {
           "text": "NumPy arrays: create, shape, index and slice",
           "id": "0:1.1",
           "part": true
         },
         {
-          "text": "NumPy calculations, axis and broadcasting",
-          "id": "0:1.2",
-          "part": true
+          "text": "NumPy arrays and vector maths",
+          "id": "0:1"
         },
         {
           "text": "pandas: load, clean, group and join data",

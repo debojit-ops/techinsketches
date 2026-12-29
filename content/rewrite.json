@@ -1,17 +1,5 @@
 [
   {
-    "slug": "numpy-arrays-and-vector-maths",
-    "kind": "code",
-    "fit": 2,
-    "complete": 3,
-    "missing": [
-      "creating arrays: np.array, zeros, arange with runnable code",
-      "indexing, boolean masks and 2D slicing",
-      "aggregations with axis: sum, mean, max",
-      "broadcasting rules taught with a worked example"
-    ]
-  },
-  {
     "slug": "pandas-load-clean-group-and-join-data",
     "kind": "code",
     "fit": 2,

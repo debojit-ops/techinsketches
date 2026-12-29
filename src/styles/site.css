@@ -88,6 +88,7 @@ b { color: var(--accent); font-weight: 750 }
 figure { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0 }
 figcaption { font-weight: 700; text-align: center; line-height: 1.2 }
 .codebox { font: 500 clamp(.95rem, 2vw, 1.2rem)/1.65 var(--code); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px 10px 16px 9px; padding: 20px 22px; overflow-x: auto; font-variant-ligatures: none }
+.codebox { scrollbar-width: thin }
 .codebox code { font-family: inherit }
 
 /* ---- landing journey ---- */
@@ -260,15 +261,21 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none }
 .progress i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; border-radius: 0 6px 6px 0 }
 .open { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 110px 0 130px; background: var(--sheet) var(--grain) 0 0 / 640px; background-blend-mode: multiply; overflow: clip }
 .open-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center }
-.open-copy h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem) }
+.open-copy { container-type: inline-size }
+/* about two lines of the column, never wider than the longest word allows */
+.open-copy h1 { font-size: clamp(1.9rem, min(100cqi * var(--rows, 1.75) / (var(--len) * .57), 100cqi / (var(--word) * .66)), 5.6rem) }
+.open-more { display: block; margin-top: .4em; font-size: clamp(1.35rem, 5cqi, 2.3rem); line-height: 1.16; letter-spacing: -.015em; font-weight: 750 }
 .open-hook { margin-top: 24px; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.38; font-weight: 550; max-width: 30ch; --hl: var(--paper) }
 .open-series { display: inline-block; margin-top: 28px; padding: 6px 16px 8px; font-weight: 700; background: var(--ink); color: var(--paper); border-radius: 16px 12px 18px 11px / 12px 17px 11px 16px; transform: rotate(-1.5deg) }
 .open-page { display: flex; justify-content: center; align-items: center; gap: 12%; rotate: 2deg; min-height: min(440px, 46vh) }
 .open-page { --size: clamp(120px, 20vw, 250px) }
 .open-page figure { flex: 1 1 0 }
-.open-page .codebox { width: 100%; border: 0; background: none; font-size: clamp(1rem, 1.7vw, 1.35rem); padding: 0 }
+.open-page:has(.codebox) { container-type: inline-size; min-width: 0; padding-inline: clamp(18px, 3vw, 44px) }
+.open-page .codebox { width: 100%; border: 0; background: none; font-size: clamp(.58rem, 100cqi / (var(--chars) * .615), 1.35rem); padding: 0; scrollbar-width: none }
 .guess .wrap { max-width: 900px }
-.guess h2 { font-size: clamp(1.7rem, 3.9vw, 3rem); line-height: 1.14; text-wrap: pretty }
+.guess .wrap { container-type: inline-size }
+.guess h2 { font-size: clamp(1.3rem, 100cqi * 2.1 / (var(--len) * .55), 3rem); line-height: 1.16; text-wrap: balance }
+.q-kicker { display: block; margin-bottom: .7rem; font-size: 1.15rem; line-height: 1.2; letter-spacing: 0; font-weight: 700; opacity: .85 }
 .guess .opts { margin-top: 36px }
 .guess .opt { min-height: 64px; font-size: 1.2rem; padding-inline: 24px; border-color: transparent }
 .guess-why { margin-top: 26px; font-size: 1.2rem; min-height: 3.2em }
@@ -296,7 +303,8 @@ html:not(.js) .jump { display: none }
 .try li { counter-increment: n; display: block; position: relative; padding-left: 58px; min-height: 40px; font-size: 1.2rem; line-height: 1.4 }
 .try li::before { content: counter(n); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; display: grid; place-items: center; font-weight: 800; background: var(--hl); border-radius: 50% 46% 52% 48% }
 .try .aside { margin-top: 28px; padding-top: 22px; border-top: 2.5px dashed var(--ink) }
-.part h2 { max-width: 18ch }
+.part h2 { max-width: 20ch }
+.part:not(.guess) h2[style] { font-size: clamp(2rem, min(5vw, 4.9rem - var(--len) * .045rem), 3.9rem) }
 .guess h2 { max-width: none }
 .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(44px, 7vw, 110px); align-items: center }
 .idea.flip .idea-copy { order: 2 }
@@ -580,8 +588,8 @@ html:has(.bell-box[open]) { overflow: hidden } /* the page behind stays still */
   .start-row > .start-card { flex-basis: 64% }
   .tcard-series { line-height: 1.2; font-size: .95rem }
   .tcard h2, .tcard h3 { line-height: 1.12 }
-  .open h1 { font-size: clamp(2rem, 8.6vw, 2.5rem) }
-  .part h2, .sheet.guess h2, .rm-here h2 { font-size: clamp(1.65rem, 7.4vw, 2.1rem); max-width: none }
+  .part:not(.guess) h2, .rm-here h2 { font-size: clamp(1.65rem, 7.4vw, 2.1rem); max-width: none }
+  .guess h2 { font-size: clamp(1.25rem, 100cqi * 3.4 / (var(--len) * .55), 2rem) }
   .open-hook { font-size: 1.15rem }
 }
 

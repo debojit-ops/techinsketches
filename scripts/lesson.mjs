@@ -95,7 +95,7 @@ export function lessonProblems(l, { deep = false, plan } = {}) {
 
   text(l.title, MAX.title, 'The title');
   text(l.hook?.title, MAX['hook.title'], 'hook, title'); text(l.hook?.text, MAX['hook.text'], 'hook, text');
-  if (l.hook?.code) code(l.hook.code, 'hook, code', 9); else drawings(size(l.hook?.icons, [1, 2], 'hook, icons'), 'hook');
+  if (l.hook?.code) code(l.hook.code, 'hook, code', plan ? 6 : 9, plan ? 32 : 40); else drawings(size(l.hook?.icons, [1, 2], 'hook, icons'), 'hook');
   ask(l.guess, 'guess');
 
   const body = size(l.body, kind ? kind.body : deep ? [7, 10] : [5, 8], 'body');
@@ -291,7 +291,7 @@ How to write:
 
 The form:
 - title: under 48 characters, names the topic so people can find it.
-- hook: one curious sentence (title, max 80) and one that says what the reader will be able to do (text, max 120), with 1-2 labelled drawings. For Python topics you may give "code" (max 9 lines) instead of icons.
+- hook: one curious sentence (title, max 80) and one that says what the reader will be able to do (text, max 120), with 1-2 labelled drawings. For Python topics you may give "code" (max 6 lines of 32 characters) instead of icons.
 - guess: a question the reader can guess before reading, with 3 options (max 64 characters). answer is the index from 0. why explains it (max 200) and never mentions an option by its place.
 - body: the sections, each with a layout, a title (max 44) that names what it teaches in words, never in code or brackets, and covers: the numbers of the core concepts it really teaches (empty if none).
   - idea: text: 1-3 paragraphs of at most 260 characters each, 1-3 drawings with labels (max 24). connected true draws arrows between the drawings. The first section is an "idea".

@@ -20,7 +20,7 @@
     "layout": "quiz",
     "title": "One short line can pull a whole column of marks out of a table.",
     "text": "Learn to build NumPy arrays and grab any element, row, column or block.",
-    "code": "marks[:, 1]        # one column\nmarks[marks > 80]  # only high marks"
+    "code": "marks[:, 1]        # one column\nmarks[marks > 80]  # above 80"
   },
   "sections": [
     {

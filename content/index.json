@@ -456,10 +456,11 @@
   },
   {
     "slug": "numpy-arrays-and-vector-maths",
-    "title": "NumPy arrays and vector maths",
+    "title": "NumPy arrays and vector maths in Python",
     "topic": "NumPy arrays and vector maths",
     "series": "how",
-    "posted": "2026-12-25T04:34:44.894Z"
+    "posted": "2026-12-25T04:34:44.894Z",
+    "written": "2026-12-29T13:41:08.907Z"
   },
   {
     "slug": "python-basics-lists-dicts-functions-classes",

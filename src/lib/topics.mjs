@@ -20,6 +20,14 @@ export const pieces = s => (s ?? '').replace(CODE, m => (/\s/.test(m) && m.lengt
 /** ==highlight== and **bold** to HTML */
 export const rich = s => esc(pieces(s)).replace(/\u0001/g, '<span class="nb">').replace(/\u0002/g, '</span>').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => (a ? `<mark>${a}</mark>` : `<b>${b}</b>`));
 
+// Big text is sized by how much there is of it: letters (all) and the longest word go to the stylesheet, which works out the size that fits.
+const longest = s => Math.max(1, ...plain(s).split(/\s+/).map(w => w.length));
+export const sized = s => `--len:${Math.max(1, plain(s).length)};--word:${longest(s)}`;
+/** "NumPy arrays: create, shape, slice" is a name and a smaller line under it. Other titles stay whole. */
+export const titleParts = t => { const m = t.match(/^(.{3,28}?): (.+)$/); return m ? { name: m[1], more: m[2][0].toUpperCase() + m[2].slice(1) } : { name: t }; };
+/** Letters in the widest line of some code */
+export const widest = code => Math.max(1, ...String(code).split('\n').map(l => l.trimEnd().length));
+
 export const topics = fs.readdirSync(DIR).map(f => {
     const x = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')), { title } = x, slug = f.replace('.json', '');
     const slides = [{ layout: 'hook', ...x.hook }, ...x.sections.map(({ proof, ...s }) => s)], series = SERIES[x.series], domain = domainOf(x);
