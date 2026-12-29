@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T00:35:02.052Z",
+      "text": "New lesson: Ask for a plan first, then small steps",
+      "ok": true
+    },
+    {
       "at": "2026-12-28T23:35:12.220Z",
       "text": "New lesson: Give your AI coding tool the right context",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-26T23:35:10.981Z",
       "text": "New lesson: RAG: answering from your own documents",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T23:34:34.734Z",
-      "text": "New lesson: Embeddings and vector search",
       "ok": true
     }
   ]

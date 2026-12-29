@@ -1,0 +1,325 @@
+{
+  "topic": "Ask for a plan first, then small steps",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T00:35:02.051Z",
+  "title": "Ask for a plan first, then small steps",
+  "hook": {
+    "title": "One sentence to an AI tool can change a dozen files before you’ve read a line.",
+    "text": "Here’s how to stay in charge: agree on a plan, then build it one checkable piece at a time.",
+    "icons": [
+      {
+        "icon": "chat",
+        "label": "one big ask"
+      },
+      {
+        "icon": "warning",
+        "label": "many changes"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One big request, many hidden guesses",
+      "connected": true,
+      "text": [
+        "You type “add login to my app”. Even with a good spec, many choices remain. Which files change? What gets built first? What happens to a wrong password?",
+        "An AI tool may answer all of these silently, in code. If a guess is wrong, ==later code gets built on top of it.== You find out late, with everything tangled together."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "your request"
+        },
+        {
+          "icon": "gear",
+          "label": "silent guesses"
+        },
+        {
+          "icon": "warning",
+          "label": "tangled code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a good tailor making you a suit. First comes a chalk outline on the cloth. You can rub chalk off. You can’t easily undo a cut.",
+        "Then comes one stage at a time, with a trial fitting in between. A **plan** is the chalk: ==a list of intended changes, written before any code.== Each small step gets its own fitting."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "chalk: the plan"
+        },
+        {
+          "icon": "gear",
+          "label": "stitch one part"
+        },
+        {
+          "icon": "person",
+          "label": "trial fitting"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path, step by step",
+      "steps": [
+        {
+          "title": "Ask for a plan only",
+          "text": "Say “Don’t edit yet.” Many tools have a **plan mode**, a setting where the AI reads and proposes but doesn’t edit.",
+          "icon": "chat"
+        },
+        {
+          "title": "The AI reads your code",
+          "text": "It searches and opens files, then lists steps: which files change, and how each step will be checked.",
+          "icon": "search"
+        },
+        {
+          "title": "You correct the plan",
+          "text": "Remove extras, reorder steps, answer open questions. Changing a line of text is far cheaper than changing code.",
+          "icon": "page"
+        },
+        {
+          "title": "The AI does step 1 only",
+          "text": "Say “Do step 1, then stop.” It edits the files and may run commands, if you allow that.",
+          "icon": "gear"
+        },
+        {
+          "title": "You check, then save",
+          "text": "Run it and read the **diff**, the list of added and removed lines. If good, make a **commit**, a saved snapshot in Git. Then step 2.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Why a written plan helps the AI too",
+      "connected": true,
+      "text": [
+        "The model behind the tool writes a **token**, a small chunk of text, at a time. Each is chosen using its **context window**: all the text it can currently see. A plan written there ==guides what comes next.==",
+        "That window has a size limit. In long sessions, tools may shorten or drop older text. So save the agreed plan in a file, such as PLAN.md. The AI can read it again, even in a fresh chat."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "saved plan"
+        },
+        {
+          "icon": "chip",
+          "label": "context window"
+        },
+        {
+          "icon": "robot",
+          "label": "next edit"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "What makes a step small?",
+      "connected": true,
+      "text": [
+        "A small step has one goal, and ==you can prove it works.== You run something and see a result. Its diff is short enough that you actually read every line.",
+        "“Build login” is too big. Try: “Save a new user, storing a password **hash**.” A hash is a one-way scramble of the password. Next step: check the password at login. Each gets its own test."
+      ],
+      "icons": [
+        {
+          "icon": "database",
+          "label": "save a user"
+        },
+        {
+          "icon": "key",
+          "label": "check password"
+        },
+        {
+          "icon": "shield",
+          "label": "test each"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a step goes wrong",
+      "steps": [
+        {
+          "title": "The check fails",
+          "text": "A test or your own click shows an error. Don’t start the next step on top of it.",
+          "icon": "warning"
+        },
+        {
+          "title": "Read before asking",
+          "text": "Copy the exact error. Look at the diff to see what this one step changed.",
+          "icon": "search"
+        },
+        {
+          "title": "Try one focused fix",
+          "text": "Give the AI the error, what you expected, and what happened. Ask it to explain the cause before editing.",
+          "icon": "chat"
+        },
+        {
+          "title": "Still stuck? Go back",
+          "text": "`git restore .` drops uncommitted edits in files Git already tracks, yours too. `git status` shows new files left over.",
+          "icon": "swap"
+        },
+        {
+          "title": "Retry with a better step",
+          "text": "Start a fresh chat if the old one is full of failed tries. Make the step smaller and mention what went wrong.",
+          "icon": "bulb"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you ask for a plan first?",
+      "items": [
+        {
+          "title": "Use it: the work can wait",
+          "text": "You’re adding “Forgot password” to your app. Ask for a plan, because it touches screens, email and stored data. A wrong choice there is costly to undo."
+        },
+        {
+          "title": "Skip it: you need the answer now",
+          "text": "A button in your app says “Sumbit” and a demo is about to start. Ask for that one fix directly. A plan would add reading time and catch nothing."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you describe the exact code change in one sentence? If yes, ask for it directly. If no, ask for a plan. The main cost is time spent reading and correcting it."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people often get wrong",
+      "good_title": "Fact",
+      "good": [
+        "A plan can be wrong, so read it critically",
+        "Passing tests only prove what they actually test",
+        "You can change the plan when you learn something"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "A confident, detailed plan must be correct",
+        "If tests pass, the whole feature works",
+        "Once approved, the plan must be followed exactly"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Do the names really exist?",
+          "text": "A plan may mention files, functions or libraries that aren’t there. Search your project for each name. Check new libraries in their official docs."
+        },
+        {
+          "title": "Did it stay inside the step?",
+          "text": "Run `git status` to see changed and new files. Run `git diff` to read edits to tracked files. Question anything the step didn’t need."
+        },
+        {
+          "title": "Does it really work?",
+          "text": "Don’t rely on “done” or “tests pass”. Run the tests yourself and try a wrong input. Also check that no test was deleted or weakened to pass."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Plan mode",
+          "means": "A setting in many AI tools where the AI can look and suggest, but doesn’t change your files."
+        },
+        {
+          "word": "Context window",
+          "means": "All the text the AI can see at one moment. Like a desk, it only holds so much."
+        },
+        {
+          "word": "Diff",
+          "means": "A list showing which lines of code were added and which were removed."
+        },
+        {
+          "word": "Commit",
+          "means": "A saved snapshot of your project in Git, a tool that records its history. You can return to it."
+        },
+        {
+          "word": "Hash",
+          "means": "A one-way scramble. Apps store it so they don’t have to keep your actual password."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Doesn’t planning slow you down?",
+          "a": "On tiny changes, yes, so skip it. On changes across several files, it often saves time, because you catch a wrong direction before code is built on it."
+        },
+        {
+          "q": "How small should a step be?",
+          "a": "Small enough to test on its own and to review fully. There’s no fixed line count. Use smaller steps for risky work, such as payments, login or changes to stored data."
+        },
+        {
+          "q": "Can the AI do all the steps if the plan is good?",
+          "a": "It can, but errors may pile up unnoticed. For low-risk work with strong tests, you might allow a few steps together. You are still responsible for reviewing the result."
+        },
+        {
+          "q": "How do you work on a codebase you don’t know?",
+          "a": "First ask the tool to explain the relevant parts and name the files, without editing. Open those files to confirm. Then ask for a plan and begin with the smallest safe change."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a terminal inside a project of yours that already uses Git.",
+        "Run `git log --oneline -5` to see up to five recent commits.",
+        "Run `git show --stat HEAD` to inspect the latest one.",
+        "Ask yourself: was that one clear step you could explain and test?"
+      ],
+      "result": "You see short commit messages, then the files changed in the latest commit. A mix of unrelated files suggests the step was too big."
+    },
+    {
+      "layout": "check",
+      "q": "Step 1 is committed. Step 2 is a mess after several failed fixes. What now?",
+      "options": [
+        "Build step 3 and repair everything later",
+        "Delete the project and start again",
+        "Return to step 1’s commit and retry smaller"
+      ],
+      "answer": 2,
+      "why": "Step 1 is a known good point. Going back removes the messy attempts, and a smaller step with what you learned is easier to check."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I ask for a ==plan before code==, correct it, then build one testable step at a time, reviewing the diff and committing after each."
+    }
+  ],
+  "guess": {
+    "q": "An AI changed 12 files at once and login broke. What hurts most?",
+    "options": [
+      "You can’t tell which change broke it",
+      "The computer ran the code too slowly",
+      "AI tools cannot write login code"
+    ],
+    "answer": 0,
+    "why": "With many untested changes mixed together, any of them could be the cause. Small, tested steps narrow the search to the latest one."
+  },
+  "also": "plan planning steps prompt prompting agent claude cursor copilot codex vibecoding git commit diff workflow",
+  "art": [
+    "page",
+    "robot"
+  ],
+  "sources": [
+    "The Fantastic Four: First Steps"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T00:35:02.051Z"
+}
