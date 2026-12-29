@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T01:34:39.106Z",
+      "text": "New lesson: Review the diff, not just the result",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T00:35:02.052Z",
       "text": "New lesson: Ask for a plan first, then small steps",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-27T00:35:17.620Z",
       "text": "New lesson: Prompting that is clear and testable",
-      "ok": true
-    },
-    {
-      "at": "2026-12-26T23:35:10.981Z",
-      "text": "New lesson: RAG: answering from your own documents",
       "ok": true
     }
   ]
