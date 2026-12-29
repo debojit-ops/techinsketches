@@ -1,11 +1,17 @@
 {
-  "paused": false,
+  "paused": true,
   "perDay": null,
   "done": [
+    "pause-better-lessons-20261229",
     "1797790999203-9ln71q",
     "first-check"
   ],
   "log": [
+    {
+      "at": "2026-12-29T13:20:37.140Z",
+      "text": "Paused new lessons",
+      "ok": true
+    },
     {
       "at": "2026-12-29T12:34:50.609Z",
       "text": "New lesson: How a SQL JOIN puts two tables together",
@@ -149,11 +155,6 @@
     {
       "at": "2026-12-27T12:34:33.531Z",
       "text": "New lesson: Cost, speed and privacy trade-offs",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T10:39:22.820Z",
-      "text": "New lesson: Data drift: when your model goes stale",
       "ok": true
     }
   ]
