@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T10:34:30.266Z",
+      "text": "New lesson: Secrets, input checks and permissions",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T09:36:19.263Z",
       "text": "New lesson: Debugging: read, reproduce, fix one thing",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-27T09:34:26.789Z",
       "text": "New lesson: Overfitting: when a model memorises",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T07:34:35.315Z",
-      "text": "New lesson: Logging model inputs and outputs",
       "ok": true
     }
   ]

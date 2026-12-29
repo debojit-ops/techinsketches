@@ -1,5 +1,12 @@
 [
   {
+    "slug": "security-basics-secrets-input-checks-permissions",
+    "title": "Secrets, input checks and permissions",
+    "topic": "Security basics: secrets, input checks, permissions",
+    "series": "how",
+    "posted": "2026-12-29T10:34:30.265Z"
+  },
+  {
     "slug": "debugging-read-the-error-reproduce-fix-one-thing",
     "title": "Debugging: read, reproduce, fix one thing",
     "topic": "Debugging: read the error, reproduce, fix one thing",
