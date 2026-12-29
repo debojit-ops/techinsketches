@@ -7,6 +7,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-29T07:37:21.776Z",
+      "text": "New lesson: Automated tests, and asking AI for them",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T06:34:28.307Z",
       "text": "New lesson: Manual testing with a checklist",
       "ok": true
@@ -149,11 +154,6 @@
     {
       "at": "2026-12-27T06:34:36.174Z",
       "text": "New lesson: Serving a model behind an API",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T04:35:07.876Z",
-      "text": "New lesson: Prompt injection and other LLM risks",
       "ok": true
     }
   ]

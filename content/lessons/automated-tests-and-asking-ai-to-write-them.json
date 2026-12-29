@@ -1,0 +1,293 @@
+{
+  "topic": "Automated tests, and asking AI to write them",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T07:37:21.775Z",
+  "title": "Automated tests, and asking AI for them",
+  "hook": {
+    "title": "Your tests can all pass while your code is still wrong.",
+    "text": "It happens easily when AI writes both. Here’s how to get tests that catch bugs.",
+    "icons": [
+      {
+        "icon": "robot",
+        "label": "AI wrote it"
+      },
+      {
+        "icon": "shield",
+        "label": "all passed?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "text": [
+        "Think of an exam answer key. It lists each question with its right answer. Any paper can be checked against it, again and again. Your manual checklist was similar, but you did the checking.",
+        "Every code change can break something that worked before. That’s a **regression**. Rechecking by hand is slow, so people skip it. An **automated test** is ==an answer key your computer checks for you.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "answer key"
+        },
+        {
+          "icon": "laptop",
+          "label": "checks your code"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "One test is one question with its answer",
+      "connected": true,
+      "text": [
+        "A test is code that runs your code and checks the result. It usually has three parts. **Arrange**: prepare the input. **Act**: call your function. **Assert**: state what must be true.",
+        "If an assert is false, the test fails and tells you. A test of one small piece, like a single function, is called a **unit test**. It’s ==one question from the answer key.=="
+      ],
+      "icons": [
+        {
+          "icon": "folder",
+          "label": "arrange"
+        },
+        {
+          "icon": "gear",
+          "label": "act"
+        },
+        {
+          "icon": "search",
+          "label": "assert"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "A tiny answer key catches a bug",
+      "text": "The rule: orders of 500 or more get 10% off. Each pair holds a price and the correct total. // divides and drops the remainder. False means code and key disagree. The code uses > but needs >=. Real tests usually use assert.",
+      "code": "def total(price):\n    if price > 500:\n        return price - price // 10\n    return price\nfor price, want in [(100, 100),\n                    (1000, 900),\n                    (500, 450)]:\n    got = total(price)\n    print(price, got == want)",
+      "output": "100 True\n1000 True\n500 False"
+    },
+    {
+      "layout": "flow",
+      "title": "What happens when you run the tests",
+      "steps": [
+        {
+          "title": "You run one command",
+          "text": "**pytest** is a popular Python tool that finds and runs tests. Get it once with pip, Python’s installer: pip install pytest. Run pytest.",
+          "icon": "laptop"
+        },
+        {
+          "title": "It collects the tests",
+          "text": "Such a tool is a **test runner**. By default, pytest looks in files like test_*.py for functions whose names start with test.",
+          "icon": "search"
+        },
+        {
+          "title": "Each test runs your code",
+          "text": "It prepares the input and calls the function. Good tests don’t depend on each other’s leftovers.",
+          "icon": "gear"
+        },
+        {
+          "title": "The assert compares",
+          "text": "Expected against actual. A false assert raises an error, and the runner marks that test failed.",
+          "icon": "swap"
+        },
+        {
+          "title": "You get a report",
+          "text": "It shows passes and failures. The command also returns a number: 0 for all passed, so other tools can react.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When a bug passes every test",
+      "steps": [
+        {
+          "title": "The code has a small slip",
+          "text": "The rule says 500 or more. The code says more than 500.",
+          "icon": "warning"
+        },
+        {
+          "title": "You ask AI for tests",
+          "text": "You paste only the code and type “write tests for this”. The AI never hears the real rule.",
+          "icon": "robot"
+        },
+        {
+          "title": "The code becomes the answer key",
+          "text": "The AI may expect an order of 500 to pay full price, because that is what the code does.",
+          "icon": "page"
+        },
+        {
+          "title": "Everything passes",
+          "text": "The report looks healthy. But the test now protects the bug, and fixing the code would make it fail.",
+          "icon": "shield"
+        },
+        {
+          "title": "A customer finds it",
+          "text": "Someone orders exactly 500 and gets no discount.",
+          "icon": "person"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Give the AI the rule, not only the code",
+      "connected": true,
+      "text": [
+        "State the rule in plain words. Ask for normal cases, wrong input and **edge cases**, meaning values at a limit or unusual ones. For our discount, that includes 499, 500 and 501.",
+        "Ask it to list each input and expected answer before writing test code. Then ==you can check the answer key yourself.== If the rule doesn’t cover a case, like a negative price, you decide."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "your rule"
+        },
+        {
+          "icon": "robot",
+          "label": "AI drafts cases"
+        },
+        {
+          "icon": "person",
+          "label": "you approve"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you write an automated test?",
+      "items": [
+        {
+          "title": "Use it: money must add up",
+          "text": "A food app’s bill has discounts and delivery fees. Test these sums, because a small change can charge people wrongly and the screen may still look normal."
+        },
+        {
+          "title": "Skip it: you’re judging the look",
+          "text": "You are trying new colours for a chat screen. Look at it yourself. A test can’t tell you if it feels pleasant, and the design may change again today."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Would it hurt if this broke unnoticed? If yes, write a test. If no, keep it on your manual checklist. The main cost: tests are code you must keep updating."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What passing tests really tell you",
+      "good_title": "Fact",
+      "good": [
+        "Passing tests only vouch for the cases they check",
+        "Code coverage: the share of your code that ran during tests",
+        "A failing test can mean the test itself is wrong"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "All tests pass, so there are no bugs",
+        "100% code coverage proves the code is correct",
+        "A failing test always means the code is broken"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Are the expected answers right?",
+          "text": "Work out a few by hand from the rule, without looking at the code. Pay most attention to the limits, such as exactly 500."
+        },
+        {
+          "title": "Can the test actually fail?",
+          "text": "Break the code on purpose, say by changing the discount. Run the tests. At least one should fail. If all pass, they miss that behaviour. Then undo it."
+        },
+        {
+          "title": "Did it cheat to get a pass?",
+          "text": "Read every changed line. Look for removed asserts, skipped tests, edited expected values, or the tested function replaced by a fake. Run the tests yourself."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Automated test",
+          "means": "Code that runs your code and checks by itself whether the result is right."
+        },
+        {
+          "word": "Assert",
+          "means": "A line that says “this must be true”. If it isn’t, the test fails."
+        },
+        {
+          "word": "Regression",
+          "means": "Something that used to work and broke after a change."
+        },
+        {
+          "word": "Edge case",
+          "means": "An input at a limit or out of the ordinary, like zero, an empty box or exactly 500."
+        },
+        {
+          "word": "Code coverage",
+          "means": "How much of your code actually ran while the tests were running, usually shown as a percentage."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How are unit, integration and end-to-end tests different?",
+          "a": "A unit test checks one small piece. An integration test checks pieces working together, like code and a database. An end-to-end test follows a whole user journey. Larger ones are usually slower."
+        },
+        {
+          "q": "What is a mock, and when would you use one?",
+          "a": "A mock is a fake stand-in for something slow or risky, such as a payment service. It lets a test run without charging anyone. Mock too much and you end up testing the fakes, not your code."
+        },
+        {
+          "q": "Should you write the test before the code?",
+          "a": "Some teams do. It’s called test-driven development: write a failing test, make it pass, then tidy up. It helps you pin down the rule early. Writing tests afterwards can also work well."
+        },
+        {
+          "q": "Why does a test pass one time and fail the next?",
+          "a": "It’s called a flaky test. Common causes are depending on the current time, random values, the network, or what another test left behind. Fix the cause. Rerunning until it passes hides problems."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A password needs at least 8 characters. Which test lengths check the limit best?",
+      "options": [
+        "3 and 20",
+        "10 and 12",
+        "7 and 8"
+      ],
+      "answer": 2,
+      "why": "Mistakes often hide right at a limit. 7 must be rejected and 8 accepted, so this pair catches a wrong comparison there."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Take expected answers from ==the requirement, not the code==, test the edges, and make sure each test can fail. AI can draft the tests, but I check them."
+    }
+  ],
+  "guess": {
+    "q": "AI writes tests by reading only your buggy code. What can happen?",
+    "options": [
+      "The tests pass and the bug stays",
+      "The tests always find the bug",
+      "The tests refuse to run"
+    ],
+    "answer": 0,
+    "why": "If the AI treats what the code does as correct, the expected answers copy the bug. The tests then agree with the mistake."
+  },
+  "also": "testing test unit pytest unittest jest assert bug regression coverage mock tdd chatgpt copilot claude vibecoding",
+  "art": [
+    "robot",
+    "shield"
+  ],
+  "sources": [
+    "2026 cyberattacks by rogue OpenAI agents"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:openai/gpt-oss-120b",
+  "written": "2026-12-29T07:37:21.775Z"
+}
