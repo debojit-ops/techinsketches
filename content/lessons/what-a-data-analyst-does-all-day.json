@@ -1,0 +1,276 @@
+{
+  "topic": "What a data analyst does all day",
+  "series": "career",
+  "posted": "2026-12-29T04:34:23.322Z",
+  "title": "What a data analyst does all day",
+  "hook": {
+    "title": "A shop can note down every sale and still not know why sales fell.",
+    "text": "Finding that “why” is someone’s job. Let’s follow them through a day.",
+    "icons": [
+      {
+        "icon": "database",
+        "label": "lots of records"
+      },
+      {
+        "icon": "search",
+        "label": "but why?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "Think of a bookshop. Each sale gets noted: what sold, when, and for how much. These noted facts are called **data**.",
+        "A **data analyst** is like a cook. Raw vegetables are not a meal yet. The cook turns them into one. The analyst turns raw facts into ==an answer someone can use.=="
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "raw facts"
+        },
+        {
+          "icon": "person",
+          "label": "analyst, the cook"
+        },
+        {
+          "icon": "bulb",
+          "label": "useful answer"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "First, take the order",
+      "connected": true,
+      "text": [
+        "A cook asks what you want before cooking. An analyst also ==starts with a question,== often from a manager or another team.",
+        "“How are sales?” is too vague. “Which books sold less this month than last month?” can be answered. Much of the skill is asking until the question is clear."
+      ],
+      "icons": [
+        {
+          "icon": "chat",
+          "label": "what do you need?"
+        },
+        {
+          "icon": "search",
+          "label": "clear question"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From order to plate",
+      "steps": [
+        {
+          "title": "Understand the question",
+          "text": "Ask what decision the answer will help with. That is taking the order.",
+          "icon": "chat"
+        },
+        {
+          "title": "Collect the ingredients",
+          "text": "Get the records, often from a database, which is an organised store of data on a computer.",
+          "icon": "database"
+        },
+        {
+          "title": "Wash and chop",
+          "text": "Fix mistakes, remove repeats and check for missing entries.",
+          "icon": "gear"
+        },
+        {
+          "title": "Taste as you cook",
+          "text": "Compare months, places or products. Look for anything that rises, falls or looks odd.",
+          "icon": "search"
+        },
+        {
+          "title": "Serve the dish",
+          "text": "Show the answer with a simple chart or table, and say what it means.",
+          "icon": "chart"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Washing the vegetables takes time",
+      "connected": true,
+      "text": [
+        "One record says “Pune”, another says “pune ” with a stray space. A sale is entered twice. A price is missing. A computer may count these wrongly.",
+        "Fixing this is called **data cleaning**. It can feel dull, but ==a dirty ingredient spoils the whole dish.=="
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "messy records"
+        },
+        {
+          "icon": "gear",
+          "label": "cleaning"
+        },
+        {
+          "icon": "folder",
+          "label": "tidy records"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Serve an answer, not a pile",
+      "a": "Weak update",
+      "b": "Stronger update",
+      "rows": [
+        {
+          "name": "What you found",
+          "a": "Here are the sales charts.",
+          "b": "Exam guide sales fell this month."
+        },
+        {
+          "name": "Possible reason",
+          "a": "Something went wrong.",
+          "b": "They were out of stock for some days. This may be why."
+        },
+        {
+          "name": "How sure you are",
+          "a": "This is definitely the cause.",
+          "b": "The dates match, but I need to check more."
+        },
+        {
+          "name": "Next step",
+          "a": "Let me know.",
+          "b": "Check stock every week before exam season."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What the job is really like",
+      "good_title": "Fact",
+      "good": [
+        "Talking and explaining are a big part of the work",
+        "Many analysts use spreadsheets every day",
+        "Saying “the data can’t tell us that” can be right"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "You sit alone with numbers all day",
+        "You must be a maths genius to begin",
+        "The numbers should prove what the boss already thinks"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Show you can cook, before the job",
+      "items": [
+        {
+          "title": "Learn the basic tools",
+          "text": "Start with spreadsheets, which are tables that can calculate. Then learn SQL, a language for asking a database questions. Later, try a chart-making tool."
+        },
+        {
+          "title": "Finish one small project",
+          "text": "Checklist: one clear question, free or self-collected data, notes on what you cleaned, one or two charts, and a short answer with its limits."
+        },
+        {
+          "title": "Write it honestly",
+          "text": "Weak: “Did data analysis project.” Stronger: “Cleaned my 3 months of expense records in a spreadsheet and charted where most money went.” Write only what you did."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Data",
+          "means": "Facts that have been noted down, like what was sold, when, and for how much."
+        },
+        {
+          "word": "Data cleaning",
+          "means": "Fixing mistakes, repeats and gaps in records before using them."
+        },
+        {
+          "word": "Database",
+          "means": "An organised store of information on a computer, made so things are easy to find."
+        },
+        {
+          "word": "Spreadsheet",
+          "means": "A table of rows and columns on a computer that can also do sums for you."
+        },
+        {
+          "word": "SQL",
+          "means": "Short for Structured Query Language. You use it to ask a database questions."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Do I need a computer science degree?",
+          "a": "It varies by company. Some ask for a particular degree, others care more about skills and projects. Read each job post carefully before you decide."
+        },
+        {
+          "q": "How much maths do I need?",
+          "a": "For many beginner tasks, percentages, averages and reading charts take you a long way. Learning some statistics, the maths of making sense of data, helps as you grow."
+        },
+        {
+          "q": "Do I have to learn coding?",
+          "a": "SQL is asked for in many analyst jobs. Some also ask for a programming language such as Python. Spreadsheets are a friendly place to start."
+        },
+        {
+          "q": "What can I say if an interviewer asks what an analyst does?",
+          "a": "You could say: “An analyst makes a question clear, collects and cleans the data, studies it, and explains what it shows and how sure we can be.” Then describe your own project."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open a notes app and list your last 10 expenses with amounts.",
+        "Put a group next to each, like food, travel or phone.",
+        "Add up each group and find the biggest one."
+      ],
+      "result": "You asked where your money went, tidied the facts and found an answer. That is a tiny data analysis."
+    },
+    {
+      "layout": "check",
+      "q": "Ice cream sales and fan sales both rose in May. What should an analyst say?",
+      "options": [
+        "Both rose; hot weather may be why, so let’s check",
+        "Fans make people buy ice cream",
+        "Ice cream makes people buy fans"
+      ],
+      "answer": 0,
+      "why": "Two things rising together doesn’t show that one caused the other. A good analyst says what is known and what still needs checking."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "A data analyst is like a cook: take a clear question, ==clean the raw facts,== study them, and serve an answer people can use. Say how sure you are."
+    }
+  ],
+  "guess": {
+    "q": "What often takes up a big part of a data analyst’s time?",
+    "options": [
+      "Making colourful charts",
+      "Writing apps for phones",
+      "Fixing messy information"
+    ],
+    "answer": 2,
+    "why": "Real records often have gaps, repeats and spelling mistakes. They need fixing before anyone can trust an answer."
+  },
+  "also": "analyst analytics data excel spreadsheet sql python powerbi tableau charts dashboard fresher career job resume statistics",
+  "art": [
+    "chart",
+    "search"
+  ],
+  "path": "Get your first tech job",
+  "sources": [
+    "Data analysis"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T04:34:23.322Z"
+}
