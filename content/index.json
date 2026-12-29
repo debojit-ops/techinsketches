@@ -1,5 +1,12 @@
 [
   {
+    "slug": "debugging-read-the-error-reproduce-fix-one-thing",
+    "title": "Debugging: read, reproduce, fix one thing",
+    "topic": "Debugging: read the error, reproduce, fix one thing",
+    "series": "how",
+    "posted": "2026-12-29T09:36:19.262Z"
+  },
+  {
     "slug": "automated-tests-and-asking-ai-to-write-them",
     "title": "Automated tests, and asking AI for them",
     "topic": "Automated tests, and asking AI to write them",

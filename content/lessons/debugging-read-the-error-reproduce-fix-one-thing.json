@@ -1,0 +1,312 @@
+{
+  "topic": "Debugging: read the error, reproduce, fix one thing",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-29T09:36:19.262Z",
+  "title": "Debugging: read, reproduce, fix one thing",
+  "hook": {
+    "title": "The app crashes, so you change five things at once. Now it’s worse.",
+    "text": "There’s a calmer way, and it starts with reading what the computer already told you.",
+    "icons": [
+      {
+        "icon": "warning",
+        "label": "the error"
+      },
+      {
+        "icon": "search",
+        "label": "find the cause"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One real world analogy",
+      "connected": true,
+      "text": [
+        "A good doctor doesn’t hand you five medicines at once. They ask what hurts, check when it happens, then try one treatment and watch.",
+        "**Debugging**, finding and fixing the cause of wrong behaviour, works the same way. Without a method, you guess, ==pile changes on changes== and lose track."
+      ],
+      "icons": [
+        {
+          "icon": "warning",
+          "label": "symptom"
+        },
+        {
+          "icon": "search",
+          "label": "examination"
+        },
+        {
+          "icon": "gear",
+          "label": "one treatment"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "The error is the symptom report",
+      "connected": true,
+      "text": [
+        "When code can’t continue, it often raises an **exception**, an error object with a type and a message. The **stack trace** lists the function calls that were running, with ==file names and line numbers.==",
+        "In Python, read the last line first: it names the error. In a browser’s JavaScript, the message is usually at the top. Then find the first line pointing to code you wrote."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "stack trace"
+        },
+        {
+          "icon": "pin",
+          "label": "file and line"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Make the pain happen on demand",
+      "connected": true,
+      "text": [
+        "A doctor asks, “What makes it hurt?” You need the same. To **reproduce** a bug means making it happen again, using known steps and known input.",
+        "Shrink it to the ==smallest input that still fails.== Better still, turn it into an automated test that fails now and should pass after your fix."
+      ],
+      "icons": [
+        {
+          "icon": "clock",
+          "label": "when it happens"
+        },
+        {
+          "icon": "swap",
+          "label": "same input"
+        },
+        {
+          "icon": "warning",
+          "label": "same failure"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The normal path to a fix",
+      "steps": [
+        {
+          "title": "Read the whole error",
+          "text": "Note the type, the message and the line. The line that crashed may only be where a bad value arrived.",
+          "icon": "page"
+        },
+        {
+          "title": "Reproduce it",
+          "text": "Write down the exact input and clicks. Run them and watch it fail.",
+          "icon": "swap"
+        },
+        {
+          "title": "Make one guess",
+          "text": "Say it as a sentence you can test: “The cart is empty, so this value is missing.”",
+          "icon": "bulb"
+        },
+        {
+          "title": "Change one thing",
+          "text": "Make one small change that follows from your guess. Now any new result has one likely explanation.",
+          "icon": "gear"
+        },
+        {
+          "title": "Run it again, then run all tests",
+          "text": "Check that the failing case passes and that nothing else broke.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Sometimes nothing hurts, but it’s wrong",
+      "text": [
+        "A **logic error** gives a wrong result with no crash. Like a patient who feels fine but has a bad test report. Start by writing what you expected and what you got.",
+        "Then set a **breakpoint**, a marked line where the program pauses. A **debugger**, the tool that pauses it, lets you run line by line and ==watch each value.== Printing values works too."
+      ],
+      "icons": [
+        {
+          "icon": "eye",
+          "label": "watch values"
+        },
+        {
+          "icon": "chart",
+          "label": "wrong result"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "When your fix doesn’t work",
+      "steps": [
+        {
+          "title": "Undo that change",
+          "text": "Go back to the last known state. Leftover guesses can hide the real cause or create new bugs.",
+          "icon": "swap"
+        },
+        {
+          "title": "Read the new result",
+          "text": "Same error, a different error, or a wrong value? Each one is a fresh clue about your guess.",
+          "icon": "page"
+        },
+        {
+          "title": "Cut the search in half",
+          "text": "Check a value midway. If it’s already wrong, look earlier. If it’s right, look later. Repeat.",
+          "icon": "search"
+        },
+        {
+          "title": "Ask for help with evidence",
+          "text": "Share the error, the steps, expected and actual results, and what you tried. Remove passwords and keys first.",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When should you debug step by step?",
+      "items": [
+        {
+          "title": "Use it: the bug keeps coming back",
+          "text": "A shopping app shows the wrong total whenever a coupon is added. Reproduce it with one item and one coupon, because a repeatable bug can be traced to its cause."
+        },
+        {
+          "title": "Skip it: people are stuck right now",
+          "text": "A new update stops everyone paying in a food app. First go back to the last working version. Debug afterwards, because users shouldn’t wait while you investigate."
+        },
+        {
+          "title": "Not sure? Ask one question",
+          "text": "Can you make it fail on demand? If yes, test one guess at a time. If no, add logs, which are notes the program records, and wait for clues. The main cost is time."
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "What people get wrong",
+      "good_title": "Fact",
+      "good": [
+        "The crash line may be far from the real cause",
+        "Code can run without errors and still be wrong",
+        "A fix is proven by re-running the failing case"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "The line in the error is always the broken one",
+        "No red text means there is no bug",
+        "If the error disappears, the bug is fixed"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Check the AI's answer",
+      "items": [
+        {
+          "title": "Did it find the cause or hide it?",
+          "text": "AI may wrap code in try and except, or try and catch, and ignore the error. Feed in the failing input and check that the result is correct, not merely quiet."
+        },
+        {
+          "title": "Did it change only what was needed?",
+          "text": "Read the diff, the line by line list of changes. Question edits unrelated to the bug, and any test that was deleted or loosened. Then run all tests yourself."
+        },
+        {
+          "title": "Is that function or option real?",
+          "text": "AI can invent names or mix up library versions. Look up each unfamiliar one in the official documentation for the version your project uses."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Stack trace",
+          "means": "A list of the function calls that were running when the error happened, with file names and line numbers."
+        },
+        {
+          "word": "Reproduce",
+          "means": "To make the same problem happen again on purpose, so you can study it."
+        },
+        {
+          "word": "Logic error",
+          "means": "A mistake where the program runs but gives the wrong answer."
+        },
+        {
+          "word": "Breakpoint",
+          "means": "A mark on a line that tells the program to pause there, so you can look at its values."
+        },
+        {
+          "word": "Regression test",
+          "means": "A test for an old bug. It warns you if that bug ever comes back."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How do you debug something you can’t reproduce?",
+          "a": "Collect evidence. Log the inputs, time, app version and stack trace, without saving secrets. Compare failing and working cases. Differences in data, device or timing often point to the cause."
+        },
+        {
+          "q": "Print statements or a debugger?",
+          "a": "Both are fine. Printing is quick and works almost everywhere. A debugger lets you pause and inspect many values without editing the code. Remove temporary prints when you finish."
+        },
+        {
+          "q": "It worked yesterday. How do you find what broke it?",
+          "a": "Look at what changed: code, data, settings or library versions. If you use Git, the git bisect command repeatedly halves the history of saved changes to find the one that introduced the bug."
+        },
+        {
+          "q": "What do you do after the fix works?",
+          "a": "Keep a regression test for it, run the other tests, and note the cause. Also check whether the same mistake appears elsewhere in the code."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "On a computer, open your browser’s developer tools and choose Console.",
+        "Type function total(cart) { return cart.items.length } and press Enter.",
+        "Type total() and press Enter. Read the error type and message.",
+        "Change one thing: run total({ items: [] }) instead."
+      ],
+      "result": "First you see a red TypeError, because no cart was given. With an empty cart you get 0. Exact wording and layout differ between browsers."
+    },
+    {
+      "layout": "check",
+      "q": "An AI fix catches the error and returns 0. The crash stops. What next?",
+      "options": [
+        "Ship it, since nothing crashes now",
+        "Run the failing input and check the value is right",
+        "Add more error catching around it"
+      ],
+      "answer": 1,
+      "why": "Silence isn’t proof. A caught error can turn a loud crash into a quiet wrong answer, so compare the result with what you expected."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "I ==read the error, reproduce it, test one guess with one change,== then re-run the failing case and the other tests."
+    }
+  ],
+  "guess": {
+    "q": "Your program crashes with a long red error. What should you do first?",
+    "options": [
+      "Ask AI to rewrite the whole file",
+      "Read the error type, message and line number",
+      "Change the code near the bottom and run again"
+    ],
+    "answer": 1,
+    "why": "The error usually says what failed and where. Reading it first turns a blind guess into a focused search."
+  },
+  "also": "debug bug error crash exception traceback stacktrace breakpoint debugger console devtools fix python javascript bisect logs",
+  "art": [
+    "search",
+    "warning"
+  ],
+  "path": "Your first tech interview",
+  "sources": [
+    "Glossary of computer science"
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T09:36:19.262Z"
+}
