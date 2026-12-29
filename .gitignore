@@ -7,3 +7,4 @@ public/og/
 __pycache__/
 redirects/
 .wrangler/
+samples/

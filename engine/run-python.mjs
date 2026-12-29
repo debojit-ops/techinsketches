@@ -5,7 +5,8 @@ const GUARD = path.join(import.meta.dirname, 'guard.py');
 const MAX_OUTPUT = 4000;
 
 // Returns { ok, output, error }. The snippet gets no environment variables, so it can never see API keys.
-export function runPython(code, { timeoutMs = 5000, python = process.env.PYTHON ?? 'python' } = {}) {
+export function runPython(code, { timeoutMs = /\b(numpy|pandas)\b/.test(code) ? 30_000 : 5000, // these two are slow to start
+  python = process.env.PYTHON ?? 'python' } = {}) {
   return new Promise(resolve => {
     const env = process.platform === 'win32' ? { SYSTEMROOT: process.env.SYSTEMROOT } : {};
     const child = spawn(python, ['-I', GUARD], { env: { ...env, PATH: process.env.PATH }, windowsHide: true });

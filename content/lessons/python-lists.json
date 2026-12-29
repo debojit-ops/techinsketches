@@ -1,0 +1,348 @@
+{
+  "topic": "Python lists",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-29T13:36:33.856Z",
+  "kind": "code",
+  "core": [
+    "Creating and reading: marks = [72, 85, 90], [], len(marks), marks[0], marks[-1], IndexError",
+    "Slicing: a[1:4], a[:3], a[-2:], a[::2], a[::-1]; the stop index is excluded",
+    "Changing and adding: a[1] = 95, append(x), insert(i, x), extend(other); append vs extend with a list",
+    "Removing: remove(value), pop(), pop(i), del a[i]; pop returns the item, remove raises ValueError",
+    "Looping and checking: for x in a, for i, x in enumerate(a), x in a",
+    "Sorting and totals: a.sort() vs sorted(a), reverse=True, key=len, sum(), min(), max()",
+    "List comprehension: [x * 2 for x in a], [x for x in a if x >= 40], next to the same for loop",
+    "Aliasing and copying: b = a shares one list; b = a.copy() or a[:] makes a new one"
+  ],
+  "title": "Python lists: create, slice, sort and copy",
+  "hook": {
+    "layout": "quiz",
+    "title": "You add to b, and a changes too. Why?",
+    "text": "Learn to build, slice, sort and safely copy Python lists without surprises.",
+    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What a list is",
+      "connected": true,
+      "text": [
+        "A **list** keeps many values in order, under one name. Without it, three marks need three variables. With it, you write marks = [72, 85, 90].",
+        "A list is **mutable**, which means ==you can change it after creating it==. You can add, remove and replace items."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "one name: marks"
+        },
+        {
+          "icon": "queue",
+          "label": "items kept in order"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Create a list and read from it",
+      "text": "Square brackets make a list. [] is an empty one, and len() counts items. An **index** is an item's position, starting at 0. -1 means the last item. Asking for a position that isn't there raises **IndexError**.",
+      "code": "marks = [72, 85, 90]\nempty = []\nprint(len(marks), len(empty))\nprint(marks[0])\nprint(marks[-1])\ntry:\n    print(marks[3])\nexcept IndexError:\n    print(\"IndexError\")",
+      "output": "3 0\n72\n90\nIndexError"
+    },
+    {
+      "layout": "code",
+      "title": "Slicing: take a part of a list",
+      "text": "A **slice** a[start:stop] gives a new list. ==The stop index is not included==. Leave start or stop empty to go to that end. A third number is the step: 2 skips every other item, -1 walks backwards.",
+      "code": "a = [10, 20, 30, 40, 50]\nprint(a[1:4])\nprint(a[:3])\nprint(a[-2:])\nprint(a[::2])\nprint(a[::-1])",
+      "output": "[20, 30, 40]\n[10, 20, 30]\n[40, 50]\n[10, 30, 50]\n[50, 40, 30, 20, 10]"
+    },
+    {
+      "layout": "code",
+      "title": "Change and add items",
+      "text": "Assign to an index to replace an item. append(x) adds at the end. insert(i, x) adds before position i. Notice the difference: append puts a whole list in as one item. extend adds its items one by one.",
+      "code": "a = [72, 85, 90]\na[1] = 95\na.append(60)\na.insert(0, 50)\nprint(a)\n\nx = [1, 2]\nx.append([3, 4])\nprint(x)\n\ny = [1, 2]\ny.extend([3, 4])\nprint(y)",
+      "output": "[50, 72, 95, 90, 60]\n[1, 2, [3, 4]]\n[1, 2, 3, 4]"
+    },
+    {
+      "layout": "code",
+      "title": "Remove items",
+      "text": "remove(value) deletes the first match, and raises **ValueError** if there is none. pop() takes out the last item and ==gives it back to you==. pop(i) does the same at position i. del a[i] deletes without giving it back.",
+      "code": "a = [5, 8, 3, 8, 6, 9]\na.remove(8)\nprint(a)\nlast = a.pop()\nsecond = a.pop(1)\nprint(last, second)\ndel a[0]\nprint(a)\ntry:\n    a.remove(100)\nexcept ValueError:\n    print(\"ValueError\")",
+      "output": "[5, 3, 8, 6, 9]\n9 3\n[8, 6]\nValueError"
+    },
+    {
+      "layout": "code",
+      "title": "Loop over a list and check it",
+      "text": "for name in names gives you each item in turn. Need the position too? **enumerate** gives you the index and the item together. Use in to ask whether a value is in the list. The answer is True or False.",
+      "code": "names = [\"Asha\", \"Ravi\", \"Meena\"]\nfor name in names:\n    print(\"Hi\", name)\n\nfor i, name in enumerate(names):\n    print(i, name)\n\nprint(\"Ravi\" in names)\nprint(\"John\" in names)",
+      "output": "Hi Asha\nHi Ravi\nHi Meena\n0 Asha\n1 Ravi\n2 Meena\nTrue\nFalse"
+    },
+    {
+      "layout": "code",
+      "title": "Sort a list and get totals",
+      "text": "sorted(a) gives a new sorted list and leaves a alone. a.sort() changes a itself. reverse=True puts the biggest first. key=len sorts by length. sum(), min() and max() give the total, smallest and largest.",
+      "code": "marks = [72, 95, 60, 85]\nprint(sorted(marks))\nprint(marks)\nmarks.sort(reverse=True)\nprint(marks)\n\nnames = [\"Meena\", \"Om\", \"Ravi\"]\nprint(sorted(names, key=len))\nprint(sum(marks))\nprint(min(marks), max(marks))",
+      "output": "[60, 72, 85, 95]\n[72, 95, 60, 85]\n[95, 85, 72, 60]\n['Om', 'Ravi', 'Meena']\n312\n60 95"
+    },
+    {
+      "layout": "table",
+      "title": "The list tools you'll use every week",
+      "text": "Each call starts fresh with a = [40, 10, 30, 10]. A **method** is a function you call with a dot, like a.pop(). count tells how many times a value appears. index tells where it first appears.",
+      "setup": "a = [40, 10, 30, 10]",
+      "calls": [
+        {
+          "call": "len(a)",
+          "does": "Counts the items",
+          "gives": "4"
+        },
+        {
+          "call": "a.append(50)",
+          "does": "Adds one item at the end",
+          "gives": "[40, 10, 30, 10, 50]"
+        },
+        {
+          "call": "a.extend([50, 60])",
+          "does": "Adds every item from another list",
+          "gives": "[40, 10, 30, 10, 50, 60]"
+        },
+        {
+          "call": "a.insert(1, 99)",
+          "does": "Puts 99 at index 1 and shifts the rest right",
+          "gives": "[40, 99, 10, 30, 10]"
+        },
+        {
+          "call": "a.pop()",
+          "does": "Removes the last item and returns it",
+          "gives": "10"
+        },
+        {
+          "call": "a.remove(10)",
+          "does": "Removes the first 10 only",
+          "gives": "[40, 30, 10]"
+        },
+        {
+          "call": "a.sort()",
+          "does": "Sorts this list itself and returns None",
+          "gives": "[10, 10, 30, 40]"
+        },
+        {
+          "call": "sorted(a)",
+          "does": "Returns a new sorted list",
+          "gives": "[10, 10, 30, 40]"
+        },
+        {
+          "call": "a.count(10)",
+          "does": "Counts how many items equal 10",
+          "gives": "2"
+        },
+        {
+          "call": "a.index(30)",
+          "does": "Finds the first position of 30",
+          "gives": "2"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "List comprehension: build a new list",
+      "text": "A **list comprehension** builds a list in one line. Read [x for x in marks if x >= 40] as: take each x from marks, keep it if it is 40 or more. The part before for decides what goes in. Compare it with the loop.",
+      "code": "marks = [35, 72, 28, 90]\n\npassed = []\nfor x in marks:\n    if x >= 40:\n        passed.append(x)\nprint(passed)\n\nprint([x for x in marks if x >= 40])\nprint([x + 5 for x in marks])",
+      "output": "[72, 90]\n[72, 90]\n[40, 77, 33, 95]"
+    },
+    {
+      "layout": "code",
+      "title": "Copy a list the right way",
+      "text": "b = a gives the same list a second name. This is called **aliasing**. To get a separate list, use a.copy() or a[:]. The word is checks whether two names point to the very same list.",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\n\nc = a.copy()\nd = a[:]\nc.append(5)\nd.append(6)\nprint(a)\nprint(c)\nprint(d)\nprint(b is a, c is a)",
+      "output": "[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 4, 5]\n[1, 2, 3, 4, 6]\nTrue False"
+    },
+    {
+      "layout": "code",
+      "title": "Lists inside lists",
+      "text": "A **nested list** holds other lists. grid[1][2] means row 1, then column 2. copy() makes a **shallow copy**: a new outer list, but ==the same inner lists==. For a grid like this, copy each row too.",
+      "code": "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])\n\nshallow = grid.copy()\nshallow[0][0] = 99\nprint(grid[0])\n\nsafe = [row[:] for row in grid]\nsafe[1][0] = 0\nprint(grid[1])",
+      "output": "6\n[99, 2, 3]\n[4, 5, 6]"
+    },
+    {
+      "layout": "code",
+      "title": "Turn text into a list, and back",
+      "text": "In coding tests, numbers often arrive as one line of text. split() cuts it into pieces, map(int, ...) turns each piece into a number, and list() collects them. With real input, use input().split(). join glues strings.",
+      "code": "line = \"72 85 90\"\nmarks = list(map(int, line.split()))\nprint(marks)\nprint(sum(marks))\n\nnames = [\"Asha\", \"Ravi\"]\nprint(\", \".join(names))",
+      "output": "[72, 85, 90]\n247\nAsha, Ravi"
+    },
+    {
+      "layout": "dos",
+      "title": "Three mistakes that really happen",
+      "good_title": "Do this",
+      "good": [
+        "a.sort() on its own line, or b = sorted(a)",
+        "Filter into a new list: [x for x in a if x >= 40]",
+        "Make a grid: [[0] * 3 for i in range(2)]"
+      ],
+      "bad_title": "Not this",
+      "bad": [
+        "a = a.sort(), which leaves a as None",
+        "Removing from a list while looping over it (skips items)",
+        "[[0] * 3] * 2, which repeats one inner list"
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "When a list gets slow",
+      "items": [
+        {
+          "title": "Working at the end: use a list",
+          "text": "append(x) and pop() are fast, even on long lists. A list is a good choice for most ordered data."
+        },
+        {
+          "title": "Working at the front: use deque",
+          "text": "insert(0, x) and pop(0) shift every other item. For a waiting line, use deque from collections, and its popleft()."
+        },
+        {
+          "title": "Many lookups: think of a set",
+          "text": "x in a may check items one by one. A set usually finds a value much faster, but it keeps no positions and no duplicates."
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "hues = [\"red\", \"green\", \"blue\", \"pink\"]. What does print(hues[-2], hues[1:3]) show?",
+          "answer": "-2 is the second item from the end, blue. The slice takes indexes 1 and 2, and stops before 3.",
+          "code": "hues = [\"red\", \"green\", \"blue\", \"pink\"]\nprint(hues[-2], hues[1:3])",
+          "output": "blue ['green', 'blue']"
+        },
+        {
+          "q": "Start with a = [1, 2]. Run a.append([3]) and then a.extend([4, 5]). What are len(a) and a?",
+          "answer": "append adds the list [3] as one item. extend adds 4 and 5 separately. So there are 5 items.",
+          "code": "a = [1, 2]\na.append([3])\na.extend([4, 5])\nprint(len(a), a)",
+          "output": "5 [1, 2, [3], 4, 5]"
+        },
+        {
+          "q": "marks = [55, 91, 78, 64, 88]. Print the top three marks without changing marks.",
+          "answer": "sorted() makes a new list, biggest first with reverse=True. The slice [:3] keeps three.",
+          "code": "marks = [55, 91, 78, 64, 88]\ntop = sorted(marks, reverse=True)[:3]\nprint(top)\nprint(marks)",
+          "output": "[91, 88, 78]\n[55, 91, 78, 64, 88]"
+        },
+        {
+          "q": "mrp = [80, 150, 200, 95]. In one line, take prices above 100 and subtract 10 from each.",
+          "answer": "The condition picks 150 and 200. The part before for subtracts 10.",
+          "code": "mrp = [80, 150, 200, 95]\nprint([p - 10 for p in mrp if p > 100])",
+          "output": "[140, 190]"
+        },
+        {
+          "q": "This should remove marks below 40, but 35 survives. Why, and how do you fix it?\na = [30, 35, 80]\nfor x in a:\n    if x < 40:\n        a.remove(x)",
+          "answer": "Removing 30 shifts 35 into position 0. The loop moves on to position 1 and skips it. Build a new list instead.",
+          "code": "a = [30, 35, 80]\na = [x for x in a if x >= 40]\nprint(a)",
+          "output": "[80]"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "index",
+          "means": "The position of an item. The first is 0, and -1 is the last."
+        },
+        {
+          "word": "slice",
+          "means": "A new list made from part of another, written a[start:stop:step]."
+        },
+        {
+          "word": "mutable",
+          "means": "Can be changed after it is created."
+        },
+        {
+          "word": "list comprehension",
+          "means": "A short way to build a new list from a loop, with an optional condition."
+        },
+        {
+          "word": "shallow copy",
+          "means": "A new outer list that still shares any lists inside it."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between sort() and sorted()?",
+          "a": "sort() is a list method. It changes the list and returns None. sorted() works on any collection you can loop over and returns a new list."
+        },
+        {
+          "q": "Can one list hold different types?",
+          "a": "Yes. [1, \"two\", 3.5] is a valid list. In practice, keeping one kind of value makes sorting and totals easier. Sorting numbers mixed with text raises TypeError."
+        },
+        {
+          "q": "How do I fully copy a deeply nested list?",
+          "a": "Import the copy module and use copy.deepcopy(a). It copies the inner lists too, at every level."
+        },
+        {
+          "q": "How is a list different from a tuple?",
+          "a": "A list can be changed after you create it. A tuple, written with round brackets, cannot have its items added, removed or replaced."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "x = [5, 10, 15, 20], then y = x[1:], then y[0] = 99. What is x[1]?",
+      "options": [
+        "99",
+        "5",
+        "10"
+      ],
+      "answer": 2,
+      "why": "A slice makes a new list. Changing y leaves x as it was, so index 1 of x still holds 10."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Indexes start at 0 and a slice stops before its stop index. b = a shares one list, so use a.copy() when you need your own."
+    }
+  ],
+  "guess": {
+    "q": "a = [1, 2, 3], then b = a, then b.append(4). What is a now?",
+    "options": [
+      "[1, 2, 3]",
+      "An error",
+      "[1, 2, 3, 4]"
+    ],
+    "answer": 2,
+    "why": "b = a does not copy anything. Both names point to the same list, so a change through b shows up in a."
+  },
+  "also": "list lists array python append extend slicing sort sorted copy comprehension index pop remove enumerate",
+  "art": [
+    "queue",
+    "laptop"
+  ],
+  "path": "Your first tech interview",
+  "pages": [
+    {
+      "site": "W3Schools",
+      "title": "Python Lists",
+      "url": "https://www.w3schools.com/python/python_lists.asp"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Lists in Python",
+      "url": "https://www.geeksforgeeks.org/python/python-lists/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "Lists in Python – A Comprehensive Guide",
+      "url": "https://www.freecodecamp.org/news/lists-in-python-comprehensive-guide/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "List Comprehension in Python Explained for Beginners",
+      "url": "https://www.freecodecamp.org/news/list-comprehension-in-python/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "gemini:gemini-3.6-flash",
+  "written": "2026-12-29T13:36:33.856Z"
+}

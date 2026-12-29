@@ -1,0 +1,466 @@
+{
+  "topic": "Mean, variance and standard deviation",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-29T13:36:35.856Z",
+  "kind": "maths",
+  "core": [
+    "Mean: μ = Σxᵢ / n, add all values and divide by how many there are",
+    "Why the mean is not enough: two batsmen or classes with the same mean but very different spread",
+    "Deviations xᵢ − μ always add up to 0, so we square them before averaging",
+    "Population variance: σ² = Σ(xᵢ − μ)² / n, worked in a table with columns x, x − μ, (x − μ)²",
+    "Standard deviation: σ = √variance, which returns to the original units (marks², back to marks)",
+    "Reading the result: small σ means values sit close to the mean, large σ means spread out, 0 means all equal",
+    "Sample variance: s² = Σ(xᵢ − x̄)² / (n − 1), used when data is a sample from a larger group"
+  ],
+  "title": "Mean, variance and standard deviation",
+  "hook": {
+    "title": "Two players average 50 runs. Are they equally reliable?",
+    "text": "Learn to measure the spread that an average hides, by hand and in Python.",
+    "icons": [
+      {
+        "icon": "person",
+        "label": "Asha: average 50"
+      },
+      {
+        "icon": "person",
+        "label": "Ravi: average 50"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "One number for the typical value",
+      "connected": true,
+      "text": [
+        "Your five test marks are 5, 7, 8, 9 and 11. A friend asks, “How are you doing?” You don’t want to read out every mark.",
+        "The **mean** is the everyday average. Add all the values, then divide by how many there are. It gives you ==one central number== for the whole list.",
+        "Think of it as sharing equally. If all 40 marks were split evenly over 5 tests, each test would get 8."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "5 marks"
+        },
+        {
+          "icon": "swap",
+          "label": "share equally"
+        },
+        {
+          "icon": "pin",
+          "label": "mean = 8"
+        }
+      ]
+    },
+    {
+      "layout": "worked",
+      "title": "Calculate the mean",
+      "problem": "Find the mean of the test marks 5, 7, 8, 9 and 11.",
+      "work": [
+        {
+          "say": "Add all the values.",
+          "math": "5 + 7 + 8 + 9 + 11 = 40"
+        },
+        {
+          "say": "Count the values.",
+          "math": "n = 5"
+        },
+        {
+          "say": "Divide the total by the count.",
+          "math": "μ = 40 / 5 = 8"
+        }
+      ],
+      "answer": "The mean is 8 marks.",
+      "proof": "marks = [5, 7, 8, 9, 11]\nprint(sum(marks) / len(marks))",
+      "formula": "μ = Σxᵢ / n",
+      "symbols": [
+        {
+          "symbol": "μ",
+          "means": "the mean, said “mew”"
+        },
+        {
+          "symbol": "Σ",
+          "means": "add them all up, said “sigma”"
+        },
+        {
+          "symbol": "xᵢ",
+          "means": "each value, one at a time"
+        },
+        {
+          "symbol": "n",
+          "means": "how many values there are"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Same mean, very different players",
+      "a": "Asha",
+      "b": "Ravi",
+      "rows": [
+        {
+          "name": "Runs in 5 matches",
+          "a": "48, 50, 52, 49, 51",
+          "b": "10, 90, 30, 70, 50"
+        },
+        {
+          "name": "Total runs",
+          "a": "250",
+          "b": "250"
+        },
+        {
+          "name": "Mean",
+          "a": "50",
+          "b": "50"
+        },
+        {
+          "name": "Lowest to highest",
+          "a": "48 to 52",
+          "b": "10 to 90"
+        },
+        {
+          "name": "What to expect next match",
+          "a": "Very likely near 50",
+          "b": "Hard to say"
+        }
+      ]
+    },
+    {
+      "layout": "idea",
+      "title": "Deviations: distance from the mean",
+      "text": [
+        "To measure spread, ask how far each value is from the mean. That gap, **x − μ**, is called a **deviation**. Below the mean it is negative.",
+        "For marks 5, 7, 8, 9, 11 with mean 8, the deviations are −3, −1, 0, 1, 3. Add them and you get 0. This ==always happens==, because the mean is the balance point.",
+        "So their average is useless. We **square** each one, meaning multiply it by itself. −3 becomes 9. Now nothing cancels, and far values count much more."
+      ],
+      "icons": [
+        {
+          "icon": "pin",
+          "label": "mean = 8"
+        },
+        {
+          "icon": "swap",
+          "label": "−3 and +3 cancel"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Variance: the average squared deviation",
+      "text": [
+        "**Variance** is the mean of the squared deviations. Make three columns: the value, its deviation, and the deviation squared. Then divide the last total by n."
+      ],
+      "sample": "   x      x − μ     (x − μ)²\n   5       −3           9\n   7       −1           1\n   8        0           0\n   9        1           1\n  11        3           9\n -----------------------------\n  40        0          20\n\nmean     = 40 / 5 = 8\nvariance = 20 / 5 = 4"
+    },
+    {
+      "layout": "worked",
+      "title": "Standard deviation: back to marks",
+      "problem": "The marks 5, 7, 8, 9, 11 have mean 8. Find the variance and standard deviation. These are all the tests you took.",
+      "work": [
+        {
+          "say": "Subtract the mean from each value.",
+          "math": "−3, −1, 0, 1, 3"
+        },
+        {
+          "say": "Square each deviation.",
+          "math": "9, 1, 0, 1, 9"
+        },
+        {
+          "say": "Add the squares.",
+          "math": "9 + 1 + 0 + 1 + 9 = 20"
+        },
+        {
+          "say": "Divide by n. This is the variance, in marks².",
+          "math": "σ² = 20 / 5 = 4"
+        },
+        {
+          "say": "Take the square root. The unit returns to marks.",
+          "math": "σ = √4 = 2"
+        }
+      ],
+      "answer": "Variance is 4 marks². Standard deviation is 2 marks.",
+      "proof": "m = [5, 7, 8, 9, 11]\nmu = sum(m) / len(m)\nv = sum((x - mu) ** 2 for x in m) / len(m)\nprint(v ** 0.5)",
+      "formula": "σ² = Σ(xᵢ − μ)² / n,  σ = √σ²",
+      "symbols": [
+        {
+          "symbol": "σ²",
+          "means": "population variance: you have every value"
+        },
+        {
+          "symbol": "σ",
+          "means": "standard deviation, the square root of variance"
+        },
+        {
+          "symbol": "xᵢ − μ",
+          "means": "deviation of one value from the mean"
+        },
+        {
+          "symbol": "n",
+          "means": "number of values"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The same answer in Python",
+      "text": "Compare each output line with your paper work: mean, sum of deviations, variance, standard deviation. The last line checks it with **np.std**, the ready-made function in NumPy, a Python maths library.",
+      "code": "import numpy as np\n\nmarks = [5, 7, 8, 9, 11]\nn = len(marks)\nmu = sum(marks) / n\ndevs = [x - mu for x in marks]\nvar = sum(d ** 2 for d in devs) / n\n\nprint(mu)\nprint(sum(devs))\nprint(var)\nprint(var ** 0.5)\nprint(np.std(marks))",
+      "output": "8.0\n0.0\n4.0\n2.0\n2.0"
+    },
+    {
+      "layout": "cards",
+      "title": "What the number tells you",
+      "items": [
+        {
+          "title": "σ = 0: all equal",
+          "text": "Marks 8, 8, 8 have no spread at all. Spread can never be negative, so if you get a negative variance, recheck your work."
+        },
+        {
+          "title": "Small σ: close together",
+          "text": "Asha’s σ is about 1.4 runs. Her scores sit near 50. Small or big depends on the unit and the size of the values."
+        },
+        {
+          "title": "Big σ: spread out",
+          "text": "Ravi’s σ is about 28.3 runs. His scores are often far from 50. It does not mean he is worse, only less steady."
+        }
+      ]
+    },
+    {
+      "layout": "worked",
+      "title": "Sample variance: divide by n − 1",
+      "problem": "You time your trip to college on 5 days: 23, 27, 29, 31, 35 minutes. Estimate the spread for all your trips.",
+      "work": [
+        {
+          "say": "These 5 days are a sample: a small part of all your trips. Find their mean.",
+          "math": "x̄ = 145 / 5 = 29"
+        },
+        {
+          "say": "Find the deviations.",
+          "math": "−6, −2, 0, 2, 6"
+        },
+        {
+          "say": "Square and add them.",
+          "math": "36 + 4 + 0 + 4 + 36 = 80"
+        },
+        {
+          "say": "Divide by n − 1. A sample tends to miss some of the spread, so this nudges it up.",
+          "math": "s² = 80 / 4 = 20"
+        },
+        {
+          "say": "Take the square root.",
+          "math": "s = √20 = 4.47"
+        }
+      ],
+      "answer": "s is about 4.47 minutes. Dividing by n would give only 4.",
+      "proof": "t = [23, 27, 29, 31, 35]\nm = sum(t) / len(t)\ns2 = sum((x - m) ** 2 for x in t) / 4\nprint(round(s2 ** 0.5, 2))",
+      "formula": "s² = Σ(xᵢ − x̄)² / (n − 1),  s = √s²",
+      "symbols": [
+        {
+          "symbol": "x̄",
+          "means": "sample mean, said “x bar”"
+        },
+        {
+          "symbol": "s²",
+          "means": "sample variance"
+        },
+        {
+          "symbol": "s",
+          "means": "sample standard deviation"
+        },
+        {
+          "symbol": "n − 1",
+          "means": "one less than the number of values"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Divide by n or by n − 1?",
+      "a": "Divide by n",
+      "b": "Divide by n − 1",
+      "rows": [
+        {
+          "name": "Use it when",
+          "a": "You have the whole group",
+          "b": "You have a sample of a bigger group"
+        },
+        {
+          "name": "Example",
+          "a": "Marks of your class, to describe it",
+          "b": "30 students, to judge the whole college"
+        },
+        {
+          "name": "Python statistics",
+          "a": "pvariance(), pstdev()",
+          "b": "variance(), stdev()"
+        },
+        {
+          "name": "Library default",
+          "a": "NumPy: np.std()",
+          "b": "pandas: .std()"
+        },
+        {
+          "name": "To switch",
+          "a": "pandas: .std(ddof=0)",
+          "b": "NumPy: np.std(x, ddof=1)"
+        }
+      ]
+    },
+    {
+      "layout": "worked",
+      "title": "When one odd value misleads you",
+      "problem": "Change the mark 11 to 51, maybe a typing mistake. Find the new mean and population standard deviation of 5, 7, 8, 9, 51.",
+      "work": [
+        {
+          "say": "Find the new mean. It is now above four of the five marks.",
+          "math": "μ = 80 / 5 = 16"
+        },
+        {
+          "say": "Find the deviations.",
+          "math": "−11, −9, −8, −7, 35"
+        },
+        {
+          "say": "Square and add. One value gives 1225 of the total.",
+          "math": "121 + 81 + 64 + 49 + 1225 = 1540"
+        },
+        {
+          "say": "Divide by n.",
+          "math": "σ² = 1540 / 5 = 308"
+        },
+        {
+          "say": "Take the square root.",
+          "math": "σ = √308 = 17.55"
+        }
+      ],
+      "answer": "σ jumps from 2 to about 17.55. Check for such outliers (far-off values).",
+      "proof": "m = [5, 7, 8, 9, 51]\nmu = sum(m) / len(m)\nv = sum((x - mu) ** 2 for x in m) / len(m)\nprint(round(v ** 0.5, 2))"
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "The values 1, 3, 5, 7 are a whole group. By hand, find the mean, variance and standard deviation.",
+          "answer": "Mean = 16 / 4 = 4. Squared deviations: 9, 1, 1, 9, total 20. Variance = 20 / 4 = 5, since this is the whole group. σ = √5, about 2.24."
+        },
+        {
+          "q": "Class A scored 60, 60, 60. Class B scored 40, 60, 80. Compare their means and population standard deviations.",
+          "answer": "Both means are 60. A has σ = 0 because all marks are equal. B has squares 400, 0, 400. So σ² = 800 / 3 = 266.67 and σ is about 16.33."
+        },
+        {
+          "q": "A report says heights have a variance of 25 cm². Your friend says, “Heights usually differ from the mean by 25 cm.” Fix this.",
+          "answer": "Variance is in squared units. Take the square root: σ = √25 = 5 cm. So a typical distance from the mean is around 5 cm."
+        },
+        {
+          "q": "Four values have deviations −3, −1, 2 and one missing. Find it, then find the population variance.",
+          "answer": "Deviations add to 0, so the missing one is 2. Squares are 9, 1, 4, 4, total 18. Variance = 18 / 4 = 4.5."
+        },
+        {
+          "q": "The values 2, 4, 9 are a sample. Write Python, without libraries, to print the sample variance and the sample standard deviation to 2 decimals.",
+          "answer": "The mean is 5 and the squares total 26. A sample divides by n − 1 = 2, giving 13. The square root is about 3.61.",
+          "code": "data = [2, 4, 9]\nn = len(data)\nm = sum(data) / n\ns2 = sum((x - m) ** 2 for x in data)\ns2 = s2 / (n - 1)\nprint(s2)\nprint(round(s2 ** 0.5, 2))",
+          "output": "13.0\n3.61"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "mean",
+          "means": "The average: the total of all values divided by how many there are."
+        },
+        {
+          "word": "deviation",
+          "means": "A value minus the mean. It shows how far, and on which side, the value sits."
+        },
+        {
+          "word": "variance",
+          "means": "The average of the squared deviations. For a sample, you divide by n − 1."
+        },
+        {
+          "word": "standard deviation",
+          "means": "The square root of variance. It measures spread in the same unit as the data."
+        },
+        {
+          "word": "sample",
+          "means": "A part of a bigger group, used to estimate something about the whole group."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why square the deviations instead of ignoring the minus signs?",
+          "a": "Ignoring signs also works and is called mean absolute deviation. Squaring gives big gaps more weight and is easier to work with in maths, so variance is very widely used."
+        },
+        {
+          "q": "Is there a faster formula when the mean is a decimal?",
+          "a": "Yes: σ² = Σx²/n − μ². For 1, 2, 4, 7 the mean is 3.5. The squares total 70. So σ² = 70/4 − 12.25 = 5.25."
+        },
+        {
+          "q": "What happens to σ if I add 5 to every value, or double every value?",
+          "a": "Adding 5 shifts everything together, so σ stays the same. Doubling makes σ twice as big and variance four times as big. Multiplying by −2 also doubles σ."
+        },
+        {
+          "q": "What is the 68 and 95 rule?",
+          "a": "For bell-shaped data, about 68% of values lie within 1σ of the mean, and about 95% within 2σ. It may not hold for lopsided data."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Two classes both have mean 60. Class X has σ = 2 and Class Y has σ = 12. Which is the best reading?",
+      "options": [
+        "Class X marks are bunched closer to 60",
+        "Class Y scored higher overall",
+        "Every student in Class X scored 58 or 62"
+      ],
+      "answer": 0,
+      "why": "A smaller σ means values sit closer to the mean. It is a typical distance, not a fixed one for every student, and it says nothing about who scored higher."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Mean gives the centre. Standard deviation gives the spread: subtract the mean, square, average, take the root. Divide by n for a whole group, and by n − 1 for a sample."
+    }
+  ],
+  "guess": {
+    "q": "Two batsmen both average 50 runs. What do you know about their scores?",
+    "options": [
+      "They scored almost the same in every match",
+      "They have the same highest score",
+      "Their typical level matches, but scores may differ a lot"
+    ],
+    "answer": 2,
+    "why": "An average gives one central value. It says nothing about how far the scores sit from it."
+  },
+  "also": "average mean variance standard deviation spread dispersion statistics sigma sample variance population variance bessel correction deviation pstdev numpy std",
+  "art": [
+    "chart"
+  ],
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "Mean, Variance and Standard Deviation",
+      "url": "https://www.geeksforgeeks.org/maths/mathematics-mean-variance-and-standard-deviation/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "Statistics - Standard Deviation",
+      "url": "https://www.w3schools.com/statistics/statistics_standard_deviation.php"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Variance and Standard Deviation",
+      "url": "https://www.geeksforgeeks.org/maths/variance-and-standard-deviation/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-29T13:36:35.856Z"
+}

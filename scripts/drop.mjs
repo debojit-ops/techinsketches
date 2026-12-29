@@ -5,7 +5,10 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const fresh = execFileSync('git', ['ls-files', '--others', '--exclude-standard', 'content/lessons'], { encoding: 'utf8' }).split('\n').filter(Boolean);
-if (!fresh.length) { console.error('The website does not build, and no new lesson is to blame.'); process.exit(1); }
+// A lesson that was written again goes back to the version that worked.
+const changed = execFileSync('git', ['diff', '--name-only', '--', 'content/lessons'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+if (changed.length) { execFileSync('git', ['checkout', '--', ...changed]); console.log(`Put back the old version of: ${changed.join(', ')}`); }
+if (!fresh.length && !changed.length) { console.error('The website does not build, and no new lesson is to blame.'); process.exit(1); }
 const missed = JSON.parse(readFileSync('content/missed.json', 'utf8'));
 for (const f of fresh) {
   const slug = path.basename(f, '.json');

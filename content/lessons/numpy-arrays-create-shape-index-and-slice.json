@@ -1,0 +1,354 @@
+{
+  "topic": "NumPy arrays: create, shape, index and slice",
+  "series": "how",
+  "roadmap": "ai-ml-developer",
+  "posted": "2026-12-29T13:36:34.856Z",
+  "kind": "code",
+  "core": [
+    "Create from lists: import numpy as np, np.array([1, 2, 3]), np.array([[1, 2], [3, 4]]); a * 2 on an array vs a list",
+    "Create without typing values: np.zeros((2, 3)), np.ones, np.arange(0, 10, 2), np.linspace(0, 1, 5)",
+    "Inspect an array: a.shape, a.ndim, a.size, a.dtype; (3,) vs (3, 1) vs (1, 3)",
+    "Change shape: a.reshape(3, 4), reshape(-1, 1), and the rule that total size must match",
+    "Index one element or row: a[0], a[-1], m[1, 2], m[1]",
+    "Slice 1D: a[1:4], a[:3], a[::2], a[::-1]",
+    "Slice 2D: m[:, 1] for a column, m[0:2, 1:3] for a block, m[:, 1] vs m[:, 1:2] shapes",
+    "Boolean indexing: a[a > 50], a[(a > 50) & (a < 90)], a[a < 0] = 0",
+    "Slices are views: b = a[1:4]; b[0] = 99 changes a; use a[1:4].copy() to be safe"
+  ],
+  "title": "NumPy arrays: create, shape, index, slice",
+  "hook": {
+    "layout": "quiz",
+    "title": "One short line can pull a whole column of marks out of a table.",
+    "text": "Learn to build NumPy arrays and grab any element, row, column or block.",
+    "code": "marks[:, 1]        # one column\nmarks[marks > 80]  # only high marks"
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What a NumPy array is",
+      "connected": true,
+      "text": [
+        "**NumPy** is a Python library, which means ready-made code you can import. It is built for working with lots of numbers.",
+        "Its main tool is the **array**: values arranged in a line or a grid, usually ==all of one type==. Each value is called an **element**.",
+        "Why not only use lists? Arrays let you do maths on every element at once, and they are usually much faster for large data."
+      ],
+      "icons": [
+        {
+          "icon": "page",
+          "label": "list of marks"
+        },
+        {
+          "icon": "bolt",
+          "label": "fast array maths"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "Create an array from a list",
+      "text": "`import numpy as np` loads NumPy with the short name np. Pass a list to `np.array`. A list of lists makes a **2D array**, with rows and columns. Notice how * 2 repeats a list but doubles an array.",
+      "code": "import numpy as np\n\nprices = [100, 250, 40]\na = np.array(prices)\n\nprint(prices * 2)\nprint(a * 2)\n\nm = np.array([[1, 2], [3, 4]])\nprint(m)",
+      "output": "[100, 250, 40, 100, 250, 40]\n[200 500  80]\n[[1 2]\n [3 4]]"
+    },
+    {
+      "layout": "code",
+      "title": "Create arrays without typing values",
+      "text": "`zeros` and `ones` take a shape, such as (2, 3) for 2 rows and 3 columns. `arange(start, stop, step)` stops before stop. `linspace(start, stop, count)` gives evenly spaced values and includes stop. A dot, as in 0., means a decimal number.",
+      "code": "import numpy as np\n\nprint(np.zeros((2, 3)))\nprint(np.ones(3))\nprint(np.arange(0, 10, 2))\nprint(np.linspace(0, 1, 5))",
+      "output": "[[0. 0. 0.]\n [0. 0. 0.]]\n[1. 1. 1.]\n[0 2 4 6 8]\n[0.   0.25 0.5  0.75 1.  ]"
+    },
+    {
+      "layout": "code",
+      "title": "Inspect shape, size and type",
+      "text": "**shape** is the length along each direction: (rows, columns). **ndim** is the number of directions. **size** counts all elements. **dtype** is the data type. Mix 1 and 2.5, and both become floats (decimal numbers). No brackets after these names.",
+      "code": "import numpy as np\n\nmarks = np.array([[78, 85, 92],\n                  [64, 70, 88]])\nprint(marks.shape)\nprint(marks.ndim)\nprint(marks.size)\nprint(marks.dtype)\nprint(np.array([1, 2.5]).dtype)",
+      "output": "(2, 3)\n2\n6\nint64\nfloat64"
+    },
+    {
+      "layout": "code",
+      "title": "Flat, column or row?",
+      "text": "All three hold 5, 6, 7, but their shapes differ. (3,) is 1D: one line, with no rows or columns. (3, 1) is 2D with 3 rows and 1 column. (1, 3) is 2D with 1 row and 3 columns. Count the opening square brackets to find ndim.",
+      "code": "import numpy as np\n\nflat = np.array([5, 6, 7])\ncol = np.array([[5], [6], [7]])\nrow = np.array([[5, 6, 7]])\n\nprint(flat.shape, flat.ndim)\nprint(col.shape, col.ndim)\nprint(row.shape, row.ndim)\nprint(col)",
+      "output": "(3,) 1\n(3, 1) 2\n(1, 3) 2\n[[5]\n [6]\n [7]]"
+    },
+    {
+      "layout": "code",
+      "title": "Change the shape with reshape",
+      "text": "`reshape` arranges the same elements in a new shape. The ==total size must match==: 12 fits 3 × 4, but not 5 × 3. Write -1 for one length, and NumPy works it out. It leaves the shape of a alone, so save the result.",
+      "code": "import numpy as np\n\na = np.arange(1, 13)\nm = a.reshape(3, 4)\nprint(m)\nprint(a.reshape(-1, 1).shape)\nprint(a.reshape(2, -1).shape)\n\ntry:\n    a.reshape(5, 3)\nexcept ValueError:\n    print(\"ValueError\")",
+      "output": "[[ 1  2  3  4]\n [ 5  6  7  8]\n [ 9 10 11 12]]\n(12, 1)\n(2, 6)\nValueError"
+    },
+    {
+      "layout": "code",
+      "title": "Pick one element or one row",
+      "text": "An **index** is a position number. It starts at 0, and -1 means the last one. In 2D, write `m[row, column]`. Give only the row number to get the whole row. You can also assign to a position to change it.",
+      "code": "import numpy as np\n\na = np.array([10, 20, 30, 40])\nprint(a[0], a[-1])\n\nm = np.array([[78, 85, 92],\n              [64, 70, 88],\n              [90, 55, 73]])\nprint(m[1, 2])\nprint(m[1])\n\nm[0, 0] = 80\nprint(m[0])",
+      "output": "10 40\n88\n[64 70 88]\n[80 85 92]"
+    },
+    {
+      "layout": "code",
+      "title": "Slice a 1D array",
+      "text": "A **slice** takes many elements using `start:stop:step`. The stop position is ==not included==. Leave out start to begin at the front. Leave out stop to go to the end. A step of -1 walks backwards.",
+      "code": "import numpy as np\n\nsteps = np.array([3000, 4500, 5200,\n                  6100, 7000, 8300])\nprint(steps[1:4])\nprint(steps[:3])\nprint(steps[3:])\nprint(steps[::2])\nprint(steps[::-1])",
+      "output": "[4500 5200 6100]\n[3000 4500 5200]\n[6100 7000 8300]\n[3000 5200 7000]\n[8300 7000 6100 5200 4500 3000]"
+    },
+    {
+      "layout": "code",
+      "title": "Slice rows, columns and blocks",
+      "text": "Put one choice before the comma for rows, and one after for columns. A lone `:` means all of them. Notice the last two lines: a single number 1 drops that direction, giving (3,). The slice 1:2 keeps it, giving (3, 1).",
+      "code": "import numpy as np\n\nm = np.array([[78, 85, 92],\n              [64, 70, 88],\n              [90, 55, 73]])\nprint(m[:, 1])\nprint(m[0:2, 1:3])\nprint(m[:, 1].shape)\nprint(m[:, 1:2].shape)",
+      "output": "[85 70 55]\n[[85 92]\n [70 88]]\n(3,)\n(3, 1)"
+    },
+    {
+      "layout": "code",
+      "title": "Filter with conditions",
+      "text": "`a > 50` gives True or False for each element. Use that inside [ ] to keep only the True ones. This is **boolean indexing**. Join conditions with & (and) or | (or), with each one in round brackets. You can also assign through it.",
+      "code": "import numpy as np\n\na = np.array([35, 92, -4, 67, 51, -1])\nprint(a > 50)\nprint(a[a > 50])\nprint(a[(a > 50) & (a < 90)])\n\na[a < 0] = 0\nprint(a)",
+      "output": "[False  True False  True  True False]\n[92 67 51]\n[67 51]\n[35 92  0 67 51  0]"
+    },
+    {
+      "layout": "code",
+      "title": "A slice is a view, not a copy",
+      "text": "A **view** is another window onto the same data. So changing the slice b also ==changes the original== a. A list slice does not do this. When you want separate data, add `.copy()`.",
+      "code": "import numpy as np\n\na = np.array([10, 20, 30, 40, 50])\nb = a[1:4]\nb[0] = 99\nprint(a)\n\nc = a[1:4].copy()\nc[0] = 7\nprint(a)\nprint(c)",
+      "output": "[10 99 30 40 50]\n[10 99 30 40 50]\n[ 7 30 40]"
+    },
+    {
+      "layout": "table",
+      "title": "Everyday array tools",
+      "text": "Here a is a 2D array with 2 rows and 3 columns. Picking with a list of positions, called **fancy indexing**, gives a copy, not a view.",
+      "setup": "import numpy as np\na = np.array([[5, 2, 8], [1, 9, 4]])",
+      "calls": [
+        {
+          "call": "a.shape",
+          "does": "Gives (rows, columns) as a tuple, a fixed group of values.",
+          "gives": "(2, 3)"
+        },
+        {
+          "call": "a.reshape(3, 2)",
+          "does": "Same elements, arranged as 3 rows and 2 columns.",
+          "gives": "array([[5, 2],\n       [8, 1],\n       [9, 4]])"
+        },
+        {
+          "call": "a.ravel()",
+          "does": "Flattens to 1D. a.flatten() does too, but always makes a copy.",
+          "gives": "array([5, 2, 8, 1, 9, 4])"
+        },
+        {
+          "call": "a.T",
+          "does": "Transpose: rows become columns.",
+          "gives": "array([[5, 1],\n       [2, 9],\n       [8, 4]])"
+        },
+        {
+          "call": "a.astype(float)",
+          "does": "Makes a copy with a different data type.",
+          "gives": "array([[5., 2., 8.],\n       [1., 9., 4.]])"
+        },
+        {
+          "call": "a[[1, 1, 0]]",
+          "does": "Picks rows by a list of positions. Repeats are allowed.",
+          "gives": "array([[1, 9, 4],\n       [1, 9, 4],\n       [5, 2, 8]])"
+        },
+        {
+          "call": "a[a > 4]",
+          "does": "Keeps matching elements, as a 1D array.",
+          "gives": "array([5, 8, 9])"
+        },
+        {
+          "call": "np.arange(2, 11, 3)",
+          "does": "Counts from 2 in steps of 3, stopping before 11.",
+          "gives": "array([2, 5, 8])"
+        },
+        {
+          "call": "np.linspace(0, 10, 3)",
+          "does": "3 evenly spaced values, including both ends.",
+          "gives": "array([ 0.,  5., 10.])"
+        },
+        {
+          "call": "np.ones((2, 2))",
+          "does": "A 2 by 2 array filled with ones.",
+          "gives": "array([[1., 1.],\n       [1., 1.]])"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Mistakes that catch people",
+      "good_title": "Do this",
+      "good": [
+        "(a > 50) & (a < 90), with round brackets",
+        "b = a[1:4].copy() before editing b separately",
+        "a.astype(float) before storing decimals"
+      ],
+      "bad_title": "Not this",
+      "bad": [
+        "a > 50 and a < 90 raises a ValueError",
+        "Editing a slice and expecting a to stay the same",
+        "Putting 2.7 into an int array: it stores 2"
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Python list or NumPy array?",
+      "a": "Python list",
+      "b": "NumPy array",
+      "rows": [
+        {
+          "name": "Best for",
+          "a": "Mixed items that grow and shrink",
+          "b": "Numbers in a line or grid"
+        },
+        {
+          "name": "x * 2",
+          "a": "Repeats the list",
+          "b": "Doubles every element"
+        },
+        {
+          "name": "Adding items",
+          "a": "append is easy",
+          "b": "Fixed size; np.append makes a new array"
+        },
+        {
+          "name": "Getting a column",
+          "a": "Needs a loop or comprehension",
+          "b": "m[:, 1]"
+        },
+        {
+          "name": "Slicing",
+          "a": "Makes a new list",
+          "b": "Makes a view"
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Create the numbers 1 to 6 as an array with 2 rows and 3 columns, without typing each value.",
+          "answer": "arange stops before 7, so it makes 1 to 6. Then reshape to (2, 3), since 2 × 3 = 6.",
+          "code": "import numpy as np\n\nm = np.arange(1, 7).reshape(2, 3)\nprint(m)",
+          "output": "[[1 2 3]\n [4 5 6]]"
+        },
+        {
+          "q": "a = np.array([5, 10, 15, 20, 25]). Predict a[1:4] and a[::-2].",
+          "answer": "1:4 takes positions 1, 2 and 3. A step of -2 starts at the end and takes every second element.",
+          "code": "import numpy as np\n\na = np.array([5, 10, 15, 20, 25])\nprint(a[1:4])\nprint(a[::-2])",
+          "output": "[10 15 20]\n[25 15  5]"
+        },
+        {
+          "q": "m holds 1 to 9 in a 3 by 3 grid. Print its last column, then its top-left 2 by 2 block.",
+          "answer": "m[:, -1] means all rows, last column. m[:2, :2] means the first 2 rows and first 2 columns.",
+          "code": "import numpy as np\n\nm = np.arange(1, 10).reshape(3, 3)\nprint(m[:, -1])\nprint(m[:2, :2])",
+          "output": "[3 6 9]\n[[1 2]\n [4 5]]"
+        },
+        {
+          "q": "Marks are 32, 75, 38 and 90. Raise every mark below 40 to exactly 40, without a loop.",
+          "answer": "The condition marks < 40 selects the low marks, and assigning 40 changes only those.",
+          "code": "import numpy as np\n\nmarks = np.array([32, 75, 38, 90])\nmarks[marks < 40] = 40\nprint(marks)",
+          "output": "[40 75 40 90]"
+        },
+        {
+          "q": "a holds 1, 2, 3. Running first = a[:2] and then first[0] = 100 also changes a. Fix it so a stays the same.",
+          "answer": "A slice is a view of the same data. Adding .copy() gives first its own data.",
+          "code": "import numpy as np\n\na = np.array([1, 2, 3])\nfirst = a[:2].copy()\nfirst[0] = 100\nprint(a)\nprint(first)",
+          "output": "[1 2 3]\n[100   2]"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "array",
+          "means": "NumPy's line or grid of values, usually all of one data type."
+        },
+        {
+          "word": "shape",
+          "means": "The length of an array in each direction, such as (rows, columns)."
+        },
+        {
+          "word": "dtype",
+          "means": "The data type of the elements, such as int64 (whole numbers) or float64 (decimals)."
+        },
+        {
+          "word": "slice",
+          "means": "A part of an array, chosen with start:stop:step."
+        },
+        {
+          "word": "view",
+          "means": "A second window onto the same data. Changing it changes the original."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why is NumPy usually faster than a list loop?",
+          "a": "An array stores values of one type compactly. NumPy runs the loop in fast compiled code, not one Python step at a time."
+        },
+        {
+          "q": "What is the difference between ravel() and flatten()?",
+          "a": "Both give a 1D array. flatten() always returns a copy. ravel() returns a view when it can, so editing it may change the original."
+        },
+        {
+          "q": "How do I make random test data?",
+          "a": "Use np.random.default_rng(0).integers(0, 100, size=(3, 4)). It gives a 3 by 4 array of numbers from 0 to 99. The 0 is a seed, which makes runs repeatable."
+        },
+        {
+          "q": "What does a 3D shape like (2, 4, 5) mean?",
+          "a": "Read it as 2 blocks, each with 4 rows and 5 columns. A small colour image is often stored as (height, width, 3), with 3 colour values per pixel."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "m is a 2D NumPy array. You run row = m[0], then row[0] = 500. What happens to m?",
+      "options": [
+        "Its whole first column becomes 500",
+        "Nothing, because row is a copy",
+        "Its first element becomes 500"
+      ],
+      "answer": 2,
+      "why": "Taking a row this way gives a view of the same data. Writing to one position changes that one element in m."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Index 2D arrays as m[row, column], and slices stop before the end number. A slice is a view, so use .copy() when you need separate data."
+    }
+  ],
+  "guess": {
+    "q": "a is a NumPy array holding 1, 2, 3. What does a * 2 give?",
+    "options": [
+      "[2 4 6]",
+      "[1 2 3 1 2 3]",
+      "An error"
+    ],
+    "answer": 0,
+    "why": "A NumPy array does maths on every element. A plain Python list would repeat itself instead."
+  },
+  "also": "numpy array python np reshape shape slicing indexing matrix filter zeros arange linspace copy view dtype",
+  "art": [
+    "laptop",
+    "chart"
+  ],
+  "pages": [
+    {
+      "site": "W3Schools",
+      "title": "NumPy Array Shape",
+      "url": "https://www.w3schools.com/python/numpy/numpy_array_shape.asp"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "NumPy Array Shape",
+      "url": "https://www.geeksforgeeks.org/python/numpy-array-shape/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "gemini:gemini-3.6-flash",
+  "written": "2026-12-29T13:36:34.856Z"
+}

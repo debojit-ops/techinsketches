@@ -5,24 +5,30 @@ import { words } from './find.mjs';
 import { SERIES } from './series.mjs';
 import { domainOf } from './domains.mjs';
 
-const DIR = path.resolve('content/lessons');
+const DIR = path.resolve(process.env.LESSONS_DIR ?? 'content/lessons'); // LESSONS_DIR: to look at samples, see scripts/sample.mjs
 /** Extra parts of a lesson: shown folded, so the page stays short. */
 export const FOLDED = ['words', 'faq', 'try'];
 export { SERIES };
 export const plain = s => (s ?? '').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => a ?? b);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// Code inside a sentence or a title, like (3, 1), a[1:4], b = a or n − 1, moves to the next line as one piece, with the full stop after it.
+const GROUP = String.raw`(?:\((?:[^()]|\([^()]*\))*\)|\[(?:[^\[\]]|\[[^\[\]]*\])*\])`, CALL = String.raw`(?:[\w.]*[\w.](?:${GROUP})+|\((?=[^()]*[\d=,])[^()a-z]*\)|\[[^\[\]]*\](?:${GROUP})*)(?:\.\w+(?:${GROUP})?)*`;
+const ATOM = String.raw`(?:${CALL}|[−-]?[\wμσΣθx̄²ᵢ.]+)`, OP = String.raw`(?:==|!=|<=|>=|\+=|-=|[=<>+×÷−/@])`;
+const CODE = new RegExp(String.raw`(?<!\w)(?:${ATOM}(?: ${OP} ${ATOM}){1,3}|${CALL})[.,;:?!]*(?![\w])`, 'gu');
+const LONGEST = 34; // anything longer has to be allowed to wrap on a phone
+export const pieces = s => (s ?? '').replace(CODE, m => (/\s/.test(m) && m.length <= LONGEST ? `\u0001${m}\u0002` : m));
 /** ==highlight== and **bold** to HTML */
-export const rich = s => esc(s ?? '').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => (a ? `<mark>${a}</mark>` : `<b>${b}</b>`));
+export const rich = s => esc(pieces(s)).replace(/\u0001/g, '<span class="nb">').replace(/\u0002/g, '</span>').replace(/==(?=\S)(.+?)(?<=\S)==|\*\*(?=\S)(.+?)(?<=\S)\*\*/gs, (_, a, b) => (a ? `<mark>${a}</mark>` : `<b>${b}</b>`));
 
 export const topics = fs.readdirSync(DIR).map(f => {
     const x = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')), { title } = x, slug = f.replace('.json', '');
-    const slides = [{ layout: 'hook', ...x.hook }, ...x.sections], series = SERIES[x.series], domain = domainOf(x);
+    const slides = [{ layout: 'hook', ...x.hook }, ...x.sections.map(({ proof, ...s }) => s)], series = SERIES[x.series], domain = domainOf(x);
     // Reading time counts what is open on the page, not the parts a reader can choose to unfold.
     const read = v => plain(JSON.stringify(v)).split(/\s+/).length, main = slides.filter(s => !FOLDED.includes(s.layout));
-    const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question)":/g, ' '));
+    const text = plain(JSON.stringify([title, x.topic, slides]).replace(/"(layout|icon|title|text|label|name|steps|rows|items|note|icons|connected|word|means|a|b|q|why|options|answer|result|quote|question|call|does|gives|setup|say|math|symbol|symbols|formula|problem|work|answer|proof|sample|practice|output|code)":/g, ' '));
     return {
       slug, title, topic: x.topic, domain, roadmap: x.roadmap, minutes: Math.max(1, Math.round(read(main) / 190)), series: x.series, seriesName: series.name, theme: series.theme, // mixed below
-      slides, hook: slides[0], guess: x.guess, sources: x.sources ?? [], posted: x.posted, written: x.written, path: x.path, link: x.link,
+      slides, hook: slides[0], guess: x.guess, kind: x.kind, pages: x.pages ?? [], posted: x.posted, written: x.written, path: x.path, link: x.link,
       icons: x.art ?? slides[0].icons?.map(i => i.icon) ?? ['laptop'],
       about: plain(`${slides[0].title} ${slides[0].text ?? ''}`),
       words: words(`${text} ${x.also ?? ''} ${series.name} ${domain}`),

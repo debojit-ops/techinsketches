@@ -1,0 +1,396 @@
+[
+  {
+    "slug": "numpy-arrays-and-vector-maths",
+    "kind": "code",
+    "fit": 2,
+    "complete": 3,
+    "missing": [
+      "creating arrays: np.array, zeros, arange with runnable code",
+      "indexing, boolean masks and 2D slicing",
+      "aggregations with axis: sum, mean, max",
+      "broadcasting rules taught with a worked example"
+    ]
+  },
+  {
+    "slug": "pandas-load-clean-group-and-join-data",
+    "kind": "code",
+    "fit": 2,
+    "complete": 3,
+    "missing": [
+      "worked runnable code on a sample table",
+      "selecting and filtering: loc, iloc, boolean conditions",
+      "removing duplicates and fixing text: drop_duplicates, str.strip, str.lower",
+      "groupby with agg showing input and output"
+    ]
+  },
+  {
+    "slug": "rate-limiting",
+    "kind": "system",
+    "fit": 3,
+    "complete": 2,
+    "missing": [
+      "fixed window and sliding window algorithms",
+      "distributed counters shared across servers (e.g. Redis)",
+      "token bucket capacity and burst with worked numbers",
+      "Retry-After header and backoff"
+    ]
+  },
+  {
+    "slug": "html-for-structure-css-for-looks",
+    "kind": "code",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "full HTML page skeleton and linking the CSS file",
+      "class and id selectors",
+      "box model: margin, border, padding",
+      "flexbox layout"
+    ]
+  },
+  {
+    "slug": "javascript-variables-functions-events",
+    "kind": "code",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "data types: strings, numbers, booleans",
+      "conditionals: if and else",
+      "selecting and updating DOM elements, textContent",
+      "arrays and loops"
+    ]
+  },
+  {
+    "slug": "logging-inputs-and-outputs",
+    "kind": "theory",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "code using Python logging to write a structured record",
+      "log levels and logger configuration",
+      "retention and rotation",
+      "access control for stored logs"
+    ]
+  },
+  {
+    "slug": "python-basics-lists-dicts-functions-classes",
+    "kind": "code",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "list slicing and methods: pop, remove, sort",
+      "looping over lists and dicts with for",
+      "dict add, update, delete and items()",
+      "writing and calling a function with parameters and default values in code"
+    ]
+  },
+  {
+    "slug": "training-loops-in-pytorch",
+    "kind": "code",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "runnable PyTorch loop code (zero_grad, backward, step)",
+      "Dataset and DataLoader",
+      "defining model, loss function and optimizer",
+      "moving model and batches to a device"
+    ]
+  },
+  {
+    "slug": "how-a-sql-join-puts-two-tables-together",
+    "kind": "code",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "sample result table from the query",
+      "primary and foreign keys",
+      "LEFT JOIN query with NULLs",
+      "RIGHT and FULL OUTER JOIN"
+    ]
+  },
+  {
+    "slug": "reverse-a-linked-list",
+    "kind": "algorithm",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "Node class with a next pointer (real linked list code)",
+      "O(n) time and O(1) space",
+      "recursive reversal",
+      "edge cases: empty list and single node"
+    ]
+  },
+  {
+    "slug": "stack-vs-heap-memory",
+    "kind": "versus",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "code example showing which variables live on stack vs heap",
+      "references/pointers from stack variables to heap objects",
+      "garbage collection vs manual free",
+      "memory leaks"
+    ]
+  },
+  {
+    "slug": "what-rest-means-and-how-to-explain-it",
+    "kind": "theory",
+    "fit": 3,
+    "complete": 3,
+    "missing": [
+      "HTTP methods GET, POST, PUT, DELETE taught with URL examples",
+      "status codes such as 200, 404, 500",
+      "sample request and JSON response",
+      "idempotency and PUT vs PATCH"
+    ]
+  },
+  {
+    "slug": "a-routine-requirements-numbers-api-data-diagram-deep-dive-tr",
+    "kind": "system",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "API design: endpoints, request and response",
+      "data model: table, keys and database choice",
+      "functional vs non-functional requirements (availability, latency)",
+      "database scaling: replication and sharding"
+    ]
+  },
+  {
+    "slug": "debugging-read-the-error-reproduce-fix-one-thing",
+    "kind": "theory",
+    "fit": 3,
+    "complete": 4,
+    "missing": [
+      "worked example with real buggy code and stack trace",
+      "step over/step into in a debugger",
+      "logging",
+      "git bisect"
+    ]
+  },
+  {
+    "slug": "linear-and-logistic-regression-decision-trees",
+    "kind": "theory",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "worked Gini impurity calculation for a split",
+      "log loss (cross-entropy)",
+      "train/validation/test split and fitting with scikit-learn",
+      "regularisation"
+    ]
+  },
+  {
+    "slug": "neurons-layers-and-activations",
+    "kind": "theory",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "worked numeric calculation of one neuron's output",
+      "softmax explained with an example",
+      "training: loss, gradient descent and backpropagation",
+      "tanh activation and dying ReLU taught in the body"
+    ]
+  },
+  {
+    "slug": "array-vs-linked-list",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "Big-O costs: O(1) vs O(n)",
+      "cost of walking to the spot before inserting or deleting",
+      "deleting an item",
+      "dynamic arrays: resizing and amortised append"
+    ]
+  },
+  {
+    "slug": "authentication-vs-authorization",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "sessions and tokens after login",
+      "role-based access control",
+      "401 vs 403 responses",
+      "multi-factor authentication"
+    ]
+  },
+  {
+    "slug": "bfs-vs-dfs",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "visited set to handle cycles",
+      "time and space complexity O(V+E)",
+      "recursive DFS",
+      "deque for an efficient BFS queue"
+    ]
+  },
+  {
+    "slug": "binary-search-and-its-classic-off-by-one-mistake",
+    "kind": "algorithm",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "O(log n) time complexity",
+      "step-by-step trace of low, mid and high",
+      "finding first or last occurrence (boundary search)",
+      "half-open range variant with low < high"
+    ]
+  },
+  {
+    "slug": "encryption-vs-hashing",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "symmetric vs public/private keys",
+      "named algorithms: AES, SHA-256, bcrypt",
+      "encoding (Base64) vs encryption",
+      "HTTPS as an encryption use"
+    ]
+  },
+  {
+    "slug": "find-a-loop-in-a-linked-list",
+    "kind": "algorithm",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "time and space complexity (O(n), O(1))",
+      "finding the loop start",
+      "Node class with next pointers in code",
+      "edge cases: empty or single-node list"
+    ]
+  },
+  {
+    "slug": "how-a-hash-table-finds-things-instantly",
+    "kind": "theory",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "modulo to map a hash to a bucket index",
+      "O(1) average vs O(n) worst case",
+      "load factor and resizing",
+      "dict or HashMap usage in code"
+    ]
+  },
+  {
+    "slug": "process-vs-thread",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "context switching and scheduling",
+      "inter-process communication",
+      "concurrency vs parallelism on CPU cores",
+      "separate stack per thread, shared heap"
+    ]
+  },
+  {
+    "slug": "python-is-vs-equals",
+    "kind": "puzzle",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "code that prints a == b and a is b results",
+      "is None example in code",
+      "small integer and string caching surprise"
+    ]
+  },
+  {
+    "slug": "python-puzzle-copying-a-nested-list",
+    "kind": "puzzle",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "copy.deepcopy",
+      "assignment b = a versus shallow copy",
+      "[[0]*3]*3 repeated reference trap"
+    ]
+  },
+  {
+    "slug": "sql-vs-nosql-databases",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "example SQL query and JSON document",
+      "transactions and ACID",
+      "NoSQL types: key-value, wide-column, graph",
+      "horizontal vs vertical scaling"
+    ]
+  },
+  {
+    "slug": "tcp-vs-udp-protocols",
+    "kind": "versus",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "ports",
+      "three-way handshake: SYN, SYN-ACK, ACK",
+      "congestion control and flow control",
+      "header overhead and connection state"
+    ]
+  },
+  {
+    "slug": "what-big-o-really-measures",
+    "kind": "maths",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "O(n²) with nested loops",
+      "worst, best and average case",
+      "counting steps from actual code",
+      "space complexity"
+    ]
+  },
+  {
+    "slug": "what-happens-when-you-type-a-website-address-and-press-enter",
+    "kind": "everyday",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "TCP connection",
+      "TLS handshake and certificates",
+      "HTTP request and response with status codes",
+      "rendering HTML, CSS and JavaScript"
+    ]
+  },
+  {
+    "slug": "what-is-a-database-index",
+    "kind": "theory",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "CREATE INDEX syntax",
+      "B-tree structure",
+      "composite indexes and column order",
+      "checking a query plan with EXPLAIN"
+    ]
+  },
+  {
+    "slug": "what-is-an-api-in-one-clear-answer",
+    "kind": "theory",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "request and response example with JSON",
+      "endpoints and HTTP methods",
+      "status codes",
+      "API keys and authentication"
+    ]
+  },
+  {
+    "slug": "what-to-write-when-you-have-no-work-experience",
+    "kind": "career",
+    "fit": 4,
+    "complete": 3,
+    "missing": [
+      "resume section order and a sample layout",
+      "tailoring to the job description",
+      "contact details and education section",
+      "applicant tracking systems and keywords"
+    ]
+  }
+]

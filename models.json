@@ -1,5 +1,5 @@
 {
-  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used where Claude Code is signed in: the owner's computer, or GitHub with the CLAUDE_CODE_OAUTH_TOKEN secret. gemini-helium is left to the Instagram project: it allows only 20 free requests a day. Checkers: qwen first (its own Groq limit, big enough for the long roadmap lessons); claude:opus only if every free checker fails, and never when it wrote the lesson. The Reels check with Gemini first and Groq gpt-oss next, so the website checks with qwen and gemini-3.6-flash first: the two projects do not use up the same free limits. While a lesson came out in the last 6 hours only Claude writes (scripts/plan.mjs writersNow), and no lessons are written from midnight to 5 am in India, when the Reels need the AI.",
+  "_": "Tried in order. The AI that wrote a lesson never checks it. claude is only used where Claude Code is signed in: the owner's computer, or GitHub with the CLAUDE_CODE_OAUTH_TOKEN secret. gemini-helium is left to the Instagram project: it allows only 20 free requests a day. Checkers: qwen first (its own Groq limit, big enough for the long roadmap lessons); claude:opus only if every free checker fails, and never when it wrote the lesson. The Reels check with Gemini first and Groq gpt-oss next, so the website checks with qwen and gemini-3.6-flash first: the two projects do not use up the same free limits. While a lesson came out in the last 6 hours only Claude writes (scripts/plan.mjs writersNow), and no lessons are written from midnight to 5 am in India, when the Reels need the AI. planner decides what a lesson must teach (scripts/outline.mjs): the strongest model first, because everything after it follows the plan.",
   "writer": [
     "claude:sonnet",
     "gemini:gemini-3.6-flash",
@@ -12,5 +12,11 @@
     "groq:openai/gpt-oss-120b",
     "gemini:gemini-3.8-flash",
     "claude:opus"
+  ],
+  "planner": [
+    "claude:opus",
+    "claude:sonnet",
+    "gemini:gemini-3.8-flash",
+    "groq:openai/gpt-oss-120b"
   ]
 }

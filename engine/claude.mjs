@@ -15,7 +15,7 @@ export const claudeArgs = (model, { system, schema }) => [
 ];
 
 // Resolves to { value } or { problem, limit }. Never rejects: any failure just means "use the next model".
-export function runClaude(model, request, { command = 'claude', timeoutMs = 300_000, start = spawn } = {}) {
+export function runClaude(model, request, { command = 'claude', timeoutMs = 540_000, start = spawn } = {}) {
   return new Promise(resolve => {
     const child = start(command, claudeArgs(model, request), { cwd: tmpdir(), env: cleanEnv(process.env), windowsHide: true });
     let out = '', err = '', late = false;

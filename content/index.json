@@ -1,5 +1,26 @@
 [
   {
+    "slug": "mean-variance-and-standard-deviation",
+    "title": "Mean, variance and standard deviation",
+    "topic": "Mean, variance and standard deviation",
+    "series": "how",
+    "posted": "2026-12-29T13:36:35.856Z"
+  },
+  {
+    "slug": "numpy-arrays-create-shape-index-and-slice",
+    "title": "NumPy arrays: create, shape, index, slice",
+    "topic": "NumPy arrays: create, shape, index and slice",
+    "series": "how",
+    "posted": "2026-12-29T13:36:34.856Z"
+  },
+  {
+    "slug": "python-lists",
+    "title": "Python lists: create, slice, sort and copy",
+    "topic": "Python lists",
+    "series": "how",
+    "posted": "2026-12-29T13:36:33.856Z"
+  },
+  {
     "slug": "how-a-sql-join-puts-two-tables-together",
     "title": "How a SQL JOIN puts two tables together",
     "topic": "How a SQL JOIN puts two tables together",

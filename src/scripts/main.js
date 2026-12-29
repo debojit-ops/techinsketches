@@ -146,7 +146,7 @@ function tools() {
   for (const guess of $$('.guess')) for (const b of $$('.opt', guess)) b.addEventListener('click', () => {
     const right = +guess.dataset.answer, mine = +b.dataset.i, why = $('.guess-why', guess), all = $$('.opt', guess);
     all.forEach((o, i) => { o.disabled = true; o.classList.add(i === right ? 'yes' : i === mine ? 'no' : 'rest'); });
-    why.textContent = `${mine === right ? 'Yes!' : 'Not quite.'} ${why.dataset.why}`;
+    why.innerHTML = `${mine === right ? 'Yes!' : 'Not quite.'} ${why.dataset.why}`; // our own text, already made safe by rich()
     if (calm()) return;
     gsap.fromTo(all[right], { scale: 0.96 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1.1, .4)' });
     if (mine !== right) gsap.fromTo(b, { x: -9 }, { x: 0, duration: 0.6, ease: 'elastic.out(1.4, .25)' });

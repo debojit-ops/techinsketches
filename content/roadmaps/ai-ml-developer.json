@@ -34,11 +34,61 @@
       "icon": "laptop",
       "why": "Almost all ML work happens in Python. Being fast with data saves more time than any model trick.",
       "learn": [
-        "Python basics: lists, dicts, functions, classes",
-        "NumPy arrays and vector maths",
-        "pandas: load, clean, group and join data",
-        "Plotting to look at data before modelling",
-        "Jupyter notebooks and virtual environments"
+        {
+          "text": "Python basics: lists, dicts, functions, classes",
+          "id": "0:0"
+        },
+        {
+          "text": "Python lists",
+          "id": "0:0.1",
+          "part": true
+        },
+        {
+          "text": "Python dictionaries",
+          "id": "0:0.2",
+          "part": true
+        },
+        {
+          "text": "Python tuples and sets",
+          "id": "0:0.3",
+          "part": true
+        },
+        {
+          "text": "Python functions and arguments",
+          "id": "0:0.4",
+          "part": true
+        },
+        {
+          "text": "Python classes and objects",
+          "id": "0:0.5",
+          "part": true
+        },
+        {
+          "text": "NumPy arrays and vector maths",
+          "id": "0:1"
+        },
+        {
+          "text": "NumPy arrays: create, shape, index and slice",
+          "id": "0:1.1",
+          "part": true
+        },
+        {
+          "text": "NumPy calculations, axis and broadcasting",
+          "id": "0:1.2",
+          "part": true
+        },
+        {
+          "text": "pandas: load, clean, group and join data",
+          "id": "0:2"
+        },
+        {
+          "text": "Plotting to look at data before modelling",
+          "id": "0:3"
+        },
+        {
+          "text": "Jupyter notebooks and virtual environments",
+          "id": "0:4"
+        }
       ],
       "build": "Take a public dataset, clean it, and answer three questions about it with charts.",
       "ours": [
@@ -64,10 +114,27 @@
       "icon": "chart",
       "why": "You don't need a maths degree. You need enough to know what a model is doing and why it fails.",
       "learn": [
-        "Vectors, matrices and dot products",
-        "Mean, variance and distributions",
-        "Probability and conditional probability",
-        "Derivatives and the idea of gradient descent"
+        {
+          "text": "Vectors, matrices and dot products",
+          "id": "1:0"
+        },
+        {
+          "text": "Mean, variance and distributions",
+          "id": "1:1"
+        },
+        {
+          "text": "Mean, variance and standard deviation",
+          "id": "1:1.1",
+          "part": true
+        },
+        {
+          "text": "Probability and conditional probability",
+          "id": "1:2"
+        },
+        {
+          "text": "Derivatives and the idea of gradient descent",
+          "id": "1:3"
+        }
       ],
       "build": "Write gradient descent from scratch to fit a straight line, and plot the loss going down.",
       "ours": [],

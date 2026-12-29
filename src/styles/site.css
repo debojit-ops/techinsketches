@@ -346,6 +346,47 @@ html:not(.js) .jump { display: none }
 .dos-bad .mark .s { stroke: #b91f3e }
 .run .btn { margin: 18px 0 }
 .run .out { background: var(--ink); color: var(--paper); min-height: 68px }
+/* long words, addresses and code never push a page wider than the phone */
+.topic :is(p, li, dd, dt, td, th, h1, h2, h3, figcaption, blockquote, .opt) { overflow-wrap: anywhere }
+.topic :is(.flow-copy, .idea-copy, .idea-page, .dos > *, .dos li > *, .worked > *, .more > *, .run) { min-width: 0 }
+.dos li > :not(.mark) { flex: 1 }
+/* code inside a sentence stays in one piece; only a piece wider than the page may wrap inside */
+.nb { display: inline-block; max-width: 100%; text-indent: 0 }
+b > .nb { text-decoration: inherit; text-decoration-thickness: inherit; text-underline-offset: inherit }
+/* the functions to know: what you write, what it does, what you get */
+.calls-lead { margin-top: 20px; font-size: 1.25rem; line-height: 1.4; max-width: 56ch }
+.calls-setup { margin-top: 28px; width: fit-content; max-width: 100% }
+.calls { table-layout: fixed; width: 100%; margin-top: 30px; border-collapse: separate; border-spacing: 0; text-align: left; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px 10px 16px 9px }
+.calls thead th { padding: 14px 22px; font-size: 1.1rem; font-weight: 800 }
+.calls tbody :is(th, td) { padding: 14px 22px; border-top: 2.5px dashed var(--ink); font-size: 1.12rem; line-height: 1.35; font-weight: 560; vertical-align: top }
+.calls code { font: 500 .98rem/1.5 var(--code); font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere }
+.calls tbody th code { font-weight: 700 }
+.calls-gives { background: var(--hl) }
+.calls td code { display: block; overflow-x: auto; overflow-wrap: normal; white-space: pre }
+.calls tr:last-child .calls-gives { border-radius: 0 0 13px 0 }
+/* an example calculated by hand */
+.worked { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 90px); align-items: start }
+.worked-q { margin-top: 22px; font-size: 1.25rem; line-height: 1.42; max-width: 40ch }
+.formula { margin-top: 28px; padding-top: 22px; border-top: 2.5px dashed var(--ink) }
+.formula > p { font: 700 clamp(1.05rem, 2vw, 1.35rem)/1.4 var(--code); font-variant-ligatures: none; overflow-wrap: anywhere }
+.formula dl { margin-top: 14px; display: grid; gap: 8px }
+.formula dl > div { display: grid; grid-template-columns: minmax(3.4em, auto) 1fr; gap: 14px; font-size: 1.1rem; line-height: 1.35 }
+.formula dt { font-family: var(--code); font-weight: 700 }
+.worked-page ol { counter-reset: n; display: grid; gap: 22px }
+.worked-page li { counter-increment: n; position: relative; padding-left: 54px; font-size: 1.15rem; line-height: 1.38 }
+.worked-page li::before { content: counter(n); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; display: grid; place-items: center; font-weight: 800; background: var(--hl); border-radius: 50% 46% 52% 48% }
+.worked-math { margin-top: 6px; font: 600 1.08rem/1.5 var(--code); font-variant-ligatures: none; overflow-wrap: anywhere }
+.worked-a { margin-top: 26px; padding-top: 20px; border-top: 2.5px solid var(--ink); font-size: 1.25rem; font-weight: 750; line-height: 1.35 }
+.sample { white-space: pre; min-width: 0; font-size: clamp(.9rem, 1.6vw, 1.08rem) }
+.sample.words { white-space: pre-wrap; overflow-wrap: anywhere }
+/* exercises with the answer folded away */
+.drills { counter-reset: n; margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; max-width: 860px }
+.drills > li { counter-increment: n; position: relative; padding-left: 58px; font-size: 1.22rem; line-height: 1.42 }
+.drills > li::before { content: counter(n); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; display: grid; place-items: center; font-weight: 800; background: var(--hl); border-radius: 50% 46% 52% 48% }
+.drill { margin-top: 6px }
+.drill summary { width: fit-content; min-height: 44px; padding: 9px 0; font-weight: 750; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em }
+.drill > :not(summary) { margin-top: 12px }
+.drill-out { background: var(--ink); color: var(--paper) }
 .say h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem) }
 blockquote { margin-top: 26px; font-size: clamp(1.7rem, 4.2vw, 3.4rem); line-height: 1.22; font-weight: 750; letter-spacing: -.02em; max-width: 25ch; text-wrap: pretty }
 .say-go { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin-top: 46px }
@@ -423,6 +464,15 @@ svg.ink, .tcard svg, article svg, img { -webkit-user-drag: none; user-select: no
   .vs tbody th { grid-column: 1 / -1; padding: 0 0 10px; font-size: 1.15rem }
   .vs tbody td { padding: 14px 16px 16px; font-size: 1.05rem }
   .vs tbody td::before { content: attr(data-k); display: block; font-weight: 800; color: var(--accent); margin-bottom: 4px }
+  .worked { grid-template-columns: minmax(0, 1fr) }
+  .calls, .calls tbody { display: block }
+  .calls thead { display: none }
+  .calls tr { display: block }
+  .calls tr + tr { border-top: 2.5px solid var(--ink) }
+  .calls tbody :is(th, td) { display: block; border: 0; padding: 12px 18px }
+  .calls tbody td:nth-child(2) { padding-top: 0 }
+  .calls tr:last-child .calls-gives { border-radius: 0 0 13px 9px }
+  .drills > li { padding-left: 50px }
   .next-in { align-items: flex-end }
 }
 @media (max-width: 620px) {

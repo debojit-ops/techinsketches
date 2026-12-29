@@ -6,11 +6,10 @@ import { roadmaps, current, stepUrl } from '../../lib/roadmaps.mjs';
 export const getStaticPaths = () => roadmaps.map(r => ({ params: { slug: r.slug }, props: { r } }));
 const { r } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const id = (i: number, j: number) => `${r.slug}:${i}:${j}`;
 // Roadmaps open one at a time. A locked one shows its plan, but its lessons come after the current roadmap is finished.
 const locked = r.state === 'next' || r.state === 'later';
 // The next lesson to read is the only one shown opened up. The page script moves it along as steps are ticked.
-const first = locked ? undefined : r.stages.flatMap((s, i) => s.learn.map((x, j) => x.lesson && id(i, j))).find(Boolean);
+const first = locked ? undefined : r.stages.flatMap(s => s.learn.map(x => x.lesson && x.id)).find(Boolean);
 const next = locked ? undefined : r.stages.flatMap(s => s.learn).find(x => x.lesson)?.lesson;
 const notes = r.look === 'notes';
 ---
@@ -71,14 +70,14 @@ const notes = r.look === 'notes';
             <p class="rm-stage-why">{s.why}</p>
             <div class="rm-learn"><h4 data-stage-count>{s.learn.length} lessons</h4>{!locked && <button type="button" class="link" data-stage-all>I already know this</button>}</div>
             <ol class="rm-path">{s.learn.map((x, j) => { const open = x.lesson && !locked; return (
-              <li class:list={['rm-step', open ? 'ready' : 'soon', id(i, j) === first && 'now']}>
+              <li class:list={['rm-step', open ? 'ready' : 'soon', x.id === first && 'now']}>
                 <span class="rm-num" aria-hidden="true">{j + 1}</span>
                 <div class="rm-copy">
                   <p class="rm-title">{open ? <a href={stepUrl(base, x.lesson.slug, r.slug)} data-title={x.lesson.title} data-theme-to={x.lesson.theme}>{x.text}</a> : x.text}</p>
                   {open && <><p class="rm-about">{x.lesson.about}</p><span class="rm-go" aria-hidden="true">Read the lesson</span></>}
                 </div>
                 <span class="rm-min">{open ? `${x.lesson.minutes} min` : locked ? 'Coming soon' : 'Being drawn'}</span>
-                <label class="rm-tick"><input type="checkbox" data-step={id(i, j)} disabled={locked} /><span class="sr-only">I have learned: {x.text}</span></label>
+                <label class="rm-tick"><input type="checkbox" data-step={x.id} disabled={locked} /><span class="sr-only">I have learned: {x.text}</span></label>
               </li>
             ); })}</ol>
             {!notes && <div class="rm-extra">

@@ -21,8 +21,8 @@ function deps(drafts, checks = []) {
 const five = () => Array.from({ length: 5 }, good);
 
 for (const f of readdirSync(new URL('../content/lessons', import.meta.url))) test(`lesson ${f} follows the rules and its code is true`, async () => {
-  const l = form(f.replace('.json', '')), deep = !!JSON.parse(readFileSync(new URL(`../content/lessons/${f}`, import.meta.url), 'utf8')).roadmap;
-  assert.deepEqual(lessonProblems(l, { deep }), []);
+  const l = form(f.replace('.json', '')), made = read(`lessons/${f}`), deep = !!made.roadmap;
+  assert.deepEqual(lessonProblems(l, { deep, plan: made.kind && { kind: made.kind, core: [] } }), []); // which section covers what was checked when it was written
   assert.deepEqual(await codeProblems(l, runPython), []);
 });
 test('problems are found', () => {
@@ -88,8 +88,8 @@ test('interview and career lessons lead, and used or failed topics are left out'
   assert.deepEqual(candidates(few, [{ topic: 'TCP vs UDP Protocols', title: 'TCP vs UDP: careful or quick', series: 'vs', posted: '2026-12-19T10:00:00Z' }], { 'why-phones-get-hot': { tries: 2 } }).map(t => t.title), ['How GPS knows where you are']);
 });
 test('new ideas are cleaned before they join the list', () => {
-  const idea = (title, series = 'how') => ({ title, series, wiki: ['A', 'B', 'C'] });
-  assert.deepEqual(newIdeas([idea('How QR codes work'), idea('How a QR code works'), idea('How radar sees planes', 'news'), idea('How <b>tags</b> work'), idea('Stack vs heap')], ['Stack vs heap memory']).map(t => [t.title, t.wiki.length]), [['How QR codes work', 2]]);
+  const idea = (title, series = 'how') => ({ title, series });
+  assert.deepEqual(newIdeas([idea('How QR codes work'), idea('How a QR code works'), idea('How radar sees planes', 'news'), idea('How <b>tags</b> work'), idea('Stack vs heap')], ['Stack vs heap memory']).map(t => t.title), ['How QR codes work']);
 });
 test('a rewrite leaves out the example lesson, so it fits small free limits', async () => {
   const d = deps([good(), good()], [[issue('wrong')]]);

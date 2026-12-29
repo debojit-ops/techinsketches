@@ -15,7 +15,7 @@ concurrency: { group: website, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions: { contents: write }
     outputs: { publish: '${{ steps.need.outputs.publish }}', stuck: '${{ steps.lesson.outputs.stuck }}' }
     steps:
@@ -23,6 +23,10 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Get NumPy and pandas ready # the lessons' examples are really run
+        run: pip install --quiet --disable-pip-version-check numpy pandas
       - name: Get Claude ready
         if: github.event_name != 'push'
         env: { HAS_CLAUDE: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}" }
@@ -34,7 +38,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PYTHON: python3
+          PYTHON: python
           NOW: ${{ inputs.now && '--now' || '' }}
           STUDIO: ${{ inputs.studio }}
         run: node scripts/update.mjs $NOW
@@ -54,7 +58,7 @@ jobs:
       - name: Check and build # before saving, so a lesson that breaks the website is thrown away and never blocks the others
         if: steps.need.outputs.publish == 'true'
         env:
-          PYTHON: python3
+          PYTHON: python
           SITE_URL: ${{ vars.SITE_URL }}
           SITE_BASE: ${{ vars.SITE_BASE }}
         run: |
