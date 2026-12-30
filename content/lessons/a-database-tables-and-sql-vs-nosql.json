@@ -1,0 +1,341 @@
+{
+  "topic": "A database: tables, and SQL vs NoSQL",
+  "series": "vs",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-30T23:35:15.154Z",
+  "kind": "versus",
+  "core": [
+    "Why an app needs a database: data in JavaScript variables is lost on refresh; browser -> server -> database",
+    "Table, row, column, and column types: a students table with id INTEGER, name TEXT, joined_on DATE",
+    "Primary key and foreign key: orders.user_id points to users.id, instead of copying user details into each order",
+    "Reading the four everyday queries: SELECT ... WHERE, INSERT, UPDATE ... WHERE, DELETE ... WHERE",
+    "JOIN: combine users and orders with ON orders.user_id = users.id to show each order with its buyer's name",
+    "NoSQL document model: the same order as one JSON-like document with nested items, in MongoDB or Firestore",
+    "Key differences: fixed schema and constraints vs flexible documents, joins vs nested data, transactions, scaling",
+    "How to choose: default to SQL (PostgreSQL, SQLite) for linked data; NoSQL for varied, self-contained documents or caching",
+    "Prompting AI for a database: list the things stored and their links, ask for the schema first, then check keys and types"
+  ],
+  "title": "Databases: tables, and SQL vs NoSQL",
+  "hook": {
+    "title": "Refresh the page, and your new app can forget every order.",
+    "text": "Learn to sketch its tables, read its SQL, and pick SQL or NoSQL with a clear reason.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "your app"
+      },
+      {
+        "icon": "database",
+        "label": "its memory"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Why an app needs a database",
+      "connected": true,
+      "text": [
+        "Say you build a college canteen app. You keep orders in `let orders = []`. A student refreshes the page, and ==the list is empty again==. The canteen's phone never saw those orders either.",
+        "A **database** is a program that stores data for the long term and lets you find and change it. Everyone using your app can share it.",
+        "Usually the **browser** asks your **server** (your code on an always-on computer). The server checks the request, then reads or writes the database."
+      ],
+      "icons": [
+        {
+          "icon": "browser",
+          "label": "browser"
+        },
+        {
+          "icon": "server",
+          "label": "server"
+        },
+        {
+          "icon": "database",
+          "label": "database"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Tables, rows, columns and types",
+      "text": [
+        "A **SQL database** keeps data in **tables**, like strict spreadsheets. A **column** is one kind of detail. A **row** is one thing, here one student using the app.",
+        "**SQL** (Structured Query Language) is how you talk to it. Each column has a **type**: INTEGER is a whole number, TEXT is words, DATE is a calendar day."
+      ],
+      "sample": "CREATE TABLE users (\n  id        INTEGER,\n  name      TEXT,\n  joined_on DATE\n);\n\n id | name | joined_on     <- columns\n----+------+------------\n  1 | Asha | 2026-07-01    <- one row\n  2 | Ravi | 2026-08-15    <- another row"
+    },
+    {
+      "layout": "sample",
+      "title": "Keys that link users to orders",
+      "text": [
+        "A **primary key** is a column that identifies each row, like `users.id`. A **foreign key** points to another table's key. `orders.user_id` says who ordered, so ==you don't copy the student's details== into every order.",
+        "**Constraints** are rules that block bad data. NOT NULL means “can't be empty”. UNIQUE means no repeats. REFERENCES means the user must exist. SQLite checks that last one only after you switch it on."
+      ],
+      "sample": "CREATE TABLE users (\n  id        INTEGER PRIMARY KEY,\n  name      TEXT NOT NULL,\n  email     TEXT UNIQUE,\n  joined_on DATE\n);\nCREATE TABLE orders (\n  id      INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id),\n  total   INTEGER NOT NULL   -- whole rupees\n);\n-- orders rows as (id, user_id, total):\n-- (101, 1, 90)  (102, 2, 40)  (103, 1, 30)"
+    },
+    {
+      "layout": "sample",
+      "title": "Read the four everyday queries",
+      "text": [
+        "A **query** is one instruction to the database. SELECT reads, INSERT adds, UPDATE changes and DELETE removes. **WHERE** picks which rows. The first query here gives orders 101 and 103.",
+        "Check WHERE every time an AI writes UPDATE or DELETE. ==Without it, every row is changed or removed.=="
+      ],
+      "sample": "-- Read: which orders are Asha's?\nSELECT id, total FROM orders WHERE user_id = 1;\n\n-- Add: Ravi places a new order\nINSERT INTO orders (id, user_id, total)\nVALUES (104, 2, 60);\n\n-- Change: fix the total of one order\nUPDATE orders SET total = 50 WHERE id = 102;\n\n-- Remove: cancel one order\nDELETE FROM orders WHERE id = 103;"
+    },
+    {
+      "layout": "sample",
+      "title": "Combine two tables with a join",
+      "text": [
+        "The canteen wants names, but orders only hold `user_id`. A **JOIN** matches rows from two tables. **ON** gives the matching rule.",
+        "Read it as: for each order, find the user whose `id` equals its `user_id`. Asha appears twice because she has two orders. The result uses our three starting orders."
+      ],
+      "sample": "SELECT orders.id, users.name, orders.total\nFROM orders\nJOIN users ON orders.user_id = users.id;\n\n id  | name | total\n-----+------+------\n 101 | Asha |    90\n 102 | Ravi |    40\n 103 | Asha |    30"
+    },
+    {
+      "layout": "sample",
+      "title": "NoSQL: the same order as one document",
+      "text": [
+        "**NoSQL** covers databases that don't mainly use linked tables. The common kind stores **documents**: JSON-like records of names and values. MongoDB and Firestore work this way.",
+        "SQL would put order 101's food in a third table, `order_items`. A document can ==nest the items inside the order==. The user's name is copied in, so one read shows everything."
+      ],
+      "sample": "// SQL rows for order 101\n// orders:      (101, 1, 90)\n// order_items: (101, 'Dosa', 1, 60)  (101, 'Chai', 2, 15)\n\n// The same order as one document\n{\n  \"id\": 101,\n  \"user\": { \"id\": 1, \"name\": \"Asha\" },\n  \"items\": [\n    { \"name\": \"Dosa\", \"qty\": 1, \"price\": 60 },\n    { \"name\": \"Chai\", \"qty\": 2, \"price\": 15 }\n  ],\n  \"total\": 90\n}"
+    },
+    {
+      "layout": "compare",
+      "title": "SQL vs NoSQL: differences that matter",
+      "a": "SQL",
+      "b": "NoSQL (documents)",
+      "rows": [
+        {
+          "name": "Shape of data",
+          "a": "Fixed schema: columns and types set first",
+          "b": "Flexible: two documents can have different fields"
+        },
+        {
+          "name": "Stopping bad data",
+          "a": "Constraints, including foreign key checks",
+          "b": "Your code, plus any rules the database offers"
+        },
+        {
+          "name": "Linked data",
+          "a": "Separate tables, joined when you read",
+          "b": "Often nested or copied; joining is more limited"
+        },
+        {
+          "name": "All-or-nothing changes",
+          "a": "Transactions across rows and tables",
+          "b": "One document is safe; many often need a transaction"
+        },
+        {
+          "name": "Growing bigger",
+          "a": "Often a bigger server first, then more",
+          "b": "Many are designed to spread across servers"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Transactions: all changes or none",
+      "text": [
+        "A **schema** is the planned shape: tables, columns and rules. A **transaction** is a group of changes that succeed together or not at all.",
+        "Picture a simplified UPI transfer of ₹500. If it fails halfway, the database **rolls back**, or undoes, the first change. ==Money is never taken from one side only.== Real code also checks the balance."
+      ],
+      "sample": "BEGIN;                      -- start the transaction\n\nUPDATE accounts SET balance = balance - 500\nWHERE owner = 'Asha';       -- debit\n\nUPDATE accounts SET balance = balance + 500\nWHERE owner = 'Ravi';       -- credit\n\nCOMMIT;                     -- save both together\n-- on an error, run ROLLBACK instead of COMMIT"
+    },
+    {
+      "layout": "cards",
+      "title": "How to choose: start with SQL",
+      "items": [
+        {
+          "title": "Linked data: use SQL",
+          "text": "Canteen users, orders and items connect. Use PostgreSQL (Supabase and Neon run it) or SQLite, a database kept in a single file. This is your default."
+        },
+        {
+          "title": "Varied records: documents",
+          "text": "A form builder where each form has different questions, and is read as one whole. MongoDB or Firestore (part of Firebase) fits well."
+        },
+        {
+          "title": "Fast copies: a cache",
+          "text": "The menu is read all day. A **cache** is a quick temporary copy. Redis can hold it under one name, like `menu`. The real data stays in your main database."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Ask AI for a database, then check it",
+      "steps": [
+        {
+          "title": "List what you store",
+          "text": "“A canteen app. I store users, menu items and orders.”",
+          "icon": "page"
+        },
+        {
+          "title": "Say how they link",
+          "text": "“One user has many orders. One order has many items, each with a quantity.”",
+          "icon": "users"
+        },
+        {
+          "title": "Ask for the schema first",
+          "text": "“Use PostgreSQL. Show only tables, keys and constraints. No app code yet.”",
+          "icon": "database"
+        },
+        {
+          "title": "Check keys and types",
+          "text": "Does every table have a primary key? Does `user_id` point to `users`? Are dates DATE and money exact numbers?",
+          "icon": "search"
+        },
+        {
+          "title": "Read the queries",
+          "text": "Look for WHERE on UPDATE and DELETE. Check that each JOIN matches the right keys.",
+          "icon": "eye"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Myths you may hear in interviews",
+      "good_title": "Fact",
+      "good": [
+        "SQL databases can run very large apps",
+        "MongoDB has transactions and schema validation",
+        "Flexible data still needs a planned shape"
+      ],
+      "bad_title": "Myth",
+      "bad": [
+        "SQL cannot scale",
+        "NoSQL can never do transactions or check data",
+        "With NoSQL, you can skip design"
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Write a query that reads only the name of the user whose id is 2.",
+          "answer": "SELECT name FROM users WHERE id = 2; It returns Ravi. SELECT names the column you want, and WHERE picks the row."
+        },
+        {
+          "q": "An AI wrote: UPDATE orders SET total = 0; You meant to change order 102 only. What happens, and what is the fix?",
+          "answer": "Every order's total becomes 0, because there is no WHERE. Fix: UPDATE orders SET total = 0 WHERE id = 102;"
+        },
+        {
+          "q": "Students can now review menu items. You have users and menu_items tables, each with an id. Sketch a reviews table.",
+          "answer": "reviews: id INTEGER PRIMARY KEY, user_id pointing to users.id, item_id pointing to menu_items.id, rating INTEGER NOT NULL, comment TEXT. The two foreign keys say who reviewed what."
+        },
+        {
+          "q": "Using the three starting orders, write a query showing order id, name and total for Asha (user id 1) only.",
+          "answer": "SELECT orders.id, users.name, orders.total FROM orders JOIN users ON orders.user_id = users.id WHERE users.id = 1; You get orders 101 (90) and 103 (30)."
+        },
+        {
+          "q": "A library app tracks members, books and who borrowed which book. SQL or NoSQL? Give your reason.",
+          "answer": "SQL. Members, books and loans are linked, so keys and joins fit. Constraints can stop a loan for a missing member, and a transaction can record a loan and update stock together."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "schema",
+          "means": "The planned shape of your data: tables, columns, types and rules."
+        },
+        {
+          "word": "primary key",
+          "means": "The column, or set of columns, that uniquely identifies each row."
+        },
+        {
+          "word": "foreign key",
+          "means": "A column that points to a key in another table, linking the two."
+        },
+        {
+          "word": "transaction",
+          "means": "A group of changes that all succeed, or none of them do."
+        },
+        {
+          "word": "document",
+          "means": "One JSON-like record that can hold nested lists and objects."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Is SQL a database?",
+          "a": "No. SQL is the language. PostgreSQL, MySQL and SQLite are database programs that understand it. Each has small differences in its SQL."
+        },
+        {
+          "q": "Are all NoSQL databases document databases?",
+          "a": "No. Key-value stores like Redis find a value by its name. Wide-column stores like Cassandra handle huge spread-out data. Graph databases like Neo4j focus on connections."
+        },
+        {
+          "q": "Is copying data into a document always bad?",
+          "a": "No. It makes reading easy. But if the copy must stay current, you have to update every copy. An old order may rightly keep the price paid at that time."
+        },
+        {
+          "q": "Can one app use both SQL and NoSQL?",
+          "a": "Yes. A common setup keeps the main data in PostgreSQL and temporary copies in Redis. Add a second database only when you have a clear need."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Asha changes her name. Orders store only user_id. What must you update?",
+      "options": [
+        "Her users row and every order",
+        "Every order she ever placed",
+        "Her one row in users"
+      ],
+      "answer": 2,
+      "why": "Orders point to her id, which stays the same. A join reads the new name from users, so one change is enough."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Store each fact in a table and link tables with keys. Start with SQL for linked data. Pick NoSQL when your data's shape or use gives you a clear reason."
+    }
+  ],
+  "guess": {
+    "q": "Your to-do list lives only in a JavaScript variable. You refresh. Then?",
+    "options": [
+      "The list is still there",
+      "The browser moves it to a database",
+      "The list is gone"
+    ],
+    "answer": 2,
+    "why": "Variables live in the page's memory. A refresh starts the page again, so they start again too. To keep data, you must save it somewhere."
+  },
+  "also": "database db sql nosql table mysql postgresql postgres sqlite mongodb firebase supabase join primary key foreign key query",
+  "art": [
+    "database",
+    "server"
+  ],
+  "pages": [
+    {
+      "site": "freeCodeCamp",
+      "title": "Relational VS Nonrelational Databases – the Difference Between a SQL DB and a NoSQL DB",
+      "url": "https://www.freecodecamp.org/news/relational-vs-nonrelational-databases-difference-between-sql-db-and-nosql-db/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "SQL vs. NoSQL",
+      "url": "https://www.geeksforgeeks.org/sql/difference-between-sql-and-nosql/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL vs NoSQL: When to Use Which",
+      "url": "https://www.freecodecamp.org/news/sql-vs-nosql-tutorial/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL Tables Explained by Voting in an election",
+      "url": "https://www.freecodecamp.org/news/sql-tables-explained-by-voting-in-the-infamous-2016-election-de638dd9db7/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-30T23:35:15.154Z"
+}
