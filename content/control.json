@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-30T06:35:30.516Z",
+      "text": "New lesson: What to ask at the end of an interview",
+      "ok": true
+    },
+    {
       "at": "2026-12-30T00:53:39.469Z",
       "text": "Written again, better: pandas: load, clean, group and join data",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-27T23:35:35.949Z",
       "text": "New lesson: How to read one ML paper a month",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T23:34:59.409Z",
-      "text": "New lesson: How to write up an ML project",
       "ok": true
     }
   ]

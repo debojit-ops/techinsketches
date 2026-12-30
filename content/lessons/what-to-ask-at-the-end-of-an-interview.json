@@ -1,0 +1,288 @@
+{
+  "topic": "What to ask at the end of an interview",
+  "series": "career",
+  "posted": "2026-12-30T06:35:30.515Z",
+  "kind": "career",
+  "core": [
+    "What \"Do you have any questions for us?\" is really for: showing interest and checking if the job suits you; why \"No, sir/ma'am\" wastes it",
+    "Four strong questions about the work: first 3 months, a typical week, what good performance looks like, the team's biggest challenge now",
+    "Questions about learning and the team: who will guide me, how training works, how code or work gets reviewed, how freshers get projects",
+    "Match the question to the person: technical interviewer (tools, code review, daily work), manager (goals, expectations), HR (process, joining, location, bond)",
+    "Turn a weak question into a strong one: \"What does your company do?\" becomes \"I read that you launched X. Would this role work on it?\"",
+    "What not to ask and when: facts on the website, \"Did I get selected?\", leave and salary in a technical round; ask pay, bond and shifts to HR or at offer stage",
+    "Listen and follow up: ask one short follow-up, and notice warning signs such as vague answers on role, training, bond or working hours",
+    "Close well: ask \"What are the next steps, and when can I expect to hear?\", thank them, and say in one line why you are interested",
+    "Prepare a list of 5, ask 2 or 3, and have a backup line for when all your questions were already answered"
+  ],
+  "title": "What to ask at the end of an interview",
+  "hook": {
+    "title": "“Do you have any questions for us?” Please don’t say no.",
+    "text": "Walk in with five questions ready, ask the right ones, and use the answers to judge the job.",
+    "icons": [
+      {
+        "icon": "chat",
+        "label": "any questions?"
+      },
+      {
+        "icon": "person",
+        "label": "your turn"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What this last question is really for",
+      "text": [
+        "The interviewer wants to see if you are ==interested in this job==, not only in any job. Your questions are a way to show it.",
+        "It is also your turn to check them. Will someone teach you? What will you do all day? Is this a job you want?",
+        "Saying “No, sir” or “No, ma’am” throws away both chances. It can sound like you don’t care, even when you were only nervous."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "you show interest"
+        },
+        {
+          "icon": "search",
+          "label": "you check the job"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Four strong questions about the work",
+      "text": [
+        "These work for almost any first tech job. Each answer tells you something you can use to ==judge the job==."
+      ],
+      "sample": "1. What would I be working on in my first three months?\n   (Is there a real plan for you?)\n\n2. What does a typical week look like for this team?\n   (What will you actually do?)\n\n3. What does good performance look like for this role?\n   (How will they judge you?)\n\n4. What is the team's biggest challenge right now?\n   (What problem would you be helping with?)"
+    },
+    {
+      "layout": "sample",
+      "title": "Ask how you will learn",
+      "text": [
+        "As a **fresher**, meaning someone with no full-time job experience, these matter a lot. You don’t need past work to ask them.",
+        "**Code review** means a teammate reads your code and suggests fixes. For non-coding roles, say “work” instead."
+      ],
+      "sample": "Who will guide me when I get stuck?\n\nHow does training work for new joiners?\n\nHow is code reviewed before it is used?\n\nHow do freshers usually get their first project?\n\nIf you have some experience, you can add:\n\"In my internship, seniors reviewed my code.\n How does your team do it?\""
+    },
+    {
+      "layout": "cards",
+      "title": "Match the question to the person",
+      "items": [
+        {
+          "title": "Technical interviewer",
+          "text": "Does the work. Ask about tools, code review and daily tasks. “Which tools would I use most in this team?”"
+        },
+        {
+          "title": "Manager",
+          "text": "Leads the team. Ask about goals and what they expect. “What would you like a new joiner to handle after six months?”"
+        },
+        {
+          "title": "HR (Human Resources)",
+          "text": "Handles hiring. Ask about next steps, joining date, location and any **bond**: a promise to stay for a set time, often with a penalty for leaving."
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Turn a weak question into a strong one",
+      "text": [
+        "A strong question shows you ==did some reading==, then asks what the website can’t tell you. The company details below are made up. Use only things you really read or heard."
+      ],
+      "sample": "WEAK:     What does your company do?\nSTRONGER: I read that you launched a billing app for shops.\n          Would this role work on it?\n\nWEAK:     Is there training?\nSTRONGER: What does a new joiner learn in the first month?\n\nWEAK:     Is the work good here?\nSTRONGER: What did the last fresher in your team work on?\n\nPATTERN:  I read / you mentioned ___. + Your question?"
+    },
+    {
+      "layout": "compare",
+      "title": "What not to ask, and when",
+      "a": "Avoid",
+      "b": "Do this instead",
+      "rows": [
+        {
+          "name": "Facts on the website",
+          "a": "“Where are your offices?”",
+          "b": "Read first, then ask what it means for your role"
+        },
+        {
+          "name": "Your result",
+          "a": "“Did I get selected?”",
+          "b": "“What are the next steps?”"
+        },
+        {
+          "name": "Pay",
+          "a": "Asking in a technical round",
+          "b": "Ask HR, or when they make an offer"
+        },
+        {
+          "name": "Leave",
+          "a": "“How many leaves do I get?”",
+          "b": "Ask HR, or check the offer details"
+        },
+        {
+          "name": "Bond and shifts",
+          "a": "Saying yes without knowing",
+          "b": "Ask HR clearly, before you accept the offer"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Listen, then ask one follow-up",
+      "text": [
+        "Don’t jump to your next question. Ask one short **follow-up**, a question built on the answer you got.",
+        "Watch for ==vague answers== about your role, training, bond or working hours. That is a reason to ask HR for clear details, ideally in writing."
+      ],
+      "sample": "You:  Do you have a training period for freshers?\nThem: Yes, there is training.\nYou:  What would I be doing during it?\nThem: A few weeks of basics, then small fixes with a senior.\n      (Clear. You can picture it.)\n\nWarning sign:\nThem: It depends. You will come to know after joining.\nYou:  Could HR share the details before I accept?"
+    },
+    {
+      "layout": "sample",
+      "title": "Close the interview well",
+      "text": [
+        "End with three things: ask what happens next, thank them, and say in ==one line== why you want this job. Make that line true and specific."
+      ],
+      "sample": "You:  What are the next steps, and when can I expect\n      to hear from you?\nThem: HR will contact you about the next round.\nYou:  Thank you for your time. I'm interested in this role\n      because I enjoyed building my college library app,\n      and your team builds apps people use daily."
+    },
+    {
+      "layout": "flow",
+      "title": "Your checklist: prepare five, ask a few",
+      "steps": [
+        {
+          "title": "Write five questions",
+          "text": "Mix work, learning and next steps. Keep them in a notebook, or on one small note for an online interview.",
+          "icon": "page"
+        },
+        {
+          "title": "Look at who is in front of you",
+          "text": "Technical person, manager or HR? Pick the questions they can answer.",
+          "icon": "users"
+        },
+        {
+          "title": "Ask two or three",
+          "text": "Stop sooner if they seem short of time. Cross out anything they already explained.",
+          "icon": "clock"
+        },
+        {
+          "title": "Keep a backup line",
+          "text": "“You’ve answered my questions. Could you tell me more about the first project a fresher might get?”",
+          "icon": "chat"
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "fresher",
+          "means": "Someone looking for a first full-time job."
+        },
+        {
+          "word": "HR",
+          "means": "Human Resources: the people who handle hiring, joining and company rules."
+        },
+        {
+          "word": "bond",
+          "means": "An agreement to stay for a set time, often with a payment if you leave early. Read it carefully."
+        },
+        {
+          "word": "code review",
+          "means": "A teammate reads your code and suggests fixes before it is used."
+        },
+        {
+          "word": "follow-up",
+          "means": "A short next question based on the answer you just heard."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Can I ask for feedback on my interview?",
+          "a": "You can ask, “Is there anything I should improve or clarify?” Some interviewers can’t answer or may feel awkward. If so, thank them and move on."
+        },
+        {
+          "q": "What should I ask in a campus pre-placement talk?",
+          "a": "A pre-placement talk is the company’s introduction before interviews. Ask what applies to everyone: role, location, training, bond and shifts. Save team and daily work questions for the interview."
+        },
+        {
+          "q": "Should I send a thank-you message?",
+          "a": "If you have the recruiter’s contact, a short one the same day is a polite touch: “Thank you for your time today. I enjoyed learning about the team and remain interested in the role.”"
+        },
+        {
+          "q": "What if they never ask if I have questions?",
+          "a": "As the interview ends, say politely, “May I ask one quick question?” If they are out of time, ask about next steps, or ask HR later."
+        }
+      ]
+    },
+    {
+      "layout": "try",
+      "title": "See it for yourself",
+      "steps": [
+        "Open the notes app on your phone.",
+        "Pick one job you want and read the company’s website for a few minutes.",
+        "Write five questions. Include one that starts with “I read that”.",
+        "Mark each one: technical, manager or HR. Then say them aloud."
+      ],
+      "result": "You now have a list you can carry into an interview and change for each company."
+    },
+    {
+      "layout": "check",
+      "q": "A manager has just explained the training plan, which was on your list. What do you do?",
+      "options": [
+        "Follow up on it, or pick another question",
+        "Say you have no questions",
+        "Ask it anyway, since you prepared it"
+      ],
+      "answer": 0,
+      "why": "It shows you listened. Repeating an answered question suggests you didn’t, and saying you have none wastes your chance."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Prepare five questions and ask two or three that suit the person. Listen to the answers, because you are checking the job while they are checking you."
+    }
+  ],
+  "guess": {
+    "q": "Which is the best thing to ask a technical interviewer?",
+    "options": [
+      "Did I get selected?",
+      "How is a new person’s code checked here?",
+      "How many leaves do I get?"
+    ],
+    "answer": 1,
+    "why": "It is about the daily work this person knows well. It shows interest, and the answer tells you how you would learn."
+  },
+  "also": "interview questions ask interviewer fresher HR placement campus job end round bond salary hiring",
+  "art": [
+    "chat",
+    "person"
+  ],
+  "path": "Get your first tech job",
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "20 Smart Questions to Ask at the End of Job Interview",
+      "url": "https://www.geeksforgeeks.org/blogs/questions-to-ask-at-the-end-of-job-interview/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "These are the questions you want to ask at that job interview.",
+      "url": "https://www.freecodecamp.org/news/vital-questions-to-ask-an-interviewer-bonus-question-at-the-end-264bc2caff8d/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "15 Smart Questions to Ask in an Interview",
+      "url": "https://www.geeksforgeeks.org/blogs/smart-questions-to-ask-in-a-job-interview/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "Why you should ask questions at your next tech company interview",
+      "url": "https://www.freecodecamp.org/news/why-you-should-ask-questions-at-your-next-tech-company-interview-5070384dc5a0/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-30T06:35:30.515Z"
+}
