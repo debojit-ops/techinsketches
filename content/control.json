@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-30T00:53:39.469Z",
+      "text": "Written again, better: pandas: load, clean, group and join data",
+      "ok": true
+    },
+    {
       "at": "2026-12-29T23:37:05.024Z",
       "text": "New lesson: The OWASP Top 10, in plain words",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-27T23:34:59.409Z",
       "text": "New lesson: How to write up an ML project",
-      "ok": true
-    },
-    {
-      "at": "2026-12-27T16:34:20.123Z",
-      "text": "New lesson: The STAR way to answer HR questions",
       "ok": true
     }
   ]

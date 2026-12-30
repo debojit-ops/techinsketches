@@ -3,257 +3,231 @@
   "series": "how",
   "roadmap": "ai-ml-developer",
   "posted": "2026-12-25T06:19:58.229Z",
-  "title": "pandas: load, clean, group and join",
+  "kind": "code",
+  "core": [
+    "DataFrame, Series and index: build a small messy orders table with pd.DataFrame({...}); df[\"col\"] vs df[[\"a\",\"b\"]]",
+    "Load and inspect: pd.read_csv(), head(), shape, info(), describe(), isna().sum(), value_counts()",
+    "Select and filter: loc[rows, cols], iloc[0:3], df[df[\"amount\"] > 500], & | ~ with brackets, isin()",
+    "Fix text and types: str.strip(), str.lower(), pd.to_numeric(errors=\"coerce\"), pd.to_datetime(), astype()",
+    "Remove duplicates: duplicated().sum(), drop_duplicates(), subset=[\"order_id\"], keep=; run after text is fixed",
+    "Missing values: isna(), dropna(subset=[...]), fillna(median or \"unknown\"), and how to choose between them",
+    "Create or change columns by assignment: df[\"total\"] = df[\"qty\"] * df[\"price\"]; df.loc[mask, \"col\"] = value",
+    "groupby with named agg: df.groupby(\"city\").agg(total=(\"amount\",\"sum\"), orders=(\"order_id\",\"count\")).reset_index()",
+    "Join tables: orders.merge(customers, on=\"customer_id\", how=\"left\"), inner vs left, check row count and NaN after"
+  ],
+  "title": "pandas: load, clean, group and join data",
   "hook": {
-    "title": "One repeated customer row can inflate your sales total, with no error.",
-    "text": "See how pandas loads, cleans, groups and joins data, and how to catch that.",
+    "title": "A CSV file can look fine and still give you a wrong total.",
+    "text": "You’ll load a messy table, clean it, summarise it and join it without losing rows by accident.",
     "icons": [
       {
-        "icon": "folder",
-        "label": "messy files"
+        "icon": "page",
+        "label": "orders.csv"
       },
       {
-        "icon": "chart",
-        "label": "trusted totals"
+        "icon": "warning",
+        "label": "messy rows"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "What pandas is for",
+      "connected": true,
       "text": [
-        "Picture a shop owner with two registers. One lists sales. The other lists customers. Entries are messy: blank amounts, “Pune” and “pune ”, the same bill written twice.",
-        "Loops over lists of dicts can fix this, but you’d hand-write every rule. ==Miss one, and your totals are quietly wrong.== **pandas** is a Python library for working with such tables."
+        "**pandas** is a Python library for working with tables. NumPy is great for grids of numbers. Real data mixes names, cities, dates and amounts, so you want ==named columns==.",
+        "A table in pandas is a **DataFrame**. One column of it is a **Series**: values with a label for each. Those row labels are called the **index**. By default they are 0, 1, 2 and so on."
       ],
       "icons": [
         {
           "icon": "page",
-          "label": "sales register"
-        },
-        {
-          "icon": "users",
-          "label": "customer register"
-        },
-        {
-          "icon": "warning",
-          "label": "messy entries"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Loading gives you a DataFrame",
-      "connected": true,
-      "text": [
-        "`pd.read_csv()` reads a **CSV** file (comma-separated values: one row per line). You get a **DataFrame**, a table with named columns and labelled rows.",
-        "Each column is a **Series**: values of usually one type, often backed by a NumPy array. The row labels are the **index**. So ==maths runs on whole columns==, without your own loop."
-      ],
-      "icons": [
-        {
-          "icon": "page",
-          "label": "CSV file"
-        },
-        {
-          "icon": "database",
-          "label": "DataFrame"
-        },
-        {
-          "icon": "chip",
-          "label": "column arrays"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "The normal path, step by step",
-      "steps": [
-        {
-          "title": "Load",
-          "text": "df = pd.read_csv(\"sales.csv\") parses the text and guesses a type for each column.",
-          "icon": "folder"
-        },
-        {
-          "title": "Inspect",
-          "text": "Run df.head(), df.info() and df.isna().sum() to see rows, types and gaps.",
-          "icon": "search"
-        },
-        {
-          "title": "Clean",
-          "text": "Fix types, strip stray spaces with .str.strip(), and remove true repeats with drop_duplicates().",
-          "icon": "gear"
-        },
-        {
-          "title": "Join",
-          "text": "merge() adds customer details to each sale by matching a shared column, such as customer_id.",
-          "icon": "swap"
-        },
-        {
-          "title": "Group",
-          "text": "groupby(\"city\")[\"amount\"].sum() gives one total for each city.",
-          "icon": "chart"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Cleaning starts with types and gaps",
-      "connected": true,
-      "text": [
-        "A column’s type is its **dtype**. One entry like “1,200” can turn a number column into text. Remove the commas, then use `pd.to_numeric(..., errors=\"coerce\")`. Anything still unreadable becomes missing.",
-        "A missing number usually shows as **NaN** (Not a Number). Drop it with `dropna()` or fill it with `fillna()`. ==A blank amount may not mean zero==, so decide using what the data means."
-      ],
-      "icons": [
-        {
-          "icon": "warning",
-          "label": "text in numbers"
+          "label": "messy CSV"
         },
         {
           "icon": "gear",
-          "label": "convert"
-        },
-        {
-          "icon": "search",
-          "label": "count the gaps"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Group: split, apply, combine",
-      "connected": true,
-      "text": [
-        "**groupby** splits rows by a value, applies a calculation to each pile, then combines the results. Like adding up the sales register city by city.",
-        "Underneath, pandas turns each city into an integer code, using hashing as a dict does. ==Built-ins like sum and mean then run in compiled code.== Your own Python function is usually much slower."
-      ],
-      "icons": [
-        {
-          "icon": "page",
-          "label": "all sales"
-        },
-        {
-          "icon": "balancer",
-          "label": "split by city"
+          "label": "clean with pandas"
         },
         {
           "icon": "chart",
-          "label": "one total each"
+          "label": "summary"
         }
       ]
     },
     {
-      "layout": "compare",
-      "title": "Join with merge: inner or left?",
-      "a": "how=\"inner\"",
-      "b": "how=\"left\"",
-      "rows": [
-        {
-          "name": "Which sales stay",
-          "a": "Only those with a matching customer",
-          "b": "Every sale from the left table"
-        },
-        {
-          "name": "Sale with unknown customer",
-          "a": "Removed without a warning",
-          "b": "Kept, with customer columns missing"
-        },
-        {
-          "name": "Customer with no sales",
-          "a": "Not shown",
-          "b": "Not shown"
-        },
-        {
-          "name": "Repeated customer ID",
-          "a": "Matching sales are repeated",
-          "b": "Matching sales are repeated"
-        },
-        {
-          "name": "Typical use",
-          "a": "You need complete matches only",
-          "b": "You must not lose any sale"
-        }
-      ]
+      "layout": "code",
+      "title": "Build a table and pick columns",
+      "text": "Each dictionary key becomes a column name. The numbers on the left are the index. One pair of brackets, df[\"qty\"], gives a Series. Two pairs, a list of names inside, give a DataFrame.",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"item\": [\"pen\", \"bag\", \"lamp\"],\n    \"qty\": [10, 1, 2],\n    \"price\": [15, 900, 450],\n})\nprint(df)\nprint(type(df[\"qty\"]).__name__)\ntwo = df[[\"item\", \"qty\"]]\nprint(type(two).__name__)",
+      "output": "   item  qty  price\n0   pen   10     15\n1   bag    1    900\n2  lamp    2    450\nSeries\nDataFrame"
     },
     {
-      "layout": "flow",
-      "title": "When a join goes wrong",
-      "steps": [
-        {
-          "title": "A customer is listed twice",
-          "text": "ID C7 has two rows in the customer table. The shared column used for matching is called the key.",
-          "icon": "users"
-        },
-        {
-          "title": "merge matches every pair",
-          "text": "Each C7 sale matches both rows. Three sales become six rows.",
-          "icon": "swap"
-        },
-        {
-          "title": "Totals inflate",
-          "text": "Each C7 amount is now counted twice. No error is raised by default.",
-          "icon": "chart"
-        },
-        {
-          "title": "You catch it",
-          "text": "Compare len(df) before and after. A left join onto unique keys keeps the same count.",
-          "icon": "search"
-        },
-        {
-          "title": "You guard it",
-          "text": "Fix the customer table, and pass validate=\"many_to_one\" so repeated keys raise an error.",
-          "icon": "shield"
-        }
-      ]
+      "layout": "sample",
+      "title": "Load a CSV file and look at it",
+      "text": [
+        "A **CSV** (comma-separated values) file is a table saved as plain text. read_csv() turns it into a DataFrame. Look before you change anything.",
+        "This file has stray spaces, mixed capitals, a repeated order and an empty amount."
+      ],
+      "sample": "# orders.csv\norder_id,customer_id,city,amount\n101,C1, pune ,450\n102,C2,Delhi,1200\n102,C2,Delhi,1200\n103,C3,PUNE,\n\n# Python\ndf = pd.read_csv(\"orders.csv\")\ndf.head()      # first 5 rows\ndf.shape       # (4, 4): 4 rows, 4 columns\ndf.info()      # column types and non-empty counts\ndf.describe()  # mean, min, max of number columns\ndf.to_csv(\"clean.csv\", index=False)  # save, no index column"
     },
     {
-      "layout": "cards",
-      "title": "When should you use pandas?",
-      "items": [
+      "layout": "code",
+      "title": "Count gaps and spot odd spellings",
+      "text": "**NaN** (“not a number”) is how pandas usually shows a missing value. isna().sum() counts them in each column. value_counts() counts each different value. Notice that Pune and pune are counted apart.",
+      "code": "import pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n  \"city\": [\"Pune\", \"Delhi\", \"pune\",\n           \"Pune\", np.nan],\n  \"amount\": [450, 1200, 300,\n             np.nan, 800],\n})\nprint(df.shape)\nprint(df.isna().sum())\nprint(df[\"city\"].value_counts())",
+      "output": "(5, 2)\ncity      1\namount    1\ndtype: int64\ncity\nPune     2\nDelhi    1\npune     1\nName: count, dtype: int64"
+    },
+    {
+      "layout": "code",
+      "title": "Select and filter rows",
+      "text": "loc[rows, columns] picks by label or by a True/False test. iloc picks by position, so 0:2 means the first two rows. Join tests with & (and), | (or), ~ (not). isin() matches any value in a list.",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n  \"name\": [\"Asha\",\"Ravi\",\"Dev\",\"Ali\"],\n  \"city\": [\"Pune\",\"Delhi\",\"Pune\",\"Goa\"],\n  \"amount\": [700, 300, 450, 900],\n})\nbig = df[\"amount\"] > 500\npune = df[\"city\"] == \"Pune\"\ncols = [\"name\", \"amount\"]\nprint(df.loc[big | pune, cols])\nprint(df.iloc[0:2])\nfar = ~df[\"city\"].isin([\"Pune\", \"Goa\"])\nprint(df[far])",
+      "output": "   name  amount\n0  Asha     700\n2   Dev     450\n3   Ali     900\n   name   city  amount\n0  Asha   Pune     700\n1  Ravi  Delhi     300\n   name   city  amount\n1  Ravi  Delhi     300"
+    },
+    {
+      "layout": "code",
+      "title": "Fix messy text and wrong types",
+      "text": "str.strip() cuts outer spaces and str.lower() makes text lowercase. to_numeric() turns text into numbers. errors=\"coerce\" turns bad values like abc into NaN. to_datetime() reads dates, and astype() converts a clean column.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"city\": [\" pune\", \"PUNE \", \"Delhi\"],\n  \"amount\": [\"450\", \"abc\", \"1200\"],\n  \"date\": [\"2026-01-05\", \"2026-02-10\",\n           \"2026-03-15\"],\n  \"qty\": [\"2\", \"1\", \"3\"],\n})\ndf[\"city\"] = df[\"city\"].str.strip()\ndf[\"city\"] = df[\"city\"].str.lower()\ndf[\"amount\"] = pd.to_numeric(\n    df[\"amount\"], errors=\"coerce\")\ndf[\"date\"] = pd.to_datetime(df[\"date\"])\ndf[\"qty\"] = df[\"qty\"].astype(int)\nprint(df[[\"city\", \"amount\", \"qty\"]])\nprint(df[\"date\"].dt.month.tolist())",
+      "output": "    city  amount  qty\n0   pune   450.0    2\n1   pune     NaN    1\n2  delhi  1200.0    3\n[1, 2, 3]"
+    },
+    {
+      "layout": "code",
+      "title": "Remove duplicate rows",
+      "text": "Fix text first: “Tea” and “tea ” look different to pandas. duplicated() marks rows that repeat an earlier one. subset compares only the columns you name. keep=\"last\" keeps the latest copy; the default keeps the first.",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n  \"order_id\": [1, 1, 2, 2],\n  \"item\": [\"Tea\",\"tea \",\"Rice\",\"Rice\"],\n  \"price\": [40, 40, 90, 95],\n})\nprint(df.duplicated().sum())\ndf[\"item\"] = df[\"item\"].str.strip()\ndf[\"item\"] = df[\"item\"].str.lower()\nprint(df.duplicated().sum())\ndf = df.drop_duplicates(\n    subset=[\"order_id\"], keep=\"last\")\nprint(df)",
+      "output": "0\n1\n   order_id  item  price\n1         1   tea     40\n3         2  rice     95"
+    },
+    {
+      "layout": "code",
+      "title": "Drop or fill missing values",
+      "text": "Drop a row when a must-have value, like the order ID, is missing. Otherwise fill it: often the **median** (middle value) for numbers, \"unknown\" for text. For model training, compute that median from training data only.",
+      "code": "import pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n  \"order_id\": [1, 2, 3, np.nan],\n  \"city\": [\"pune\",np.nan,\"goa\",\"goa\"],\n  \"amount\": [200, np.nan, 600, 400],\n})\ndf = df.dropna(subset=[\"order_id\"])\nmid = df[\"amount\"].median()\ndf = df.fillna(\n    {\"city\": \"unknown\", \"amount\": mid})\nprint(mid)\nprint(df)",
+      "output": "400.0\n   order_id     city  amount\n0       1.0     pune   200.0\n1       2.0  unknown   400.0\n2       3.0      goa   600.0"
+    },
+    {
+      "layout": "code",
+      "title": "Create and change columns",
+      "text": "Assign to a new name to create a column. The maths runs on every row at once, like NumPy. To change only some rows, give loc a True/False test (a **mask**) and the column name.",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n  \"item\": [\"pen\", \"bag\", \"shoes\"],\n  \"qty\": [10, 2, 1],\n  \"price\": [15, 800, 1500],\n})\ndf[\"total\"] = df[\"qty\"] * df[\"price\"]\ndf[\"label\"] = \"small\"\nbig = df[\"total\"] > 1000\ndf.loc[big, \"label\"] = \"big\"\nprint(df)",
+      "output": "    item  qty  price  total  label\n0    pen   10     15    150  small\n1    bag    2    800   1600    big\n2  shoes    1   1500   1500    big"
+    },
+    {
+      "layout": "code",
+      "title": "Summarise each group",
+      "text": "groupby(\"city\") puts rows with the same city together. In agg(), write new_name=(column, function). reset_index() turns city back into a normal column. Then sort and take head() for the top groups.",
+      "code": "import pandas as pd\n\ndf = pd.DataFrame({\n  \"order_id\": [1, 2, 3, 4, 5],\n  \"city\": [\"Pune\", \"Goa\", \"Pune\",\n           \"Delhi\", \"Goa\"],\n  \"amount\": [500, 200, 700, 900, 100],\n})\nout = df.groupby(\"city\").agg(\n    total=(\"amount\", \"sum\"),\n    orders=(\"order_id\", \"count\"),\n).reset_index()\nout = out.sort_values(\n    \"total\", ascending=False)\nprint(out.head(2))",
+      "output": "    city  total  orders\n2   Pune   1200       2\n0  Delhi    900       1"
+    },
+    {
+      "layout": "code",
+      "title": "Join two tables",
+      "text": "merge() matches rows using a shared column, the **key**. how=\"left\" keeps every order, with NaN where no customer matches. The default, \"inner\", keeps only matches. Here order 3 would silently disappear.",
+      "code": "import pandas as pd\norders = pd.DataFrame({\n  \"order_id\": [1, 2, 3],\n  \"customer_id\": [\"C1\", \"C2\", \"C9\"],\n  \"amount\": [500, 200, 700],\n})\ncustomers = pd.DataFrame({\n  \"customer_id\": [\"C1\", \"C2\"],\n  \"name\": [\"Asha\", \"Ravi\"],\n})\nleft = orders.merge(customers,\n    on=\"customer_id\", how=\"left\")\nprint(left)\ninner = orders.merge(customers,\n    on=\"customer_id\")\nprint(len(left), len(inner))",
+      "output": "   order_id customer_id  amount  name\n0         1          C1     500  Asha\n1         2          C2     200  Ravi\n2         3          C9     700   NaN\n3 2"
+    },
+    {
+      "layout": "code",
+      "title": "Catch joins that copy rows",
+      "text": "C1 appears twice in the customer table, so its order is copied and the total grows. validate=\"many_to_one\" raises an error if a key repeats on the right. Also check len() and NaN after each join.",
+      "code": "import pandas as pd\norders = pd.DataFrame({\n  \"cid\": [\"C1\", \"C2\"],\n  \"amt\": [500, 200]})\ncust = pd.DataFrame({\n  \"cid\": [\"C1\", \"C1\", \"C2\"],\n  \"city\": [\"Pune\", \"Pune\", \"Goa\"],\n})\nbad = orders.merge(cust, on=\"cid\",\n                   how=\"left\")\nprint(len(bad), bad[\"amt\"].sum())\ntry:\n    orders.merge(cust, on=\"cid\",\n        validate=\"many_to_one\")\nexcept Exception as e:\n    print(type(e).__name__)",
+      "output": "3 1200\nMergeError"
+    },
+    {
+      "layout": "table",
+      "title": "Methods you’ll use every week",
+      "text": "Here df is a tiny table with a city column and an amount column. One amount is missing. You can also pass indicator=True to merge() to see which table each row came from.",
+      "setup": "import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({\n  \"city\": [\"Pune\", \"Goa\", \"Pune\"],\n  \"amount\": [700, np.nan, 300]})",
+      "calls": [
         {
-          "title": "Use it: the table fits in memory",
-          "text": "You download months of payment history as a CSV. Use pandas to clean it and total spending by month, because you can rerun the same steps next time."
+          "call": "df.head(2)",
+          "does": "Shows the first 2 rows",
+          "gives": "   city  amount\n0  Pune   700.0\n1   Goa     NaN"
         },
         {
-          "title": "Skip it: a live app needs one record",
-          "text": "You open a food app to check one order. The app should ask a database for that record. Loading a whole table into pandas for each tap wastes time and memory."
+          "call": "df.describe().loc[[\"min\", \"max\"]]",
+          "does": "Takes the smallest and largest values from the number summary",
+          "gives": "     amount\nmin   300.0\nmax   700.0"
         },
         {
-          "title": "Not sure? Ask one question",
-          "text": "Does the data fit comfortably in memory? Yes: use pandas. No: filter in a database, read in chunks, or use a tool built for big data. The main cost is RAM."
+          "call": "df.isna().sum()",
+          "does": "Counts missing values in each column",
+          "gives": "city      0\namount    1\ndtype: int64"
+        },
+        {
+          "call": "df[\"city\"].value_counts()",
+          "does": "Counts each different city",
+          "gives": "city\nPune    2\nGoa     1\nName: count, dtype: int64"
+        },
+        {
+          "call": "df[\"city\"].isin([\"Goa\"])",
+          "does": "True where the city is in your list",
+          "gives": "0    False\n1     True\n2    False\nName: city, dtype: bool"
+        },
+        {
+          "call": "df.sort_values(\"amount\", ascending=False)",
+          "does": "Sorts from largest to smallest, missing values last",
+          "gives": "   city  amount\n0  Pune   700.0\n2  Pune   300.0\n1   Goa     NaN"
+        },
+        {
+          "call": "df.fillna({\"amount\": 0})",
+          "does": "Returns a copy with gaps in amount filled",
+          "gives": "   city  amount\n0  Pune   700.0\n1   Goa     0.0\n2  Pune   300.0"
+        },
+        {
+          "call": "pd.concat([df.head(1), df.tail(1)])",
+          "does": "Stacks rows of tables with the same columns, one under the other",
+          "gives": "   city  amount\n0  Pune   700.0\n2  Pune   300.0"
         }
       ]
     },
     {
       "layout": "dos",
-      "title": "What people often get wrong",
-      "good_title": "Fact",
+      "title": "Mistakes that change your results",
+      "good_title": "Do",
       "good": [
-        "NaN never equals itself. Find it with isna()",
-        "merge() does an inner join unless you say otherwise",
-        "groupby skips missing keys unless dropna=False"
+        "Write (a > 1) & (b < 5), with brackets",
+        "Change rows with df.loc[mask, \"col\"] = value",
+        "Keep the result: df = df.drop_duplicates()"
       ],
-      "bad_title": "Myth",
+      "bad_title": "Don’t",
       "bad": [
-        "You can find NaN by comparing with == NaN",
-        "merge() keeps every row by default",
-        "groupby always includes every row"
+        "Use and / or between two column tests",
+        "Write df[mask][\"col\"] = value; df may not change",
+        "Call a cleaning method and ignore what it returns"
       ]
     },
     {
-      "layout": "cards",
-      "title": "Check the AI's answer",
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Did the join change the rows?",
-          "text": "Print len() before and after merge. Add indicator=True, then run value_counts() on the _merge column to see which rows found no match."
+          "q": "Write code that prints, as a list, the names of students with marks above 50. The names are Neha, Imran and Sara, with marks 35, 82 and 67.",
+          "answer": "Build a True/False mask, then use loc with the mask and the name column. Only Imran and Sara pass the test.",
+          "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"name\": [\"Neha\", \"Imran\", \"Sara\"],\n  \"marks\": [35, 82, 67],\n})\nmask = df[\"marks\"] > 50\nprint(df.loc[mask, \"name\"].tolist())",
+          "output": "['Imran', 'Sara']"
         },
         {
-          "title": "Did cleaning erase real values?",
-          "text": "Run isna().sum() before and after converting. If gaps jump, coerce turned readable-looking values into missing ones. Print those original rows."
+          "q": "Predict the two printed lines: s = pd.Series([\"10\", \"x\", \"30\"]), then n = pd.to_numeric(s, errors=\"coerce\"). You print n.isna().sum() and n.sum().",
+          "answer": "\"x\" can’t be a number, so it becomes NaN. That is 1 missing value. sum() skips it: 10 + 30 = 40.0. It is a decimal because the column holds NaN.",
+          "code": "import pandas as pd\ns = pd.Series([\"10\", \"x\", \"30\"])\nn = pd.to_numeric(s, errors=\"coerce\")\nprint(n.isna().sum())\nprint(n.sum())",
+          "output": "1\n40.0"
         },
         {
-          "title": "Is the code right for your version?",
-          "text": "Print pd.__version__ and check the official docs. Old df[mask][\"col\"] = x may not change df. Use df.loc[mask, \"col\"] = x."
+          "q": "Fix this list of names so that \"Ria\" and \"ria \" count as one person: [\"Ria\", \"ria \", \"Om\"]. Print the unique names.",
+          "answer": "Clean the text first, then drop duplicates. Without cleaning, all three values look different to pandas.",
+          "code": "import pandas as pd\ns = pd.Series([\"Ria\", \"ria \", \"Om\"])\ns = s.str.strip().str.lower()\nprint(s.drop_duplicates().tolist())",
+          "output": "['ria', 'om']"
+        },
+        {
+          "q": "Shop A sold 5 and 10. Shop B sold 7. Write code that prints the total for each shop, with shop as a normal column.",
+          "answer": "Group by shop, sum the sales under the name total, then call reset_index().",
+          "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"shop\": [\"A\", \"B\", \"A\"],\n  \"sales\": [5, 7, 10],\n})\nout = df.groupby(\"shop\").agg(\n    total=(\"sales\", \"sum\")\n).reset_index()\nprint(out)",
+          "output": "  shop  total\n0    A     15\n1    B      7"
+        },
+        {
+          "q": "You left-join 100 orders to a customer table. One customer is listed twice there and has 3 orders. No other keys repeat. How many rows do you get?",
+          "answer": "103. Each of those 3 orders matches 2 customer rows, so each appears twice. That adds 3 rows. Remove the repeated customer before joining, after checking which copy is right."
         }
       ]
     },
@@ -266,20 +240,20 @@
           "means": "A table in pandas, with named columns and labelled rows."
         },
         {
-          "word": "dtype",
-          "means": "The kind of values a column holds, such as whole numbers, decimals, text or dates."
+          "word": "Series",
+          "means": "One column of values, each with a label."
+        },
+        {
+          "word": "index",
+          "means": "The row labels. By default 0, 1, 2 and so on."
         },
         {
           "word": "NaN",
-          "means": "A marker that usually means “there is no value here”."
+          "means": "The usual marker for a missing value."
         },
         {
-          "word": "groupby",
-          "means": "Sorting rows into piles that share a value, then working out something for each pile."
-        },
-        {
-          "word": "Key",
-          "means": "The column two tables share, used to match their rows, like a customer number."
+          "word": "key",
+          "means": "The column used to match rows between two tables."
         }
       ]
     },
@@ -288,69 +262,78 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "What is the difference between size() and count() after groupby?",
-          "a": "size() counts all rows in each group. count() counts only the values that are not missing, column by column. If they differ, that group has gaps."
+          "q": "What is the difference between loc and iloc?",
+          "a": "loc uses labels and True/False masks. iloc uses positions. A slice in loc includes the end label: loc[0:2] can give 3 rows, while iloc[0:2] gives 2."
         },
         {
-          "q": "Why did my integer column become decimals?",
-          "a": "NumPy integers can’t hold NaN, so a column with gaps usually becomes float. pandas also has a nullable type, Int64 with a capital I, that keeps integers with gaps."
+          "q": "When do I use merge, and when concat?",
+          "a": "Use merge to add columns from another table by matching a key. Use concat to stack rows, such as January and February sales with the same columns."
         },
         {
-          "q": "Why is 03/04/2026 read as 4 March?",
-          "a": "pandas reads an unclear date like this as month first by default. For day-first data, give the format to pd.to_datetime, such as format=\"%d/%m/%Y\"."
+          "q": "Should I drop or fill missing values?",
+          "a": "It depends on the column. Drop rows missing something essential, like an ID. Fill others if a sensible stand-in exists. Count the gaps first, and note what you changed."
         },
         {
-          "q": "Why does my merge find no matches when the IDs look the same?",
-          "a": "Look for stray spaces, different letter case or lost leading zeros. Check both dtypes too. Read ID columns as text from the start, using the dtype option of read_csv."
+          "q": "When should I use NumPy instead of pandas?",
+          "a": "Use NumPy for grids of numbers and heavy maths. Use pandas when you have a table with named, mixed-type columns that need cleaning, grouping or joining."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "On a computer, open any web page, right-click, choose Inspect, then open the Console tab.",
-        "Type this and press Enter: console.table([{city:'Pune',amt:100},{city:'pune ',amt:null},{city:'Delhi',amt:'50'}])",
-        "Now type 100 + '50' and press Enter."
-      ],
-      "result": "You see a table with rows numbered from 0, much like a DataFrame index, with messy city names and a gap. The sum gives 10050, because text got glued on. This is JavaScript, but types matter in pandas too."
-    },
-    {
       "layout": "check",
-      "q": "100 sales are left-joined to customers. One ID is listed twice and has 5 sales. How many rows now?",
+      "q": "You left-join 50 orders to a customers table and get 54 rows. Why?",
       "options": [
-        "105",
-        "101",
-        "100"
+        "Some customer IDs repeat in the customers table",
+        "Some orders have no matching customer",
+        "A left join always adds a few rows"
       ],
       "answer": 0,
-      "why": "Each of those 5 sales matches two customer rows, so each appears twice. That adds 5 rows to the original 100."
+      "why": "A repeated key matches one order more than once. An order with no match still gives only one row, filled with NaN."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "I check types and missing values after loading, and ==row counts after every join==, because pandas can give wrong totals without any error."
+      "quote": "Inspect first, fix text and types, then remove duplicates and handle gaps. After every join, check the row count and look for new NaN values."
     }
   ],
   "guess": {
-    "q": "A column holds 100, 200 and “unknown”. How does read_csv load it?",
+    "q": "One order is saved twice in your file. You add up sales. What happens?",
     "options": [
-      "As numbers, skipping “unknown”",
-      "It stops with an error",
-      "As text, all three values"
+      "pandas removes the copy for you",
+      "pandas stops with an error",
+      "The total counts that order twice"
     ],
     "answer": 2,
-    "why": "A column has one type. “unknown” isn’t a default missing-value marker, so the whole column is read as text, usually without any warning."
+    "why": "pandas keeps every row you give it. Finding and removing copies is your job, and you’ll see how to do it here."
   },
-  "also": "pandas python dataframe csv excel groupby merge join cleaning missing nan data analysis read duplicates table",
+  "also": "pandas python dataframe series csv clean cleaning filter groupby merge join duplicates missing nan table data",
   "art": [
-    "database",
+    "page",
     "chart"
   ],
-  "sources": [
-    "Google data centers"
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "Pandas Tutorial",
+      "url": "https://www.geeksforgeeks.org/pandas/pandas-tutorial/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to Use Pandas for Data Cleaning and Preprocessing",
+      "url": "https://www.freecodecamp.org/news/data-cleaning-and-preprocessing-with-pandasbdvhj/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to Use the Pandas DataFrame Groupby Method",
+      "url": "https://www.freecodecamp.org/news/pandas-dataframe-groupby-method/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "Pandas Merge",
+      "url": "https://www.w3schools.com/python/pandas/pandas_merge.asp"
+    }
   ],
   "writer": "claude:sonnet",
-  "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-25T06:19:58.229Z"
+  "checker": "gemini:gemini-3.6-flash",
+  "written": "2026-12-30T00:53:39.468Z"
 }

@@ -1,17 +1,5 @@
 [
   {
-    "slug": "pandas-load-clean-group-and-join-data",
-    "kind": "code",
-    "fit": 2,
-    "complete": 3,
-    "missing": [
-      "worked runnable code on a sample table",
-      "selecting and filtering: loc, iloc, boolean conditions",
-      "removing duplicates and fixing text: drop_duplicates, str.strip, str.lower",
-      "groupby with agg showing input and output"
-    ]
-  },
-  {
     "slug": "rate-limiting",
     "kind": "system",
     "fit": 3,

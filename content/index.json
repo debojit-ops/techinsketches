@@ -456,10 +456,11 @@
   },
   {
     "slug": "pandas-load-clean-group-and-join-data",
-    "title": "pandas: load, clean, group and join",
+    "title": "pandas: load, clean, group and join data",
     "topic": "pandas: load, clean, group and join data",
     "series": "how",
-    "posted": "2026-12-25T06:19:58.229Z"
+    "posted": "2026-12-25T06:19:58.229Z",
+    "written": "2026-12-30T00:53:39.468Z"
   },
   {
     "slug": "numpy-arrays-and-vector-maths",
