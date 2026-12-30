@@ -3,188 +3,298 @@
   "series": "how",
   "roadmap": "system-design",
   "posted": "2026-12-23T11:36:29.012Z",
-  "title": "Rate limiting basics",
+  "kind": "theory",
+  "core": [
+    "What a limit is: N requests per time window per key (user ID, API key or IP), e.g. 5 OTP requests per minute per phone number",
+    "Fixed window counter: one count per key per minute, reset at the boundary; 100/min can let 200 through around 12:01:00",
+    "Sliding window log: store each request's timestamp, drop those older than 60 s, count the rest",
+    "Sliding window counter: current count + previous count x overlap fraction, e.g. 30 + 80 x 0.25 = 50",
+    "Token bucket: capacity = largest burst, refill rate = long-term average; tokens = min(capacity, tokens + elapsed x rate)",
+    "Token bucket worked by hand: capacity 10, refill 2/s; 12 arrive at once, 10 pass, 2 rejected, 3 s later 6 tokens",
+    "Shared counters in Redis: with 4 servers counting locally, a 100/min limit can become 400/min; use one key such as rl:user42:12:01",
+    "Race condition and atomic updates: GET then SET loses counts; use INCR with EXPIRE, or a Lua script for check-and-update",
+    "The rejection: HTTP 429 with Retry-After: 30; the client waits that long, then retries using exponential backoff with jitter"
+  ],
+  "title": "Rate limiting: algorithms and Redis",
   "hook": {
-    "title": "Why does a busy site send 429 errors?",
-    "text": "Find out how a traffic light inside a service keeps traffic safe and smooth.",
+    "title": "Tap “Send OTP” again and again, and a good app soon says: wait.",
+    "text": "You’ll work out which requests pass, which get blocked, and how many servers share one limit.",
     "icons": [
       {
         "icon": "phone",
-        "label": "you"
+        "label": "send OTP"
       },
       {
         "icon": "shield",
-        "label": "limiter"
+        "label": "rate limiter"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "What a rate limit is",
       "connected": true,
       "text": [
-        "Imagine a busy street with a traffic light. Cars are requests from phones. The light only lets a few cars pass each second so the road does not jam.",
-        "The traffic light is **rate limiting**. If it stayed green forever, cars would pile up and cause accidents."
+        "Each OTP (one-time password) text costs money. A script that asks thousands of times can run up the bill and spam someone’s phone.",
+        "A **rate limit** allows ==N requests per time window for each key==. A **time window** is a span like one minute. A **key** says whose requests you count.",
+        "Example: 5 OTP requests per minute per phone number. The 6th is rejected. Other keys could be a user ID, an IP (network) address, or an **API key**, a secret string naming the calling app."
       ],
       "icons": [
         {
-          "icon": "clock",
-          "label": "time slice"
-        },
-        {
-          "icon": "bolt",
-          "label": "control"
-        },
-        {
-          "icon": "queue",
-          "label": "waiting cars"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "How a limiter works",
-      "connected": true,
-      "text": [
-        "**Token bucket** is an algorithm that adds a token to a bucket at a fixed rate. Each request takes one token; if the bucket is empty the request is rejected.",
-        "**Leaky bucket** works similarly but removes excess requests automatically, keeping a steady outflow."
-      ],
-      "icons": [
-        {
-          "icon": "chip",
-          "label": "algorithm"
+          "icon": "phone",
+          "label": "6th OTP request"
         },
         {
           "icon": "shield",
-          "label": "check"
+          "label": "limit: 5 a minute"
         },
         {
-          "icon": "clock",
-          "label": "refill"
+          "icon": "warning",
+          "label": "rejected"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How a limiter handles each request",
+      "steps": [
+        {
+          "title": "Find the key",
+          "text": "A request arrives to send an OTP. The limiter picks its key, here the phone number.",
+          "icon": "key"
+        },
+        {
+          "title": "Look up the usage",
+          "text": "It reads what that number has used in the current window. Say it has used 4 of 5.",
+          "icon": "search"
+        },
+        {
+          "title": "Decide",
+          "text": "4 is below 5, so there is room. The limiter records this request, making it 5.",
+          "icon": "shield"
+        },
+        {
+          "title": "Pass it on or reject it",
+          "text": "This request goes to your app, which sends the OTP. The next one in this window is rejected.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Fixed window: one count per minute",
+      "text": [
+        "A **fixed window counter** keeps one count per key for each clock minute. Add 1 per request. Reject once the limit is used up. A new minute starts from zero.",
+        "It is cheap and easy. But look at what happens ==around the reset==."
+      ],
+      "sample": "Limit: 100 per minute, key = user42\n\nTime       Requests   Window   Count   Result\n12:00:59   100        12:00    100     all pass\n12:01:00   (new window, count starts at 0)\n12:01:00   100        12:01    100     all pass\n\n200 requests passed in about 1 second"
+    },
+    {
+      "layout": "code",
+      "title": "Sliding window log: remember each time",
+      "text": "A **sliding window** means “the last 60 seconds from now”. The **log** stores each accepted request’s time. Drop times 60 s old or older, then count the rest. Here the limit is 3. At 61, the request from time 0 has left.",
+      "code": "from collections import deque\n\nlog = deque()  # accepted times\nLIMIT = 3\n\ndef allow(now):\n    while log and log[0] <= now - 60:\n        log.popleft()\n    if len(log) >= LIMIT:\n        return False\n    log.append(now)\n    return True\n\nfor t in [0, 10, 20, 30, 61, 65]:\n    print(t, allow(t))",
+      "output": "0 True\n10 True\n20 True\n30 False\n61 True\n65 False"
+    },
+    {
+      "layout": "worked",
+      "title": "Sliding window counter: a close estimate",
+      "problem": "Limit 100 per minute. Minute 12:00 had 80 requests. Minute 12:01 has 30 so far. A request arrives at 12:01:45. Allow it?",
+      "work": [
+        {
+          "say": "The last 60 s include 45 s of this minute. Find what’s left for the previous one.",
+          "math": "60 - 45 = 15 seconds"
+        },
+        {
+          "say": "Turn that into a fraction of a minute.",
+          "math": "15 / 60 = 0.25"
+        },
+        {
+          "say": "Take that share of the previous count. This assumes its requests were evenly spread.",
+          "math": "80 x 0.25 = 20"
+        },
+        {
+          "say": "Add the current count and compare with the limit.",
+          "math": "30 + 20 = 50, and 50 < 100"
+        }
+      ],
+      "answer": "The estimate is 50, so allow it. The current count becomes 31. You store only two counts per key.",
+      "proof": "print(30 + 80 * (60 - 45) // 60)",
+      "formula": "estimate = current + previous x overlap",
+      "symbols": [
+        {
+          "symbol": "current",
+          "means": "count in this minute so far"
+        },
+        {
+          "symbol": "previous",
+          "means": "count in the minute before"
+        },
+        {
+          "symbol": "overlap",
+          "means": "fraction of the last 60 s that lies in the previous minute"
         }
       ]
     },
     {
       "layout": "idea",
-      "title": "Where the limiter lives",
+      "title": "Token bucket: allow bursts, cap the average",
       "connected": true,
       "text": [
-        "**API gateway** is a front‑end service that receives all incoming calls. It can hold a counter for each user and apply **rate limiting** before the request reaches the main server.",
-        "You can also place the limiter in a **load balancer**, on a dedicated **hardware appliance**, or directly in application code. The place you choose changes precision and whether encrypted traffic can be inspected."
+        "Picture a bucket of **tokens**, which are permission slips. Each request takes one. No token means rejection. Tokens refill at a steady rate, until the bucket is full.",
+        "**Capacity** is the most it holds, so it sets the largest burst (many requests at once). The **refill rate** sets the long-term average.",
+        "On each request: tokens = min(capacity, tokens + elapsed x rate). **Elapsed** is the seconds since the last update. No timer is needed."
       ],
       "icons": [
         {
-          "icon": "server",
-          "label": "app code"
+          "icon": "clock",
+          "label": "steady refill"
         },
+        {
+          "icon": "coin",
+          "label": "tokens in bucket"
+        },
+        {
+          "icon": "server",
+          "label": "request takes one"
+        }
+      ]
+    },
+    {
+      "layout": "worked",
+      "title": "Run a token bucket by hand",
+      "problem": "Capacity is 10 and refill is 2 tokens per second. The bucket starts full. 12 requests arrive at once. How many pass? How many tokens are there 3 seconds later?",
+      "work": [
+        {
+          "say": "The first 10 requests take one token each.",
+          "math": "10 - 10 = 0 tokens left"
+        },
+        {
+          "say": "The other 2 find an empty bucket.",
+          "math": "12 - 10 = 2 rejected"
+        },
+        {
+          "say": "Wait 3 seconds and refill.",
+          "math": "0 + 3 x 2 = 6"
+        },
+        {
+          "say": "Apply the cap.",
+          "math": "min(10, 6) = 6"
+        }
+      ],
+      "answer": "10 pass, 2 are rejected, and 3 seconds later there are 6 tokens.",
+      "proof": "print(min(10, 0 + 3 * 2))",
+      "formula": "tokens = min(capacity, tokens + elapsed x rate)",
+      "symbols": [
+        {
+          "symbol": "capacity",
+          "means": "10, the most the bucket holds"
+        },
+        {
+          "symbol": "rate",
+          "means": "2 tokens per second"
+        },
+        {
+          "symbol": "elapsed",
+          "means": "seconds since the last update"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Which algorithm should you pick?",
+      "text": [
+        "A **leaky bucket** is a queue drained at a constant rate. Output is smooth, but bursts wait, or get dropped when the queue is full.",
+        "For many APIs, token bucket or sliding window counter is a sensible choice. Use a log when the limit must be exact."
+      ],
+      "sample": "Algorithm        Memory per key     Bursts            Pick for\nFixed window     1 counter          2x at boundary    simplicity\nSliding log      1 time per request strictly capped   exactness\nSliding counter  2 counters         boundary smoothed most APIs\nToken bucket     tokens + time      up to capacity    bursts OK\nLeaky bucket     a queue            wait or drop      smoothing"
+    },
+    {
+      "layout": "idea",
+      "title": "One shared count for many servers",
+      "connected": true,
+      "text": [
+        "Say a **load balancer**, which spreads requests across servers, feeds 4 servers. Each counts in its own memory and allows 100 a minute. One user can get ==400 through==.",
+        "Fix it by keeping the count in **Redis**, a fast in-memory data store that all four servers use.",
+        "They all update one key, such as rl:user42:12:01. It reads as: rate limit, user 42, the 12:01 window. Request 101 is rejected, whichever server receives it."
+      ],
+      "icons": [
         {
           "icon": "balancer",
           "label": "load balancer"
         },
         {
-          "icon": "gear",
-          "label": "hardware"
+          "icon": "server",
+          "label": "4 app servers"
+        },
+        {
+          "icon": "database",
+          "label": "Redis count"
         }
       ]
     },
     {
-      "layout": "flow",
-      "title": "Normal request flow",
-      "steps": [
-        {
-          "title": "User sends request",
-          "text": "Your phone makes an HTTP call to the service.",
-          "icon": "phone"
-        },
-        {
-          "title": "Gateway checks limiter",
-          "text": "The **API gateway** looks at the counter for your user key.",
-          "icon": "shield"
-        },
-        {
-          "title": "Allowed request passes",
-          "text": "If under the limit, the request reaches the backend server.",
-          "icon": "server"
-        },
-        {
-          "title": "Server returns response",
-          "text": "The answer travels back through the same path to your phone.",
-          "icon": "page"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "When limit is exceeded",
-      "steps": [
-        {
-          "title": "User sends request",
-          "text": "Your phone makes an HTTP call to the service.",
-          "icon": "phone"
-        },
-        {
-          "title": "Limiter finds no tokens",
-          "text": "The bucket is empty for this time slice, so the request cannot be accepted.",
-          "icon": "shield"
-        },
-        {
-          "title": "Limiter returns **429 status code**",
-          "text": "The system replies with HTTP 429 Too Many Requests.",
-          "icon": "warning"
-        },
-        {
-          "title": "Client retries later",
-          "text": "A **back‑off** timer tells the app when it may try again.",
-          "icon": "clock"
-        }
-      ]
-    },
-    {
-      "layout": "cards",
-      "title": "When should you use rate limiting?",
-      "items": [
-        {
-          "title": "Use it: the work can wait",
-          "text": "A photo‑sharing app lets uploads be processed by background workers. Limiting stops the server from being flooded when many users upload at once."
-        },
-        {
-          "title": "Skip it: you need the answer now",
-          "text": "A login request must be verified instantly. Adding a limiter could block a legitimate single attempt and hurt the user experience."
-        },
-        {
-          "title": "Not sure? Ask one question",
-          "text": "Will the operation be handled later by another service? Yes → add a limiter. No → skip it. The main cost is extra memory for counters."
-        }
-      ]
-    },
-    {
-      "layout": "dos",
-      "title": "Fact vs Myth",
-      "good_title": "Fact",
-      "good": [
-        "It protects shared resources from overload",
-        "It gives a quick 429 response instead of a long wait",
-        "It is often placed at an **API gateway** or **load balancer**"
+      "layout": "sample",
+      "title": "Race conditions and atomic updates",
+      "text": [
+        "A **race condition** is a bug where timing changes the result. Two servers read the same count before either writes. An **atomic** step can’t be interrupted. INCR adds 1 and returns the new count atomically.",
+        "EXPIRE deletes old keys. A **Lua script**, a small program run inside Redis, joins both."
       ],
-      "bad_title": "Myth",
-      "bad": [
-        "It makes your API faster",
-        "It blocks all bad traffic",
-        "It works the same for every client"
-      ]
+      "sample": "BROKEN: count is 99, limit is 100\nA: GET key -> 99\nB: GET key -> 99\nA: SET key 100   (allows)\nB: SET key 100   (allows too: 101 passed, one count lost)\n\nFIXED: Lua script, KEYS[1] = rl:user42:12:01\nlocal n = redis.call('INCR', KEYS[1])\nif n == 1 then redis.call('EXPIRE', KEYS[1], 120) end\nreturn n\n\nApp: reject if n > 100"
+    },
+    {
+      "layout": "sample",
+      "title": "Saying no: status 429 and retrying",
+      "text": [
+        "HTTP status **429 Too Many Requests** tells the client it hit a limit. The **Retry-After** header can say how many seconds to wait. A good client waits at least that long.",
+        "If rejected again, it uses **exponential backoff with jitter**: longer waits each time, plus a random extra."
+      ],
+      "sample": "POST /send-otp HTTP/1.1\nHost: api.example.com\n\nHTTP/1.1 429 Too Many Requests\nRetry-After: 30\nContent-Type: application/json\n\n{\"error\": \"Too many OTP requests. Try again later.\"}\n\nClient: wait 30 s -> retry\nStill 429? wait longer (plus a random bit) -> retry"
     },
     {
       "layout": "cards",
-      "title": "Check the AI's answer",
+      "title": "Design choices interviewers ask about",
       "items": [
         {
-          "title": "Limiter location",
-          "text": "AI may say the limiter lives in a database. Verify by looking at your config – it can be in the gateway, load balancer, or middleware."
+          "title": "Which key?",
+          "text": "A college or mobile network may share one public IP through NAT (network address translation). An IP limit can block them all. After login, prefer the user ID."
         },
         {
-          "title": "Returned code",
-          "text": "AI might claim 403 is used. Test by sending a request that exceeds the limit; you should see **429 status code**."
+          "title": "Where to enforce?",
+          "text": "Usually at the API gateway (the front door to your services) or load balancer. Give login and OTP routes stricter limits than ordinary pages."
+        },
+        {
+          "title": "Redis is down?",
+          "text": "Fail open means allow requests. It often suits a news feed. Fail closed means reject. It is often safer for login and OTP, where abuse is costly."
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Fixed window, 5 per minute. 3 requests arrive at 12:00:10, 4 at 12:00:50 and 2 at 12:01:05. How many pass?",
+          "answer": "7 pass. Minute 12:00 gets 7 requests, so 5 pass and 2 are rejected. Minute 12:01 starts at zero, so both pass."
+        },
+        {
+          "q": "Sliding window log, 2 per 60 s. Requests arrive at seconds 5, 30, 50, 66 and 80. Which pass?",
+          "answer": "5, 30 and 66 pass. At 50 there are already 2 in the window. At 66, time 5 has expired. At 80, times 30 and 66 still count. Rejected requests are not logged."
+        },
+        {
+          "q": "Sliding window counter, limit 100. Previous minute: 90. Current: 40. We are 20 s into the minute. Allow one more if the estimate is below 100?",
+          "answer": "No. The overlap is 40/60, or two thirds. 90 x 2/3 = 60, and 40 + 60 = 100. That is not below 100, so reject."
+        },
+        {
+          "q": "Token bucket: capacity 5, refill 1 per second, starts full. Write code for 6 requests at second 0 and 3 at second 2.",
+          "answer": "5 pass at second 0 and 1 fails. By second 2, two tokens are back, so 2 pass and 1 fails.",
+          "code": "tokens, last = 5, 0\nfor t in [0, 0, 0, 0, 0, 0, 2, 2, 2]:\n    tokens = min(5, tokens + (t - last))\n    last = t\n    ok = tokens >= 1\n    if ok:\n        tokens -= 1\n    print(t, ok)",
+          "output": "0 True\n0 True\n0 True\n0 True\n0 True\n0 False\n2 True\n2 True\n2 False"
+        },
+        {
+          "q": "Your API has 4 servers. The limit is 100 a minute, but a user got nearly 400 through. Explain the cause and the fix.",
+          "answer": "Each server counted separately. Keep one count per user and window in Redis. Update it atomically with INCR, setting expiry in the same Lua script, so no updates are lost."
         }
       ]
     },
@@ -193,24 +303,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "rate limiting",
-          "means": "Controlling how many requests can happen in a given time period."
+          "word": "Rate limit",
+          "means": "The most requests one key may make in a given time."
         },
         {
-          "word": "token bucket",
-          "means": "Algorithm that refills a bucket with tokens over time; each request needs a token."
+          "word": "Sliding window",
+          "means": "A time span that always ends now, such as the last 60 seconds."
         },
         {
-          "word": "leaky bucket",
-          "means": "Algorithm that drops excess requests when they arrive faster than the allowed rate."
+          "word": "Token bucket",
+          "means": "A limiter where requests spend tokens that refill steadily, up to a maximum."
         },
         {
-          "word": "429 status code",
-          "means": "HTTP response that tells the client it sent too many requests."
+          "word": "Atomic",
+          "means": "Done as one step that other requests can’t cut into."
         },
         {
-          "word": "back‑off",
-          "means": "A pause before retrying after a limit has been hit."
+          "word": "429",
+          "means": "The HTTP status code for Too Many Requests."
         }
       ]
     },
@@ -219,65 +329,79 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "What is the main benefit of rate limiting?",
-          "a": "It prevents a single user or a burst of traffic from overwhelming the service, keeping it available for others."
+          "q": "Token bucket or leaky bucket: what’s the difference?",
+          "a": "A token bucket lets a saved-up burst through at once. A leaky bucket, used as a queue, releases requests at a steady pace, so a burst has to wait."
         },
         {
-          "q": "How does a token bucket allow short bursts?",
-          "a": "Tokens accumulate when traffic is low, so a sudden burst can consume saved tokens up to the bucket size before being rejected."
+          "q": "Does rate limiting stop a DDoS attack?",
+          "a": "Not by itself. A DDoS (distributed denial of service) floods you from many machines. Each may stay under its limit, and the traffic still reaches you. You need other defences too."
         },
         {
-          "q": "What happens if many users share one IP address?",
-          "a": "All of them count toward the same limit, which can cause legitimate users to be blocked unless the limiter keys on something more specific than IP."
+          "q": "Can the app on the phone enforce the limit?",
+          "a": "It can disable a button to avoid extra requests. But someone can skip your app and call the API directly. The real limit must be on the server side."
+        },
+        {
+          "q": "Why not always use the sliding window log?",
+          "a": "It stores a time for every accepted request. With a limit of 10,000 per hour, one busy key can hold 10,000 entries. Counters need far less memory."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "Open a terminal on your computer",
-        "Run: curl -I shop.example/limit"
-      ],
-      "result": "You will see a response line that says HTTP/1.1 429 Too Many Requests if the endpoint enforces a limit"
-    },
-    {
       "layout": "check",
-      "q": "What does a limiter return when the bucket is empty?",
+      "q": "A token bucket has capacity 20 and refills 5 per second. It sat idle for a minute. 30 requests arrive at once. How many pass?",
       "options": [
-        "429 Too Many Requests",
-        "404 Not Found",
-        "200 OK"
+        "20",
+        "30",
+        "25"
       ],
       "answer": 0,
-      "why": "When the bucket has no tokens, the limiter sends an HTTP 429 Too Many Requests response to tell the client to slow down."
+      "why": "Idle time can’t fill the bucket beyond its capacity of 20. So 20 requests get tokens and 10 are rejected."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "Rate limiting is like a traffic light that only lets a set number of cars go each second."
+      "quote": "A rate limit counts requests per key over time. With many servers, keep that count in one shared store, update it atomically, and answer extra requests with 429."
     }
   ],
   "guess": {
-    "q": "Your app suddenly returns a 429. What most likely happened?",
+    "q": "Limit: 100 per minute, reset when a new minute starts. Most that can pass in 2 seconds?",
     "options": [
-      "The server crashed",
-      "You exceeded the allowed request rate",
-      "Your network is slow"
+      "100 requests",
+      "200 requests",
+      "About 4 requests"
     ],
     "answer": 1,
-    "why": "A 429 response means the service counted your calls and found they passed the limit you set."
+    "why": "100 can arrive just before the reset and 100 just after. Each minute’s count looks fine on its own."
   },
-  "also": "rate limit 429 api throttle token bucket leaky bucket api gateway load balancer rate limiter throttling backoff",
+  "also": "throttling 429 too many requests token bucket leaky bucket sliding window fixed window redis api limit otp limit rate limiter retry after",
   "art": [
-    "clock",
-    "shield"
+    "shield",
+    "clock"
   ],
   "path": "Your first tech interview",
-  "sources": [
-    "Rate limiting"
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "Rate Limiting in System Design",
+      "url": "https://www.geeksforgeeks.org/system-design/rate-limiting-in-system-design/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "What is Rate Limiting? Exploring the Role of Rate Limiting in Protecting Web APIs from Attacks",
+      "url": "https://www.freecodecamp.org/news/what-is-rate-limiting-web-apis/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to Build a Distributed Rate Limiting System Using Redis and Lua Scripts",
+      "url": "https://www.freecodecamp.org/news/build-rate-limiting-system-using-redis-and-lua/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to Implement Token Bucket Rate Limiting with FastAPI",
+      "url": "https://www.freecodecamp.org/news/token-bucket-rate-limiting-fastapi/"
+    }
   ],
-  "writer": "groq:openai/gpt-oss-120b",
+  "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-23T11:36:29.012Z"
+  "written": "2026-12-30T12:35:47.259Z"
 }

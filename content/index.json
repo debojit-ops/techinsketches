@@ -612,10 +612,11 @@
   },
   {
     "slug": "rate-limiting",
-    "title": "Rate limiting basics",
+    "title": "Rate limiting: algorithms and Redis",
     "topic": "Rate limiting",
     "series": "how",
-    "posted": "2026-12-23T11:36:29.012Z"
+    "posted": "2026-12-23T11:36:29.012Z",
+    "written": "2026-12-30T12:35:47.259Z"
   },
   {
     "slug": "idempotency-safe-to-retry",

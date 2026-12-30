@@ -1,17 +1,5 @@
 [
   {
-    "slug": "rate-limiting",
-    "kind": "system",
-    "fit": 3,
-    "complete": 2,
-    "missing": [
-      "fixed window and sliding window algorithms",
-      "distributed counters shared across servers (e.g. Redis)",
-      "token bucket capacity and burst with worked numbers",
-      "Retry-After header and backoff"
-    ]
-  },
-  {
     "slug": "html-for-structure-css-for-looks",
     "kind": "code",
     "fit": 3,
