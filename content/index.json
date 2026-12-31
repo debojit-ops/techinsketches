@@ -1,5 +1,12 @@
 [
   {
+    "slug": "environment-variables-for-secrets",
+    "title": "Environment variables: keep API keys safe",
+    "topic": "Environment variables for secrets",
+    "series": "how",
+    "posted": "2026-12-31T06:36:37.974Z"
+  },
+  {
     "slug": "a-database-tables-and-sql-vs-nosql",
     "title": "Databases: tables, and SQL vs NoSQL",
     "topic": "A database: tables, and SQL vs NoSQL",

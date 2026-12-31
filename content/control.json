@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-31T06:36:37.975Z",
+      "text": "New lesson: Environment variables: keep API keys safe",
+      "ok": true
+    },
+    {
       "at": "2026-12-31T00:35:46.034Z",
       "text": "Written again, better: HTML for structure, CSS for looks",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-28T04:34:33.897Z",
       "text": "New lesson: What vibe coding does well",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T03:34:22.840Z",
-      "text": "New lesson: What is an API?",
       "ok": true
     }
   ]
