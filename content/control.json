@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2026-12-31T00:35:46.034Z",
+      "text": "Written again, better: HTML for structure, CSS for looks",
+      "ok": true
+    },
+    {
       "at": "2026-12-30T23:35:15.155Z",
       "text": "New lesson: Databases: tables, and SQL vs NoSQL",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-28T03:34:22.840Z",
       "text": "New lesson: What is an API?",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T01:34:36.945Z",
-      "text": "New lesson: Vibe coding: describe, generate, steer",
       "ok": true
     }
   ]

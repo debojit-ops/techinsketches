@@ -3,216 +3,280 @@
   "series": "how",
   "roadmap": "vibe-coding-developer",
   "posted": "2026-12-28T09:35:04.294Z",
+  "kind": "code",
+  "core": [
+    "HTML vs CSS on one element: HTML says what it is (<button>), CSS says how it looks (color, padding)",
+    "Full page skeleton: <!DOCTYPE html>, <html lang>, <head> with charset, viewport and <title>, <body>",
+    "Everyday tags and attributes: h1-h2, p, a href, img src alt, ul/li, button, input with label, div; nesting",
+    "Semantic layout tags: header, nav, main, section, footer instead of a div for everything",
+    "Linking the CSS file: <link rel=\"stylesheet\" href=\"style.css\"> in <head>, and checking the path",
+    "CSS rule and selectors: p { color: red; }, .card for class (reusable), #signup for id (one per page)",
+    "Which rule wins: id beats class beats tag; on a tie, the later rule wins",
+    "Box model: content, padding, border, margin; total width worked out, and box-sizing: border-box",
+    "Flexbox on the parent: display: flex, flex-direction, justify-content, align-items, gap, flex-wrap"
+  ],
   "title": "HTML for structure, CSS for looks",
   "hook": {
-    "title": "Strip all the styling off a web page, and the words are still there.",
-    "text": "That’s because two languages share the work. See what each one does, and how your browser joins them.",
+    "title": "A web page with no CSS still works. It only looks very plain.",
+    "text": "You’ll write a small page, style it, and line up cards in a neat row.",
     "icons": [
       {
         "icon": "page",
-        "label": "what it is"
+        "label": "HTML: structure"
       },
       {
         "icon": "browser",
-        "label": "how it looks"
+        "label": "CSS: looks"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "HTML says what, CSS says how",
       "connected": true,
       "text": [
-        "A web page reaches your **browser**, the app you open websites with, as text. The browser reads that text and ==draws a screen from it.==",
-        "Think of a house. First you decide what exists: a door, a kitchen, a bedroom. Then you decide paint, sizes and where things sit."
+        "**HTML** is the language that says what each thing on a page is. <button>Pay</button> says, “This is a button, and it reads Pay.”",
+        "**CSS** is the language that says how it looks. button { color: white; background: green; padding: 12px; } gives white text, green fill and space around the word.",
+        "An **element** is one thing on the page, like that button. ==HTML creates the element, and CSS dresses it.== Remove the CSS and the button is still there."
       ],
       "icons": [
         {
           "icon": "page",
-          "label": "text"
+          "label": "HTML: a button"
         },
         {
           "icon": "browser",
-          "label": "browser reads it"
-        },
-        {
-          "icon": "house",
-          "label": "a finished house"
+          "label": "CSS: a green button"
         }
       ]
     },
     {
-      "layout": "idea",
-      "title": "HTML names the rooms",
+      "layout": "sample",
+      "title": "The skeleton every page starts with",
       "text": [
-        "**HTML** (HyperText Markup Language) says what each piece is. You wrap content in **tags**: <h1>Menu</h1> is a main heading. The tags plus what’s inside make an **element**.",
-        "<p> is a paragraph, <a> a link, <button> a button. Using tags that match the meaning is called **semantic HTML**. ==It says what a thing is, not how it looks.=="
+        "A **tag** is a name in angle brackets, like <body>. Most come in pairs: one opens, and one with a slash closes. An **attribute** is extra information inside the opening tag, like lang=\"en\" for English.",
+        "<head> holds settings and <body> holds what you see. charset lets symbols like ₹ show correctly. The viewport line makes the page fit a phone’s screen."
       ],
-      "icons": [
-        {
-          "icon": "house",
-          "label": "rooms and doors"
-        },
-        {
-          "icon": "page",
-          "label": "headings, links"
-        }
-      ]
+      "sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\"\n        content=\"width=device-width, initial-scale=1.0\">\n  <title>Riya's Tea Stall</title>\n</head>\n<body>\n  <h1>Riya's Tea Stall</h1>\n</body>\n</html>\n<!-- Browser tab: Riya's Tea Stall. Page: one big heading -->"
     },
     {
-      "layout": "idea",
-      "title": "CSS paints and arranges them",
-      "connected": true,
+      "layout": "sample",
+      "title": "Everyday tags and their attributes",
       "text": [
-        "**CSS** (Cascading Style Sheets) is a list of style rules. In h1 { color: green; }, the h1 is the **selector**: which elements to style. color is the **property**, and green is its **value**.",
-        "Why keep it apart? One CSS file can style every page. ==Change one rule, and they all change.== Mix looks into each tag, and you repaint room by room."
+        "**Nesting** means putting one element inside another. Here each li (list item) sits inside ul (a bulleted list). Close the inner one before the outer one.",
+        "href is where a link goes. src is the image file, and alt describes it if it can’t be seen. The label’s for matches the input’s id, so clicking the label selects the box."
       ],
-      "icons": [
-        {
-          "icon": "folder",
-          "label": "one CSS file"
-        },
-        {
-          "icon": "page",
-          "label": "many pages"
-        }
-      ]
+      "sample": "<h1>Tea Stall</h1>          <!-- main heading -->\n<h2>Menu</h2>               <!-- smaller heading -->\n<p>Fresh all day.</p>       <!-- paragraph -->\n<ul>\n  <li>Masala chai</li>\n  <li>Samosa</li>\n</ul>\n<a href=\"contact.html\">Contact us</a>\n<img src=\"chai.jpg\" alt=\"A glass of masala chai\">\n<div>                       <!-- a plain box for grouping -->\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" type=\"text\">\n  <button>Order</button>\n</div>"
+    },
+    {
+      "layout": "sample",
+      "title": "Layout tags that name each part",
+      "text": [
+        "A div is a box with no meaning. **Semantic** tags are boxes whose names say their job: header (top), nav (main links), main (the central content), section (one topic) and footer (bottom).",
+        "They usually look like a div. But ==screen readers, search engines and you can understand them.== Use div when no better tag fits."
+      ],
+      "sample": "<header>\n  <h1>Tea Stall</h1>\n  <nav><a href=\"#menu\">Menu</a></nav>\n</header>\n<main>\n  <section id=\"menu\">\n    <h2>Menu</h2>\n    <div class=\"card\">Chai ₹15</div>\n    <div class=\"card\">Samosa ₹20</div>\n  </section>\n</main>\n<footer><p>Open 7 am to 9 pm</p></footer>\n<!-- Clicking Menu jumps to the element with id=\"menu\" -->"
+    },
+    {
+      "layout": "sample",
+      "title": "Connect your CSS file to the page",
+      "text": [
+        "Keep CSS in its own file, so many pages can share it. A link tag inside <head> connects it. rel says what the file is, and href says where it is.",
+        "The **path** in href starts from the HTML file’s folder. If no style shows at all, ==check the file name and folder first.=="
+      ],
+      "sample": "<!-- index.html: style.css sits in the same folder -->\n<head>\n  <title>Tea Stall</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n\n/* style.css */\nbody {\n  background: beige;\n}\n/* Result: the whole page turns beige */\n\n/* If the file is in a folder named css, write: */\n/* href=\"css/style.css\" */"
+    },
+    {
+      "layout": "sample",
+      "title": "Pick elements by tag, class or id",
+      "text": [
+        "A CSS rule is: selector { property: value; }. The **selector** picks which elements change. A tag name picks all of that tag. A dot picks a **class**, a label you can reuse. A # picks an **id**, used once per page.",
+        "Adding :hover means “while the mouse is over it”."
+      ],
+      "sample": "<p>Fresh all day.</p>\n<div class=\"card\">Chai</div>\n<div class=\"card\">Samosa</div>\n<button id=\"signup\">Sign up</button>\n\np       { color: red; }           /* every <p> */\n.card   { background: yellow; }   /* every class=\"card\" */\n#signup { background: orange; }   /* only id=\"signup\" */\n#signup:hover { background: gold; }\n\n/* Paragraph text is red. Both cards are yellow.\n   The button is orange, and gold under the mouse. */"
+    },
+    {
+      "layout": "sample",
+      "title": "When two rules clash, which one wins?",
+      "text": [
+        "Two rules may set the same property on one element. The more exact selector wins: id beats class, and class beats tag. This strength is called **specificity**.",
+        "If both are equally strong, the rule written later wins. A style attribute or !important can override these, so avoid them while learning."
+      ],
+      "sample": "<p id=\"offer\" class=\"note\">Free biscuit today</p>\n<p class=\"price\">₹15</p>\n\n#offer { color: green; }\n.note  { color: blue; }\np      { color: red; }\n/* The offer is green: id wins, even though it is first */\n\n.price { color: black; }\n.price { color: purple; }\n/* The price is purple: a tie, so the later rule wins */"
     },
     {
       "layout": "compare",
-      "title": "Two languages, two jobs",
-      "a": "HTML",
-      "b": "CSS",
+      "title": "Text and colour properties to know",
+      "a": "Example",
+      "b": "What it changes",
       "rows": [
         {
-          "name": "Question it answers",
-          "a": "What is this thing?",
-          "b": "How should it look?"
+          "name": "color",
+          "a": "color: navy;",
+          "b": "The text colour"
         },
         {
-          "name": "In the house",
-          "a": "Walls, rooms, doors",
-          "b": "Paint, sizes, placement"
+          "name": "background",
+          "a": "background: #eeeeee;",
+          "b": "The fill behind it (here, light grey)"
         },
         {
-          "name": "What you write",
-          "a": "Elements made with tags",
-          "b": "Rules: selector, property, value"
+          "name": "font-size",
+          "a": "font-size: 1.5rem;",
+          "b": "Text size. 1rem is the page’s base size, usually 16px"
         },
         {
-          "name": "If it’s missing",
-          "a": "There is no content to show",
-          "b": "Content shows in the browser’s plain style"
+          "name": "font-family",
+          "a": "font-family: Arial, sans-serif;",
+          "b": "The font, with a backup after the comma"
+        },
+        {
+          "name": "border-radius",
+          "a": "border-radius: 8px;",
+          "b": "Rounds the corners. px means a CSS pixel"
         }
       ]
     },
     {
-      "layout": "flow",
-      "title": "From two files to one screen",
-      "steps": [
+      "layout": "sample",
+      "title": "Every element is a box with four layers",
+      "text": [
+        "The **box model** has four layers, inside to out: content, **padding** (space inside the edge), **border** (the edge) and **margin** (space outside, between boxes).",
+        "By default, width means the content only. With box-sizing: border-box, ==width includes padding and border==, so sizes are easier to plan. Margin stays outside."
+      ],
+      "sample": ".card {\n  width: 200px;\n  padding: 16px;           /* inside the border */\n  border: 2px solid gray;  /* the edge */\n  margin: 10px;            /* outside the border */\n}\n/* The box you see is 236px wide */\n\n* {                        /* * means every element */\n  box-sizing: border-box;\n}\n/* Now the box you see is exactly 200px wide */"
+    },
+    {
+      "layout": "worked",
+      "title": "Work out how much room a card takes",
+      "problem": "A card has width: 200px, padding: 16px, border: 2px and margin: 10px. It uses the default box sizing. How much horizontal room does it take, including margins?",
+      "work": [
         {
-          "title": "The browser asks for the page",
-          "text": "It sends a request to a server, a computer that answers. The HTML comes back.",
-          "icon": "swap"
+          "say": "Add padding on both sides.",
+          "math": "2 × 16 = 32"
         },
         {
-          "title": "HTML becomes a tree",
-          "text": "The browser reads the tags into the DOM (Document Object Model): elements nested inside elements.",
-          "icon": "page"
+          "say": "Add up both borders.",
+          "math": "2 × 2 = 4"
         },
         {
-          "title": "CSS is fetched and read",
-          "text": "A link tag points to the CSS file. The browser turns its rules into a structure it can search.",
-          "icon": "folder"
+          "say": "Find the width of the box you see.",
+          "math": "200 + 32 + 4 = 236"
         },
         {
-          "title": "Rules are matched to elements",
-          "text": "For each element, the browser works out the final value of every style property.",
-          "icon": "search"
+          "say": "Add up both margins.",
+          "math": "2 × 10 = 20"
         },
         {
-          "title": "Layout, then paint",
-          "text": "Layout calculates each box’s size and position. Paint fills in the pixels, the tiny dots on screen.",
-          "icon": "browser"
+          "say": "Add the margins to the box.",
+          "math": "236 + 20 = 256"
+        }
+      ],
+      "answer": "The card takes 256px. With border-box it would take 200 + 20 = 220px.",
+      "proof": "width, padding, border, margin = 200, 16, 2, 10\nprint(width + 2 * (padding + border + margin))",
+      "formula": "room = width + 2 × padding + 2 × border + 2 × margin",
+      "symbols": [
+        {
+          "symbol": "width",
+          "means": "the content width"
+        },
+        {
+          "symbol": "2 ×",
+          "means": "one for the left side, one for the right"
         }
       ]
     },
     {
-      "layout": "flow",
-      "title": "When your style doesn’t show up",
-      "steps": [
+      "layout": "sample",
+      "title": "Flexbox puts boxes in a row",
+      "text": [
+        "A div normally starts on a new line. **Flexbox** is a CSS tool for arranging boxes in a row or column.",
+        "==Put display: flex on the parent==, the outer box. Its direct children, the boxes right inside it, then line up. gap adds space between them."
+      ],
+      "sample": "<div class=\"menu\">\n  <div class=\"card\">Chai</div>\n  <div class=\"card\">Samosa</div>\n  <div class=\"card\">Lassi</div>\n</div>\n\n.menu {\n  display: flex;\n  gap: 16px;\n}\n/* Before:        After:\n   [Chai]         [Chai]  [Samosa]  [Lassi]\n   [Samosa]\n   [Lassi]                                   */"
+    },
+    {
+      "layout": "compare",
+      "title": "Flexbox settings for the parent",
+      "a": "Write",
+      "b": "What happens",
+      "rows": [
         {
-          "title": "Did the CSS file arrive?",
-          "text": "A wrong file name or path means no rules from it. The browser’s Network panel shows the failed request.",
-          "icon": "wifi"
+          "name": "flex-direction",
+          "a": "row or column",
+          "b": "Sets the main direction. row (across) is the default"
         },
         {
-          "title": "Does the selector match?",
-          "text": ".price matches class=\"price\", a label you put on elements. A spelling slip matches nothing.",
-          "icon": "search"
+          "name": "justify-content",
+          "a": "center, space-between",
+          "b": "Places items along the main direction"
         },
         {
-          "title": "Is the line valid?",
-          "text": "Write colr: red and the browser skips that line. No popup, no crash. The other lines usually still work.",
-          "icon": "warning"
+          "name": "align-items",
+          "a": "center, stretch",
+          "b": "Places items across the other direction"
         },
         {
-          "title": "Did another rule win?",
-          "text": "The cascade decides. Usually an id (a one-off name) beats a class, which beats a tag name. A tie goes to the later rule.",
-          "icon": "balancer"
+          "name": "gap",
+          "a": "16px",
+          "b": "Space between items, not around the outside"
+        },
+        {
+          "name": "flex-wrap",
+          "a": "wrap",
+          "b": "Lets items move to a new line when space runs out"
         }
       ]
     },
     {
-      "layout": "cards",
-      "title": "When should you use HTML or CSS?",
-      "items": [
-        {
-          "title": "Use HTML: it has a meaning",
-          "text": "On a shopping app, “Buy now” does something. Write it as a <button>. The browser then knows it can be pressed, including from a keyboard."
-        },
-        {
-          "title": "Use CSS: it’s only the look",
-          "text": "The same app turns its buttons orange for a sale. Change a CSS rule, not the HTML. What the button is and does has not changed."
-        },
-        {
-          "title": "Not sure? Ask one question",
-          "text": "With all styling gone, would this still matter? Yes: put it in HTML. No: put it in CSS. The main cost is keeping two things in step when you rename or move parts."
-        }
-      ]
+      "layout": "sample",
+      "title": "Centre things and fit a phone screen",
+      "text": [
+        "In a column, the main direction is top to bottom. So justify-content now works up and down, and align-items works left and right.",
+        "A **media query** applies rules only on certain screens. This one works when the screen is 600px wide or less."
+      ],
+      "sample": ".hero {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;   /* up and down */\n  align-items: center;       /* left and right */\n  height: 300px;\n}\n.menu { display: flex; flex-wrap: wrap; gap: 16px; }\n.card { width: 200px; }\n\n@media (max-width: 600px) {\n  .card { width: 100%; }     /* one card per line */\n}"
     },
     {
       "layout": "dos",
-      "title": "Myths that trip up beginners",
-      "good_title": "Fact",
+      "title": "Mistakes that break your styling",
+      "good_title": "Write this",
       "good": [
-        "Pick headings by level. CSS can set their size",
-        "A more specific selector can beat a later rule",
-        "Text hidden by CSS can still be read by inspecting"
+        "class=\"card\" in HTML, .card in CSS",
+        "display: flex on the box holding the cards",
+        "color: red; padding: 8px;"
       ],
-      "bad_title": "Myth",
+      "bad_title": "Not this",
       "bad": [
-        "Use <h1> whenever you want big text",
-        "The lowest rule in the file always wins",
-        "Hiding something with CSS keeps it secret"
+        "class=\".card\" in the HTML",
+        "display: flex on each card to line the cards up",
+        "color: red padding: 8px; (missing ; loses both)"
       ]
     },
     {
-      "layout": "cards",
-      "title": "Check the AI’s answer",
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Are the elements honest?",
-          "text": "AI may use <div>, a box with no meaning, for everything. Inspect the page: actions should be <button>, links <a>. Press Tab and see if you can reach each one."
+          "q": "Write a CSS rule that gives every element with class=\"price\" green text and 8px padding.",
+          "answer": ".price { color: green; padding: 8px; } The dot selects a class, so every price gets the same style."
         },
         {
-          "title": "Is each CSS line doing anything?",
-          "text": "Inspect the element and open its styles. Crossed-out or warning-marked lines are not applied. Look up unfamiliar properties on MDN Web Docs."
+          "q": "An element is <button id=\"buy\" class=\"btn\">. The CSS has, in order: #buy { color: white; } .btn { color: black; } button { color: red; } What colour is the text?",
+          "answer": "White. The id selector is stronger than the class and the tag. Order only decides between rules of equal strength."
         },
         {
-          "title": "Does it fit a small screen?",
-          "text": "Narrow the browser window, or use the phone view in developer tools. Watch for sideways scrolling, overlapping text and tiny buttons."
+          "q": "A box has width: 300px, padding: 20px and border: 5px. How wide does it look by default? And with box-sizing: border-box?",
+          "answer": "By default: 300 + 40 + 10 = 350px. With border-box it looks 300px wide, and the content shrinks to 300 - 50 = 250px."
+        },
+        {
+          "q": "You wrote .card { display: flex; } but your three cards inside <div class=\"menu\"> still stack. Fix it.",
+          "answer": ".menu { display: flex; } Flex goes on the parent. On .card, it only arranges the things inside each card."
+        },
+        {
+          "q": "Write CSS so the links inside <nav class=\"top\"> sit in a row, pushed to both ends, and centred vertically.",
+          "answer": ".top { display: flex; justify-content: space-between; align-items: center; } In a row, justify-content works left to right and align-items works up and down."
         }
       ]
     },
@@ -221,24 +285,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "Element",
-          "means": "One piece of a page, such as a heading or a button, usually written with an opening and closing tag."
+          "word": "element",
+          "means": "One thing on a page, such as a heading, a button or a box."
         },
         {
-          "word": "Selector",
-          "means": "The part of a CSS rule that picks which elements get the style."
+          "word": "attribute",
+          "means": "Extra information in an opening tag, like href or class."
         },
         {
-          "word": "DOM",
-          "means": "Document Object Model. The browser’s live family tree of everything on the page."
+          "word": "selector",
+          "means": "The part of a CSS rule that picks which elements to style."
         },
         {
-          "word": "Cascade",
-          "means": "The method the browser uses to pick a winner when style rules disagree."
+          "word": "box model",
+          "means": "The layers of every element: content, padding, border and margin."
         },
         {
-          "word": "Semantic HTML",
-          "means": "Using the tag that matches what a thing is, like a button tag for a button."
+          "word": "flexbox",
+          "means": "CSS layout that arranges the children of a box in a row or column."
         }
       ]
     },
@@ -247,71 +311,78 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "Why use semantic HTML if a styled div looks the same?",
-          "a": "Screen readers, which read pages aloud, and search engines rely on the structure. A real button also gets keyboard support for free. A div needs you to add it yourself."
+          "q": "What is the difference between a class and an id?",
+          "a": "A class can go on many elements, and one element can have several. An id should appear only once per page. An id selector is also stronger. For styling, classes are usually the better choice."
         },
         {
-          "q": "What is specificity?",
-          "a": "A score for how precisely a selector points. Id selectors outrank class selectors, which outrank tag selectors. It is compared before order. Inline styles, !important and cascade layers also affect who wins."
+          "q": "Padding or margin: which one do I use?",
+          "a": "Padding is space inside the border, so the background colour fills it. Margin is space outside the border, between this box and others."
         },
         {
-          "q": "Is HTML a programming language?",
-          "a": "It is usually called a markup language. It labels content and has no loops or if statements. CSS is a style sheet language. JavaScript is the one usually used to make pages react."
+          "q": "Why is my CSS not working?",
+          "a": "Right-click the element and choose Inspect. This opens DevTools, the browser’s built-in checker. A crossed-out line was overridden or is invalid. If your rule is missing, check the selector and file path."
         },
         {
-          "q": "Why does unstyled HTML still have big headings and blue links?",
-          "a": "Browsers ship with their own default style sheet. Your CSS overrides it. Defaults can differ a little between browsers."
+          "q": "How can I ask an AI tool to fix a layout?",
+          "a": "Name the element, property and value. “Add a 16px gap between the .card items in .menu” works far better than “make it look nicer”."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "On a computer, open example.com in Chrome, Edge or Firefox.",
-        "Right-click the heading and choose Inspect. Look at the tree of tags.",
-        "Click the body tag. In the styles area, untick any one line and watch the page.",
-        "Reload the page."
-      ],
-      "result": "You see the HTML as a tree with CSS rules beside it. Unticking changes only the look, not the words. Reloading brings the original back."
-    },
-    {
       "layout": "check",
-      "q": "You style a <div> to look exactly like a button. What is likely to go wrong?",
+      "q": ".menu has gap: 16px, but its three div cards still stack with no space. Why?",
       "options": [
-        "The colours will not apply to it",
-        "The page will refuse to load",
-        "Keyboard users can’t reach or press it"
+        "The gap value is too small to see",
+        "Each card needs its own id",
+        "display: flex is missing on .menu"
       ],
       "answer": 2,
-      "why": "CSS changes looks, not meaning. A div is still a plain box, so it gets no button behaviour unless you add it."
+      "why": "A normal div ignores gap. Once .menu becomes a flex box, its cards line up in a row with 16px between them."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "HTML says ==what each thing is==; CSS says how it looks. The browser builds a tree from the HTML, matches CSS rules to it, works out the layout and paints."
+      "quote": "HTML says what each thing is, and CSS says how it looks. Style with classes, picture every element as a box, and put display: flex on the parent."
     }
   ],
   "guess": {
-    "q": "A page’s styling file fails to load. What do you usually see?",
+    "q": "A box has width: 200px and 16px padding. No border. How wide is it?",
     "options": [
-      "A completely blank screen",
-      "Only an error message",
-      "Text and links, looking very plain"
+      "200px",
+      "216px",
+      "232px"
     ],
     "answer": 2,
-    "why": "The content lives in one file and most of the styling in another. Lose the styling, and the browser still shows the content in its plain default look."
+    "why": "By default, width covers only the content. Padding is added on both left and right: 200 + 16 + 16 = 232px."
   },
-  "also": "html css webpage website frontend tags elements selector styling design dom cascade specificity semantic div browser",
+  "also": "html css webpage website frontend flexbox padding margin selector class id boxmodel stylesheet tags layout design",
   "art": [
     "browser",
     "page"
   ],
-  "path": "Your first tech interview",
-  "sources": [
-    "HTML5"
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "Structure of an HTML Document",
+      "url": "https://www.geeksforgeeks.org/html/html-course-structure-of-an-html-document/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "CSS Selectors",
+      "url": "https://www.w3schools.com/css/css_selectors.asp"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "CSS Box Model Properties – Explained With Examples ✨",
+      "url": "https://www.freecodecamp.org/news/css-box-model-explained-with-examples/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "The CSS Flexbox Handbook – Complete Guide with Practical Examples",
+      "url": "https://www.freecodecamp.org/news/the-css-flexbox-handbook/"
+    }
   ],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-28T09:35:04.294Z"
+  "written": "2026-12-31T00:35:46.033Z"
 }

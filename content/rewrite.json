@@ -1,17 +1,5 @@
 [
   {
-    "slug": "html-for-structure-css-for-looks",
-    "kind": "code",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "full HTML page skeleton and linking the CSS file",
-      "class and id selectors",
-      "box model: margin, border, padding",
-      "flexbox layout"
-    ]
-  },
-  {
     "slug": "javascript-variables-functions-events",
     "kind": "code",
     "fit": 3,
