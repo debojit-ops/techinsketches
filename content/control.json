@@ -8,6 +8,16 @@
   ],
   "log": [
     {
+      "at": "2026-12-31T12:36:53.499Z",
+      "text": "Written again, better: JavaScript: variables, functions and events",
+      "ok": true
+    },
+    {
+      "at": "2026-12-31T12:36:53.499Z",
+      "text": "Split \"JavaScript: variables, functions and events\" into 4 more lessons: JavaScript variables, data types and if/else, JavaScript functions: parameters, return, arrow functions, JavaScript arrays and loops, JavaScript DOM and events: make a page respond",
+      "ok": true
+    },
+    {
       "at": "2026-12-31T06:36:37.975Z",
       "text": "New lesson: Environment variables: keep API keys safe",
       "ok": true
@@ -145,16 +155,6 @@
     {
       "at": "2026-12-28T07:35:05.597Z",
       "text": "New lesson: Why reading code still matters",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T06:34:36.315Z",
-      "text": "New lesson: Where vibe coding breaks",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T04:34:33.897Z",
-      "text": "New lesson: What vibe coding does well",
       "ok": true
     }
   ]

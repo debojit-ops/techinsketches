@@ -1,17 +1,5 @@
 [
   {
-    "slug": "javascript-variables-functions-events",
-    "kind": "code",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "data types: strings, numbers, booleans",
-      "conditionals: if and else",
-      "selecting and updating DOM elements, textContent",
-      "arrays and loops"
-    ]
-  },
-  {
     "slug": "logging-inputs-and-outputs",
     "kind": "theory",
     "fit": 3,

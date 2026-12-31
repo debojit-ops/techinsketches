@@ -53,10 +53,42 @@
       "icon": "browser",
       "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
       "learn": [
-        "HTML for structure, CSS for looks",
-        "JavaScript: variables, functions, events",
-        "How a browser talks to a server",
-        "Git: commit, branch, undo"
+        {
+          "text": "HTML for structure, CSS for looks",
+          "id": "1:0"
+        },
+        {
+          "text": "JavaScript: variables, functions, events",
+          "id": "1:1"
+        },
+        {
+          "text": "JavaScript variables, data types and if/else",
+          "id": "1:1.1",
+          "part": true
+        },
+        {
+          "text": "JavaScript functions: parameters, return, arrow functions",
+          "id": "1:1.2",
+          "part": true
+        },
+        {
+          "text": "JavaScript arrays and loops",
+          "id": "1:1.3",
+          "part": true
+        },
+        {
+          "text": "JavaScript DOM and events: make a page respond",
+          "id": "1:1.4",
+          "part": true
+        },
+        {
+          "text": "How a browser talks to a server",
+          "id": "1:2"
+        },
+        {
+          "text": "Git: commit, branch, undo",
+          "id": "1:3"
+        }
       ],
       "build": "Hand-edit something the AI made: change a layout, fix a button, and commit each change with Git.",
       "ours": [

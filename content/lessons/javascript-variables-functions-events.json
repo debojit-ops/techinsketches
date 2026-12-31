@@ -3,10 +3,22 @@
   "series": "how",
   "roadmap": "vibe-coding-developer",
   "posted": "2026-12-28T12:34:32.277Z",
-  "title": "JavaScript: variables, functions, events",
+  "kind": "code",
+  "core": [
+    "Running JavaScript: <script src=\"app.js\" defer> in the HTML, and console.log() in the browser console",
+    "Variables: const by default, let when the value will be reassigned; recognise var in old code",
+    "Data types: string, number, boolean; template literals `Total: ₹${total}`; \"5\" + 1 gives \"51\", fix with Number()",
+    "Functions: function addGst(price) { return price * 1.18; }, parameters, return, calling it, arrow form (price) => price * 1.18",
+    "Conditionals: if, else if, else with ===, >, <, &&, ||",
+    "Arrays and loops: const cart = [120, 80], cart[0], cart.length, cart.push(), for (const price of cart)",
+    "Selecting and updating the page: document.querySelector(\"#total\"), .textContent, input .value, classList.toggle()",
+    "Events: button.addEventListener(\"click\", handleClick); pass the function, not handleClick(); also \"input\" and \"submit\"",
+    "Putting it together: click Add, read the input, check it, push to an array, loop for the total, update textContent"
+  ],
+  "title": "JavaScript: variables, functions and events",
   "hook": {
-    "title": "Your HTML button looks great. You tap it, and nothing happens.",
-    "text": "Three ideas make a page respond: remembering, doing and listening.",
+    "title": "Your page looks nice. You click the button, and nothing happens.",
+    "text": "Let’s make that button read a box, do the maths and update the page.",
     "icons": [
       {
         "icon": "browser",
@@ -14,229 +26,205 @@
       },
       {
         "icon": "bolt",
-        "label": "make it react"
+        "label": "make it act"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "What JavaScript adds to your page",
+      "connected": false,
       "text": [
-        "HTML gave your page a button. CSS made it pretty. Neither told it what to do when tapped. **JavaScript** is the language that adds ==behaviour== to a page.",
-        "Picture a tea stall. A slate keeps the count, a recipe says how to make tea, and an order starts the work."
-      ],
-      "icons": [
-        {
-          "icon": "database",
-          "label": "slate: remembers"
-        },
-        {
-          "icon": "gear",
-          "label": "recipe: does"
-        },
-        {
-          "icon": "chat",
-          "label": "order: starts"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Variables: names that hold values",
-      "text": [
-        "A **variable** is a name for a value, like “cups” on the slate. `let cups = 0` creates it. Later, `cups = cups + 1` ==replaces the old value== with a new one.",
-        "Use `const` when the name should never point to a new value. Use `let` when it must change."
-      ],
-      "icons": [
-        {
-          "icon": "folder",
-          "label": "cups holds 0"
-        },
-        {
-          "icon": "swap",
-          "label": "let: can change"
-        },
-        {
-          "icon": "lock",
-          "label": "const: stays put"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Functions: recipes you can reuse",
-      "connected": true,
-      "text": [
-        "A **function** is a named set of steps: `function bill(cups) { return cups * 10 }`. Here `cups` is a **parameter**, a blank filled in each time. `return` hands the answer back.",
-        "Writing it runs nothing. `bill(3)` **calls** it, meaning ==run it now==, and gives 30."
+        "HTML gave your page its structure. CSS gave it looks. **JavaScript** is the programming language that makes it ==do things== in the browser.",
+        "It can remember a price, add up a bill, or change some text when you click. We’ll build exactly that, one small piece at a time."
       ],
       "icons": [
         {
           "icon": "page",
-          "label": "input: 3"
-        },
-        {
-          "icon": "gear",
-          "label": "bill"
-        },
-        {
-          "icon": "coin",
-          "label": "output: 30"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Events: something happened",
-      "connected": true,
-      "text": [
-        "An **event** is the browser’s notice that something happened: a click, a key press, a form being sent. A **listener** is a function you ask the browser to run for one kind of event.",
-        "`button.addEventListener(\"click\", addCup)` means ==call addCup on every click==."
-      ],
-      "icons": [
-        {
-          "icon": "person",
-          "label": "tap"
-        },
-        {
-          "icon": "browser",
-          "label": "click event"
-        },
-        {
-          "icon": "gear",
-          "label": "addCup runs"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "What happens when you tap",
-      "steps": [
-        {
-          "title": "The script registers the listener",
-          "text": "The browser notes: for clicks on this button, call addCup. Nothing inside addCup runs yet.",
-          "icon": "page"
-        },
-        {
-          "title": "You tap the button",
-          "text": "The browser works out which element was hit and creates an event object with details of the click.",
-          "icon": "phone"
-        },
-        {
-          "title": "The click waits its turn",
-          "text": "It joins a queue. A page’s JavaScript usually runs one piece at a time, on what is called the main thread.",
-          "icon": "queue"
-        },
-        {
-          "title": "The event loop picks it up",
-          "text": "When the current code finishes, the event loop takes the next waiting task and calls addCup.",
-          "icon": "clock"
-        },
-        {
-          "title": "The page updates",
-          "text": "addCup changes cups and writes it into the page, for example with textContent. The browser then redraws.",
-          "icon": "browser"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "When the button does nothing",
-      "steps": [
-        {
-          "title": "The script runs too early",
-          "text": "A plain script tag in the head runs before the browser has read the button further down the page.",
-          "icon": "clock"
-        },
-        {
-          "title": "The search comes back empty",
-          "text": "document.querySelector(\"#add\") looks for the button. Finding nothing, it gives null, meaning “no value here”.",
-          "icon": "search"
-        },
-        {
-          "title": "The next line crashes",
-          "text": "Calling addEventListener on null throws a TypeError. The rest of that script stops running.",
-          "icon": "warning"
-        },
-        {
-          "title": "You read the Console",
-          "text": "The Console in developer tools shows the error and line number. Fix it by adding defer to the script tag that loads your file.",
-          "icon": "laptop"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Where a variable can be seen",
-      "text": [
-        "**Scope** is the area of code where a name is visible. A `let` or `const` made inside `{ }` stays inside. Code inside can look outwards, but ==outside code can’t look in==.",
-        "So keep `cups` outside `addCup`. Made inside, it would start fresh on every click."
-      ],
-      "icons": [
-        {
-          "icon": "house",
-          "label": "outer: cups"
+          "label": "HTML: structure"
         },
         {
           "icon": "eye",
-          "label": "inner can look out"
+          "label": "CSS: looks"
         },
         {
-          "icon": "gear",
-          "label": "addCup"
+          "icon": "bolt",
+          "label": "JS: actions"
         }
       ]
     },
     {
-      "layout": "cards",
-      "title": "When should you use an event listener?",
-      "items": [
+      "layout": "sample",
+      "title": "Run your first JavaScript",
+      "text": [
+        "Put your code in a file like app.js and link it from the HTML. **defer** tells the browser to run it only after it has read the whole HTML.",
+        "**console.log()** prints a value in the **console**, a testing panel in your browser. In Chrome, press Ctrl+Shift+J, or Cmd+Option+J on a Mac."
+      ],
+      "sample": "<!-- index.html -->\n<head>\n  <script src=\"app.js\" defer></script>\n</head>\n\n// app.js\nconsole.log(\"Hello from app.js\");\nconsole.log(40 + 2);\n\n// Console shows:\n// Hello from app.js\n// 42"
+    },
+    {
+      "layout": "sample",
+      "title": "Store values in variables",
+      "text": [
+        "A **variable** is a name for a value. Use **const** by default. Use **let** when you will **reassign** it, which means give the name a new value.",
+        "A const or let made inside { } stays inside those braces. In old code you’ll see **var**, which ignores most braces. Avoid it in new code."
+      ],
+      "sample": "const student = \"Asha\";\nlet marks = 72;\nconsole.log(student, marks);   // Asha 72\n\nmarks = 80;                    // fine, it is let\nconsole.log(marks);            // 80\n\nstudent = \"Ravi\";\n// TypeError: Assignment to constant variable.\n// The script stops at this error.\n\nvar city = \"Pune\";             // old style"
+    },
+    {
+      "layout": "sample",
+      "title": "Text, numbers and true or false",
+      "text": [
+        "A **string** is text in quotes. A **number** is for maths. A **boolean** is true or false. A string in backticks ` ` can hold values inside ${ }. It’s called a **template literal**.",
+        "Text boxes always give you strings. Use **Number()** before adding."
+      ],
+      "sample": "const item = \"Chai\";        // string\nconst price = 20;           // number\nconst inStock = true;       // boolean\n\nconsole.log(`${item}: ₹${price}`);   // Chai: ₹20\nconsole.log(`Total: ₹${price * 3}`); // Total: ₹60\n\nconst typed = \"5\";          // like text from a box\nconsole.log(typed + 1);          // 51\nconsole.log(Number(typed) + 1);  // 6"
+    },
+    {
+      "layout": "sample",
+      "title": "Write a function once, reuse it",
+      "text": [
+        "A **function** is a named block of code you can run again and again. The input name in brackets is a **parameter**. **return** hands the answer back. Writing addGst(100) is **calling** it.",
+        "The **arrow function** is a shorter way to write one."
+      ],
+      "sample": "// adds tax at an example rate of 18%\nfunction addGst(price) {\n  return price * 1.18;\n}\n\nconsole.log(addGst(100));   // 118\nconsole.log(addGst(50));    // 59\n\n// arrow form: returns the value without the word return\nconst addTax = (price) => price * 1.18;\nconsole.log(addTax(200));   // 236"
+    },
+    {
+      "layout": "sample",
+      "title": "Make decisions with if and else",
+      "text": [
+        "**if** runs code only when a condition is true. JavaScript checks from the top and runs the first match. **else** catches everything left.",
+        "Three equals signs check for “equal, and the same type”. && means “and”. || means “or”."
+      ],
+      "sample": "const marks = 72;\nif (marks >= 90) {\n  console.log(\"Top grade\");\n} else if (marks > 60) {\n  console.log(\"Good\");                   // Good\n} else {\n  console.log(\"Keep going\");\n}\nconst day = \"Sun\";\nif (day === \"Sat\" || day === \"Sun\") {\n  console.log(\"Weekend\");                // Weekend\n}\nconsole.log(marks > 0 && marks < 100);   // true\nconsole.log(\"5\" === 5);                  // false"
+    },
+    {
+      "layout": "sample",
+      "title": "Keep a list and loop over it",
+      "text": [
+        "An **array** is an ordered list. Positions start at 0. **for...of** is a loop that takes each value in turn. You can push into a const array, because the name still points to the same list.",
+        "An **object** groups named values, like item.price."
+      ],
+      "sample": "const cart = [120, 80];\nconsole.log(cart[0]);       // 120\nconsole.log(cart.length);   // 2\ncart.push(50);              // add at the end\nconsole.log(cart);          // [120, 80, 50]\n\nlet total = 0;\nfor (const price of cart) {\n  total = total + price;\n}\nconsole.log(total);         // 250\n\nconst item = { name: \"Chai\", price: 20 };\nconsole.log(item.price);    // 20"
+    },
+    {
+      "layout": "sample",
+      "title": "Find something on the page and change it",
+      "text": [
+        "The browser turns your HTML into objects that code can change. This is the **DOM** (Document Object Model). **document.querySelector()** finds the first match for a CSS selector, like #total.",
+        "textContent is an element’s text. value is what’s in an input."
+      ],
+      "sample": "<!-- in the HTML -->\n<p id=\"total\">Total: ₹0</p>\n<input id=\"price\" value=\"40\">\n\n// in app.js\nconst line = document.querySelector(\"#total\");\nconst box = document.querySelector(\"#price\");\n\nline.textContent = \"Total: ₹250\";  // the page changes\nconsole.log(box.value);            // 40 (a string)\n\n// adds the CSS class \"big\", or removes it if already there\nline.classList.toggle(\"big\");"
+    },
+    {
+      "layout": "sample",
+      "title": "Run code when someone clicks",
+      "text": [
+        "An **event** is something that happens on the page, like a click. **addEventListener** says: when this happens, run that function.",
+        "Write handleClick without (). You are ==handing over the function== for the browser to call later."
+      ],
+      "sample": "<!-- in the HTML -->\n<button id=\"hi\">Say hi</button>\n<p id=\"msg\"></p>\n\n// in app.js\nconst button = document.querySelector(\"#hi\");\nconst msg = document.querySelector(\"#msg\");\n\nfunction handleClick() {\n  msg.textContent = \"Hi there!\";\n}\n\nbutton.addEventListener(\"click\", handleClick);\n// Click the button: \"Hi there!\" appears"
+    },
+    {
+      "layout": "sample",
+      "title": "Listen for typing and form sending",
+      "text": [
+        "The **input** event fires each time the typed value changes. The **submit** event fires when a form is sent, by its button or often by pressing Enter.",
+        "A form reloads the page by default. **event.preventDefault()** stops that."
+      ],
+      "sample": "// HTML: <form id=\"join\"><input id=\"user\"><button>Go</button>\n//       </form>\nconst form = document.querySelector(\"#join\");\nconst user = document.querySelector(\"#user\");\n\nuser.addEventListener(\"input\", () => {\n  console.log(user.value);   // typing Om logs O, then Om\n});\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();    // no page reload\n  console.log(`Welcome, ${user.value}`);\n});"
+    },
+    {
+      "layout": "sample",
+      "title": "Build a bill adder: the page",
+      "text": [
+        "Now join the pieces. You need a box to type a price, an Add button, and a line for the total. Save this as index.html.",
+        "Each thing your code will touch gets an id."
+      ],
+      "sample": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <input id=\"price\" type=\"number\" placeholder=\"Price\">\n  <button id=\"add\">Add</button>\n  <p id=\"total\">Total: ₹0</p>\n</body>\n</html>"
+    },
+    {
+      "layout": "sample",
+      "title": "Build a bill adder: the script",
+      "text": [
+        "Save this as app.js in the same folder, then open index.html. Each click reads the box, checks it, stores it, adds everything up and shows the total.",
+        "Add 120, then 80, and you’ll see Total: ₹200. An empty box becomes 0, so it’s ignored."
+      ],
+      "sample": "const box = document.querySelector(\"#price\");\nconst button = document.querySelector(\"#add\");\nconst line = document.querySelector(\"#total\");\nconst cart = [];\nbutton.addEventListener(\"click\", () => {\n  const price = Number(box.value);\n  if (price > 0) {\n    cart.push(price);\n    let total = 0;\n    for (const p of cart) { total = total + p; }\n    line.textContent = `Total: ₹${total}`;\n    box.value = \"\";\n  }\n});"
+    },
+    {
+      "layout": "compare",
+      "title": "The page tools you’ll use every week",
+      "a": "What it does",
+      "b": "Example",
+      "rows": [
         {
-          "title": "Use it: the work can wait",
-          "text": "A like button in a photo app should react only when you tap it. Attach a click listener, because nobody knows when, or whether, that tap will come."
+          "name": "querySelector",
+          "a": "Finds the first matching element",
+          "b": "document.querySelector(\"#add\")"
         },
         {
-          "title": "Skip it: you need the answer now",
-          "text": "Your cart page must show the total as soon as it opens. Don’t wait for a click. Call the function directly, so the number is there without any action."
+          "name": "textContent",
+          "a": "Reads or sets an element’s text",
+          "b": "line.textContent = \"Done\""
         },
         {
-          "title": "Not sure? Ask one question",
-          "text": "Must this wait for something to happen? If yes, use a listener. If no, call the function directly. The cost of listeners: code runs later, so it is harder to trace."
+          "name": "value",
+          "a": "Reads or sets what’s in an input",
+          "b": "box.value = \"\""
+        },
+        {
+          "name": "classList.toggle",
+          "a": "Adds or removes a CSS class",
+          "b": "card.classList.toggle(\"dark\")"
+        },
+        {
+          "name": "addEventListener",
+          "a": "Runs a function when an event happens",
+          "b": "btn.addEventListener(\"click\", save)"
         }
       ]
     },
     {
       "layout": "dos",
-      "title": "Myths that cause real bugs",
-      "good_title": "Fact",
+      "title": "Three mistakes that catch almost everyone",
+      "good_title": "Do this",
       "good": [
-        "A const object’s properties can still be changed",
-        "Pass addCup to a listener, without brackets",
-        "Text from an input box is a string, even if it looks like 5"
+        "addEventListener(\"click\", save) runs save on each click",
+        "Number(box.value) + 10 adds the numbers",
+        "textContent shows user text as plain text"
       ],
-      "bad_title": "Myth",
+      "bad_title": "Not this",
       "bad": [
-        "const freezes everything inside the value",
-        "addCup() and addCup mean the same thing",
-        "\"5\" + 1 gives 6 (it gives the text \"51\")"
+        "addEventListener(\"click\", save()) runs save right away",
+        "box.value + 10 joins text: \"5\" becomes \"510\"",
+        "innerHTML with user text can run injected code"
       ]
     },
     {
-      "layout": "cards",
-      "title": "Check the AI's answer",
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Does it use var?",
-          "text": "Older examples use var, which ignores block boundaries like those of an if. Prefer const, or let when the value changes. Search the code for “var ”."
+          "q": "Predict the two lines printed: const a = \"10\"; console.log(a + 5); console.log(Number(a) + 5);",
+          "answer": "105, then 15. a is a string, so the first + joins text. Number(a) turns it into 10, so the second + adds."
         },
         {
-          "title": "Do the names match your HTML?",
-          "text": "AI may guess an id such as #submit-btn. Compare each selector with your HTML, then click the button with the Console open and look for errors."
+          "q": "Write an arrow function isPass that takes marks and returns true for 40 or more.",
+          "answer": "const isPass = (marks) => marks >= 40; The comparison is already true or false, so you don’t need an if."
         },
         {
-          "title": "Is the listener added only once?",
-          "text": "Adding listeners inside another listener can stack them up. Put a console.log in the function, click a few times, and check you get one line per click."
+          "q": "Given const prices = [40, 150, 300]; count how many are above 100 and print the count.",
+          "answer": "let count = 0; for (const p of prices) { if (p > 100) { count = count + 1; } } console.log(count); It prints 2. count uses let because it changes."
+        },
+        {
+          "q": "Fix this line, which runs showTotal as the page loads instead of on click: button.addEventListener(\"click\", showTotal());",
+          "answer": "button.addEventListener(\"click\", showTotal); Without (), you pass the function itself. With (), you call it at once and pass its result."
+        },
+        {
+          "q": "Make a button with id theme switch the class dark on and off on the page’s body.",
+          "answer": "const btn = document.querySelector(\"#theme\"); btn.addEventListener(\"click\", () => { document.querySelector(\"body\").classList.toggle(\"dark\"); }); CSS for .dark sets the look."
         }
       ]
     },
@@ -245,24 +233,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "Variable",
-          "means": "A name that holds a value, so your code can use it or change it later."
+          "word": "variable",
+          "means": "A name for a value, so you can use it again. Made with const or let."
         },
         {
-          "word": "Function",
-          "means": "A set of steps you can run whenever you need. It can take inputs and give back an answer."
+          "word": "function",
+          "means": "A reusable block of code. It can take inputs and return an answer."
         },
         {
-          "word": "Event",
-          "means": "The browser’s notice that something happened, like a click or a key press."
+          "word": "array",
+          "means": "An ordered list of values. The first one is at position 0."
         },
         {
-          "word": "Event listener",
-          "means": "A function the browser runs for you when a chosen event happens."
+          "word": "DOM",
+          "means": "Document Object Model: the browser’s live version of your page, which code can change."
         },
         {
-          "word": "Scope",
-          "means": "The part of the code where a name can be seen and used."
+          "word": "event listener",
+          "means": "Code that waits for something, like a click, and then runs your function."
         }
       ]
     },
@@ -272,69 +260,72 @@
       "items": [
         {
           "q": "What is the difference between let, const and var?",
-          "a": "let and const stay inside the nearest { } block. const can’t be reassigned. var is older: it belongs to the whole function, or is global outside one. In new code, avoid var."
+          "a": "const can’t be reassigned. let can. Both stay inside the { } where they are made. var is the older way: it ignores blocks like if and for, though it stays inside its function."
         },
         {
-          "q": "What is a closure?",
-          "a": "A function that keeps access to variables from where it was created, even after the outer function has finished. A click listener can use this to remember a count."
+          "q": "Why do I get “Cannot read properties of null”?",
+          "a": "Usually querySelector found nothing and gave you null, meaning “no element”. Check the spelling and the # or dot. Also check that your script tag has defer."
         },
         {
-          "q": "What is an arrow function?",
-          "a": "A shorter way to write a function, like (cups) => cups * 10. It isn’t only shorter: it takes the meaning of the word this from the surrounding code. Check that before swapping one in."
+          "q": "Should I compare with two equals signs or three?",
+          "a": "Use three. They compare without changing types, so the text \"5\" and the number 5 are not equal. Two equals signs convert types first, so they count as equal. That can surprise you."
         },
         {
-          "q": "What happens if a click function takes very long?",
-          "a": "The page usually feels frozen. Other clicks wait in the queue, and the screen often can’t redraw until your function finishes."
+          "q": "Can a const array change?",
+          "a": "Yes. You can push to it or change its items. const only stops you from pointing the name at a different array."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "On a computer, open example.com. Right-click, choose Inspect, then open the Console tab.",
-        "Type let cups = 0 and press Enter.",
-        "Type document.addEventListener(\"click\", () => { cups = cups + 1; console.log(cups) }) and press Enter.",
-        "Click on the page a few times, watch the Console, then reload the page."
-      ],
-      "result": "Each click prints the next number: 1, 2, 3. The reload removes your listener and your count, because they lived only in that open page."
-    },
-    {
       "layout": "check",
-      "q": "A click function starts with let cups = 0, adds 1, and shows cups. What shows after 3 clicks?",
+      "q": "In the bill adder, you move let total = 0 above the click listener. You add 100, then 50. What shows?",
       "options": [
-        "1",
-        "3",
-        "0"
+        "Total: ₹250",
+        "Total: ₹150",
+        "Total: ₹50"
       ],
       "answer": 0,
-      "why": "Each call creates a new cups starting at 0. To keep counting, declare it outside the function."
+      "why": "total is no longer reset. It starts the second click at 100, then the loop adds 100 and 50 again, giving 250."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "Variables ==hold values==, functions ==group steps==, and event listeners are functions the browser ==calls when something happens==."
+      "quote": "Store values with const, or let if they change. Put reusable steps in functions. To make a page respond: select the element, listen for the event, then update the page."
     }
   ],
   "guess": {
-    "q": "A page is waiting for your click. What is its click code doing?",
+    "q": "In JavaScript, what do you get from \"5\" + 1?",
     "options": [
-      "Nothing until the browser calls it",
-      "Checking for a click again and again",
-      "Running once early and saving the result"
+      "The text \"51\"",
+      "The number 6",
+      "An error"
     ],
     "answer": 0,
-    "why": "You hand the code to the browser. The browser watches for the click and runs your code only when it happens."
+    "why": "\"5\" in quotes is text. When one side of + is text, JavaScript joins the two instead of adding them."
   },
-  "also": "js javascript variable function event listener click button let const var scope closure dom console webpage",
+  "also": "javascript js variables let const var functions arrow events click button dom queryselector addeventlistener array loop",
   "art": [
     "browser",
-    "gear"
+    "bolt"
   ],
-  "sources": [
-    "JavaScript syntax"
+  "pages": [
+    {
+      "site": "freeCodeCamp",
+      "title": "JavaScript Variables – A Beginner's Guide to var, const, and let",
+      "url": "https://www.freecodecamp.org/news/javascript-variables-beginners-guide/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "JavaScript Event Handlers – How to Handle Events in JS",
+      "url": "https://www.freecodecamp.org/news/javascript-event-handlers/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "JavaScript Variables",
+      "url": "https://www.geeksforgeeks.org/javascript/javascript-variables/"
+    }
   ],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-28T12:34:32.277Z"
+  "written": "2026-12-31T12:36:53.497Z"
 }
