@@ -1,5 +1,12 @@
 [
   {
+    "slug": "deploying-to-a-free-host",
+    "title": "Deploying to a free host",
+    "topic": "Deploying to a free host",
+    "series": "how",
+    "posted": "2026-12-31T23:35:29.166Z"
+  },
+  {
     "slug": "environment-variables-for-secrets",
     "title": "Environment variables: keep API keys safe",
     "topic": "Environment variables for secrets",

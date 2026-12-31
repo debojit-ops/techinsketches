@@ -1,0 +1,373 @@
+{
+  "topic": "Deploying to a free host",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2026-12-31T23:35:29.166Z",
+  "kind": "theory",
+  "core": [
+    "What deploying means: localhost:3000 runs only on your laptop; a host runs your code on a public URL",
+    "Static site vs app with a server: only HTML/CSS/JS files, or code that must run (Node, Flask, API routes)",
+    "Pick the host: GitHub Pages for static, Vercel or Netlify for frontend and functions, Render for a Node or Python server",
+    "The deploy flow: git push to GitHub, import the repo on the host, build, start, get a live URL; each new push redeploys",
+    "Settings the host asks for: build command (npm run build), output folder (dist), start command (npm start)",
+    "Make the app host-ready: listen on process.env.PORT and 0.0.0.0, list dependencies, no hardcoded localhost URLs",
+    "Environment variables in the host dashboard: .env stays out of Git, so add DATABASE_URL and API keys there, then redeploy",
+    "Free-tier limits: sleep and slow first load, usage caps, temporary disk, so keep data in a hosted database",
+    "When it fails: read build logs vs runtime logs, fix one thing, push again; roll back to the last working deploy"
+  ],
+  "title": "Deploying to a free host",
+  "hook": {
+    "title": "Your app works on your laptop. Your friend opens the link and gets nothing.",
+    "text": "You’ll put it online from GitHub, add its secrets, test it and fix a failed deploy.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "works here"
+      },
+      {
+        "icon": "phone",
+        "label": "not here"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "What deploying means",
+      "connected": true,
+      "text": [
+        "When you run your app, you open **localhost:3000**. localhost means “this computer”, and 3000 is the **port**, a numbered door where your app waits.",
+        "**Deploying** means ==running your code on a computer other people can reach==. A company that lends you that computer is a **host**.",
+        "The host gives you a public **URL** (web address), such as notes-app.example. It keeps working after you shut your laptop."
+      ],
+      "icons": [
+        {
+          "icon": "laptop",
+          "label": "your code"
+        },
+        {
+          "icon": "cloud",
+          "label": "host"
+        },
+        {
+          "icon": "phone",
+          "label": "anyone with the URL"
+        }
+      ]
+    },
+    {
+      "layout": "compare",
+      "title": "Static site or app with a server",
+      "a": "Static site",
+      "b": "App with a server",
+      "rows": [
+        {
+          "name": "What the host does",
+          "a": "Sends ready-made files",
+          "b": "Runs your code when requests arrive"
+        },
+        {
+          "name": "What you have",
+          "a": "HTML, CSS, JavaScript, images",
+          "b": "Node, Flask or API routes (URLs that run code)"
+        },
+        {
+          "name": "Example",
+          "a": "Portfolio, React app built into files",
+          "b": "Notes app that saves to a database"
+        },
+        {
+          "name": "Can it hide a secret key?",
+          "a": "No, visitors can read every file sent",
+          "b": "Yes, if the key stays in server code"
+        },
+        {
+          "name": "Quick test",
+          "a": "Still works as plain files",
+          "b": "Breaks if your server code is not running"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Pick the right host",
+      "items": [
+        {
+          "title": "GitHub Pages: static only",
+          "text": "Good for a portfolio in HTML and CSS. It cannot run Node or Flask. A React app needs an extra build step, often a GitHub Action (an automated script)."
+        },
+        {
+          "title": "Vercel or Netlify: frontend",
+          "text": "Good for React or Next.js sites. They can also run **functions**: small pieces of server code that start when a request comes, then stop."
+        },
+        {
+          "title": "Render: a running server",
+          "text": "Good for an Express or Flask app that starts once and keeps listening for requests. Our notes app is an Express server, so we’ll use Render."
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "From git push to a live URL",
+      "steps": [
+        {
+          "title": "Push your code",
+          "text": "Run git push so GitHub has your latest code. The host reads from GitHub, not from your laptop.",
+          "icon": "laptop"
+        },
+        {
+          "title": "Import the repo",
+          "text": "On the host, sign in with GitHub and pick notes-app. A repo (repository) is your project’s folder on GitHub.",
+          "icon": "folder"
+        },
+        {
+          "title": "Build",
+          "text": "The host downloads your code, installs packages and prepares it. This preparation is called the **build**.",
+          "icon": "gear"
+        },
+        {
+          "title": "Start and get a URL",
+          "text": "The host runs your start command and gives you a public URL.",
+          "icon": "globe"
+        },
+        {
+          "title": "Push again to update",
+          "text": "Each new push to the chosen branch usually redeploys by itself. GitHub Pages does this too.",
+          "icon": "swap"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "The settings the host asks for",
+      "text": [
+        "A **build command** prepares the app. A **start command** runs the server. For our notes app there is nothing to compile, so building means installing packages.",
+        "A React app made with Vite differs: build with npm run build, publish the **output folder** dist, and give no start command."
+      ],
+      "sample": "Render: new Web Service (our notes app)\n  Repository:        asha/notes-app\n  Branch:            main\n  Build command:     npm install\n  Start command:     npm start\n\nNetlify: a Vite React site\n  Build command:     npm run build\n  Publish directory: dist"
+    },
+    {
+      "layout": "sample",
+      "title": "Make your app ready for the host",
+      "text": [
+        "The host chooses the port and puts it in **process.env.PORT**. Listening on **0.0.0.0** means “accept requests from outside this machine too”.",
+        "List every package in package.json. In the browser code, call fetch(\"/api/notes\"), never a localhost URL."
+      ],
+      "sample": "// server.js\nconst express = require(\"express\");\nconst app = express();\napp.get(\"/\", (req, res) => res.send(\"Notes app is live\"));\n\nconst PORT = process.env.PORT || 3000;  // 3000 on your laptop\napp.listen(PORT, \"0.0.0.0\", () => {\n  console.log(\"Listening on \" + PORT);\n});\n\n// package.json (the important parts)\n\"scripts\": { \"start\": \"node server.js\" },\n\"dependencies\": { \"express\": \"^5.1.0\", \"pg\": \"^8.16.0\" }"
+    },
+    {
+      "layout": "sample",
+      "title": "Give the host your secrets",
+      "text": [
+        "Your .env file stays out of Git, so ==the host never receives it==. Type each name and value into the host’s **environment variables** page, then redeploy. Python on Flask reads them the same way, from os.environ.",
+        "In a frontend, VITE_ variables are copied into public files. Never put secrets there."
+      ],
+      "sample": "# .env on your laptop (listed in .gitignore)\nDATABASE_URL=<URL of the database on your laptop>\nWEATHER_API_KEY=my-test-key\n\n# Render dashboard > your service > Environment\nDATABASE_URL       <URL of your hosted database>\nWEATHER_API_KEY    <your real key>\n\n// server.js reads them the same way in both places\nconst dbUrl = process.env.DATABASE_URL;"
+    },
+    {
+      "layout": "cards",
+      "title": "What free plans hold back",
+      "items": [
+        {
+          "title": "Sleep and slow first load",
+          "text": "A free server, such as on Render, sleeps when nobody visits for a while. The next visitor waits while it wakes, sometimes about a minute."
+        },
+        {
+          "title": "Usage caps",
+          "text": "You get limited build time, running time and data transfer. Cross a limit and the app may pause. Check current limits, card rules and commercial-use rules first."
+        },
+        {
+          "title": "Temporary disk",
+          "text": "Files your server saves, like uploads or an SQLite database, can vanish on restart or redeploy. Keep data in a hosted database, and uploads in a file storage service."
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Read the right log when it fails",
+      "text": [
+        "A **log** is the host’s diary of what happened. **Build logs** cover preparing the app. **Runtime logs** cover the app while it runs. Find the first real error.",
+        "Above: the file is Navbar.jsx, and the host’s Linux cares about capitals. Below: DATABASE_URL is missing, so it tried localhost."
+      ],
+      "sample": "BUILD LOG (a React app: it never got built)\n> npm run build\nCould not resolve \"./components/navbar\" from \"src/App.jsx\"\nBuild failed\n\nRUNTIME LOG (notes app: started, then a request failed)\n> npm start\nListening on 10000\nGET /api/notes 500\nError: connect ECONNREFUSED 127.0.0.1:5432"
+    },
+    {
+      "layout": "flow",
+      "title": "Fix it or roll it back",
+      "steps": [
+        {
+          "title": "Roll back if users are hurt",
+          "text": "If the live app is broken, redeploy the last working version from the deploy history. Options vary by host and plan.",
+          "icon": "clock"
+        },
+        {
+          "title": "Copy the exact error",
+          "text": "Take the first error line and a few lines around it. Check whether it came from build or runtime.",
+          "icon": "search"
+        },
+        {
+          "title": "Change one thing",
+          "text": "Fix the import, setting or variable. One change at a time shows you what worked.",
+          "icon": "gear"
+        },
+        {
+          "title": "Push and watch",
+          "text": "Commit, push and read the new log. A changed dashboard variable needs a redeploy, not a code change.",
+          "icon": "swap"
+        },
+        {
+          "title": "Stuck? Ask an AI well",
+          "text": "“Express app on Render. Runtime log says: (paste). Suggest one fix at a time.” Remove secrets before pasting.",
+          "icon": "robot"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Check the live URL",
+      "steps": [
+        {
+          "title": "Open it like a stranger",
+          "text": "Use your phone on mobile data, in a private window. Your laptop’s saved login and localhost can’t help there.",
+          "icon": "phone"
+        },
+        {
+          "title": "Test login and saving",
+          "text": "Add a note, refresh, and see it stay. Add the live URL to your login provider’s redirect URLs.",
+          "icon": "key"
+        },
+        {
+          "title": "Refresh an inner page",
+          "text": "Open /notes and reload. A 404 (not found) in a React app often means the host needs a rule sending routes to index.html.",
+          "icon": "page"
+        },
+        {
+          "title": "Look at the browser console",
+          "text": "Press F12 on a laptop. A CORS (cross-origin) error means your API must allow your frontend’s live domain to call it.",
+          "icon": "browser"
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "You have index.html, style.css and a small script.js for your portfolio. There is no server code. Which free host fits, and why?",
+          "answer": "GitHub Pages fits, because the site is static: the host only has to send files. Vercel or Netlify would also work. You don’t need a running server."
+        },
+        {
+          "q": "Fix this line so it works on Render:\napp.listen(3000, \"localhost\");",
+          "answer": "app.listen(process.env.PORT || 3000, \"0.0.0.0\");\nThe host picks the port, and 0.0.0.0 accepts outside requests. The || 3000 keeps it working on your laptop."
+        },
+        {
+          "q": "Your app works locally. On the host, the runtime log says your API key is undefined. .env is in .gitignore. What happened, and what do you do?",
+          "answer": "The .env file never reached GitHub, so the host never got the key. Add it in the host’s environment variables page with the same name, then redeploy. Do not commit .env."
+        },
+        {
+          "q": "Users upload photos to a folder on your free server. After a redeploy, the photos are gone. Explain why and give a fix.",
+          "answer": "The server’s disk is temporary, so a redeploy starts with fresh files. Store photos in a file storage service and save each photo’s URL in a hosted database."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "Deploy",
+          "means": "Put your code on a computer others can reach, and run or serve it there."
+        },
+        {
+          "word": "Host",
+          "means": "A service that stores, runs and serves your app on the internet."
+        },
+        {
+          "word": "Build",
+          "means": "The step where the host installs packages and prepares your code to run."
+        },
+        {
+          "word": "Environment variable",
+          "means": "A named value given to your app from outside the code, such as DATABASE_URL."
+        },
+        {
+          "word": "Logs",
+          "means": "Messages recorded while your app is built or running. You read them to find errors."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "Why does my app take so long to open the first time?",
+          "a": "On some free plans, an idle server goes to sleep. The first request has to wake it. Later requests are faster. A paid plan usually avoids this."
+        },
+        {
+          "q": "What is a preview deploy?",
+          "a": "Hosts like Vercel and Netlify can give a pull request its own test URL. You check the change there before it reaches the live app. Be careful if it shares your real database."
+        },
+        {
+          "q": "Interview: what is the difference between build time and runtime?",
+          "a": "Build time is when the code is installed and prepared. Runtime is when it is running and handling requests. A wrong import often fails the build. A bad database URL often fails at runtime."
+        },
+        {
+          "q": "Is a free host good enough for my project?",
+          "a": "Usually yes for portfolios, college projects and demos. For an app people depend on, check sleep, usage caps, backups and commercial-use rules. You may need a paid plan."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "The build succeeds, but the host says it found no open port. The log shows “Listening on 3000”. What is the likely cause?",
+      "options": [
+        "The .gitignore file lists .env",
+        "The code uses a fixed port instead of process.env.PORT",
+        "The build command should have been npm run dev"
+      ],
+      "answer": 1,
+      "why": "The app started, but not where the host was looking. Read the port from process.env.PORT and listen on 0.0.0.0."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Static files need only a file host. Server code needs a host that runs it. Push to GitHub, set the commands and secrets, test the live URL, and when it fails, read the log first."
+    }
+  ],
+  "guess": {
+    "q": "You send a friend the address localhost:3000. What do they see?",
+    "options": [
+      "Whatever runs on port 3000 of their own device, often nothing",
+      "Your app, as long as your laptop is switched on",
+      "Your app, but loading very slowly"
+    ],
+    "answer": 0,
+    "why": "localhost means “this same machine”. On your friend’s phone it points to their phone, not to your laptop."
+  },
+  "also": "deploy deployment hosting free hosting host my website put app online render vercel netlify github pages build failed live link localhost environment variables node app flask app",
+  "art": [
+    "cloud",
+    "laptop"
+  ],
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "Top 5 Ways to Host Your Full-Stack App for Free",
+      "url": "https://www.geeksforgeeks.org/blogs/ways-to-host-your-full-stack-app-for-free/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to host lightweight apps for free",
+      "url": "https://www.freecodecamp.org/news/how-to-host-lightweight-apps-for-free-a29773e5f39e/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Host a Website on GitHub For Free",
+      "url": "https://www.geeksforgeeks.org/git/how-to-host-a-website-on-github-for-free/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2026-12-31T23:35:29.166Z"
+}

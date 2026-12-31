@@ -3083,5 +3083,79 @@
         "Python functions and arguments"
       ]
     }
+  },
+  {
+    "series": "how",
+    "title": "JavaScript variables, data types and if/else",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "JavaScript functions: parameters, return, arrow functions",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events",
+        "JavaScript variables, data types and if/else"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "JavaScript arrays and loops",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events",
+        "JavaScript variables, data types and if/else",
+        "JavaScript functions: parameters, return, arrow functions"
+      ]
+    }
+  },
+  {
+    "series": "how",
+    "title": "JavaScript DOM and events: make a page respond",
+    "first": true,
+    "part": true,
+    "roadmap": {
+      "slug": "vibe-coding-developer",
+      "name": "Vibe-Coding Developer",
+      "stage": 2,
+      "stage_title": "The basics you can't skip",
+      "why": "You can't steer what you can't read. A little HTML, CSS, JavaScript and Git goes a very long way.",
+      "before": [
+        "HTML for structure, CSS for looks",
+        "JavaScript: variables, functions, events",
+        "JavaScript variables, data types and if/else",
+        "JavaScript functions: parameters, return, arrow functions",
+        "JavaScript arrays and loops"
+      ]
+    }
   }
 ]
