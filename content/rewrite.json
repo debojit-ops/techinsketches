@@ -1,17 +1,5 @@
 [
   {
-    "slug": "logging-inputs-and-outputs",
-    "kind": "theory",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "code using Python logging to write a structured record",
-      "log levels and logger configuration",
-      "retention and rotation",
-      "access control for stored logs"
-    ]
-  },
-  {
     "slug": "python-basics-lists-dicts-functions-classes",
     "kind": "code",
     "fit": 3,
