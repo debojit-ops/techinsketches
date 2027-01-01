@@ -1,0 +1,381 @@
+{
+  "topic": "Custom domains and HTTPS",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2027-01-01T06:36:33.187Z",
+  "kind": "theory",
+  "core": [
+    "Who does what: registrar (sells the name), DNS provider (stores the records), host (runs the app)",
+    "Parts of a name: root/apex (myapp.in), subdomain (www.myapp.in, api.myapp.in), TLD (.in, .com)",
+    "Buying safely: first-year vs renewal price, auto-renew, WHOIS privacy, .in vs .com",
+    "DNS records: A (name to IPv4 address), CNAME (name to another name), TXT (proves ownership); Host/Name, Value, TTL",
+    "Connecting steps: add the domain in the host's settings, copy the records it shows, paste at the DNS provider, wait, verify",
+    "Root and www: A or ALIAS for the root, CNAME for www, choose one main address and redirect the other",
+    "What HTTPS gives: encryption, tamper protection, proof of the domain; it does not make the app or site trustworthy",
+    "TLS certificate: free and auto-renewed by the host (e.g. Let's Encrypt), issued after DNS is correct; turn on Enforce HTTPS",
+    "Fixing failures: check with nslookup or dig, old conflicting records, DNS caching, certificate pending, mixed content (http:// links)"
+  ],
+  "title": "Custom domains and HTTPS",
+  "hook": {
+    "title": "Your app is live, but its address still carries your host’s name.",
+    "text": "Put it on your own domain, get HTTPS working, and fix it when it breaks.",
+    "icons": [
+      {
+        "icon": "browser",
+        "label": "shop.example"
+      },
+      {
+        "icon": "lock",
+        "label": "HTTPS"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Three jobs behind one web address",
+      "text": [
+        "Your host gave you an address like my-app.host.example. A **custom domain** is ==a name you rent and point at your app==, like shop.example. (Names ending in .example are only for examples.)",
+        "The **registrar** sells you the name. The **DNS provider** stores records saying where the name leads. DNS means Domain Name System, the internet’s address book. The **host** runs your app.",
+        "One company can do two or three of these jobs. When something breaks, ask which job failed."
+      ],
+      "icons": [
+        {
+          "icon": "card",
+          "label": "registrar: sells"
+        },
+        {
+          "icon": "folder",
+          "label": "DNS: stores records"
+        },
+        {
+          "icon": "server",
+          "label": "host: runs app"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "The parts of a domain name",
+      "text": [
+        "Read a name from right to left. The last part is the **TLD** (top-level domain), such as .in or .com.",
+        "The name you buy plus its TLD is the **root domain**, also called the **apex**. Anything added in front is a **subdomain**. You can create those without buying more."
+      ],
+      "sample": "api.shop.example\n|   |    |\n|   |    +-- TLD: .example\n|   +------- the name you chose: shop\n+----------- subdomain part: api\n\nshop.example       root (apex)\napi.shop.example   subdomain, often the backend\nwww                subdomain in front, often the website"
+    },
+    {
+      "layout": "cards",
+      "title": "Check these before you pay",
+      "items": [
+        {
+          "title": "Renewal price",
+          "text": "The first year is often cheap and later years cost more. Read both prices. Turn on **auto-renew**, so the name doesn’t expire because you forgot."
+        },
+        {
+          "title": "WHOIS privacy",
+          "text": "**WHOIS** is a public lookup of domain registration details. Privacy hides your personal contact details. Check if it’s free, and what applies to your ending."
+        },
+        {
+          "title": ".in or .com",
+          "text": ".in suits an audience in India. .com is the familiar worldwide choice. Both work the same technically. Compare renewal prices and check your name is available."
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "DNS records: A, CNAME and TXT",
+      "text": [
+        "A **record** is one line in DNS. **Name** (or Host) is the part being set, and @ means the root. **Value** is the answer. **TTL** (time to live) is how many seconds others may remember that answer.",
+        "An **A record** gives an **IPv4 address**, a server’s number like 203.0.113.10. A **CNAME** points to another name. A **TXT** record holds text, often to prove you own the domain."
+      ],
+      "sample": "Type    Name     Value                  TTL\nA       @        203.0.113.10           3600\nCNAME   www      my-app.host.example    3600\nTXT     _verify  host-check=abc123      3600\n\n# 3600 seconds = 1 hour\n# Example values. Copy yours from your host."
+    },
+    {
+      "layout": "flow",
+      "title": "Connect the domain in five steps",
+      "steps": [
+        {
+          "title": "Add the domain at your host",
+          "text": "Open your project’s settings, find Domains, and type shop.example. Add its www version too.",
+          "icon": "server"
+        },
+        {
+          "title": "Copy the records it shows",
+          "text": "Copy type, name and value exactly. AI can explain them, but never take record values from AI.",
+          "icon": "page"
+        },
+        {
+          "title": "Paste them at your DNS provider",
+          "text": "Open the DNS records page for your domain. In Name, type only www if the provider adds the domain for you.",
+          "icon": "folder"
+        },
+        {
+          "title": "Wait",
+          "text": "It often takes minutes, but can take many hours. Old answers may still be remembered.",
+          "icon": "clock"
+        },
+        {
+          "title": "Verify",
+          "text": "Press Verify or Refresh at the host. Then open your domain in the browser.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Set up both the root and www",
+      "text": [
+        "The root usually can’t have a CNAME, because it must hold other DNS records too. So use an **A record** there. Some providers offer **ALIAS** or **ANAME**, which lets the root follow another name.",
+        "Pick one main address. Make the other **redirect**, meaning it sends visitors there. Your host usually has a setting for this. Then logins and search results stick to one address."
+      ],
+      "sample": "# DNS\nA       @      203.0.113.10\nCNAME   www    my-app.host.example\n\n# Redirect set at the host\n# Main address: shop.example (the root)\n\nVisitor asks for:   the www version, page /pricing\nHost answers:       308 Permanent Redirect\nBrowser goes to:    shop.example/pricing"
+    },
+    {
+      "layout": "compare",
+      "title": "What HTTPS protects, and what it doesn’t",
+      "a": "HTTP",
+      "b": "HTTPS",
+      "rows": [
+        {
+          "name": "Can the network read your password?",
+          "a": "Yes",
+          "b": "No, it is **encrypted** (scrambled)"
+        },
+        {
+          "name": "Can data be changed on the way?",
+          "a": "Yes, without you knowing",
+          "b": "Tampering is detected and rejected"
+        },
+        {
+          "name": "Is this really shop.example?",
+          "a": "No proof",
+          "b": "A certificate proves it for that name"
+        },
+        {
+          "name": "Is the site honest?",
+          "a": "No promise",
+          "b": "No promise. Scam sites can use HTTPS"
+        },
+        {
+          "name": "Is your app free of bugs?",
+          "a": "No promise",
+          "b": "No promise. Weak login checks stay weak"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How your app gets its certificate",
+      "steps": [
+        {
+          "title": "DNS points to your host",
+          "text": "This comes first. A **TLS certificate** is a file proving a server may speak for a name. TLS is what HTTPS uses.",
+          "icon": "globe"
+        },
+        {
+          "title": "The host requests a certificate",
+          "text": "It asks a **certificate authority**, a trusted issuer such as Let’s Encrypt. Many hosts do this free and automatically.",
+          "icon": "server"
+        },
+        {
+          "title": "The issuer checks control",
+          "text": "It tests that the request really controls your domain, through the website or a DNS record. Wrong DNS can make it fail.",
+          "icon": "search"
+        },
+        {
+          "title": "HTTPS turns on",
+          "text": "The host installs and renews it. People still say SSL certificate, the old name.",
+          "icon": "lock"
+        },
+        {
+          "title": "Force HTTPS",
+          "text": "Turn on **Enforce HTTPS** if your host has it. Visitors using HTTP are then redirected to HTTPS.",
+          "icon": "shield"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Check what DNS is really answering",
+      "text": [
+        "Don’t guess from the browser. Ask DNS directly with **dig** (Mac and Linux, usually) or **nslookup** (also on Windows). Compare each answer with your host’s dashboard.",
+        "Your computer may **cache** an old answer, meaning keep a saved copy. Asking a public DNS server such as 1.1.1.1 gives you a second view."
+      ],
+      "sample": "$ dig +short A shop.example\n203.0.113.10\n\n# Ask a public DNS server instead\n$ dig @1.1.1.1 +short A shop.example\n203.0.113.10\n\n# The same check with nslookup\n$ nslookup -type=A shop.example\n\n# Check your www name too, using type CNAME"
+    },
+    {
+      "layout": "compare",
+      "title": "Fix the common failures",
+      "a": "Likely cause",
+      "b": "Fix",
+      "rows": [
+        {
+          "name": "Host says invalid configuration",
+          "a": "Typo, or wrong Name field",
+          "b": "Compare with dig, then correct the record"
+        },
+        {
+          "name": "Sometimes the old page appears",
+          "a": "An old A or CNAME record remains",
+          "b": "Delete the old record for that same name"
+        },
+        {
+          "name": "Works for a friend, not for you",
+          "a": "Cached DNS answer",
+          "b": "Wait for the TTL, or try another network"
+        },
+        {
+          "name": "Certificate stays pending",
+          "a": "DNS is wrong or not updated yet",
+          "b": "Fix DNS, wait, then retry at the host"
+        },
+        {
+          "name": "HTTPS page, broken images or data",
+          "a": "**Mixed content**: links using HTTP",
+          "b": "Change those links to use HTTPS"
+        }
+      ]
+    },
+    {
+      "layout": "dos",
+      "title": "Don’t break your email or your logins",
+      "good_title": "Do",
+      "good": [
+        "Keep MX records: they deliver the domain’s email",
+        "Put the new address in your site URL environment variable",
+        "Update login redirect URLs and CORS allowed origins"
+      ],
+      "bad_title": "Don’t",
+      "bad": [
+        "Change nameservers and also add records at the old provider",
+        "Delete records you don’t understand",
+        "Assume CORS (which sites may call your API) updates itself"
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "In blog.coolshop.com, name the TLD, the root domain and the subdomain.",
+          "answer": "TLD: .com. Root domain: coolshop.com, the name you buy plus its ending. Subdomain: blog.coolshop.com, made by adding blog in front."
+        },
+        {
+          "q": "Your backend host says api.shop.example should lead to my-api.host.example. Write the record’s type, name and value.",
+          "answer": "Type CNAME, Name api, Value my-api.host.example. It is a CNAME because the target is a name, not an IP address."
+        },
+        {
+          "q": "Suppose a domain costs ₹200 for year one, then ₹900 per renewal. What do three years cost?",
+          "answer": "₹2,000. That is 200 + 900 + 900. Judge a domain by its renewal price, not only the first year."
+        },
+        {
+          "q": "shop.example has two A records for @: 203.0.113.10 (new host) and 198.51.100.7 (old host). Some visitors see the old app. Fix it.",
+          "answer": "Delete the A record with 198.51.100.7. Two A records for one name let visitors reach either server. Some may see the old app until the TTL runs out."
+        },
+        {
+          "q": "Your page loads over HTTPS. It asks api.shop.example for users over plain HTTP, and fails. Why, and what do you change?",
+          "answer": "It is mixed content: a secure page asking for data over HTTP, which browsers block. Make sure the API has HTTPS, then change the address in your code to use HTTPS."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "registrar",
+          "means": "A company that sells you the right to use a domain name for a period, usually yearly."
+        },
+        {
+          "word": "DNS record",
+          "means": "One line of instructions for a name, such as which server address it leads to."
+        },
+        {
+          "word": "apex (root)",
+          "means": "The domain with nothing in front, like shop.example."
+        },
+        {
+          "word": "TTL",
+          "means": "Time to live: how many seconds a DNS answer may be saved before asking again."
+        },
+        {
+          "word": "TLS certificate",
+          "means": "A file that proves a server may speak for a domain, used to set up HTTPS."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is the difference between an A record and a CNAME?",
+          "a": "An A record maps a name to an IPv4 address. A CNAME maps a name to another name, whose address is then looked up. A CNAME usually can’t sit at the root."
+        },
+        {
+          "q": "Should I change nameservers or add records?",
+          "a": "Nameservers decide which provider holds all your DNS. Changing them moves everything, so copy needed records, including MX. Adding records keeps DNS where it is. Do one, not both."
+        },
+        {
+          "q": "Is SSL different from TLS?",
+          "a": "SSL is the older, retired protocol. TLS replaced it and is what runs today. People still say SSL certificate and usually mean a TLS certificate."
+        },
+        {
+          "q": "Do I need to pay for a certificate?",
+          "a": "Usually not. Many hosts issue and renew one free, often through Let’s Encrypt. You still pay to renew the domain itself."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "A page at free-prize-claim.example shows a padlock and asks for your bank password. What does the padlock tell you?",
+      "options": [
+        "The connection to that name is encrypted",
+        "The site has been checked and is honest",
+        "Your bank has approved this page"
+      ],
+      "answer": 0,
+      "why": "HTTPS protects data on the way to the name in the address bar. It says nothing about whether the owner of that name is honest."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "The registrar sells the name, DNS points it, and the host runs the app. Get DNS right first, then HTTPS can follow. When stuck, check with dig or nslookup."
+    }
+  ],
+  "guess": {
+    "q": "You just bought a new domain. What does it show right now?",
+    "options": [
+      "Your deployed app, found automatically",
+      "Your app, but without HTTPS",
+      "Not your app, until you set up records"
+    ],
+    "answer": 2,
+    "why": "Buying only reserves the name. It knows nothing about your app until you add records that point it to your host."
+  },
+  "also": "domain website url dns https ssl tls certificate cname godaddy hosting padlock www nameserver",
+  "art": [
+    "globe",
+    "lock"
+  ],
+  "pages": [
+    {
+      "site": "GeeksforGeeks",
+      "title": "How to Connect Custom Domains and SSL",
+      "url": "https://www.geeksforgeeks.org/firebase/how-to-connect-custom-domains-and-ssl/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "How to Put a Website Online – Template, Hosting, Custom Domain + Email, and Website Creation Guide",
+      "url": "https://www.freecodecamp.org/news/how-to-put-a-website-online-guide-to-website-creation-custom-domain-and-hosting/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Publish Websites on GitHub Pages with a Custom Domain",
+      "url": "https://www.geeksforgeeks.org/git/publish-websites-on-github-pages-with-a-custom-domain/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2027-01-01T06:36:33.187Z"
+}
