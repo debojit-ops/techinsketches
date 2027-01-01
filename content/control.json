@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2027-01-01T23:36:02.404Z",
+      "text": "New lesson: SQL injection and how to prevent it",
+      "ok": true
+    },
+    {
       "at": "2027-01-01T12:36:05.080Z",
       "text": "Written again, better: Python basics: lists, dicts, functions, classes",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-28T15:34:38.525Z",
       "text": "New lesson: Git: commit, branch and undo",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T13:34:38.428Z",
-      "text": "New lesson: How a browser talks to a server",
       "ok": true
     }
   ]

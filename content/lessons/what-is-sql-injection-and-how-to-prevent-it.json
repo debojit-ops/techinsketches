@@ -1,0 +1,314 @@
+{
+  "topic": "What is SQL injection and how to prevent it",
+  "series": "interview",
+  "posted": "2027-01-01T23:36:02.404Z",
+  "kind": "theory",
+  "core": [
+    "Root cause: building SQL by joining strings, e.g. f\"SELECT * FROM users WHERE name = '{name}'\", so input becomes code",
+    "Login bypass traced step by step: typing ' OR '1'='1' -- and printing the final query the database receives",
+    "What each piece does: the quote ' closes the string, OR '1'='1' is always true, -- comments out the password check",
+    "What an attacker gains: log in as others, read other tables with UNION SELECT, change or delete rows",
+    "The main fix, parameterized query: cursor.execute(\"SELECT * FROM users WHERE name = ? AND password_hash = ?\", (name, pw_hash))",
+    "Why it works: SQL structure is fixed first and values are sent or bound separately, so ' OR '1'='1 is just an odd name",
+    "Look-alike mistakes: f-string or % formatting inside execute(), quotes around the placeholder, raw SQL strings in an ORM",
+    "Table names, column names and ORDER BY direction cannot be placeholders: pick them from an allowlist in code",
+    "Backup layers: least-privilege database user, input validation, generic error messages; none replaces parameters"
+  ],
+  "title": "SQL injection and how to prevent it",
+  "hook": {
+    "title": "Type a few odd characters into a login box, and it may let you in.",
+    "text": "You’ll learn to spot that hole, trace the attack, and close it.",
+    "icons": [
+      {
+        "icon": "laptop",
+        "label": "login box"
+      },
+      {
+        "icon": "lock",
+        "label": "opens with no password?"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "When typed text turns into a command",
+      "connected": true,
+      "text": [
+        "Apps talk to a database using **SQL**, a language for reading and changing stored data. One command is called a **query**. A login page often runs a query to find your account.",
+        "**SQL injection** is an attack where ==input changes the meaning of a query==. The user was meant to type a value, like a name. Instead, they type pieces of SQL.",
+        "It happens when the app can’t keep two things apart: the command you wrote, and the data a stranger typed."
+      ],
+      "icons": [
+        {
+          "icon": "person",
+          "label": "types input"
+        },
+        {
+          "icon": "server",
+          "label": "app builds query"
+        },
+        {
+          "icon": "database",
+          "label": "database runs it"
+        }
+      ]
+    },
+    {
+      "layout": "code",
+      "title": "The root cause: joining strings",
+      "text": "This app glues input into the SQL with an **f-string**, Python text that fills in the {names}. The database gets ==one finished string==. It can’t know which parts you wrote and which the user typed. (A hash is a scrambled form of a password.)",
+      "code": "name = \"asha\"\npw_hash = \"9f2c\"\n\nquery = (\n    \"SELECT * FROM users\\n\"\n    f\"WHERE name = '{name}' \"\n    f\"AND password_hash = '{pw_hash}'\"\n)\nprint(query)",
+      "output": "SELECT * FROM users\nWHERE name = 'asha' AND password_hash = '9f2c'"
+    },
+    {
+      "layout": "code",
+      "title": "The login bypass, traced",
+      "text": "Same code, but the “name” is now ' OR '1'='1' -- and the password is wrong. Read the output. This is ==exactly what the database receives==. It returns every user, and apps often log you in as the first row, which may be an admin.",
+      "code": "name = \"' OR '1'='1' -- \"\npw_hash = \"x7a1\"  # wrong password\n\nquery = (\n    \"SELECT * FROM users\\n\"\n    f\"WHERE name = '{name}' \"\n    f\"AND password_hash = '{pw_hash}'\"\n)\nprint(query)",
+      "output": "SELECT * FROM users\nWHERE name = '' OR '1'='1' -- ' AND password_hash = 'x7a1'"
+    },
+    {
+      "layout": "flow",
+      "title": "What each piece of the attack does",
+      "steps": [
+        {
+          "title": "The quote ' closes the string",
+          "text": "Your query opened a quote before the name. The typed quote closes it early, so name = '' and what follows is read as SQL.",
+          "icon": "key"
+        },
+        {
+          "title": "OR '1'='1' is always true",
+          "text": "The condition becomes: name is empty, OR 1 equals 1. The second part is true for every row, so every row matches.",
+          "icon": "users"
+        },
+        {
+          "title": "-- hides the rest",
+          "text": "In SQL, -- starts a comment, which the database ignores to the end of the line. The leftover quote and password check are gone.",
+          "icon": "ghost"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "What an attacker can gain",
+      "items": [
+        {
+          "title": "Log in as someone else",
+          "text": "Typing admin' -- as the name gives WHERE name = 'admin' and comments out the password check. The attacker is now the admin."
+        },
+        {
+          "title": "Read other tables",
+          "text": "UNION SELECT adds a second query’s rows to the first. In a product search: ' UNION SELECT name, password_hash FROM users -- can list accounts. Column counts must match."
+        },
+        {
+          "title": "Change or delete rows",
+          "text": "In DELETE FROM notes WHERE title = '…', typing ' OR 1=1 -- deletes every note. Injection into an UPDATE can change fields such as a user’s role."
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "The main fix: parameterized queries",
+      "text": [
+        "A **parameterized query** writes the SQL with empty slots, called **placeholders**. You pass the values separately, as the second argument of execute().",
+        "Python’s sqlite3 uses ? for a slot. Many other database libraries use %s. Check yours."
+      ],
+      "sample": "query = (\n    \"SELECT * FROM users \"\n    \"WHERE name = ? AND password_hash = ?\"\n)\ncursor.execute(query, (name, pw_hash))\nuser = cursor.fetchone()   # None means no match"
+    },
+    {
+      "layout": "flow",
+      "title": "Why placeholders stop the attack",
+      "steps": [
+        {
+          "title": "You give the shape first",
+          "text": "The SQL says: find a row where name = ? and password_hash = ?. There is no user text inside it.",
+          "icon": "page"
+        },
+        {
+          "title": "The structure is fixed",
+          "text": "The database reads the command with its slots. It has one AND and two comparisons. Input can’t add an OR.",
+          "icon": "lock"
+        },
+        {
+          "title": "Values are bound separately",
+          "text": "The database library sends or attaches each value to its slot as data. It is never read as part of the command.",
+          "icon": "envelope"
+        },
+        {
+          "title": "The attack is only an odd name",
+          "text": "The database looks for a user literally called ' OR '1'='1' -- and usually finds none. Login fails.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Mistakes that only look safe",
+      "text": [
+        "Calling execute() doesn’t protect you by itself. If the value is ==already inside the string==, it is too late. The same goes for an **ORM**, a library that writes SQL for you, when you hand it your own raw SQL."
+      ],
+      "sample": "# WRONG: f-string inside execute()\ncursor.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n# WRONG: % joins the text before execute() gets it\ncursor.execute(\"SELECT * FROM users WHERE name = '%s'\" % name)\n# WRONG: in quotes, ? is a plain character, not a slot\ncursor.execute(\"SELECT * FROM users WHERE name = '?'\", (name,))\n# WRONG: raw SQL built by hand in an ORM (SQLAlchemy)\nq = f\"SELECT * FROM users WHERE name = '{name}'\"\nsession.execute(text(q))\n# RIGHT: same ORM, with a named slot\nq = \"SELECT * FROM users WHERE name = :n\"\nsession.execute(text(q), {\"n\": name})"
+    },
+    {
+      "layout": "code",
+      "title": "Sorting safely with an allowlist",
+      "text": "Placeholders hold values only. They ==can’t hold table names, column names or ASC/DESC== (the sort direction). Use an **allowlist**: a fixed list of permitted choices. Anything else gets a safe default, so strange text never reaches the SQL.",
+      "code": "cols = [\"name\", \"price\"]\n\ndef order_by(sort, way):\n    col = \"name\"\n    if sort in cols:\n        col = sort\n    direction = \"ASC\"\n    if way == \"desc\":\n        direction = \"DESC\"\n    return f\"ORDER BY {col} {direction}\"\n\nprint(order_by(\"price\", \"desc\"))\nprint(order_by(\"1; DROP TABLE t\", \"up\"))",
+      "output": "ORDER BY price DESC\nORDER BY name ASC"
+    },
+    {
+      "layout": "cards",
+      "title": "Backup layers, in case one query slips",
+      "items": [
+        {
+          "title": "Least privilege",
+          "text": "Give the app’s database user only the rights it needs. If it can’t delete tables, an injected command can’t either. It may still read whatever the app can read."
+        },
+        {
+          "title": "Input validation",
+          "text": "Check that input looks right: an age is a number, a PIN code is six digits. This rejects junk early. But real names like O'Brien contain quotes, so it can’t replace parameters."
+        },
+        {
+          "title": "Generic error messages",
+          "text": "Show users “Something went wrong” and keep details in your private logs. Raw database errors can reveal table names and query shapes. Hiding them doesn’t close the hole."
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Which is open to injection? A: cursor.execute(\"SELECT * FROM books WHERE author = ?\", (a,))  B: cursor.execute(\"SELECT * FROM books WHERE author = '\" + a + \"'\")",
+          "answer": "B. It joins input into the SQL with +, so a quote in a can close the string and add SQL. A keeps the SQL fixed and passes a separately."
+        },
+        {
+          "q": "Predict the printed query. Which part does the database ignore, and who gets logged in?",
+          "code": "name = \"asha' -- \"\npw = \"abc\"\nq = (\"SELECT * FROM users\\n\"\n     f\"WHERE name='{name}'\"\n     f\" AND password_hash='{pw}'\")\nprint(q)",
+          "output": "SELECT * FROM users\nWHERE name='asha' -- ' AND password_hash='abc'",
+          "answer": "Everything after -- on that line is ignored, including the password check. If a user called asha exists, the attacker is logged in as her."
+        },
+        {
+          "q": "A developer removes every quote from input to stay safe. Predict this output. Did removing quotes help?",
+          "code": "order_id = \"5 OR 1=1\"\norder_id = order_id.replace(\"'\", \"\")\nq = \"SELECT * FROM orders WHERE id = \"\nprint(q + order_id)",
+          "output": "SELECT * FROM orders WHERE id = 5 OR 1=1",
+          "answer": "No. A number field has no quotes to break out of, so the attack needs none. All orders match. Use WHERE id = ? and pass order_id separately."
+        },
+        {
+          "q": "Rewrite safely: cursor.execute(f\"SELECT * FROM products WHERE city = '{city}' AND price < {limit}\")",
+          "answer": "cursor.execute(\"SELECT * FROM products WHERE city = ? AND price < ?\", (city, limit)). Both values use slots, including the number. No quotes go around ?."
+        },
+        {
+          "q": "A page runs f\"SELECT * FROM products ORDER BY {sort}\", where sort comes from the web address. A ? here won’t sort by that column. How do you fix it?",
+          "answer": "Check sort against an allowlist such as [\"name\", \"price\"]. Use it only if it is listed, otherwise use \"name\". Placeholders hold values, not column names."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "SQL injection",
+          "means": "An attack where typed input becomes part of a database command and changes what it does."
+        },
+        {
+          "word": "query",
+          "means": "A command sent to a database to read or change data."
+        },
+        {
+          "word": "parameterized query",
+          "means": "SQL with empty slots, where the values are passed separately and treated only as data."
+        },
+        {
+          "word": "placeholder",
+          "means": "The slot in a query, such as ? or %s, that a value is bound to."
+        },
+        {
+          "word": "allowlist",
+          "means": "A fixed list of permitted choices. Anything not on it is refused or replaced."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "What is blind SQL injection?",
+          "a": "The page shows no data or error details, but the attacker still learns facts from true or false differences in the page, or from delays. Parameterized queries prevent it too."
+        },
+        {
+          "q": "Isn’t escaping quotes enough?",
+          "a": "Don’t rely on it. Escaping means marking a quote so it is read as text. Number fields need no quote to attack, and it is easy to miss one place. Use parameters."
+        },
+        {
+          "q": "Do stored procedures prevent SQL injection?",
+          "a": "A stored procedure is SQL saved inside the database. It is safe only if it uses the inputs as parameters. If it joins strings to build SQL inside, it can still be injected."
+        },
+        {
+          "q": "Can '; DROP TABLE users; -- really delete a table?",
+          "a": "It can, if the call allows several statements at once and the database user may drop tables. Many libraries block multiple statements by default. Other injections still work."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "Is this safe? cursor.execute(\"SELECT * FROM users WHERE id = %s\" % user_id)",
+      "options": [
+        "Yes, because it uses the %s placeholder",
+        "No, the input is joined in before execute runs",
+        "Yes, because an id is always a number"
+      ],
+      "answer": 1,
+      "why": "The % operator builds the finished string first. Pass the value as a second argument, (user_id,), using your library’s placeholder. Input is text until you prove otherwise."
+    },
+    {
+      "layout": "say",
+      "title": "Say this in an interview",
+      "quote": "Never build SQL by joining in user input. Use placeholders for values and an allowlist for names and sort order. Practise attacks only on your own database or legal labs, never on others’ sites."
+    }
+  ],
+  "guess": {
+    "q": "On a badly built login page, what can typing ' OR '1'='1' -- do?",
+    "options": [
+      "Only show a “wrong password” message",
+      "Nothing, databases reject strange text",
+      "Log you in without knowing any password"
+    ],
+    "answer": 2,
+    "why": "The app can paste that text into its database command. The text then changes what the command means, and the password check disappears."
+  },
+  "also": "sqli sql injection hacking database login bypass security prepared statement parameterized query websecurity hack interview",
+  "art": [
+    "database",
+    "shield"
+  ],
+  "path": "Your first tech interview",
+  "pages": [
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL Injection Tutorial - What is SQL Injection and How to Prevent it",
+      "url": "https://www.freecodecamp.org/news/what-is-sql-injection-how-to-prevent-it/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "SQL Injection",
+      "url": "https://www.geeksforgeeks.org/sql/sql-injection/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "SQL Injection",
+      "url": "https://www.w3schools.com/sql/sql_injection.asp"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL Injection Attacks – How to Use SQLMap to Find Database Vulnerabilities",
+      "url": "https://www.freecodecamp.org/news/how-to-protect-against-sql-injection-attacks/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2027-01-01T23:36:02.404Z"
+}

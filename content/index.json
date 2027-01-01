@@ -1,5 +1,12 @@
 [
   {
+    "slug": "what-is-sql-injection-and-how-to-prevent-it",
+    "title": "SQL injection and how to prevent it",
+    "topic": "What is SQL injection and how to prevent it",
+    "series": "interview",
+    "posted": "2027-01-01T23:36:02.404Z"
+  },
+  {
     "slug": "custom-domains-and-https",
     "title": "Custom domains and HTTPS",
     "topic": "Custom domains and HTTPS",
