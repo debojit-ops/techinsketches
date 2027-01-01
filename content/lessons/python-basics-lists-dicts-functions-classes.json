@@ -3,212 +3,206 @@
   "series": "how",
   "roadmap": "ai-ml-developer",
   "posted": "2026-12-25T03:34:58.448Z",
-  "title": "Python lists, dicts, functions and classes",
+  "kind": "code",
+  "core": [
+    "Choosing between them: list for ordered items, dict for lookup by key, function for reusable steps, class for data plus behaviour",
+    "List basics: marks = [72, 85, 90], marks[0], marks[-1], slicing marks[1:3], marks[:2], len()",
+    "Changing a list: append(), pop(), remove(), sort() vs sorted(); sort() returns None",
+    "Dict basics: student['name'], add or update with d[key] = value, del d[key], d.get(key, default)",
+    "Looping with for: for m in marks, enumerate(marks), for key, value in d.items()",
+    "Functions: def, parameters, return vs print, calling with positional and keyword arguments",
+    "Default values: def is_pass(mark, cutoff=40), then is_pass(35, cutoff=33)",
+    "Classes: class Student, __init__, self, attributes, one method, creating and using an object",
+    "One small program joining all four: a list of student dicts, an average function, a Student class"
+  ],
+  "title": "Python basics: lists, dicts, functions, classes",
   "hook": {
-    "layout": "quiz",
-    "title": "Why does the second order still remember the first?",
-    "text": "Four building blocks explain it: lists, dicts, functions and classes. See how each works underneath.",
-    "code": "def add(item, box=[]):\n    box.append(item)\n    return box\n\nprint(add(\"tea\"))\nprint(add(\"rice\"))"
+    "title": "Thirty students, thirty marks. Would you really make thirty variables?",
+    "text": "Learn to store data, reuse steps and wrap it all in your own class.",
+    "icons": [
+      {
+        "icon": "folder",
+        "label": "your data"
+      },
+      {
+        "icon": "gear",
+        "label": "your steps"
+      }
+    ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "Why programs need structure",
+      "title": "Four tools, four different jobs",
       "text": [
-        "Think of a food ordering app on your phone. It holds many dishes, their prices, and the steps to total your bill. A program must keep all of this somewhere.",
-        "Without structure, you write dish1, dish2, dish3 and repeat the same sum everywhere. One new dish means many edits. ==Python gives you ways to group data and steps.=="
-      ],
-      "icons": [
-        {
-          "icon": "phone",
-          "label": "your order"
-        },
-        {
-          "icon": "warning",
-          "label": "loose values"
-        },
-        {
-          "icon": "folder",
-          "label": "grouped values"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "One real world analogy",
-      "text": [
-        "Picture a kitchen. A **list** is a row of jars in numbered positions. A **dict**, short for dictionary, is a spice box with a name on each cup. A **function** is a recipe card.",
-        "A **class** is a tiffin box design: what it holds and what you can do with it. Each real box made from it is an **object**. ==One design, many boxes,== each with its own food."
+        "A **list** keeps items in order, like marks from five tests. A **dict** (short for dictionary) lets you look up a value by a name, called a **key**.",
+        "A **function** is a set of steps with a name, so you can reuse them. A **class** is your own design for things that hold ==data and actions together==.",
+        "Ask yourself: is order important? Use a list. Looking up by name? Use a dict. Repeating steps? Write a function. Data that has its own actions? Make a class."
       ],
       "icons": [
         {
           "icon": "queue",
-          "label": "list: jar row"
+          "label": "list: in order"
         },
         {
-          "icon": "folder",
-          "label": "dict: named cups"
-        },
-        {
-          "icon": "page",
-          "label": "function: recipe"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "A list is a numbered row",
-      "text": [
-        "In cart = [\"tea\", \"rice\"], each item has a position called an **index**, starting at 0. So cart[1] is \"rice\". Inside, a list is a row of **references**: notes saying where each object sits in memory.",
-        "Jumping to an index takes the same time at any size. **append** adds at the end, usually into spare room kept ready. But \"rice\" in cart ==checks items one by one.=="
-      ],
-      "icons": [
-        {
-          "icon": "queue",
-          "label": "slots 0, 1, 2"
-        },
-        {
-          "icon": "search",
-          "label": "in: scans along"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "How a dict finds your key",
-      "steps": [
-        {
-          "title": "You ask for a key",
-          "text": "In prices = {\"tea\": 10}, \"tea\" is the **key** and 10 is its **value**. You write prices[\"tea\"].",
-          "icon": "swap"
-        },
-        {
-          "title": "Python hashes the key",
-          "text": "A **hash function** turns \"tea\" into a whole number, called its **hash**.",
-          "icon": "gear"
-        },
-        {
-          "title": "The hash picks a slot",
-          "text": "The dict keeps a **hash table**: a row of slots. Part of the hash chooses where to look first.",
-          "icon": "pin"
-        },
-        {
-          "title": "It checks the key",
-          "text": "If another key sits there, called a **collision**, Python tries other slots in a set pattern.",
-          "icon": "search"
-        },
-        {
-          "title": "You get the value",
-          "text": "This usually takes very few checks, even in a huge dict. A missing key raises an error called KeyError.",
-          "icon": "bolt"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "A function is a reusable recipe",
-      "connected": true,
-      "text": [
-        "A **function** is a named set of steps, written once with def. The inputs you pass in are **arguments**. return hands a result back. Without it you get None, Python's word for “nothing”.",
-        "Passing a list does not copy it. The function receives ==a reference to the same object.== If the function appends to that list, the code that called it sees the change."
-      ],
-      "icons": [
-        {
-          "icon": "envelope",
-          "label": "arguments in"
+          "icon": "key",
+          "label": "dict: by key"
         },
         {
           "icon": "gear",
-          "label": "steps run"
-        },
-        {
-          "icon": "page",
-          "label": "result out"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "When a default list remembers",
-      "steps": [
-        {
-          "title": "Python reads the def line",
-          "text": "box=[] is a **default**: the value used if you pass none. Python creates this list once, right now.",
-          "icon": "page"
-        },
-        {
-          "title": "First call: add(\"tea\")",
-          "text": "No box was passed, so the function uses the stored list and appends \"tea\".",
-          "icon": "folder"
-        },
-        {
-          "title": "Second call: add(\"rice\")",
-          "text": "It gets the very same list. \"tea\" is still inside, so you see both items.",
-          "icon": "warning"
-        },
-        {
-          "title": "The fix",
-          "text": "Write box=None. Inside, use: if box is None: box = []. Now each such call makes a fresh list.",
-          "icon": "shield"
+          "label": "function: steps"
         }
       ]
     },
     {
       "layout": "code",
-      "title": "A class bundles data and actions",
-      "text": "Cart is a class, and Cart() builds an object from it. __init__ runs as each object is set up. self means “this object”. A function inside a class is a **method**. get(name, 0) reads a key, or gives 0 if it is missing. Watch: each cart has its own dict.",
-      "code": "class Cart:\n    def __init__(self):\n        self.items = {}\n    def add(self, name):\n        n = self.items.get(name, 0)\n        self.items[name] = n + 1\na, b = Cart(), Cart()\na.add(\"tea\"); a.add(\"tea\")\nprint(a.items, b.items)",
-      "output": "{'tea': 2} {}"
+      "title": "Make a list and read from it",
+      "text": "Square brackets make a list. Each item has a position number, called an **index**, starting at 0. So -1 means the last item. A **slice** like 1:3 takes positions 1 and 2, and stops before 3. len() counts the items.",
+      "code": "marks = [72, 85, 90, 64]\nprint(marks[0])\nprint(marks[-1])\nprint(marks[1:3])\nprint(marks[:2])\nprint(len(marks))",
+      "output": "72\n64\n[85, 90]\n[72, 85]\n4"
     },
     {
-      "layout": "cards",
-      "title": "When should you write a class?",
-      "items": [
+      "layout": "code",
+      "title": "Add, remove and sort list items",
+      "text": "A **method** is a function you call with a dot, like prices.append(). append adds at the end. pop takes out the last item and hands it to you. remove deletes the first matching value. sorted() makes a new list, while sort() changes yours.",
+      "code": "prices = [40, 15, 99]\nprices.append(25)\nprint(prices)\nlast = prices.pop()\nprint(last, prices)\nprices.remove(15)\nprices.append(10)\nprint(sorted(prices))\nprint(prices)\nprices.sort()\nprint(prices)",
+      "output": "[40, 15, 99, 25]\n25 [40, 15, 99]\n[10, 40, 99]\n[40, 99, 10]\n[10, 40, 99]"
+    },
+    {
+      "layout": "code",
+      "title": "Store and look up values by name",
+      "text": "Curly brackets make a dict of key: value pairs. Read with the key in square brackets. Assigning to a key updates it, or adds it if it is new. del removes a pair. get() gives your backup value when a key is missing.",
+      "code": "student = {\"name\": \"Asha\", \"marks\": 82}\nprint(student[\"name\"])\nstudent[\"city\"] = \"Pune\"\nstudent[\"marks\"] = 88\nprint(student)\ndel student[\"city\"]\nprint(student)\nprint(student.get(\"age\", \"not given\"))",
+      "output": "Asha\n{'name': 'Asha', 'marks': 88, 'city': 'Pune'}\n{'name': 'Asha', 'marks': 88}\nnot given"
+    },
+    {
+      "layout": "table",
+      "title": "List and dict tools you’ll use weekly",
+      "text": "Here marks is a list of three scores and student is a dict. Each line runs on fresh copies. The word in checks whether something is there. For a dict, it checks the keys.",
+      "setup": "marks = [72, 85, 38]\nstudent = {\"name\": \"Asha\", \"marks\": 82}",
+      "calls": [
         {
-          "title": "Use it: actions share the same data",
-          "text": "A food app cart holds items and can add, remove and total them. Write a class, so each cart keeps its own data and its rules live in one place."
+          "call": "len(marks)",
+          "does": "Counts the items",
+          "gives": "3"
         },
         {
-          "title": "Skip it: one calculation is enough",
-          "text": "Splitting a dinner bill among friends needs nothing remembered afterwards. Write one function. A class here adds code and gives you no benefit."
+          "call": "marks.append(60)",
+          "does": "Adds an item at the end. Returns None, so you see marks afterwards",
+          "gives": "[72, 85, 38, 60]"
         },
         {
-          "title": "Not sure? Ask one question",
-          "text": "Must several actions share and change the same data? If yes, write a class. If no, use functions with lists or dicts. A class costs more code to follow."
+          "call": "marks.pop()",
+          "does": "Removes the last item and gives it back",
+          "gives": "38"
+        },
+        {
+          "call": "marks.remove(38)",
+          "does": "Removes the first 38. Returns None, so you see marks afterwards",
+          "gives": "[72, 85]"
+        },
+        {
+          "call": "sorted(marks)",
+          "does": "Gives back a new sorted list",
+          "gives": "[38, 72, 85]"
+        },
+        {
+          "call": "85 in marks",
+          "does": "Checks if the value is in the list",
+          "gives": "True"
+        },
+        {
+          "call": "\"name\" in student",
+          "does": "Checks if the key is in the dict",
+          "gives": "True"
+        },
+        {
+          "call": "student.get(\"city\", \"unknown\")",
+          "does": "Reads a key, with a backup if it is missing",
+          "gives": "'unknown'"
+        },
+        {
+          "call": "list(student.items())",
+          "does": "Shows every key with its value",
+          "gives": "[('name', 'Asha'), ('marks', 82)]"
         }
       ]
     },
     {
-      "layout": "dos",
-      "title": "Myths that cause real bugs",
-      "good_title": "Fact",
-      "good": [
-        "b = a gives the same list a second name.",
-        "x in a list usually checks items one by one.",
-        "Dicts keep insertion order (Python 3.7 and later)."
-      ],
-      "bad_title": "Myth",
-      "bad": [
-        "b = a makes a new copy of the list.",
-        "Searching a list is as quick as finding a dict key.",
-        "A dict never has an order you can rely on."
-      ]
+      "layout": "code",
+      "title": "Loop over lists and dicts",
+      "text": "A **for loop** runs the indented lines once for each item. enumerate() also gives you a counter. Here it starts at 1. For a dict, items() hands you the key and the value together.",
+      "code": "marks = [72, 35, 90]\nfor m in marks:\n    print(m)\n\nfor i, m in enumerate(marks, 1):\n    print(\"Test\", i, \"scored\", m)\n\nstock = {\"pen\": 12, \"book\": 5}\nfor item, count in stock.items():\n    print(item, count)",
+      "output": "72\n35\n90\nTest 1 scored 72\nTest 2 scored 35\nTest 3 scored 90\npen 12\nbook 5"
     },
     {
-      "layout": "cards",
-      "title": "Check the AI's answer",
+      "layout": "code",
+      "title": "Write a function that gives back an answer",
+      "text": "def creates a function. price and qty are **parameters**, names waiting for values. The values you pass are **arguments**, matched by position or by name. return ==hands the result back==. print only shows it, so x gets None, meaning nothing.",
+      "code": "def total(price, qty):\n    return price * qty\n\ndef show_total(price, qty):\n    print(price * qty)\n\nbill = total(20, 3)\nprint(bill + 10)\nprint(total(qty=2, price=50))\nx = show_total(20, 3)\nprint(x)",
+      "output": "70\n100\n60\nNone"
+    },
+    {
+      "layout": "code",
+      "title": "Give a parameter a default value",
+      "text": "cutoff=40 is a **default value**. Python uses it when you don’t pass a cutoff. Pass one, and yours wins for that call only. The comparison >= means “at least”, and gives True or False.",
+      "code": "def is_pass(mark, cutoff=40):\n    return mark >= cutoff\n\nprint(is_pass(35))\nprint(is_pass(35, cutoff=33))\nprint(is_pass(40))",
+      "output": "False\nTrue\nTrue"
+    },
+    {
+      "layout": "code",
+      "title": "Build your own type with a class",
+      "text": "A class is the design. Each **object** is one thing made from it. __init__ runs when you create an object. **self** means “this object”. Values saved on self are **attributes**. average is a method that uses them.",
+      "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def average(self):\n        m = self.marks\n        return sum(m) / len(m)\n\nasha = Student(\"Asha\", [70, 80, 90])\nravi = Student(\"Ravi\", [50, 65])\nprint(asha.name, asha.average())\nprint(ravi.name, ravi.average())",
+      "output": "Asha 80.0\nRavi 57.5"
+    },
+    {
+      "layout": "code",
+      "title": "Use all four in one program",
+      "text": "Follow the data. A list holds two dicts. The loop turns each dict into a Student object. Its passed method calls the average function. Each tool does one job, so each part is easy to change.",
+      "code": "def average(marks):\n    return sum(marks) / len(marks)\n\nclass Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n    def passed(self):\n        return average(self.marks) >= 40\n\ndata = [\n  {\"name\": \"Meena\", \"marks\": [60, 80]},\n  {\"name\": \"John\", \"marks\": [30, 40]}]\nfor d in data:\n    s = Student(d[\"name\"], d[\"marks\"])\n    print(s.name, s.passed())",
+      "output": "Meena True\nJohn False"
+    },
+    {
+      "layout": "code",
+      "title": "Three mistakes that catch beginners",
+      "text": "First, b = a does not copy. Both names point to one list, so use copy() for a separate one. Second, sort() returns None, so don’t save its result. Third, reading a missing key raises KeyError. Use get() if a key may be absent.",
+      "code": "a = [3, 1, 2]\nb = a\nc = a.copy()\nb.append(9)\nprint(a)\nprint(c)\n\nresult = a.sort()\nprint(result)\nprint(a)\n\nstudent = {\"name\": \"Ravi\"}\ntry:\n    print(student[\"age\"])\nexcept KeyError:\n    print(\"KeyError\")",
+      "output": "[3, 1, 2, 9]\n[3, 1, 2]\nNone\n[1, 2, 3, 9]\nKeyError"
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Is it really a separate copy?",
-          "text": "copy() is shallow: inner lists stay shared. Test it: copy [[1]], append to the inner list through the copy, then print the original."
+          "q": "Predict the output of these two prints.",
+          "code": "nums = [5, 10, 15, 20]\nprint(nums[-1])\nprint(nums[1:3])",
+          "output": "20\n[10, 15]",
+          "answer": "-1 is the last item. The slice takes positions 1 and 2, and stops before 3."
         },
         {
-          "title": "Any [] or {} in a def line?",
-          "text": "AI code can carry the shared default bug. Read each def line. Then call the function twice without that argument and compare the results."
+          "q": "Start with cart = {\"milk\": 1}. Add 2 bread, add one more milk, and print the cart. Then print the number of eggs, showing 0 if there are none.",
+          "code": "cart = {\"milk\": 1}\ncart[\"bread\"] = 2\ncart[\"milk\"] = cart[\"milk\"] + 1\nprint(cart)\nprint(cart.get(\"eggs\", 0))",
+          "output": "{'milk': 2, 'bread': 2}\n0",
+          "answer": "Assigning to a key adds or updates it. get() returns 0 because eggs is not a key."
         },
         {
-          "title": "Is the speed claim true?",
-          "text": "Check whether the code searches a list or looks up a dict key. Time both with Python's built-in timeit module, using small and large sizes."
+          "q": "This function should let you use its result: def double(n): print(n * 2). Why does double(4) + 1 fail? Fix it.",
+          "code": "def double(n):\n    return n * 2\n\nprint(double(4) + 1)",
+          "output": "9",
+          "answer": "The old function only printed, so it gave back None. None + 1 is an error. return hands back the number."
+        },
+        {
+          "q": "Write count_passed(marks, cutoff=40) that returns how many marks are at least the cutoff. Try it with and without a cutoff.",
+          "code": "def count_passed(marks, cutoff=40):\n    count = 0\n    for m in marks:\n        if m >= cutoff:\n            count = count + 1\n    return count\n\nmarks = [35, 55, 90]\nprint(count_passed(marks))\nprint(count_passed(marks, cutoff=30))",
+          "output": "2\n3",
+          "answer": "The loop checks each mark and counts the ones that pass. The if line runs the next line only when the test is True."
+        },
+        {
+          "q": "Write a class Item with a name, price and qty. Add a method cost() that returns price times qty. Make an object for 3 pens at 10 each.",
+          "code": "class Item:\n    def __init__(self, name, price, q):\n        self.name = name\n        self.price = price\n        self.qty = q\n\n    def cost(self):\n        return self.price * self.qty\n\npen = Item(\"pen\", 10, 3)\nprint(pen.name, pen.cost())",
+          "output": "pen 30",
+          "answer": "__init__ saves the values on self. cost() reads them from the same object."
         }
       ]
     },
@@ -217,24 +211,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "List",
-          "means": "An ordered row of values that you can change, found by position."
+          "word": "list",
+          "means": "An ordered collection you can change. You read items by position, starting at 0."
         },
         {
-          "word": "Dict",
-          "means": "A set of pairs. You give a name, called a key, and get back its value."
+          "word": "dictionary (dict)",
+          "means": "A collection of key and value pairs. You read a value by its key."
         },
         {
-          "word": "Function",
-          "means": "A named recipe of steps that you can run again and again."
+          "word": "function",
+          "means": "Named steps you can run again and again, with different values."
         },
         {
-          "word": "Class",
-          "means": "A design for making objects that hold data and can do things."
+          "word": "class",
+          "means": "Your own design for objects that hold data and have actions."
         },
         {
-          "word": "Object",
-          "means": "One real thing in the computer's memory, like one tiffin box."
+          "word": "object",
+          "means": "One actual thing made from a class, with its own data."
         }
       ]
     },
@@ -243,60 +237,57 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "How fast is a dict lookup, really?",
-          "a": "Constant time on average: it does not grow with the dict's size. In the worst case, with many collisions, it can grow in step with the number of keys."
+          "q": "What is a list comprehension?",
+          "a": "A short way to build a list with a loop. [m for m in marks if m >= 40] makes a new list of only the passing marks."
         },
         {
-          "q": "Why can't a list be a dict key?",
-          "a": "A key's hash must stay the same while it is in the dict. A list can change, so Python refuses to hash it. A tuple, a fixed row of values, works if everything inside it can be hashed."
+          "q": "Why is def f(items=[]) risky?",
+          "a": "The default list is created once and shared by later calls, so old items stay. Write items=None, then make a new list inside if items is None."
         },
         {
-          "q": "Does Python pass arguments by value or by reference?",
-          "a": "Neither label fits well. The function's name is bound to the same object you passed. Changing that object is visible outside. Giving the name a new object is not."
+          "q": "Do I need classes for small programs?",
+          "a": "Often not. Lists, dicts and functions are usually enough. A class helps when the same data and actions keep travelling together."
         },
         {
-          "q": "What is self?",
-          "a": "It is the object the method was called on. a.add(\"tea\") works like Cart.add(a, \"tea\"). The name self is a strong habit, not a reserved word."
+          "q": "Where will I see this in machine learning?",
+          "a": "In the scikit-learn library, model = LinearRegression() creates an object from a class. model.fit(X, y) calls its method to learn from data."
         }
       ]
     },
     {
       "layout": "check",
-      "q": "a = {\"tea\": 10}, b = a, then b[\"tea\"] = 20. What is a[\"tea\"]?",
+      "q": "A shop needs each product’s price by name, and the same bill steps for every customer. What fits?",
       "options": [
-        "20",
-        "10",
-        "An error"
+        "A dict of prices and a function",
+        "A list of prices and copied code",
+        "A class for prices, with no methods"
       ],
       "answer": 0,
-      "why": "b = a does not copy the dict. Both names point to one object, so a change through b shows through a."
+      "why": "Looking up by name is a dict’s job. Steps you repeat belong in a function, so you write and fix them in one place."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "“Lists find by position, dicts find by key using a hash table, functions reuse steps, and classes keep data with its actions. Names point to objects, so assigning does not copy.”"
+      "quote": "List for order, dict for lookup by key, function for reusable steps, class for data with actions. Use return when you need the answer later."
     }
   ],
   "guess": {
-    "q": "What does the last line, print(add(\"rice\")), show?",
+    "q": "You want to find a friend’s phone number using their name. What fits best?",
     "options": [
-      "['rice']",
-      "An error",
-      "['tea', 'rice']"
+      "A list of phone numbers",
+      "One variable for each friend",
+      "A dict of names and numbers"
     ],
     "answer": 2,
-    "why": "The empty list in the def line is created only once. Both calls add to that same list."
+    "why": "A dict stores pairs. You give it the name and get the number back. A list is looked up by position, not by name."
   },
-  "also": "python coding programming list dictionary dict function class object oop hashmap array interview machine learning",
+  "also": "python list dictionary dict function class object loop append slicing return self init oops coding interview",
   "art": [
     "laptop",
-    "folder"
+    "gear"
   ],
-  "path": "Your first tech interview",
-  "sources": [
-    "List of Latin phrases (full)"
-  ],
+  "pages": [],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-25T03:34:58.448Z"
+  "written": "2027-01-01T12:36:05.078Z"
 }

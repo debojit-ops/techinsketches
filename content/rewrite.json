@@ -1,17 +1,5 @@
 [
   {
-    "slug": "python-basics-lists-dicts-functions-classes",
-    "kind": "code",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "list slicing and methods: pop, remove, sort",
-      "looping over lists and dicts with for",
-      "dict add, update, delete and items()",
-      "writing and calling a function with parameters and default values in code"
-    ]
-  },
-  {
     "slug": "training-loops-in-pytorch",
     "kind": "code",
     "fit": 3,
