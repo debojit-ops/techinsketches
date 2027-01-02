@@ -1,17 +1,5 @@
 [
   {
-    "slug": "how-a-sql-join-puts-two-tables-together",
-    "kind": "code",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "sample result table from the query",
-      "primary and foreign keys",
-      "LEFT JOIN query with NULLs",
-      "RIGHT and FULL OUTER JOIN"
-    ]
-  },
-  {
     "slug": "reverse-a-linked-list",
     "kind": "algorithm",
     "fit": 3,

@@ -2,171 +2,218 @@
   "topic": "How a SQL JOIN puts two tables together",
   "series": "interview",
   "posted": "2026-12-29T12:34:50.609Z",
+  "kind": "code",
+  "core": [
+    "Two small sample tables, customers(id, name) and orders(id, customer_id, amount), with one customer who has no orders, one with two orders, and one order whose customer_id is NULL",
+    "Primary key and foreign key: customers.id identifies each row uniquely, orders.customer_id points to it",
+    "INNER JOIN syntax: SELECT c.name, o.amount FROM customers c JOIN orders o ON c.id = o.customer_id, with table aliases and c.id versus o.id",
+    "How ON pairs rows, shown with the full result table: each customer row is checked against order rows, matching pairs become one combined row, unmatched rows vanish",
+    "One-to-many repeats: a customer with two orders appears twice in the result",
+    "LEFT JOIN query with its result table: every customer is kept, and the order columns are NULL where nothing matches",
+    "Finding rows with no match: LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL",
+    "ON versus WHERE in a LEFT JOIN: WHERE o.amount > 500 drops the NULL rows, while AND o.amount > 500 inside ON keeps every customer"
+  ],
   "title": "How a SQL JOIN puts two tables together",
   "hook": {
-    "title": "One list knows who your customers are. Another knows what they bought.",
-    "text": "So who bought the rice? Let’s see how a computer joins the two lists to answer that.",
+    "title": "Your customers are in one table. Their orders are in another.",
+    "text": "You’ll write JOIN queries and predict every row they return, even the empty ones.",
     "icons": [
       {
         "icon": "users",
-        "label": "who they are"
+        "label": "customers"
       },
       {
         "icon": "page",
-        "label": "what they bought"
+        "label": "orders"
       }
     ]
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "Why you need a JOIN",
+      "connected": true,
       "text": [
-        "Picture a shopkeeper with two notebooks. In the first, each customer has a number and a name: 1 is Asha, 2 is Ravi, 3 is Meena.",
-        "In the second, she writes each order with only the customer’s number: tea for 1, rice for 2, soap for 2."
+        "A database stores data in **tables**, made of rows and columns. A shop usually keeps customers in one table and orders in another. That way, each customer’s name is ==written only once==.",
+        "But you often need both together: “Who ordered what?” A **JOIN** answers that. It matches rows from two tables and puts each matching pair side by side."
       ],
       "icons": [
         {
           "icon": "users",
-          "label": "customer notebook"
+          "label": "customers"
+        },
+        {
+          "icon": "swap",
+          "label": "JOIN"
         },
         {
           "icon": "page",
-          "label": "order notebook"
+          "label": "orders"
         }
       ]
     },
     {
-      "layout": "idea",
-      "title": "Why not use just one notebook?",
+      "layout": "sample",
+      "title": "Meet our two tables",
       "text": [
-        "She could write the name, phone number and address beside every order. But that means writing the same details again and again.",
-        "If Ravi moves house, she must fix every old line. With two notebooks, she ==changes his address once.== The number does the linking."
+        "We’ll use these all lesson. Asha has two orders. Ravi has one. Meena has none.",
+        "Order 104 has **NULL** as its customer. NULL means “no value here”. It isn’t zero, and it isn’t empty text."
       ],
-      "icons": [
-        {
-          "icon": "person",
-          "label": "details kept once"
-        },
-        {
-          "icon": "key",
-          "label": "number links them"
-        }
-      ]
+      "sample": "customers\nid | name\n 1 | Asha\n 2 | Ravi\n 3 | Meena\n\norders\n id | customer_id | amount\n101 |      1      |  250\n102 |      1      |  900\n103 |      2      |  400\n104 |    NULL     |  150"
     },
     {
-      "layout": "idea",
-      "title": "Computers keep notebooks too",
+      "layout": "sample",
+      "title": "The two keys that connect them",
       "text": [
-        "A **database** is an organised store of information on a computer. Inside it, each notebook is called a **table**. Each line is a **row**, and each kind of detail, like name, is a **column**.",
-        "You ask a database questions using a language called **SQL**, short for Structured Query Language. Its word for ==putting tables side by side== is **JOIN**."
+        "`customers.id` is the **primary key**: it names each row, with no repeats and no NULL. `customers.id` means the `id` column of `customers`.",
+        "`orders.customer_id` is a **foreign key**: it ==points to a customer’s id==. It may repeat."
       ],
-      "icons": [
-        {
-          "icon": "database",
-          "label": "database"
-        },
-        {
-          "icon": "page",
-          "label": "customers table"
-        },
-        {
-          "icon": "page",
-          "label": "orders table"
-        }
-      ]
+      "sample": "customers.id   <---   orders.customer_id\n\n 1  Asha       <---   order 101, order 102\n 2  Ravi       <---   order 103\n 3  Meena             (nobody points here)\n\n                      order 104 points nowhere (NULL)"
     },
     {
-      "layout": "flow",
-      "title": "How the matching works",
-      "steps": [
-        {
-          "title": "Pick an order",
-          "text": "Start with rice. Beside it is customer number 2.",
-          "icon": "page"
-        },
-        {
-          "title": "Find the same number",
-          "text": "Look in the customers table for number 2. It belongs to Ravi.",
-          "icon": "search"
-        },
-        {
-          "title": "Put them on one line",
-          "text": "Write “Ravi, rice” as a row in a new result table.",
-          "icon": "folder"
-        },
-        {
-          "title": "Repeat for every order",
-          "text": "You get Asha with tea, Ravi with rice and Ravi with soap. The two original tables stay unchanged.",
-          "icon": "gear"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "How you ask for it",
-      "connected": true,
+      "layout": "sample",
+      "title": "Write your first INNER JOIN",
       "text": [
-        "SELECT name, item FROM customers JOIN orders ON customers.number = orders.customer_number;",
-        "Read it as: show me names and items, from both tables, ==matching rows where the numbers are equal.== The part after ON is the matching rule."
+        "`FROM` names the first table and `JOIN` the second. `ON` says how rows match. Plain `JOIN` means **INNER JOIN**: keep matches only.",
+        "`c` and `o` are **aliases**, short nicknames. Both tables have `id`, so write `c.id` or `o.id` to say which."
       ],
-      "icons": [
-        {
-          "icon": "laptop",
-          "label": "your question"
-        },
-        {
-          "icon": "database",
-          "label": "finds matches"
-        },
-        {
-          "icon": "page",
-          "label": "result table"
-        }
-      ]
+      "sample": "SELECT c.name, o.amount\nFROM customers c\nJOIN orders o ON c.id = o.customer_id;\n\n-- name | amount\n-- Asha |    250\n-- Asha |    900\n-- Ravi |    400"
+    },
+    {
+      "layout": "sample",
+      "title": "How ON pairs the rows",
+      "text": [
+        "Picture each customer being checked against every order. Each match becomes ==one wide row==. `SELECT *` shows all its columns.",
+        "Meena and order 104 vanish, as neither has a match. A NULL key matches nothing, not even another NULL."
+      ],
+      "sample": "-- Is c.id = o.customer_id?   101   102   103   104\n-- Asha  (1)                  yes   yes   no    no\n-- Ravi  (2)                  no    no    yes   no\n-- Meena (3)                  no    no    no    no\n\nSELECT * FROM customers c\nJOIN orders o ON c.id = o.customer_id;\n\n-- c.id | name | o.id | customer_id | amount\n--    1 | Asha |  101 |           1 |    250\n--    1 | Asha |  102 |           1 |    900\n--    2 | Ravi |  103 |           2 |    400"
+    },
+    {
+      "layout": "sample",
+      "title": "Why names repeat",
+      "text": [
+        "One customer can have many orders. This is called **one-to-many**. The result has one row per match, so ==Asha appears twice==.",
+        "Want each buyer once? `DISTINCT` removes repeated result rows."
+      ],
+      "sample": "SELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id;\n-- Asha\n-- Asha\n-- Ravi\n\nSELECT DISTINCT c.id, c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id;\n-- 1 | Asha\n-- 2 | Ravi"
+    },
+    {
+      "layout": "sample",
+      "title": "Keep every customer with LEFT JOIN",
+      "text": [
+        "**LEFT JOIN** keeps every row of the left table, the one in `FROM`. With no matching order, ==the order columns become NULL==. So Meena stays.",
+        "Row order may differ on your database. Add `ORDER BY` when order matters."
+      ],
+      "sample": "SELECT c.name, o.id, o.amount\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id;\n\n-- name  | id   | amount\n-- Asha  |  101 |    250\n-- Asha  |  102 |    900\n-- Ravi  |  103 |    400\n-- Meena | NULL |   NULL"
+    },
+    {
+      "layout": "sample",
+      "title": "Find customers with no orders",
+      "text": [
+        "This is a favourite interview question. LEFT JOIN first. Then keep only the rows where the order side is NULL.",
+        "Test `o.id`, the primary key of orders. A real order always has one, so ==NULL here means no match==."
+      ],
+      "sample": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.id IS NULL;\n\n-- name\n-- Meena"
+    },
+    {
+      "layout": "sample",
+      "title": "A WHERE filter can drop Meena",
+      "text": [
+        "`ON` decides which rows match. `WHERE` filters the result ==after the join==.",
+        "NULL > 500 is not true. So Meena’s row is removed. Your LEFT JOIN now acts like an INNER JOIN."
+      ],
+      "sample": "SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.amount > 500;\n\n-- name | amount\n-- Asha |    900"
+    },
+    {
+      "layout": "sample",
+      "title": "Filter inside ON to keep everyone",
+      "text": [
+        "Move the condition into `ON` with `AND`. Now only big orders can match. A customer without one ==still stays, with NULL==.",
+        "Ask yourself: do I want to remove customers, or only limit which orders attach?"
+      ],
+      "sample": "SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON c.id = o.customer_id AND o.amount > 500;\n\n-- name  | amount\n-- Asha  |    900\n-- Ravi  |   NULL\n-- Meena |   NULL"
+    },
+    {
+      "layout": "sample",
+      "title": "Count orders for each customer",
+      "text": [
+        "`GROUP BY` makes one group per customer. `COUNT(o.id)` skips NULLs. `COUNT(*)` counts every row, so ==Meena’s NULL row counts as 1==."
+      ],
+      "sample": "SELECT c.name,\n       COUNT(o.id) AS order_count,\n       COUNT(*)    AS row_count\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nGROUP BY c.id, c.name;\n\n-- name  | order_count | row_count\n-- Asha  |           2 |         2\n-- Ravi  |           1 |         1\n-- Meena |           0 |         1"
     },
     {
       "layout": "compare",
-      "title": "What happens to Meena?",
-      "a": "JOIN",
-      "b": "LEFT JOIN",
+      "title": "The four joins side by side",
+      "a": "What it keeps",
+      "b": "On our tables",
       "rows": [
         {
-          "name": "Asha, who ordered once",
-          "a": "One row: tea",
-          "b": "One row: tea"
+          "name": "INNER JOIN",
+          "a": "Matching pairs only",
+          "b": "3 rows: Asha twice, Ravi"
         },
         {
-          "name": "Ravi, who ordered twice",
-          "a": "Two rows: rice and soap",
-          "b": "Two rows: rice and soap"
+          "name": "LEFT JOIN",
+          "a": "Matches, plus all left rows",
+          "b": "4 rows: the 3, plus Meena"
         },
         {
-          "name": "Meena, who ordered nothing",
-          "a": "Left out",
-          "b": "Kept, with the item left empty"
+          "name": "RIGHT JOIN",
+          "a": "Matches, plus all right rows",
+          "b": "4 rows: the 3, plus order 104"
         },
         {
-          "name": "Question it answers",
-          "a": "Who bought what?",
-          "b": "What did each customer buy, if anything?"
+          "name": "FULL OUTER JOIN",
+          "a": "Matches, plus all rows of both",
+          "b": "5 rows: the 3, Meena, order 104"
         }
       ]
     },
     {
-      "layout": "dos",
-      "title": "Clear up some mix-ups",
-      "good_title": "Fact",
-      "good": [
-        "A plain JOIN keeps only rows that find a match",
-        "One customer can appear on many result rows",
-        "LEFT JOIN keeps every row of the table named first"
+      "layout": "sample",
+      "title": "When to use RIGHT or FULL OUTER",
+      "text": [
+        "Use **RIGHT JOIN** to keep all of the second table. Many people swap the tables and write LEFT JOIN instead. Use **FULL OUTER JOIN** to see unmatched rows from both sides.",
+        "MySQL has no FULL OUTER JOIN. Combine two joins with `UNION`, which also removes repeated rows."
       ],
-      "bad_title": "Myth",
+      "sample": "SELECT c.name, o.id FROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nUNION\nSELECT c.name, o.id FROM customers c\nRIGHT JOIN orders o ON c.id = o.customer_id;\n\n-- name  | id\n-- Asha  |  101\n-- Asha  |  102\n-- Ravi  |  103\n-- Meena | NULL\n-- NULL  |  104"
+    },
+    {
+      "layout": "dos",
+      "title": "Mistakes that really happen",
+      "good_title": "Write this",
+      "good": [
+        "ON c.id = o.customer_id",
+        "WHERE o.id IS NULL",
+        "COUNT(o.id) to count each customer’s orders"
+      ],
+      "bad_title": "Not this",
       "bad": [
-        "JOIN glues the first row to the first row, and so on",
-        "JOIN permanently merges the two tables into one",
-        "Every customer always shows up in the result"
+        "ON c.id = o.id (matches nothing in our tables)",
+        "WHERE o.id = NULL (never true, so no rows)",
+        "COUNT(*) after LEFT JOIN (gives Meena 1)"
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Predict the rows: SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;",
+          "answer": "Three rows: 101 Asha, 102 Asha, 103 Ravi. Order 104 has a NULL key, so it matches nobody. Meena has no order, so she is missing too."
+        },
+        {
+          "q": "Ravi places two more orders. How many rows do an INNER JOIN and a LEFT JOIN from customers now return?",
+          "answer": "INNER JOIN: 5 rows (Asha 2, Ravi 3). LEFT JOIN: 6 rows, because Meena adds one row with NULLs."
+        },
+        {
+          "q": "Predict the names and amounts: customers c LEFT JOIN orders o ON c.id = o.customer_id AND o.amount < 300",
+          "answer": "Asha 250, Ravi NULL, Meena NULL. The condition is inside ON, so every customer stays. Only orders under 300 can attach."
+        },
+        {
+          "q": "Write a query that finds orders with no customer.",
+          "answer": "SELECT o.id FROM orders o LEFT JOIN customers c ON c.id = o.customer_id WHERE c.id IS NULL; It returns 104. Orders is on the left, so every order is kept first."
+        }
       ]
     },
     {
@@ -174,24 +221,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "Database",
-          "means": "An organised store of information on a computer, made so things are easy to find."
-        },
-        {
-          "word": "Table",
-          "means": "One list inside a database, arranged in rows and columns, like a ruled notebook page."
-        },
-        {
-          "word": "SQL",
-          "means": "Structured Query Language. The language used to ask a database for information or change it."
-        },
-        {
           "word": "JOIN",
-          "means": "An instruction that puts matching rows from two tables side by side in one result."
+          "means": "A way to combine rows from two tables, using a condition that says which rows match."
+        },
+        {
+          "word": "Primary key",
+          "means": "A column, or set of columns, that identifies each row. It never repeats and is never NULL."
+        },
+        {
+          "word": "Foreign key",
+          "means": "A column that points to a key in another table, like orders.customer_id."
         },
         {
           "word": "NULL",
-          "means": "The database’s mark for “there is no value here”. It is not the same as zero."
+          "means": "A marker for a missing value. Test it with IS NULL, never with = NULL."
+        },
+        {
+          "word": "Alias",
+          "means": "A short nickname for a table inside one query, like c for customers."
         }
       ]
     },
@@ -200,69 +247,79 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "Is a plain JOIN the same as an INNER JOIN?",
-          "a": "Yes. INNER JOIN is the full name. It keeps only the rows that match in both tables."
+          "q": "What is the difference between INNER JOIN and LEFT JOIN?",
+          "a": "INNER JOIN returns only matching pairs. LEFT JOIN also keeps left rows with no match, and fills the right table’s columns with NULL."
         },
         {
-          "q": "What if the customer number is missing from an order?",
-          "a": "The empty value is called NULL. It never matches anything, not even another NULL. So a plain JOIN leaves that order out, without any warning."
+          "q": "How do I join a third table?",
+          "a": "Add one more JOIN with its own ON. For example, with a payments table: JOIN payments p ON p.order_id = o.id. After a LEFT JOIN, you often need LEFT JOIN again to keep the unmatched rows."
         },
         {
-          "q": "Does the computer really check every row against every other?",
-          "a": "That is a good way to picture the result. Real databases usually use faster methods to find the matches."
+          "q": "How can I make a slow join faster?",
+          "a": "An index on the foreign key column, here orders.customer_id, usually helps. An index is a lookup structure that finds rows quickly. The database index lesson explains it."
         },
         {
-          "q": "Are there other kinds of JOIN?",
-          "a": "Yes. RIGHT JOIN keeps every row of the second table. FULL JOIN keeps every row of both. CROSS JOIN pairs every row with every other row. Not every database offers all of them."
+          "q": "Why did my join return more rows than my first table has?",
+          "a": "One row matched several rows in the other table. Each match makes its own result row. Check this before using SUM or COUNT, as repeated values get counted again."
         }
       ]
     },
     {
-      "layout": "try",
-      "title": "See it for yourself",
-      "steps": [
-        "Open the list of recent calls on your phone.",
-        "Find a number you saved and one you never saved."
-      ],
-      "result": "The saved one usually shows a name, matched by its number. The other has no saved name, but stays in the list, much like a LEFT JOIN."
-    },
-    {
       "layout": "check",
-      "q": "A new customer, Imran, has no orders yet. You want every customer listed. What do you use?",
+      "q": "5 students: 2 have 3 marks each, 3 have none. Students LEFT JOIN marks gives how many rows?",
       "options": [
-        "A LEFT JOIN, with customers named first",
-        "A plain JOIN",
-        "A LEFT JOIN, with orders named first"
+        "9 rows",
+        "6 rows",
+        "5 rows"
       ],
       "answer": 0,
-      "why": "LEFT JOIN keeps every row of the table named first. So Imran stays, with an empty item."
+      "why": "The two students with marks give 3 rows each, which is 6. The three without marks still get one NULL row each. 6 + 3 = 9."
     },
     {
       "layout": "say",
       "title": "Say this in an interview",
-      "quote": "A JOIN ==matches rows from two tables using a value they share.== A plain JOIN keeps only matches. A LEFT JOIN also keeps every row of the first table."
+      "quote": "A join makes one row for each matching pair. INNER JOIN keeps only matches. LEFT JOIN keeps every left row, but a WHERE on the right table can remove the unmatched ones."
     }
   ],
   "guess": {
-    "q": "One list has customers, another has orders. What can link them?",
+    "q": "Asha has 2 orders. You join customers to orders. How often is Asha listed?",
     "options": [
-      "The line each entry is written on",
-      "The order the lists were made in",
-      "A customer number written in both"
+      "Once, with both orders inside",
+      "Once, with only the first order",
+      "Twice, once for each order"
     ],
     "answer": 2,
-    "why": "A value that appears in both lists shows which entries belong together. Position on the page proves nothing."
+    "why": "A join makes one result row for each matching pair. Asha plus two orders makes two pairs, so her name repeats."
   },
-  "also": "sql join database table inner left right outer query mysql dbms rows columns merge interview",
+  "also": "sql join inner left right full outer tables database query mysql null keys combine merge",
   "art": [
     "database",
     "swap"
   ],
   "path": "Your first tech interview",
-  "sources": [
-    "Join (SQL)"
+  "pages": [
+    {
+      "site": "W3Schools",
+      "title": "SQL Joins",
+      "url": "https://www.w3schools.com/sql/sql_join.asp"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL Joins Tutorial: Cross Join, Full Outer Join, Inner Join, Left Join, and Right Join.",
+      "url": "https://www.freecodecamp.org/news/sql-joins-tutorial/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "SQL Outer Join",
+      "url": "https://www.geeksforgeeks.org/sql/sql-outer-join/"
+    },
+    {
+      "site": "freeCodeCamp",
+      "title": "SQL Joins – LEFT Join, RIGHT Join, and INNER Join Explained",
+      "url": "https://www.freecodecamp.org/news/understanding-sql-joins/"
+    }
   ],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-29T12:34:50.609Z"
+  "written": "2027-01-02T12:35:13.805Z"
 }
