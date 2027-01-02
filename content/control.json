@@ -8,6 +8,11 @@
   ],
   "log": [
     {
+      "at": "2027-01-02T06:35:12.879Z",
+      "text": "New lesson: Reading logs when something breaks",
+      "ok": true
+    },
+    {
       "at": "2027-01-02T00:36:28.878Z",
       "text": "Written again, better: Training loops in PyTorch",
       "ok": true
@@ -150,11 +155,6 @@
     {
       "at": "2026-12-28T23:34:35.919Z",
       "text": "New lesson: What REST is and how to explain it",
-      "ok": true
-    },
-    {
-      "at": "2026-12-28T16:35:02.737Z",
-      "text": "New lesson: Write a short spec before you start",
       "ok": true
     }
   ]

@@ -1,5 +1,12 @@
 [
   {
+    "slug": "reading-logs-when-something-breaks",
+    "title": "Reading logs when something breaks",
+    "topic": "Reading logs when something breaks",
+    "series": "how",
+    "posted": "2027-01-02T06:35:12.878Z"
+  },
+  {
     "slug": "what-is-sql-injection-and-how-to-prevent-it",
     "title": "SQL injection and how to prevent it",
     "topic": "What is SQL injection and how to prevent it",

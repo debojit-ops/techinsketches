@@ -1,0 +1,332 @@
+{
+  "topic": "Reading logs when something breaks",
+  "series": "how",
+  "roadmap": "vibe-coding-developer",
+  "posted": "2027-01-02T06:35:12.878Z",
+  "kind": "theory",
+  "core": [
+    "What a log is: timestamped lines the app prints as it runs, e.g. console.log and console.error output",
+    "Where to look: browser Console and Network tab, host's build/deploy logs, host's runtime (function/server) logs",
+    "Anatomy of a log line: timestamp, level (DEBUG, INFO, WARN, ERROR), message, request path, status code, request id",
+    "Narrow it down: note the time it broke, reproduce it, filter by ERROR or 500, search the path or request id",
+    "Find the first error, not the last: scroll up past the follow-on errors to the original cause",
+    "Read a stack trace: error type and message, then the first line in your own file (not node_modules), file:line",
+    "Worked example: signup shows 500, runtime log says DATABASE_URL is undefined, add the env variable, redeploy, recheck",
+    "Give the AI evidence: first error, stack trace, a few lines before it, what you did, what changed; remove secrets",
+    "When logs are silent: add console.error in the catch block with the action, an id and the error, then reproduce"
+  ],
+  "title": "Reading logs when something breaks",
+  "hook": {
+    "title": "Your live app says “Something went wrong”. It won’t say what.",
+    "text": "But it often writes the reason down. You’ll learn to find it and trace it to your code.",
+    "icons": [
+      {
+        "icon": "warning",
+        "label": "broken app"
+      },
+      {
+        "icon": "search",
+        "label": "find the reason"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "layout": "idea",
+      "title": "Your app keeps a diary",
+      "connected": true,
+      "text": [
+        "A **log** is a list of lines your app prints as it runs. Each line records something that happened. The host usually adds the **timestamp**, which is the date and time.",
+        "In JavaScript, `console.log(\"Order saved\")` prints a normal line. `console.error(\"Payment failed\")` prints an error line.",
+        "You can’t watch your live app think. ==The log is what it leaves behind== for you to read later."
+      ],
+      "icons": [
+        {
+          "icon": "server",
+          "label": "app runs"
+        },
+        {
+          "icon": "page",
+          "label": "writes lines"
+        },
+        {
+          "icon": "person",
+          "label": "you read them"
+        }
+      ]
+    },
+    {
+      "layout": "cards",
+      "title": "Open the right log first",
+      "items": [
+        {
+          "title": "Browser Console and Network tab",
+          "text": "For trouble on the page. Right-click, choose Inspect. Console shows page errors. Network shows each **request** (a message to a server) and its result."
+        },
+        {
+          "title": "Build or deploy logs",
+          "text": "For when a new version won’t go live. Your **host**, the company running your app, prints these while it installs and builds your code."
+        },
+        {
+          "title": "Runtime logs",
+          "text": "For when the site is live but an action fails. Also called function or server logs. Your server code’s console.log lines show up here, not in the browser."
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "The parts of a log line",
+      "text": [
+        "Formats differ between apps, but the pieces are usually these. A **request id** is a label shared by all lines from one request.",
+        "The **level** says how serious it is. DEBUG is fine detail. INFO is normal. WARN is odd but still working. ERROR means something failed."
+      ],
+      "sample": "2027-01-02T09:14:07Z ERROR req=a81f POST /api/signup 500\n  Signup failed\n\n2027-01-02T09:14:07Z  timestamp (Z means UTC, world time)\nERROR                 level\nreq=a81f              request id\nPOST /api/signup      request path (POST sends data)\n500                   status code: the server failed\nSignup failed         message"
+    },
+    {
+      "layout": "flow",
+      "title": "Shrink thousands of lines to a few",
+      "steps": [
+        {
+          "title": "Note when it broke",
+          "text": "Logs often use UTC. India time (IST) is 5 hours 30 minutes ahead. So 2:44 pm IST is 09:14 UTC.",
+          "icon": "clock"
+        },
+        {
+          "title": "Make it break again",
+          "text": "Repeat the same clicks with test data. Now you have a fresh failure at a time you know.",
+          "icon": "browser"
+        },
+        {
+          "title": "Filter for trouble",
+          "text": "In the log screen, filter by ERROR or 500. Or search the path, such as /api/signup.",
+          "icon": "search"
+        },
+        {
+          "title": "Follow one request",
+          "text": "Found a bad line? Search its request id. You see that request’s story without other users mixed in.",
+          "icon": "pin"
+        },
+        {
+          "title": "Copy the lines now",
+          "text": "Free hosts often keep logs only for a short time. Save the important ones before they disappear.",
+          "icon": "folder"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Find the first error, not the last",
+      "text": [
+        "The last error is the loudest, so it’s tempting. But it’s often only a side effect. No database address means no user saved. No user means no id to read.",
+        "==Scroll up to the earliest error== in that request. Some screens show newest lines on top, so check the times."
+      ],
+      "sample": "09:14:07 INFO  req=a81f POST /api/signup started\n09:14:07 ERROR req=a81f DATABASE_URL is undefined   <- cause\n09:14:07 ERROR req=a81f Could not save user\n09:14:07 ERROR req=a81f TypeError: cannot read 'id'\n09:14:07 ERROR req=a81f POST /api/signup 500"
+    },
+    {
+      "layout": "sample",
+      "title": "Trace the error to your line",
+      "text": [
+        "A **stack trace** is the list of code steps active when the error happened. Read the top first: the error type (Error) and its message.",
+        "Then go down to the first line in your own file. Skip **node_modules**, the folder of other people’s code. Here it’s lib/db.js, line 6. The last number, 15, is the position in that line."
+      ],
+      "sample": "Error: DATABASE_URL is undefined\n    at read (/app/node_modules/env-helper/index.js:8:11)\n    at getDb (/app/lib/db.js:6:15)          <- start here\n    at signup (/app/api/signup.js:14:20)"
+    },
+    {
+      "layout": "flow",
+      "title": "One bug, from 500 to fixed",
+      "steps": [
+        {
+          "title": "See the failure",
+          "text": "You press Sign up. The Network tab shows POST /api/signup with status 500. The time is 2:44 pm IST.",
+          "icon": "browser"
+        },
+        {
+          "title": "Open the runtime log",
+          "text": "Search /api/signup near 09:14 UTC. The first error says DATABASE_URL is undefined, at lib/db.js line 6.",
+          "icon": "server"
+        },
+        {
+          "title": "Understand it",
+          "text": "DATABASE_URL is an env variable: a setting kept outside your code. The live server has no database address.",
+          "icon": "database"
+        },
+        {
+          "title": "Add it and redeploy",
+          "text": "Add DATABASE_URL in your host’s production settings. Then redeploy, since a running version often won’t pick it up.",
+          "icon": "gear"
+        },
+        {
+          "title": "Check again",
+          "text": "Sign up with a new test email. Confirm it succeeds and no new ERROR line appears.",
+          "icon": "search"
+        }
+      ]
+    },
+    {
+      "layout": "sample",
+      "title": "Give the AI real evidence",
+      "text": [
+        "“Signup is broken, fix it” makes the AI guess. Send the first error, its stack trace and a few lines before it. Add what you did and what changed.",
+        "Remove secrets first: passwords, keys, tokens, OTPs, card and Aadhaar numbers. A database address often contains a password, so remove that too."
+      ],
+      "sample": "Signup on my live app returns 500. Find the cause.\nWhat I did: filled the form and pressed Sign up\nWhen: 09:14:07 UTC\nWhat changed: moved to a new host today\n\nINFO  req=a81f POST /api/signup started\nERROR req=a81f Error: DATABASE_URL is undefined\n    at getDb (/app/lib/db.js:6:15)\n    at signup (/app/api/signup.js:14:20)\n\nlib/db.js is pasted below. Secrets are removed."
+    },
+    {
+      "layout": "sample",
+      "title": "When the log says nothing",
+      "text": [
+        "A **catch block** is code that runs when something fails. If it hides the error, your log stays silent. Print the action, an id and the error. Then deploy and reproduce.",
+        "Don’t print the whole form. It holds the password. ==Never log secrets==, even while debugging."
+      ],
+      "sample": "const requestId = crypto.randomUUID();\ntry {\n  await saveUser(form);\n} catch (error) {\n  console.error(\"signup: saveUser failed\", requestId, error);\n  res.status(500).json({ error: \"Signup failed\" });\n}"
+    },
+    {
+      "layout": "compare",
+      "title": "Messages you will meet often",
+      "a": "Usually means",
+      "b": "Check first",
+      "rows": [
+        {
+          "name": "ECONNREFUSED",
+          "a": "Nothing accepted the connection",
+          "b": "Is that service running? Right address and port?"
+        },
+        {
+          "name": "Cannot find module",
+          "a": "Code or package can’t be found",
+          "b": "Is it in package.json? Is the path’s spelling and case right?"
+        },
+        {
+          "name": "401 / 403 / 404",
+          "a": "Not logged in / not allowed / not found",
+          "b": "Login token, permissions, or the URL"
+        },
+        {
+          "name": "429",
+          "a": "Too many requests",
+          "b": "Is a loop calling again and again? What is the limit?"
+        },
+        {
+          "name": "Timeout / out of memory",
+          "a": "Waited too long / used up memory",
+          "b": "Slow database or API / very large data loaded at once"
+        }
+      ]
+    },
+    {
+      "layout": "practice",
+      "title": "Now you try",
+      "items": [
+        {
+          "q": "Your new version never goes live. The host says the deploy failed. Which log do you open?",
+          "answer": "The build or deploy log. The new version never started running, so its runtime logs can’t explain why. Look for the first error in the build output."
+        },
+        {
+          "q": "A user says payment failed at 8:00 pm IST. What time do you search for in a UTC log?",
+          "answer": "14:30 UTC. IST is 5 hours 30 minutes ahead of UTC, so you subtract that. 20:00 minus 5:30 is 14:30."
+        },
+        {
+          "q": "One request logs, in order: “connect ECONNREFUSED”, “Could not load cart”, “500”. Which do you fix, and what do you check?",
+          "answer": "Fix ECONNREFUSED, the earliest error. Check that the service it tried to reach is running, and that the address and port are right. The other two lines follow from it."
+        },
+        {
+          "q": "A trace reads: TypeError, then node_modules/lib/x.js:40, then app/cart.js:22, then app/api.js:9. Where do you start?",
+          "answer": "app/cart.js, line 22. It’s the first line from the top that is in your own code. The library file may be where it crashed, but your code likely passed it a bad value."
+        },
+        {
+          "q": "Write the line for a catch block when saving an order fails. You have orderId and error.",
+          "answer": "console.error(\"checkout: save order failed\", orderId, error);\nIt names the action, says which order, and keeps the full error. It prints no card details or other secrets."
+        }
+      ]
+    },
+    {
+      "layout": "words",
+      "title": "New words, in plain English",
+      "items": [
+        {
+          "word": "log",
+          "means": "Lines your app prints as it runs, recording what happened."
+        },
+        {
+          "word": "log level",
+          "means": "A tag for how serious a line is: DEBUG, INFO, WARN or ERROR."
+        },
+        {
+          "word": "request id",
+          "means": "A label shared by the log lines of one request, so you can follow it."
+        },
+        {
+          "word": "stack trace",
+          "means": "The list of code steps active when an error happened, with files and line numbers."
+        },
+        {
+          "word": "runtime log",
+          "means": "What your server code prints while the live app is being used."
+        }
+      ]
+    },
+    {
+      "layout": "faq",
+      "title": "Questions beginners ask",
+      "items": [
+        {
+          "q": "How would you debug a 500 error on a live app?",
+          "a": "Note the time, reproduce it, and open the runtime logs. Filter by path or 500, find the first error, and read the stack trace to my file and line. Then fix, redeploy and check again."
+        },
+        {
+          "q": "It broke right after a deploy. Should I read logs first?",
+          "a": "If users are affected, roll back first, meaning return to the last working version. Copy the error lines too. Then compare the latest changes with the logs calmly."
+        },
+        {
+          "q": "Are Python error traces read the same way?",
+          "a": "The idea is the same, but the order is flipped. Python usually prints the error type and message at the bottom. The most recent call is just above it."
+        },
+        {
+          "q": "Why not log everything, just in case?",
+          "a": "Too many lines bury the useful one, and may leak private data. Log important actions and failures, with enough detail to find the cause."
+        }
+      ]
+    },
+    {
+      "layout": "check",
+      "q": "The browser shows that /api/profile returned 500. The Console has no detail. Where do you look next?",
+      "options": [
+        "The host’s build logs from the last deploy",
+        "The page’s HTML in the Elements tab",
+        "The host’s runtime logs at that time"
+      ],
+      "answer": 2,
+      "why": "A 500 means the server failed while handling the request. Its reason is usually in what the server printed at that moment."
+    },
+    {
+      "layout": "say",
+      "title": "If you remember one thing",
+      "quote": "Open the log where the failure happened, and find the earliest error. Follow its stack trace to your own file and line. Share that evidence, without secrets."
+    }
+  ],
+  "guess": {
+    "q": "Signup fails and the log shows four errors in a row. Which do you read first?",
+    "options": [
+      "The earliest one from that failed signup",
+      "The last one, nearest the crash",
+      "The one with the longest message"
+    ],
+    "answer": 0,
+    "why": "One failure often sets off others. The earliest error is usually the cause, and the later ones are its effects."
+  },
+  "also": "logs logging debug debugging error crash 500 console stacktrace server deploy production broken website bug traceback",
+  "art": [
+    "search",
+    "server"
+  ],
+  "pages": [
+    {
+      "site": "freeCodeCamp",
+      "title": "How to save hours of debugging with logs",
+      "url": "https://www.freecodecamp.org/news/how-to-save-hours-of-debugging-with-logs-6989cc533370/"
+    }
+  ],
+  "writer": "claude:sonnet",
+  "checker": "groq:qwen/qwen3.8-27b",
+  "written": "2027-01-02T06:35:12.878Z"
+}
