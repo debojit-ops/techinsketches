@@ -3,223 +3,221 @@
   "series": "how",
   "roadmap": "ai-ml-developer",
   "posted": "2026-12-26T12:35:14.134Z",
+  "kind": "code",
+  "core": [
+    "Tensors and a model: float32 inputs of shape (batch, features), nn.Sequential(nn.Linear, nn.ReLU, nn.Linear), calling model(x)",
+    "Loss function matched to the task: nn.MSELoss for numbers, nn.CrossEntropyLoss with raw logits and integer class labels",
+    "Optimizer: torch.optim.Adam(model.parameters(), lr=1e-3) or SGD, and what lr changes",
+    "The five-line step: pred = model(xb), loss = loss_fn(pred, yb), optimizer.zero_grad(), loss.backward(), optimizer.step()",
+    "What each call changes: backward() fills param.grad, step() updates weights, zero_grad() clears grads that otherwise add up",
+    "Dataset and DataLoader: TensorDataset(X, y), a custom Dataset with __len__ and __getitem__, DataLoader(ds, batch_size=32, shuffle=True)",
+    "Epoch loop over batches: for epoch in range(n), for xb, yb in train_loader, add up loss.item() and print the average loss",
+    "Device: device = \"cuda\" if torch.cuda.is_available() else \"cpu\", model.to(device), xb = xb.to(device), yb = yb.to(device)",
+    "Validation pass each epoch: model.eval(), with torch.no_grad(), logits.argmax(dim=1) for accuracy, then model.train()"
+  ],
   "title": "Training loops in PyTorch",
   "hook": {
     "layout": "quiz",
-    "title": "A few lines of Python, repeated many times, can teach a network to see.",
-    "text": "Each line has one job. Remove the wrong one and training can break without any error.",
-    "code": "for x, y in loader:\n    optimizer.zero_grad()\n    loss = loss_fn(model(x), y)\n    loss.backward()\n    optimizer.step()"
+    "title": "A new model only guesses. A few lines of code, repeated, teach it.",
+    "text": "You’ll write the whole loop yourself: batches, CPU or GPU, validation and saving.",
+    "code": "for xb, yb in loader:\n    pred = model(xb)\n    loss = loss_fn(pred, yb)\n    opt.zero_grad()\n    loss.backward()\n    opt.step()"
   },
   "sections": [
     {
       "layout": "idea",
-      "title": "One real world analogy",
+      "title": "What a training loop does",
       "connected": true,
       "text": [
-        "Picture a student with a thick stack of practice papers. She answers one page, checks the answer key, sees her mistakes, and adjusts. Then she takes the next page.",
-        "A new network is that student on day one. Its weights are random. ==One correction is nowhere near enough==, so without a loop of practice its answers stay guesses."
+        "A **training loop** is code that improves a model a little, again and again. The model predicts, you measure how wrong it is, and its weights move to be less wrong.",
+        "PyTorch leaves this loop for you to write. So ==you control every step== and can see where things break.",
+        "Our example: predict whether a student passes, using study hours and attendance."
       ],
       "icons": [
         {
-          "icon": "page",
-          "label": "practice page"
+          "icon": "database",
+          "label": "examples"
         },
-        {
-          "icon": "search",
-          "label": "check answers"
-        },
-        {
-          "icon": "bulb",
-          "label": "adjust"
-        }
-      ]
-    },
-    {
-      "layout": "flow",
-      "title": "One turn of the loop",
-      "steps": [
-        {
-          "title": "Take a batch",
-          "text": "A **batch** is a small group of examples, like one page. PyTorch's DataLoader hands them out one batch at a time.",
-          "icon": "queue"
-        },
-        {
-          "title": "Clear old corrections",
-          "text": "optimizer.zero_grad() wipes the correction notes left from the last page.",
-          "icon": "page"
-        },
-        {
-          "title": "Guess, then score",
-          "text": "model(x) is the forward pass, the guessing. loss_fn gives the **loss**, one number saying how wrong the guesses were.",
-          "icon": "chip"
-        },
-        {
-          "title": "Trace the blame",
-          "text": "loss.backward() runs backpropagation. It finds a **gradient** for each weight: how the loss changes if that weight changes.",
-          "icon": "swap"
-        },
-        {
-          "title": "Nudge the weights",
-          "text": "The **optimizer** is the rule that updates weights, such as SGD (stochastic gradient descent) or Adam. optimizer.step() applies it.",
-          "icon": "gear"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "What PyTorch remembers for you",
-      "connected": true,
-      "text": [
-        "PyTorch stores numbers in **tensors**, which are grids of numbers. During the forward pass, **autograd**, its gradient tracker, records the operations in a graph, a map of steps. It is the student's rough working.",
-        "backward() walks that graph in reverse and ==adds each gradient into the weight's .grad slot==. step() reads those slots. The two calls never pass anything to each other directly."
-      ],
-      "icons": [
         {
           "icon": "chip",
-          "label": "forward: record"
-        },
-        {
-          "icon": "folder",
-          "label": ".grad slots"
+          "label": "model predicts"
         },
         {
           "icon": "gear",
-          "label": "step: read"
+          "label": "adjust weights"
         }
       ]
     },
     {
-      "layout": "code",
-      "title": "The same loop in plain Python",
-      "text": "One weight, w, must learn that 3 gives 6. The loss is (guess - 6) squared. At first w is 0, so the guess is 0 and the gradient is 2 × (0 - 6) × 3 = -36. Step against it: 0 - 0.05 × (-36) = 1.8. PyTorch's backward() finds gradients for you.",
-      "code": "w = 0.0\nx, y = 3.0, 6.0\nfor step in range(3):\n    pred = w * x\n    grad = 2 * (pred - y) * x\n    w -= 0.05 * grad\n    print(step, round(w, 2))",
-      "output": "0 1.8\n1 1.98\n2 2.0"
-    },
-    {
-      "layout": "idea",
-      "title": "Batches, epochs and step size",
-      "connected": true,
+      "layout": "sample",
+      "title": "Make tensors and a model",
       "text": [
-        "One pass through the whole stack of papers is an **epoch**. With 1,000 examples and batches of 100, one epoch is 10 weight updates. You usually train for several epochs, shuffling the training data each time.",
-        "The **learning rate** is how big each nudge is, like the 0.05 in the code. ==Too big and the loss can jump around or blow up.== Too small and learning crawls."
+        "A **tensor** is PyTorch’s array of numbers. Inputs are usually float32, shaped (batch, features): one row per student, one column per input.",
+        "**nn.Sequential** runs layers in order. Call model(x) to get predictions, here 2 scores per student."
       ],
-      "icons": [
-        {
-          "icon": "page",
-          "label": "one batch"
-        },
-        {
-          "icon": "folder",
-          "label": "one epoch"
-        },
-        {
-          "icon": "chart",
-          "label": "loss over time"
-        }
-      ]
+      "sample": "import torch\nfrom torch import nn\n\ntorch.manual_seed(0)          # more repeatable runs\nmodel = nn.Sequential(\n    nn.Linear(2, 16),         # 2 inputs in, 16 numbers out\n    nn.ReLU(),\n    nn.Linear(16, 2),         # 2 scores out: fail, pass\n)\nx = torch.tensor([[0.9, 0.8], [0.2, 0.3]])\nprint(x.dtype, x.shape)\n# torch.float32 torch.Size([2, 2])\nprint(model(x).shape)\n# torch.Size([2, 2])"
     },
     {
-      "layout": "flow",
-      "title": "When old gradients pile up",
-      "steps": [
-        {
-          "title": "First batch looks fine",
-          "text": "backward() writes gradients into the empty .grad slots, and step() uses them.",
-          "icon": "page"
-        },
-        {
-          "title": "Second batch adds on top",
-          "text": "Without zero_grad(), the new gradients are added to the old ones. Nothing is replaced.",
-          "icon": "database"
-        },
-        {
-          "title": "The pile grows",
-          "text": "Each .grad now mixes advice from every earlier batch, much of it out of date.",
-          "icon": "queue"
-        },
-        {
-          "title": "Updates go wrong",
-          "text": "Weights can move too far or the wrong way. The loss may bounce or rise, with no error message.",
-          "icon": "warning"
-        },
-        {
-          "title": "The fix",
-          "text": "Call optimizer.zero_grad() once for every optimizer.step(), usually right before the forward pass.",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "layout": "idea",
-      "title": "Test on unseen pages",
+      "layout": "sample",
+      "title": "Pick the loss that fits the task",
       "text": [
-        "The student may memorise the practice pages. So you keep some pages aside for a mock test. This is **validation**: scoring the model on data it never trains on.",
-        "Call model.eval(), so layers that act randomly in training settle down. Wrap the test in torch.no_grad(), so ==no graph is recorded and memory is saved==. No step() here. Call model.train() before training again."
+        "A **loss function** turns mistakes into one number. Lower is better. For predicting numbers, use nn.MSELoss, the average of squared errors.",
+        "For picking a class, use nn.CrossEntropyLoss. Give it **logits**, the raw scores, and integer class labels."
       ],
-      "icons": [
-        {
-          "icon": "folder",
-          "label": "training data"
-        },
-        {
-          "icon": "lock",
-          "label": "held-out data"
-        },
-        {
-          "icon": "chart",
-          "label": "compare loss"
-        }
-      ]
+      "sample": "# Predicting a number, like a price\npred = torch.tensor([[2.0], [4.0]])\ntrue = torch.tensor([[3.0], [7.0]])\nprint(nn.MSELoss()(pred, true))    # tensor(5.)\n# (1 squared + 3 squared) / 2 = 5\n\n# Picking a class: fail is 0, pass is 1\nlogits = torch.tensor([[0.0, 0.0]])    # raw scores\nlabel = torch.tensor([1])              # class number\nprint(nn.CrossEntropyLoss()(logits, label))\n# tensor(0.6931)   the loss for a 50-50 guess"
     },
     {
-      "layout": "cards",
-      "title": "When should you write a training loop?",
-      "items": [
+      "layout": "sample",
+      "title": "Choose an optimizer and learning rate",
+      "text": [
+        "An **optimizer** changes the weights using their **gradients**, which say how the loss changes with each weight. The **learning rate**, lr, sets the step size.",
+        "SGD is the plain rule below. Adam adapts the step for each weight."
+      ],
+      "sample": "tiny = nn.Linear(1, 1, bias=False)   # one weight, w\nwith torch.no_grad():\n    tiny.weight.fill_(1.0)           # start at w = 1\nopt = torch.optim.SGD(tiny.parameters(), lr=0.1)\n\n# SGD: new w = w - lr * gradient.  Say gradient is -16\n#   lr=0.01  ->  1.16    small, slow step\n#   lr=0.1   ->  2.6     close to the best w, which is 3\n#   lr=0.5   ->  9.0     jumps far past 3\n\n# For our model, Adam is a good first choice\noptimizer = torch.optim.Adam(model.parameters(), lr=1e-3)"
+    },
+    {
+      "layout": "sample",
+      "title": "The five lines of one training step",
+      "text": [
+        "This is the heart of every loop. xb means a batch of inputs, and yb means their correct answers.",
+        "Learn this order: predict, measure, clear, compute gradients, update. **loss.item()** reads the loss as a plain Python number."
+      ],
+      "sample": "loss_fn = nn.CrossEntropyLoss()\nxb = torch.tensor([[0.9, 0.8], [0.2, 0.3]])\nyb = torch.tensor([1, 0])        # pass, fail\n\npred = model(xb)                 # 1. predict\nloss = loss_fn(pred, yb)         # 2. measure the mistake\noptimizer.zero_grad()            # 3. clear old gradients\nloss.backward()                  # 4. compute new gradients\noptimizer.step()                 # 5. update the weights\n\nprint(loss.item())               # one plain number"
+    },
+    {
+      "layout": "sample",
+      "title": "See what each call changes",
+      "text": [
+        "**backward()** fills each weight’s .grad and leaves the weight alone. **step()** changes the weight. **zero_grad()** clears .grad.",
+        "Follow the one-weight model. The input is 2 and the answer is 6, so the best weight is 3."
+      ],
+      "sample": "x = torch.tensor([[2.0]])\ny = torch.tensor([[6.0]])\n\nloss = ((tiny(x) - y) ** 2).mean()   # predicts 2, loss 16\nprint(tiny.weight.grad)              # None\nloss.backward()\nprint(tiny.weight.grad.item())       # -16.0\nopt.step()\nprint(tiny.weight.item())            # about 2.6\n((tiny(x) - y) ** 2).mean().backward()   # not cleared!\nprint(tiny.weight.grad.item())       # about -19.2\nopt.zero_grad()\nprint(tiny.weight.grad)              # None"
+    },
+    {
+      "layout": "sample",
+      "title": "Feed data in batches with DataLoader",
+      "text": [
+        "A **batch** is a small group of examples. A **Dataset** holds examples. A **DataLoader** hands them out in batches. shuffle=True mixes the training order every time.",
+        "We keep 40 students aside for **validation**: testing on unseen data."
+      ],
+      "sample": "from torch.utils.data import TensorDataset, DataLoader\nfrom torch.utils.data import random_split\nX = torch.rand(200, 2)          # hours, attendance: 0 to 1\ny = (X.sum(dim=1) > 1).long()   # 1 = pass, 0 = fail\nds = TensorDataset(X, y)\ntrain_ds, val_ds = random_split(ds, [160, 40])\ntrain_loader = DataLoader(train_ds, batch_size=32, shuffle=True)\nval_loader = DataLoader(val_ds, batch_size=32)\nxb, yb = next(iter(train_loader))    # take one batch\nprint(xb.shape, yb.shape)\n# torch.Size([32, 2]) torch.Size([32])\nprint(len(train_loader))        # 5 batches: 160 / 32"
+    },
+    {
+      "layout": "sample",
+      "title": "Write your own Dataset",
+      "text": [
+        "TensorDataset works when your data is already in tensors. For other data, write a class with __len__ (how many examples) and __getitem__ (return example number i).",
+        "Here it also **scales** the inputs to 0–1, which helps training."
+      ],
+      "sample": "from torch.utils.data import Dataset\nclass Marks(Dataset):\n    def __init__(self, rows):   # (hours, attendance, result)\n        self.rows = rows\n    def __len__(self):\n        return len(self.rows)\n    def __getitem__(self, i):\n        h, a, result = self.rows[i]\n        x = torch.tensor([h / 10, a / 100])\n        return x, torch.tensor(result)\nmarks = Marks([(8, 90, 1), (2, 40, 0), (7, 75, 1)])\nprint(len(marks))    # 3\nprint(marks[0])\n# (tensor([0.8000, 0.9000]), tensor(1))"
+    },
+    {
+      "layout": "sample",
+      "title": "Loop over epochs and batches",
+      "text": [
+        "One **epoch** is one full pass over the training data. The outer loop counts epochs. The inner loop does one step per batch.",
+        "Add up loss.item() and print the average. ==A falling average means the model is learning.=="
+      ],
+      "sample": "loss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\n\nfor epoch in range(20):\n    total = 0.0\n    for xb, yb in train_loader:\n        loss = loss_fn(model(xb), yb)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        total += loss.item()\n    print(epoch, total / len(train_loader))\n# The loss should mostly fall. Exact values can vary."
+    },
+    {
+      "layout": "sample",
+      "title": "Run it on a CPU or a GPU",
+      "text": [
+        "A **GPU** is a chip that does many calculations at once. PyTorch calls an NVIDIA GPU \"cuda\". The model and the batch must be on the same **device**.",
+        "For a tensor, .to() returns a new one, so assign it back."
+      ],
+      "sample": "device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel.to(device)              # moves the weights, once\n\nfor xb, yb in train_loader:\n    xb = xb.to(device)        # move every batch\n    yb = yb.to(device)\n    pred = model(xb)          # everything is on one device\n\nprint(device)                 # cuda or cpu"
+    },
+    {
+      "layout": "sample",
+      "title": "Check the model on validation data",
+      "text": [
+        "**model.eval()** switches layers like dropout to testing behaviour. **torch.no_grad()** stops gradient tracking, which saves memory.",
+        "**argmax(dim=1)** picks the highest score in each row. Scores [0.2, 1.5] mean class 1."
+      ],
+      "sample": "def evaluate(model, loader):\n    model.eval()                    # testing mode\n    correct, total = 0, 0\n    with torch.no_grad():           # no gradients needed\n        for xb, yb in loader:\n            xb, yb = xb.to(device), yb.to(device)\n            guess = model(xb).argmax(dim=1)\n            correct += (guess == yb).sum().item()\n            total += len(yb)\n    model.train()                   # back to training mode\n    return correct / total\n\nprint(evaluate(model, val_loader))  # accuracy, 0.0 to 1.0"
+    },
+    {
+      "layout": "sample",
+      "title": "The full loop, saving the best model",
+      "text": [
+        "Build the data, model, loss, optimizer and device as above, define evaluate, then run this. It saves the weights whenever validation accuracy improves.",
+        "To reuse them, build the same model and call model.load_state_dict(torch.load(\"best.pt\"))."
+      ],
+      "sample": "best_acc = 0.0\nfor epoch in range(20):\n    model.train()\n    for xb, yb in train_loader:\n        xb, yb = xb.to(device), yb.to(device)\n        loss = loss_fn(model(xb), yb)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n    acc = evaluate(model, val_loader)\n    if acc > best_acc:\n        best_acc = acc\n        torch.save(model.state_dict(), \"best.pt\")\n    print(epoch, acc)"
+    },
+    {
+      "layout": "compare",
+      "title": "Calls around the loop to remember",
+      "a": "What it does",
+      "b": "When to use it",
+      "rows": [
         {
-          "title": "Use it: the model must learn",
-          "text": "You want an app to tell your dog from your cat in photos. Write a loop that trains on labelled pictures, often starting from an already trained model, so it learns your two pets."
+          "name": "model.train()",
+          "a": "Sets layers to training behaviour",
+          "b": "Before the training batches"
         },
         {
-          "title": "Skip it: you need the answer now",
-          "text": "A photo app has a model that already spots dogs well, and you want one photo checked. Training is wrong here. Run it with model.eval() and torch.no_grad(), and leave the weights alone."
+          "name": "model.eval()",
+          "a": "Sets layers to testing behaviour",
+          "b": "Before validation or predicting"
         },
         {
-          "title": "Not sure? Ask one question",
-          "text": "Do the weights need to change? If yes, train, with your own loop or a ready-made trainer. If no, only run the model. The main cost of training is computing time and careful debugging."
+          "name": "torch.no_grad()",
+          "a": "Stops gradient tracking",
+          "b": "Around validation or predicting"
+        },
+        {
+          "name": "torch.save(model.state_dict(), f)",
+          "a": "Writes the learned weights to file f",
+          "b": "When validation gets better"
+        },
+        {
+          "name": "model.load_state_dict(torch.load(f))",
+          "a": "Puts saved weights into a model",
+          "b": "Before reusing a trained model"
         }
       ]
     },
     {
       "layout": "dos",
-      "title": "What people get wrong",
-      "good_title": "Fact",
+      "title": "Mistakes that break training quietly",
+      "good_title": "Do",
       "good": [
-        "backward() computes gradients. step() changes weights",
-        "model.eval() and torch.no_grad() do different jobs",
-        "Falling training loss can hide memorising"
+        "Give CrossEntropyLoss the raw scores",
+        "Call zero_grad() before each backward()",
+        "Add up losses with total += loss.item()"
       ],
-      "bad_title": "Myth",
+      "bad_title": "Don't",
       "bad": [
-        "backward() updates the weights by itself",
-        "model.eval() switches off gradient tracking",
-        "More epochs always give a better model"
+        "Put Softmax before CrossEntropyLoss",
+        "Let old gradients pile up by accident",
+        "total += loss, which holds extra memory"
       ]
     },
     {
-      "layout": "cards",
-      "title": "Check the AI's answer",
+      "layout": "practice",
+      "title": "Now you try",
       "items": [
         {
-          "title": "Is the order right?",
-          "text": "Look for zero_grad(), forward, loss, backward(), step(). zero_grad() must not sit between backward() and step(). Print one weight before and after a step to see it change."
+          "q": "You have 500 training examples and batch_size=32. How many steps are in one epoch, and how big is the last batch?",
+          "answer": "16 steps. 15 full batches use 480 examples, so the last batch has 20. DataLoader keeps it unless you set drop_last=True.",
+          "code": "import math\nprint(math.ceil(500 / 32))\nprint(500 - 15 * 32)",
+          "output": "16\n20"
         },
         {
-          "title": "Does the loss match the output?",
-          "text": "nn.CrossEntropyLoss expects raw scores, called logits. The model should not turn them into probabilities first, using softmax. Read forward() and the PyTorch docs for that loss."
+          "q": "One weight w = 1, input 2, answer 6, loss (w * 2 - 6) squared. The gradient is -16. What is w after one SGD step with lr=0.05?",
+          "answer": "new w = w - lr * gradient = 1 - 0.05 * (-16) = 1.8. It moved towards the best value, 3.",
+          "code": "w = 1\nlr = 0.05\ngrad = -16\nprint(w - lr * grad)",
+          "output": "1.8"
         },
         {
-          "title": "Are modes and devices right?",
-          "text": "Expect model.train() for training, and model.eval() with no_grad() for validation. Data and weights must share a device: print x.device and next(model.parameters()).device."
+          "q": "A loop runs: pred, loss, loss.backward(), optimizer.step(). The loss jumps around and won’t settle. What is missing, and where does it go?",
+          "answer": "optimizer.zero_grad() is missing. Put it before loss.backward(). Without it, every step uses the sum of all earlier gradients too."
+        },
+        {
+          "q": "Change the lesson’s code to predict a house price from 3 inputs. What changes in the model, the loss, the targets and validation?",
+          "answer": "Use nn.Linear(3, 16), ReLU, nn.Linear(16, 1). Use nn.MSELoss. Targets are float32 with shape (batch, 1). Drop argmax and accuracy; track average validation loss, and save when it gets lower."
         }
       ]
     },
@@ -228,24 +226,24 @@
       "title": "New words, in plain English",
       "items": [
         {
-          "word": "Loss",
-          "means": "One number that says how wrong the model's guesses were. Lower is better."
+          "word": "tensor",
+          "means": "PyTorch’s array of numbers. It can live on a CPU or a GPU."
         },
         {
-          "word": "Gradient",
-          "means": "For each weight, which way the loss goes when you change it, and how steeply."
+          "word": "batch",
+          "means": "A small group of examples used together for one training step."
         },
         {
-          "word": "Optimizer",
-          "means": "The rule that uses gradients to change the weights. SGD and Adam are common ones."
+          "word": "epoch",
+          "means": "One full pass over all the training data."
         },
         {
-          "word": "Batch",
-          "means": "A small group of examples the model learns from in one go, like one page of questions."
+          "word": "gradient",
+          "means": "A number that says how the loss changes when a weight changes."
         },
         {
-          "word": "Epoch",
-          "means": "One full round through all the training examples, like finishing the whole stack once."
+          "word": "logits",
+          "means": "The raw scores a model outputs, before they are turned into probabilities."
         }
       ]
     },
@@ -254,59 +252,78 @@
       "title": "Questions beginners ask",
       "items": [
         {
-          "q": "Why does PyTorch add gradients instead of replacing them?",
-          "a": "It lets you combine several small batches before one step, called gradient accumulation. This helps when a big batch won't fit in memory. You usually scale down each loss, and clear gradients after each step."
+          "q": "What is the difference between model.eval() and torch.no_grad()?",
+          "a": "eval() changes how layers such as dropout and batch normalisation behave. no_grad() stops PyTorch tracking gradients. Neither does the other’s job, so use both for validation."
         },
         {
-          "q": "Why log loss.item() and not loss?",
-          "a": "loss is a tensor still linked to the recorded graph. Adding it to a running total can keep those graphs alive and fill memory. item() gives a plain Python number."
+          "q": "How do I check that my training loop is correct?",
+          "a": "Train on one small batch again and again. The loss should go close to zero. If it doesn’t, check the loop, the labels, the inputs and the learning rate."
         },
         {
-          "q": "The loss is not falling. What would you check first?",
-          "a": "Train on one small batch again and again. A healthy setup can usually push its loss close to zero. If not, check labels, the loss function, the learning rate, and that the optimizer got model.parameters()."
+          "q": "My loss is flat, NaN (not a number) or jumping. Why?",
+          "a": "Common causes are a learning rate that is too high or too low, inputs that aren’t scaled, or a missing optimizer.step(). Print one batch and try a learning rate 10 times smaller."
         },
         {
-          "q": "How do you spot overfitting, which means memorising?",
-          "a": "Track both losses after each epoch. If training loss keeps falling while validation loss keeps rising, the model is likely overfitting. Stop earlier, get more data, or add regularisation, which limits memorising."
+          "q": "Why does MSELoss warn me about target size?",
+          "a": "Your model probably outputs (batch, 1) while targets are (batch,). PyTorch may then compare every prediction with every target. Make both (batch, 1), for example with y.unsqueeze(1)."
         }
       ]
     },
     {
       "layout": "check",
-      "q": "Training loss keeps falling, but validation loss has started rising. Why?",
+      "q": "Training loss keeps falling, but validation accuracy peaked at epoch 8 and then dropped. Which model should you use?",
       "options": [
-        "The model needs many more epochs",
-        "step() is no longer being called",
-        "The model is memorising training data"
+        "The one from the last epoch",
+        "The one with the lowest training loss",
+        "The one saved at epoch 8"
       ],
       "answer": 2,
-      "why": "Better scores on practised data and worse on unseen data point to overfitting. More of the same training usually makes it worse."
+      "why": "The model is likely starting to memorise the training data. Validation accuracy is the better guide to how it does on unseen data."
     },
     {
       "layout": "say",
       "title": "If you remember one thing",
-      "quote": "A PyTorch training step is: ==clear gradients, forward, loss, backward, step.== Validate separately with model.eval() and torch.no_grad()."
+      "quote": "Each batch: predict, loss, zero_grad, backward, step. Each epoch: check on validation data with eval() and no_grad(), and save the best weights."
     }
   ],
   "guess": {
-    "q": "You delete optimizer.zero_grad() from the loop. What happens?",
+    "q": "You run backward() twice and clear nothing. What do the gradients hold?",
     "options": [
-      "PyTorch stops at once with an error",
-      "The weights stop changing",
-      "Old correction signals keep adding up"
+      "Only the newest gradient",
+      "The average of the two",
+      "Both gradients added together"
     ],
     "answer": 2,
-    "why": "PyTorch adds each new gradient, the correction signal, to the stored one. Nothing crashes, so the bug is easy to miss."
+    "why": "PyTorch adds each new gradient to what is already stored. That is why a training loop clears them in every step."
   },
-  "also": "pytorch torch training loop epoch batch optimizer gradient backward autograd adam sgd dataloader loss overfitting zerograd",
+  "also": "pytorch torch training train loop epoch batch dataloader dataset optimizer loss function adam sgd gpu validation save model deep learning",
   "art": [
     "gear",
     "chart"
   ],
-  "sources": [
-    "PyTorch"
+  "pages": [
+    {
+      "site": "W3Schools",
+      "title": "PyTorch Training Loop",
+      "url": "https://www.w3schools.com/pytorch/pytorch_training_loop.php"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Train a Deep Learning Model With Pytorch",
+      "url": "https://www.geeksforgeeks.org/deep-learning/train-a-deep-learning-model-with-pytorch/"
+    },
+    {
+      "site": "GeeksforGeeks",
+      "title": "Training Neural Networks with Validation using PyTorch",
+      "url": "https://www.geeksforgeeks.org/machine-learning/training-neural-networks-with-validation-using-pytorch/"
+    },
+    {
+      "site": "W3Schools",
+      "title": "PyTorch Train and Test Data",
+      "url": "https://www.w3schools.com/pytorch/pytorch_train_test.php"
+    }
   ],
   "writer": "claude:sonnet",
   "checker": "groq:qwen/qwen3.8-27b",
-  "written": "2026-12-26T12:35:14.134Z"
+  "written": "2027-01-02T00:36:28.877Z"
 }

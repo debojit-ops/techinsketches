@@ -1,17 +1,5 @@
 [
   {
-    "slug": "training-loops-in-pytorch",
-    "kind": "code",
-    "fit": 3,
-    "complete": 3,
-    "missing": [
-      "runnable PyTorch loop code (zero_grad, backward, step)",
-      "Dataset and DataLoader",
-      "defining model, loss function and optimizer",
-      "moving model and batches to a device"
-    ]
-  },
-  {
     "slug": "how-a-sql-join-puts-two-tables-together",
     "kind": "code",
     "fit": 3,

@@ -378,7 +378,8 @@
     "title": "Training loops in PyTorch",
     "topic": "Training loops in PyTorch",
     "series": "how",
-    "posted": "2026-12-26T12:35:14.134Z"
+    "posted": "2026-12-26T12:35:14.134Z",
+    "written": "2027-01-02T00:36:28.877Z"
   },
   {
     "slug": "backpropagation-at-the-level-of-the-idea",
